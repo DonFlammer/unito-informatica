@@ -325,7 +325,7 @@ x: -1 5
 y: -0.8 4
 retta: 0 0 3 1 | accento | $r$ | se
 poligono: 0 0 3 1 4 4 1 3 | ambra
-vettore: 0 0 3 1 | accento | spesso | $v_0$ | se
+vettore: 0 0 3 1 | accento | spesso | $v_0$ | n
 vettore: 0 0 1 3 | blu | spesso | $v_1$ | o
 punto: 0 0 | $P_0$ | so
 punto: 1 3 | rosa | $P$ | n

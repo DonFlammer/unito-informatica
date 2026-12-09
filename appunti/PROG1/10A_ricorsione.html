@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10A · Ricorsione</title>
+<meta name="lezione" content="10A">
+<meta name="data" content="2026-12-01">
+<meta name="description" content="Appunti della lezione 10A di Programmazione I (canale B): funzioni ricorsive, caso base e passo induttivo, riduzione e combinazione, il fattoriale, la ricorsione nello stack, espansione e contrazione, prologo ed epilogo, parametri di contesto, il test di primalità come «per ogni» ricorsivo, la funzione involucro, Fibonacci e la ricorsione non lineare, con tutti i programmi provati, quiz ed esercizi.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/lezioni/10A_ricorsione.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#che-cos-e-una-funzione-ricorsiva"><span class="n">§1</span><span>Che cos&#39;è una funzione ricorsiva</span></a></li>
+<li><a href="#caso-base-e-passo-induttivo"><span class="n">§2</span><span>Caso base e passo induttivo</span></a></li>
+<li><a href="#il-fattoriale"><span class="n">§3</span><span>Il fattoriale</span></a></li>
+<li><a href="#la-ricorsione-nello-stack"><span class="n">§4</span><span>La ricorsione nello stack</span></a></li>
+<li><a href="#prologo-ed-epilogo"><span class="n">§5</span><span>Prologo ed epilogo</span></a></li>
+<li><a href="#piu-parametri-i-multipli"><span class="n">§6</span><span>Più parametri: i multipli</span></a></li>
+<li><a href="#per-ogni-ricorsivo-i-numeri-primi"><span class="n">§7</span><span>«Per ogni» ricorsivo: i numeri primi</span></a></li>
+<li><a href="#la-funzione-involucro"><span class="n">§8</span><span>La funzione involucro</span></a></li>
+<li><a href="#ricorsione-non-lineare-fibonacci"><span class="n">§9</span><span>Ricorsione non lineare: Fibonacci</span></a></li>
+<li><a href="#i-simboli-di-questa-lezione"><span class="n">§10</span><span>I simboli di questa lezione</span></a></li>
+<li><a href="#esame"><span class="n">§11</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#quiz"><span class="n">§12</span><span>Quiz</span></a></li>
+<li><a href="#esercizi"><span class="n">§13</span><span>Esercizi</span></a></li>
+<li><a href="#domande"><span class="n">§14</span><span>Domande di ripasso</span></a></li>
+<li><a href="#glossario"><span class="n">§15</span><span>Glossario</span></a></li>
+<li><a href="#checklist"><span class="n">§16</span><span>Checklist</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Lezioni vicine">
+  <a class="vicina prec" href="Lab08_matrici.html" rel="prev" title="Lab08 · Laboratorio 08: matrici"><span class="dir">← Lezione precedente</span><span class="vt">Lab08 · Laboratorio 08: matrici</span></a>
+  <a class="vicina succ" href="10B_ricorsione_array.html" rel="next" title="10B · Ricorsione su array"><span class="dir">Lezione successiva →</span><span class="vt">10B · Ricorsione su array</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Lezione 10A</nav>
+      <p class="eyebrow">Programmazione I · Teoria · Canale B · Lezione 10A</p>
+      <h1>Ricorsione</h1>
+      <p class="lede">Una funzione ricorsiva fa una piccola parte del lavoro e affida il resto a una chiamata di sé stessa su un problema più piccolo, fino a un caso che si risolve subito. All&#39;esame c&#39;è un esercizio intero da scrivere così, senza cicli.</p>
+      <dl class="meta"><div><dt>Slide</dt><dd>10A_ricorsione («Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto») · 58 pagine</dd></div><div><dt>Lezione</dt><dd>martedì 01/12 (registrazioni della settimana anche il 02 e il 04/12)</dd></div><div><dt>Corso</dt><dd>Prof. Elvio Amparore · A.A. 2026/27</dd></div><div><dt>Tempo di studio</dt><dd>100 minuti, con carta e penna per seguire lo stack</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-idea"><i></i>L'idea e il metodo, passo per passo</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:750px">
+<h2 id="tldr-title">La lezione in 7 punti</h2>
+<ul>
+<li>Una funzione <strong>ricorsiva</strong> chiama sé stessa su un problema più piccolo. Ha sempre un <strong>caso base</strong>, che si risolve subito, e un <strong>passo induttivo</strong>, che riduce il problema e combina i risultati.</li>
+<li>Nel passo induttivo ci sono due fasi: la <strong>riduzione</strong> (una porzione minima da fare subito, il resto a una nuova chiamata) e la <strong>combinazione</strong> (si unisce il risultato locale con quello della chiamata).</li>
+<li>Ogni chiamata ricorsiva ha il <strong>suo frame</strong> nello stack, con i suoi parametri e le sue variabili locali. Lo stack cresce fino al caso base e poi si svuota.</li>
+<li>La catena ha due versi: le chiamate <strong>in espansione</strong> e i ritorni <strong>in contrazione</strong>. Quello che sta prima della chiamata ricorsiva (<strong>prologo</strong>) viene eseguito scendendo, quello che sta dopo (<strong>epilogo</strong>) risalendo.</li>
+<li>«Per ogni» diventa un <code>&amp;&amp;</code> tra il test locale e la chiamata ricorsiva, «esiste» un <code>||</code>. Il cortocircuito ferma la catena al primo test che decide.</li>
+<li>Una <strong>funzione involucro</strong> prepara la prima chiamata e gestisce i casi speciali: chi usa la funzione chiama l&#39;involucro, non la ricorsiva.</li>
+<li>La ricorsione è <strong>lineare</strong> se ogni chiamata ne fa al più un&#39;altra, <strong>non lineare</strong> se ne fa di più: le chiamate di Fibonacci formano un albero.</li>
+</ul>
+</section>
+
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> Sul Moodle del corso queste slide sono nella settimana del 30 novembre, insieme alla <a href="10B_ricorsione_array.html">10B</a> e alla <a href="11A_ricerca_binaria.html">11A</a>, con tre registrazioni: martedì 01/12, mercoledì 02/12 e venerdì 04/12 (il recupero della lezione dell&#39;11/11, dalle 15 alle 17). Quale gruppo di slide sia stato fatto in quale giorno il Moodle non lo dice: ho messo una lezione per giorno, nell&#39;ordine dei file. Servono le funzioni della <a href="06A_funzioni.html">06A</a>, lo stack e i frame della <a href="06B_chiamata_funzioni.html">06B</a>, i test d&#39;ipotesi con «per ogni» ed «esiste» della <a href="07A_algoritmi_su_array.html">07A</a> e l&#39;induzione di <a href="../FDA/18_induzione.html">Fondamenti</a>.</p>
+<p><strong>Canali A e C.</strong> Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L&#39;esame è unico, e l&#39;esercizio ricorsivo c&#39;è per tutti.</p>
+<p><strong>Cinque avvisi sulle slide.</strong></p>
+<ul>
+<li>Slide 44: il titolo dice che in <code>stampaD</code> la stampa avviene «nel prologo, durante la catena di ritorni in contrazione». Il prologo si esegue durante le chiamate <strong>in espansione</strong>.</li>
+<li>Slide 45: la traccia di <code>stampaC</code> ha le righe intitolate <code>stampaD</code>.</li>
+<li>Slide 24: «calcola <code>fattoriale(1)</code>» con <code>n = 1</code>: la chiamata è <code>fattoriale(0)</code>.</li>
+<li>Slide 53: <code>primoR(m, m-1)</code> risponde «primo» anche per 1. Lo corregge l&#39;involucro della slide 55.</li>
+<li>Slide 55: nel corpo di <code>primoR</code> c&#39;è <code>primoR(m, n - 1)</code>, ma <code>n</code> non esiste: non si compila. Il messaggio è riportato sotto.</li>
+</ul>
+<p>Tutti i programmi li ho compilati con gcc 16.1, con <code>-Wall -Werror</code>, ed eseguiti. Le soluzioni degli esercizi delle slide 39 e 40 sono mie.</p>
+</div>
+
+
+<section id="che-cos-e-una-funzione-ricorsiva" aria-labelledby="h-che-cos-e-una-funzione-ricorsiva" style="--h:1370px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-che-cos-e-una-funzione-ricorsiva">Che cos&#39;è una funzione ricorsiva</h2><span class="slides">slide 2–10</span></div>
+<p>Per calcolare il fattoriale di 5 basta conoscere quello di 4 e moltiplicarlo per 5. Per quello di 4 basta quello di 3, e così via fino al fattoriale di 0, che vale 1 e non ha bisogno di nient&#39;altro. Il problema si riduce a uno uguale ma più piccolo, finché diventa immediato.</p>
+<p>Una <strong>funzione ricorsiva</strong> fa proprio questo: per risolvere un problema chiama sé stessa su un problema più piccolo. Il motto delle slide: «Fai il meno possibile e delega il resto».</p>
+<p>L&#39;esempio di Amparore è una scatola di biscotti da finire. In forma iterativa è un ciclo:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> mangiaIterativo(<span class="kw">int</span> numBiscotti) {
+    <span class="kw">int</span> soddisfazione = 0;
+    <span class="kw">while</span> (numBiscotti &gt; 0) {
+        soddisfazione += mangia(numBiscotti);
+        numBiscotti--;
+    }
+    <span class="kw">return</span> soddisfazione;
+}</code></pre>
+<p>Tutto il lavoro avviene dentro una sola attivazione della funzione. In forma ricorsiva il ragionamento è un altro: «Ci sono ancora biscotti? Se no, ho finito. Se sì, ne mangio <strong>uno</strong>, e il resto della scatola lo finisce un&#39;altra chiamata».</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> mangiaRicorsivo(<span class="kw">int</span> numBiscotti) {
+    <span class="kw">if</span> (numBiscotti == 0) {
+        <span class="cm">// Caso base: nessun biscotto rimasto</span>
+        <span class="kw">return</span> 0; <span class="cm">// Valore di base per il caso &quot;vuoto&quot;</span>
+    }
+    <span class="kw">else</span> {
+        <span class="cm">// Passo induttivo</span>
+        <span class="cm">// Riduzione: separo un biscotto dal resto</span>
+        <span class="kw">int</span> biscotto = numBiscotti;
+        mangia(biscotto); <span class="cm">// Mangio subito quel biscotto</span>
+        <span class="cm">// Ricorsione: finisco i biscotti rimanenti</span>
+        <span class="kw">int</span> soddisfazione = mangiaRicorsivo(numBiscotti - 1);
+        <span class="cm">// Combinazione: combino il risultato per un elemento con il resto</span>
+        <span class="kw">return</span> soddisfazione + 1;
+    }
+}</code></pre>
+<p>Con una <code>mangia</code> che restituisce 1, tutte e due danno 4 per una scatola da 4. La differenza è dove sta la ripetizione: nell&#39;iterativa in un ciclo, nella ricorsiva in una catena di chiamate, e ogni chiamata fa una cosa sola.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span><code>mangiaRicorsivo(3)</code>: quante volte viene chiamata la funzione in tutto, e con quali argomenti?</span></summary><div class="ans"><p>Quattro volte: con 3, 2, 1 e 0. L&#39;ultima è il caso base, che non mangia niente e restituisce 0.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Ricorsiva: una funzione che chiama sé stessa su un problema più piccolo.</li>
+<li>Ogni chiamata fa una porzione minima del lavoro e delega il resto.</li>
+</ul>
+</div>
+</section>
+
+<section id="caso-base-e-passo-induttivo" aria-labelledby="h-caso-base-e-passo-induttivo" style="--h:1650px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-caso-base-e-passo-induttivo">Caso base e passo induttivo</h2><span class="slides">slide 11–12</span></div>
+<p>Ogni funzione ricorsiva ha due pezzi, e si riconoscono in qualunque esempio.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Gli elementi di una funzione ricorsiva (slide 11)</span></p><ol>
+<li><strong>Caso base</strong>, o condizione d&#39;arresto: la condizione che ferma la catena delle chiamate. Il risultato si calcola subito, senza altre chiamate.</li>
+<li><strong>Passo induttivo</strong>, o passo ricorsivo, in due fasi:<ul>
+<li><strong>riduzione</strong>: il problema viene diviso in una porzione minima, che la funzione risolve subito, e nel resto, che viene affidato a una nuova chiamata ricorsiva;</li>
+<li><strong>combinazione</strong>: la funzione unisce il risultato della porzione minima con quello della chiamata ricorsiva.</li>
+</ul>
+</li>
+</ol>
+</div>
+<p><strong>Come si legge.</strong> I nomi vengono dall&#39;induzione di <a href="../FDA/18_induzione.html">Fondamenti</a>: il caso base è il passo base, e nel passo induttivo si usa il risultato per il problema più piccolo come lì si usa l&#39;ipotesi induttiva. Per i biscotti: caso base la scatola vuota, con risultato 0; riduzione «un biscotto e il resto»; combinazione «più 1».</p>
+<p>Lo schema che ne esce, per la ricorsione con una sola chiamata:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> funzione(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {                   <span class="cm">// condizione del caso base</span>
+        <span class="kw">return</span> 0;                   <span class="cm">// soluzione del caso base</span>
+    }
+    <span class="kw">else</span> {
+        <span class="cm">// passo ricorsivo: riduzione + combinazione</span>
+        <span class="kw">return</span> 1 + funzione(n - 1);
+    }
+}</code></pre>
+<p>Al posto di <code>n == 0</code>, di <code>0</code> e di <code>1 + …</code> ogni funzione mette i suoi. Senza il caso base la funzione si chiamerebbe all&#39;infinito. Quando nel corpo non c&#39;è nessun ramo senza la chiamata, gcc se ne accorge:</p>
+<pre class="code" data-lingua="text"><code>inf.c:1:5: error: infinite recursion detected [-Werror=infinite-recursion]
+    1 | int senzaBase(int n) { return n * senzaBase(n - 1); }
+      |     ^~~~~~~~~</code></pre>
+<p>Un caso base che c&#39;è ma non viene mai raggiunto, invece, il compilatore non lo vede: per esempio <code>n == 0</code> come caso base e una chiamata con <code>n</code> negativo.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Ricorsione lineare (slide 3)</span></p><p>La ricorsione è <strong>lineare</strong> (o naturale) quando da ogni invocazione deriva al massimo <strong>una</strong> nuova chiamata ricorsiva.</p>
+</div>
+<p><strong>Come si legge.</strong> Le chiamate non si ramificano: formano una catena, una dopo l&#39;altra, fino al caso base. È il tipo di ricorsione di quasi tutta la lezione, e quello dell&#39;esame.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Nello schema qui sopra, quale riga è la riduzione e dove avviene la combinazione?</span></summary><div class="ans"><p>La riduzione è il passaggio da <code>n</code> a <code>n - 1</code> nell&#39;argomento della chiamata. La combinazione è <code>1 + …</code>, che viene calcolata quando la chiamata ricorsiva è tornata.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Caso base: ferma la catena e dà subito il risultato.</li>
+<li>Passo induttivo: riduzione (porzione minima + resto) e combinazione.</li>
+<li>Lineare: al più una chiamata ricorsiva per invocazione.</li>
+</ul>
+</div>
+</section>
+
+<section id="il-fattoriale" aria-labelledby="h-il-fattoriale" style="--h:2000px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-il-fattoriale">Il fattoriale</h2><span class="slides">slide 13–16</span></div>
+<p>Il fattoriale di un numero è il prodotto di tutti gli interi da 1 fino a lui. Per 4 è <span class="katex" role="math" aria-label="4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">4</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span></span></span></span>. La definizione che usano le slide è già ricorsiva:</p>
+<div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="n! = \begin{cases} 1 &amp; \text{se } n = 0 \\ n \cdot (n-1)! &amp; \text{se } n &gt; 0 \end{cases}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3em;vertical-align:-1.25em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size4">{</span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)!</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.69em;"><span style="top:-3.69em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">se </span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">se </span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&gt;</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.19em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>Si legge: «il fattoriale di 0 è 1; il fattoriale di un numero più grande è quel numero per il fattoriale del precedente». È ricorsiva perché a destra compare di nuovo il fattoriale, ma di un numero più piccolo.</p>
+<div class="table-wrap"><table><thead><tr><th>Elemento</th><th>Nel fattoriale</th></tr></thead><tbody><tr><td>parametro che misura il problema</td><td><code>n</code>: quante moltiplicazioni restano</td></tr>
+<tr><td>caso base</td><td><code>n == 0</code></td></tr>
+<tr><td>soluzione del caso base</td><td>1</td></tr>
+<tr><td>riduzione</td><td>da <code>n</code> a <code>n - 1</code></td></tr>
+<tr><td>combinazione</td><td><code>n * (n-1)!</code></td></tr></tbody></table></div>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="cm">// Funzione ricorsiva per il fattoriale</span>
+<span class="kw">int</span> fattoriale(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="cm">// --- Caso base ---</span>
+        <span class="kw">return</span> 1;
+    }
+    <span class="kw">else</span> {
+        <span class="cm">// --- Passo induttivo ---</span>
+        <span class="cm">// Fase di riduzione: il problema n! viene ridotto a (n-1)!</span>
+        <span class="cm">// Fase di combinazione: il risultato finale è n * (n-1)!</span>
+        <span class="kw">return</span> n * fattoriale(n - 1);
+    }
+}
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">int</span> n = 5;
+    printf(<span class="str">&quot;Il fattoriale di %d è %d\n&quot;</span>, n, fattoriale(n));
+}</code></pre>
+<p>Stampa <code>Il fattoriale di 5 è 120</code>.</p>
+<figure class="grafico" id="grafico-1"><div class="g-quadro" style="aspect-ratio:560/504"><svg viewBox="0 0 560 504" role="img" aria-label="La catena di `fattoriale(3)`. Scendendo ogni chiamata si ferma a metà della moltiplicazione e ne fa partire un'altra; il caso base restituisce 1, e risalendo ogni chiamata completa il suo prodotto" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-1-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-1-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-1-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-1-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-1-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-1-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-1-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-1-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu g-pieno" d="M50.4 128.8L509.6 128.8L509.6 44.8L50.4 44.8Z"/><path class="g-poligono g-viola g-pieno" d="M50.4 226.8L509.6 226.8L509.6 142.8L50.4 142.8Z"/><path class="g-poligono g-ambra g-pieno" d="M50.4 324.8L509.6 324.8L509.6 240.8L50.4 240.8Z"/><path class="g-poligono g-verde g-pieno" d="M50.4 422.8L509.6 422.8L509.6 338.8L50.4 338.8Z"/><path class="g-linea g-grigio" d="M25.2 44.8L25.2 422.8" marker-end="url(#g-freccia-1-grigio)"/><path class="g-linea g-grigio" d="M534.8 422.8L534.8 44.8" marker-end="url(#g-freccia-1-grigio)"/></svg><span class="g-et g-c g-testo g-rosa" style="left:23.00%;top:4.67%">espansione ↓</span><span class="g-et g-c g-testo g-verde" style="left:78.00%;top:4.67%">↑ contrazione</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:13.56%">↓ fattoriale(3) = 3 · fattoriale(2)</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:20.89%">↑ ritorna 3 · 2 = 6</span><span class="g-et g-c g-testo g-viola" style="left:50.00%;top:33.00%">↓ fattoriale(2) = 2 · fattoriale(1)</span><span class="g-et g-c g-testo g-viola" style="left:50.00%;top:40.33%">↑ ritorna 2 · 1 = 2</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:52.44%">↓ fattoriale(1) = 1 · fattoriale(0)</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:59.78%">↑ ritorna 1 · 1 = 1</span><span class="g-et g-c g-testo g-verde" style="left:50.00%;top:71.89%">fattoriale(0): caso base</span><span class="g-et g-c g-testo g-verde" style="left:50.00%;top:79.22%">↑ ritorna 1</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:92.22%">risultato finale: 6</span></div><figcaption>La catena di <code>fattoriale(3)</code>. Scendendo ogni chiamata si ferma a metà della moltiplicazione e ne fa partire un&#39;altra; il caso base restituisce 1, e risalendo ogni chiamata completa il suo prodotto</figcaption></figure>
+<div class="box trap"><p class="box-label"><span>Trappola · Il risultato esce presto dall&#39;int</span></p><p>Il fattoriale cresce in fretta. Con un <code>int</code> da 32 bit, <code>fattoriale(12)</code> dà 479001600, che è giusto, ma <code>fattoriale(13)</code> stampa 1932053504, mentre <span class="katex" role="math" aria-label="13!"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">13</span><span class="mclose">!</span></span></span></span> vale 6227020800: il prodotto ha superato il massimo rappresentabile. Non è un difetto della ricorsione: succede uguale con il ciclo.</p>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Scrivi la catena di <code>fattoriale(4)</code>: quante chiamate, quante moltiplicazioni, che risultato?</span></summary><div class="ans"><p>Cinque chiamate, con 4, 3, 2, 1 e 0. Quattro moltiplicazioni, fatte risalendo: <span class="katex" role="math" aria-label="1 \cdot 1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex" role="math" aria-label="2 \cdot 1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, <span class="katex" role="math" aria-label="3 \cdot 2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>, <span class="katex" role="math" aria-label="4 \cdot 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>. Risultato 24.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>fattoriale(n)</code>: caso base <code>n == 0</code> con risultato 1, passo <code>n * fattoriale(n - 1)</code>.</li>
+<li>Le moltiplicazioni vengono fatte risalendo, dopo il caso base.</li>
+</ul>
+</div>
+</section>
+
+<section id="la-ricorsione-nello-stack" aria-labelledby="h-la-ricorsione-nello-stack" style="--h:2900px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-la-ricorsione-nello-stack">La ricorsione nello stack</h2><span class="slides">slide 17–35</span></div>
+<p>Nella <a href="06B_chiamata_funzioni.html">06B</a> ogni chiamata di funzione crea un frame nello stack, con i parametri, le variabili locali e i dati di controllo per tornare indietro. Con la ricorsione non cambia niente: ogni chiamata ricorsiva crea un <strong>nuovo frame</strong>, anche se la funzione è sempre la stessa. Il codice è uno solo, ma viene eseguito più volte insieme, ogni volta con i suoi dati.</p>
+<p>Le slide seguono passo per passo questo programma, dove il risultato della chiamata ricorsiva viene messo in una variabile locale per vederlo nello stack:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">int</span> fattoriale(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span> 1;
+    }
+    <span class="kw">else</span> {
+        <span class="kw">int</span> result = fattoriale(n - 1);
+        <span class="kw">return</span> n * result;
+    }
+}
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">int</span> num = 2;
+    <span class="kw">int</span> fatt = fattoriale(num);
+    printf(<span class="str">&quot;%d\n&quot;</span>, fatt);
+}</code></pre>
+<p>Stampa <code>2</code>. Nelle slide il <code>main</code> finisce con l&#39;assegnamento a <code>fatt</code>: con <code>-Wall -Werror</code> una variabile mai usata è un errore (<code>unused variable 'fatt'</code>), per questo qui c&#39;è la stampa.</p>
+<p>Nel momento in cui <code>fattoriale(0)</code> sta per eseguire <code>return 1</code>, lo stack contiene quattro frame:</p>
+<figure class="grafico" id="grafico-2"><div class="g-quadro" style="aspect-ratio:560/465"><svg viewBox="0 0 560 465" role="img" aria-label="Lo stack quando la ricorsione tocca il fondo, per `fattoriale(2)`. Quattro frame, uno per chiamata in corso: i tre in alto sono sospesi sulla riga della chiamata ricorsiva, con `result` e `fatt` ancora da scrivere. Solo l'ultimo è attivo" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-2-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-2-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-2-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-2-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-2-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-2-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-2-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-2-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu" d="M134.4 62.75L537.6 62.75L537.6 22.41L134.4 22.41Z"/><path class="g-poligono g-grigio" d="M134.4 103.08L537.6 103.08L537.6 62.75L134.4 62.75Z"/><path class="g-poligono g-viola" d="M134.4 143.42L537.6 143.42L537.6 103.08L134.4 103.08Z"/><path class="g-poligono g-grigio" d="M134.4 183.76L537.6 183.76L537.6 143.42L134.4 143.42Z"/><path class="g-poligono g-ambra" d="M134.4 224.1L537.6 224.1L537.6 183.76L134.4 183.76Z"/><path class="g-poligono g-grigio" d="M134.4 264.43L537.6 264.43L537.6 224.1L134.4 224.1Z"/><path class="g-poligono g-verde g-pieno" d="M134.4 304.77L537.6 304.77L537.6 264.43L134.4 264.43Z"/><path class="g-linea g-accento" d="M56 264.43L131.6 264.43" marker-end="url(#g-freccia-2-accento)"/><path class="g-linea g-blu" d="M56 304.77L131.6 304.77" marker-end="url(#g-freccia-2-blu)"/><path class="g-poligono g-grigio g-tratteggio" d="M134.4 397.77L537.6 397.77L537.6 304.77L134.4 304.77Z"/></svg><span class="g-et g-c g-testo g-blu" style="left:60.00%;top:9.16%">main: num = 2, fatt = ??</span><span class="g-et g-c g-testo g-grigio" style="left:60.00%;top:17.83%">dati di controllo</span><span class="g-et g-c g-testo g-viola" style="left:60.00%;top:26.51%">fattoriale(2): n = 2, result = ??</span><span class="g-et g-c g-testo g-grigio" style="left:60.00%;top:35.18%">dati di controllo</span><span class="g-et g-c g-testo g-ambra" style="left:60.00%;top:43.86%">fattoriale(1): n = 1, result = ??</span><span class="g-et g-c g-testo g-grigio" style="left:60.00%;top:52.53%">dati di controllo</span><span class="g-et g-c g-testo g-verde" style="left:60.00%;top:61.20%">fattoriale(0): n = 0</span><span class="g-et g-c g-testo g-accento" style="left:5.00%;top:56.87%">FP</span><span class="g-et g-c g-testo g-blu" style="left:5.00%;top:65.54%">SP</span><span class="g-et g-c g-testo g-grigio" style="left:60.00%;top:75.54%">libero</span><span class="g-et g-c g-testo g-grigio" style="left:60.00%;top:93.37%">pieno = frame attivo · vuoto = sospeso</span></div><figcaption>Lo stack quando la ricorsione tocca il fondo, per <code>fattoriale(2)</code>. Quattro frame, uno per chiamata in corso: i tre in alto sono sospesi sulla riga della chiamata ricorsiva, con <code>result</code> e <code>fatt</code> ancora da scrivere. Solo l&#39;ultimo è attivo</figcaption></figure>
+<p>Da qui comincia la risalita, e i frame vengono tolti uno alla volta:</p>
+<div class="table-wrap"><table><thead><tr><th>Momento</th><th>Frame nello stack</th><th>Che cosa succede</th></tr></thead><tbody><tr><td><code>fattoriale(0)</code> ritorna</td><td><code>main</code>, <code>fattoriale(2)</code>, <code>fattoriale(1)</code></td><td>in <code>fattoriale(1)</code>: <code>result = 1</code>, poi ritorna <span class="katex" role="math" aria-label="1 \cdot 1 = 1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td></tr>
+<tr><td><code>fattoriale(1)</code> ritorna</td><td><code>main</code>, <code>fattoriale(2)</code></td><td>in <code>fattoriale(2)</code>: <code>result = 1</code>, poi ritorna <span class="katex" role="math" aria-label="2 \cdot 1 = 2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span></td></tr>
+<tr><td><code>fattoriale(2)</code> ritorna</td><td><code>main</code></td><td><code>fatt = 2</code></td></tr></tbody></table></div>
+<p>Le slide danno un nome alle due metà del percorso.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Espansione e contrazione (slide 33–35)</span></p><ul>
+<li><strong>Catena di chiamate in espansione</strong>: lo stack cresce. Ogni chiamata riduce il problema e ne fa partire un&#39;altra, fino al caso base. In questa fase il risultato non c&#39;è ancora: si accumulano chiamate in sospeso.</li>
+<li><strong>Catena di ritorni in contrazione</strong>: lo stack decresce. Dal caso base in poi ogni frame termina, restituisce il suo risultato e viene tolto. È qui che avviene la combinazione.</li>
+</ul>
+</div>
+<p><strong>Come si legge.</strong> Una funzione ricorsiva viene eseguita in due tempi: l&#39;andata, fino in fondo, e il ritorno. Il numero di frame al momento del caso base si chiama <strong>profondità</strong> della ricorsione: per <code>fattoriale(n)</code> sono <code>n + 1</code> frame della funzione, più quello di <code>main</code>.</p>
+<p>Senza un caso base raggiungibile lo stack continua a crescere finché supera la dimensione massima: il programma termina con un errore di <strong>stack overflow</strong>.</p>
+<p>Ogni algoritmo ricorsivo si può riscrivere in forma iterativa, e viceversa, a patto di avere una memoria dove tenere lo stato intermedio: è il principio della slide 36, che risale ai lavori di Church e Turing del 1936. Per il fattoriale le due versioni sono queste:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> fattorialeR(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span> 1;
+    }
+    <span class="kw">else</span> {
+        <span class="kw">return</span> n * fattorialeR(n - 1);
+    }
+}
+<span class="kw">int</span> fattoriale_iterativo(<span class="kw">int</span> n) {
+    <span class="kw">int</span> prodotto = 1;
+    <span class="kw">for</span> (<span class="kw">int</span> k = 1; k &lt;= n; k++) {
+        prodotto *= k;
+    }
+    <span class="kw">return</span> prodotto;
+}</code></pre>
+<p>Il ciclo fa in modo esplicito la stessa fila di moltiplicazioni che la versione ricorsiva costruisce con lo stack. È la differenza tra la definizione ricorsiva e la produttoria <span class="katex" role="math" aria-label="n! = \prod_{k=1}^{n} k"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.104em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Quanti frame di <code>fattoriale</code> ci sono nello stack nel momento più profondo di <code>fattoriale(5)</code>? E subito dopo il ritorno di <code>fattoriale(3)</code>?</span></summary><div class="ans"><p>Sei: per 5, 4, 3, 2, 1 e 0. Dopo il ritorno di <code>fattoriale(3)</code> ne restano due, quelli di <code>fattoriale(5)</code> e <code>fattoriale(4)</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Un frame per ogni chiamata in corso, anche della stessa funzione.</li>
+<li>Espansione: lo stack cresce fino al caso base. Contrazione: si svuota, e si combinano i risultati.</li>
+<li>Senza caso base raggiungibile: stack overflow.</li>
+</ul>
+</div>
+</section>
+
+<section id="prologo-ed-epilogo" aria-labelledby="h-prologo-ed-epilogo" style="--h:1950px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-prologo-ed-epilogo">Prologo ed epilogo</h2><span class="slides">slide 41–45</span></div>
+<p>Il problema: stampare i numeri da 0 a <code>n</code>, una volta in ordine decrescente e una in ordine crescente. Le due funzioni sono quasi uguali, e la differenza mostra come le due catene decidono l&#39;ordine in cui il codice viene eseguito.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Prologo ed epilogo di una funzione ricorsiva (slide 42)</span></p><p>In una funzione ricorsiva lineare, il <strong>prologo</strong> sono le istruzioni scritte <strong>prima</strong> della chiamata ricorsiva: vengono eseguite durante la catena di chiamate in espansione. L&#39;<strong>epilogo</strong> sono le istruzioni scritte <strong>dopo</strong>: vengono eseguite durante la catena di ritorni in contrazione.</p>
+</div>
+<p><strong>Come si legge.</strong> Il prologo di <code>f(5)</code> viene eseguito prima di quello di <code>f(4)</code>, e così via: gli argomenti scorrono in ordine decrescente. L&#39;epilogo di <code>f(5)</code> viene eseguito per ultimo, quando tutte le chiamate sotto sono tornate: gli argomenti scorrono in ordine crescente. Qui «prologo» ed «epilogo» sono parti del codice della funzione, non i due momenti della chiamata della 06B.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> stampaD(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        printf(<span class="str">&quot;0 &quot;</span>); <span class="cm">// Caso base: stampa e termina</span>
+    } <span class="kw">else</span> {
+        <span class="cm">// Prologo: la funzione stampa il valore corrente</span>
+        printf(<span class="str">&quot;%d &quot;</span>, n);
+        <span class="cm">// Si procede con il sottoproblema (n-1)</span>
+        stampaD(n - 1);
+        <span class="cm">// Epilogo: vuoto</span>
+    }
+}
+<span class="kw">void</span> stampaC(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        printf(<span class="str">&quot;0 &quot;</span>); <span class="cm">// Caso base: stampa e termina</span>
+    } <span class="kw">else</span> {
+        <span class="cm">// Prologo: vuoto</span>
+        <span class="cm">// Si procede con il sottoproblema (n-1)</span>
+        stampaC(n - 1);
+        <span class="cm">// Epilogo: quando le chiamate tornano indietro,</span>
+        <span class="cm">// si stampa il valore corrente</span>
+        printf(<span class="str">&quot;%d &quot;</span>, n);
+    }
+}</code></pre>
+<p><code>stampaD(5)</code> stampa <code>5 4 3 2 1 0</code>, <code>stampaC(5)</code> stampa <code>0 1 2 3 4 5</code>. L&#39;unica differenza è la posizione della <code>printf</code> rispetto alla chiamata.</p>
+<figure class="grafico" id="grafico-3"><div class="g-quadro" style="aspect-ratio:560/409"><svg viewBox="0 0 560 409" role="img" aria-label="La stessa catena `f(3) → f(2) → f(1) → f(0)` percorsa due volte. A sinistra, scendendo, si eseguono i prologhi: gli argomenti vanno da 3 a 1. A destra, risalendo, gli epiloghi: da 1 a 3. Una stampa nel prologo esce in ordine decrescente, una nell'epilogo in ordine crescente" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-3-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-3-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-3-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-3-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-3-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-3-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-3-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-3-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-rosa g-pieno" d="M16.8 106.45L263.2 106.45L263.2 56.03L16.8 56.03Z"/><path class="g-poligono g-rosa g-pieno" d="M16.8 173.68L263.2 173.68L263.2 123.26L16.8 123.26Z"/><path class="g-poligono g-rosa g-pieno" d="M16.8 240.92L263.2 240.92L263.2 190.49L16.8 190.49Z"/><path class="g-poligono g-verde g-pieno" d="M296.8 106.45L543.2 106.45L543.2 56.03L296.8 56.03Z"/><path class="g-poligono g-verde g-pieno" d="M296.8 173.68L543.2 173.68L543.2 123.26L296.8 123.26Z"/><path class="g-poligono g-verde g-pieno" d="M296.8 240.92L543.2 240.92L543.2 190.49L296.8 190.49Z"/><path class="g-poligono g-ambra g-pieno" d="M156.8 330.56L403.2 330.56L403.2 280.14L156.8 280.14Z"/><path class="g-linea g-grigio" d="M140 243.72L201.6 277.34" marker-end="url(#g-freccia-3-grigio)"/><path class="g-linea g-grigio" d="M358.4 277.34L420 243.72" marker-end="url(#g-freccia-3-grigio)"/></svg><span class="g-et g-c g-testo g-rosa" style="left:25.00%;top:6.16%">espansione ↓</span><span class="g-et g-c g-testo g-verde" style="left:75.00%;top:6.16%">↑ contrazione</span><span class="g-et g-c g-testo g-rosa" style="left:25.00%;top:19.86%">prologo di f(3)</span><span class="g-et g-c g-testo g-rosa" style="left:25.00%;top:36.30%">prologo di f(2)</span><span class="g-et g-c g-testo g-rosa" style="left:25.00%;top:52.74%">prologo di f(1)</span><span class="g-et g-c g-testo g-verde" style="left:75.00%;top:19.86%">epilogo di f(3)</span><span class="g-et g-c g-testo g-verde" style="left:75.00%;top:36.30%">epilogo di f(2)</span><span class="g-et g-c g-testo g-verde" style="left:75.00%;top:52.74%">epilogo di f(1)</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:74.66%">f(0): caso base</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:91.10%">si legge: giù a sinistra, su a destra</span></div><figcaption>La stessa catena <code>f(3) → f(2) → f(1) → f(0)</code> percorsa due volte. A sinistra, scendendo, si eseguono i prologhi: gli argomenti vanno da 3 a 1. A destra, risalendo, gli epiloghi: da 1 a 3. Una stampa nel prologo esce in ordine decrescente, una nell&#39;epilogo in ordine crescente</figcaption></figure>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa stampa una funzione che ha la <code>printf(&quot;%d &quot;, n)</code> sia nel prologo sia nell&#39;epilogo, chiamata con 2? Nel caso base stampa <code>0</code>.</span></summary><div class="ans"><p><code>2 1 0 1 2</code>. Scendendo stampa 2 e 1, il caso base stampa 0, risalendo stampa 1 e 2.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Prologo: prima della chiamata ricorsiva, eseguito scendendo.</li>
+<li>Epilogo: dopo la chiamata ricorsiva, eseguito risalendo.</li>
+<li>Dove metti il lavoro decide l&#39;ordine in cui viene fatto.</li>
+</ul>
+</div>
+</section>
+
+<section id="piu-parametri-i-multipli" aria-labelledby="h-piu-parametri-i-multipli" style="--h:910px">
+<div class="sec-head"><span class="sec-num">§6</span><h2 id="h-piu-parametri-i-multipli">Più parametri: i multipli</h2><span class="slides">slide 46–47</span></div>
+<p>Una funzione ricorsiva può avere più parametri, con ruoli diversi: uno <strong>controlla la ricorsione</strong>, e si riduce a ogni chiamata fino al caso base; gli altri sono <strong>parametri di contesto</strong>, che restano uguali e servono a calcolare il risultato.</p>
+<p>L&#39;esempio: stampare in ordine crescente i primi <code>n</code> multipli non nulli di <code>m</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">void</span> multipliC(<span class="kw">int</span> n, <span class="kw">const</span> <span class="kw">int</span> m) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span>;  <span class="cm">// Caso base: nessuna stampa</span>
+    } <span class="kw">else</span> {
+        <span class="cm">// Espansione: scende nella ricorsione</span>
+        multipliC(n - 1, m);
+        <span class="cm">// Contrazione: stampa durante la risalita</span>
+        printf(<span class="str">&quot;%d &quot;</span>, m * n);
+    }
+}
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+   multipliC(3, 4);
+   <span class="kw">return</span> 0;
+}</code></pre>
+<p>Stampa <code>4 8 12</code>. Somiglia alla <code>stampaC</code>, con due differenze:</p>
+<ul>
+<li>ogni valore stampato è <code>m * n</code>, e <code>m</code> passa uguale da una chiamata all&#39;altra. Il <code>const</code> lo dice anche al compilatore;</li>
+<li>i multipli richiesti sono quelli per <code>n</code> da 1 in su, quindi il caso base, <code>n == 0</code>, <strong>non stampa niente</strong>. Un caso base «vuoto» è normale: corrisponde a un problema che non ha niente da fare.</li>
+</ul>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Come cambia <code>multipliC</code> per stampare i multipli in ordine decrescente, <code>12 8 4</code>?</span></summary><div class="ans"><p>La <code>printf</code> va spostata prima della chiamata ricorsiva, nel prologo. Il resto è uguale.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Un parametro controlla la ricorsione e si riduce; gli altri sono contesto e restano uguali.</li>
+<li>Il caso base può non fare niente.</li>
+</ul>
+</div>
+</section>
+
+<section id="per-ogni-ricorsivo-i-numeri-primi" aria-labelledby="h-per-ogni-ricorsivo-i-numeri-primi" style="--h:2120px">
+<div class="sec-head"><span class="sec-num">§7</span><h2 id="h-per-ogni-ricorsivo-i-numeri-primi">«Per ogni» ricorsivo: i numeri primi</h2><span class="slides">slide 48–53</span></div>
+<p>Un intero maggiore di 1 è primo se nessun numero tra 2 e lui escluso lo divide. È un «per ogni» della <a href="07A_algoritmi_su_array.html">07A</a>, e si può scrivere senza ciclo: la ricorsione scorre i divisori possibili.</p>
+<p>Le due ipotesi del test, con <code>d</code> che varia sui divisori possibili:</p>
+<ul>
+<li><span class="katex" role="math" aria-label="H_0"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>: <code>m</code> è primo, cioè <span class="katex" role="math" aria-label="\forall d \in [2, m) : d"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord">∀</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> non divide <code>m</code>;</li>
+<li><span class="katex" role="math" aria-label="H_1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>: <code>m</code> è composto, cioè <span class="katex" role="math" aria-label="\exists d \in [2, m) : d"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.0391em;"></span><span class="mord">∃</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">2</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">m</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> divide <code>m</code>.</li>
+</ul>
+<p>Un «per ogni» è un AND di tutte le condizioni: (2 non divide <code>m</code>) e (3 non divide <code>m</code>) e … e (<code>m - 1</code> non divide <code>m</code>). Staccando l&#39;ultima condizione dal resto si ottiene la forma ricorsiva:</p>
+<div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="H_0(d) = (d \text{ non divide } m) \land H_0(d - 1)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mord text"><span class="mord"> non divide </span></span><span class="mord mathnormal">m</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></div>
+<p>Si legge: «nessun numero da 2 a <code>d</code> divide <code>m</code>» equivale a «<code>d</code> non lo divide, e nessun numero da 2 a <code>d - 1</code> lo divide». Quando <code>d</code> scende sotto 2 non restano divisori da controllare, e l&#39;ipotesi è vera: è il caso base, lo stesso «vero sul vuoto» della 07A.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="cm">// Test ricorsivo di primalità:</span>
+<span class="cm">//  H0: &quot;m è primo&quot; (ipotesi da confermare)</span>
+<span class="cm">//  H1: &quot;m è composto&quot; (ipotesi alternativa)</span>
+<span class="kw">bool</span> primoR(<span class="kw">int</span> m, <span class="kw">int</span> d) {
+    <span class="kw">if</span> (d &lt; 2)
+        <span class="kw">return</span> <span class="kw">true</span>; <span class="cm">// Caso base: nessun divisore rimasto (H0 valida)</span>
+    <span class="kw">return</span> (m % d != 0) &amp;&amp; primoR(m, d - 1); <span class="cm">// AND logico, cortocircuitato</span>
+}
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">for</span> (<span class="kw">int</span> m = 1; m &lt;= 12; m++)
+        printf(<span class="str">&quot;%2d -&gt; %s\n&quot;</span>, m, primoR(m, m-1) ? <span class="str">&quot;primo&quot;</span> : <span class="str">&quot;composto&quot;</span>);
+}</code></pre>
+<p>Come è fatta:</p>
+<ul>
+<li><strong>riduzione</strong>: il test locale è <code>m % d != 0</code>, il resto del problema è lo stesso test per <code>d - 1</code>;</li>
+<li><strong>combinazione</strong>: l&#39;AND logico tra il risultato locale e quello della chiamata. È <code>&amp;&amp;</code> che traduce il «per ogni»;</li>
+<li><strong>cortocircuito</strong>: se <code>m % d != 0</code> è falso, <code>&amp;&amp;</code> non valuta il secondo operando, e la chiamata ricorsiva non parte. La catena si ferma al primo divisore trovato, come la sentinella nella condizione di un ciclo.</li>
+</ul>
+<p>Con <code>m = 9</code> la prima chiamata è <code>primoR(9, 8)</code>. I test su 8, 7, 6, 5 e 4 passano; con <code>d = 3</code> il resto è 0, <code>&amp;&amp;</code> si ferma e tutte le chiamate in sospeso restituiscono <code>false</code>.</p>
+<p>Il programma stampa «primo» per 2, 3, 5, 7 e 11, «composto» per 4, 6, 8, 9, 10 e 12. Ma stampa «primo» anche per 1, che primo non è: con <code>m = 1</code> la chiamata è <code>primoR(1, 0)</code>, che finisce subito nel caso base. Lo sistema la sezione dopo.</p>
+<p>Per un «esiste» lo schema è lo stesso con <code>||</code> e il caso base a <code>false</code>:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> esisteDivisoreR(<span class="kw">int</span> m, <span class="kw">int</span> d) {
+    <span class="kw">if</span> (d &lt; 2) {
+        <span class="kw">return</span> <span class="kw">false</span>;   <span class="cm">// Caso base: nessun divisore rimasto, nessun testimone</span>
+    }
+    <span class="kw">return</span> (m % d == 0) || esisteDivisoreR(m, d - 1);
+}</code></pre>
+<p><code>esisteDivisoreR(9, 8)</code> dà <code>true</code>, <code>esisteDivisoreR(7, 6)</code> dà <code>false</code>.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>«per ogni»</th><th>«esiste»</th></tr></thead><tbody><tr><td>caso base (dominio vuoto)</td><td><code>return true;</code></td><td><code>return false;</code></td></tr>
+<tr><td>combinazione</td><td>test locale <code>&amp;&amp;</code> chiamata</td><td>test locale <code>\|\|</code> chiamata</td></tr>
+<tr><td>la catena si ferma</td><td>al primo test falso</td><td>al primo test vero</td></tr></tbody></table></div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Con <code>primoR(15, 14)</code>, a quale valore di <code>d</code> si ferma la discesa? Quante chiamate di <code>primoR</code> sono state fatte?</span></summary><div class="ans"><p>A <code>d = 5</code>: è il primo divisore che si incontra scendendo da 14. Le chiamate sono dieci, per <code>d</code> da 14 a 5.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>«Per ogni»: caso base <code>true</code>, combinazione con <code>&amp;&amp;</code>.</li>
+<li>«Esiste»: caso base <code>false</code>, combinazione con <code>||</code>.</li>
+<li>Il cortocircuito fa da sentinella: la chiamata ricorsiva non parte quando il risultato è già deciso.</li>
+</ul>
+</div>
+</section>
+
+<section id="la-funzione-involucro" aria-labelledby="h-la-funzione-involucro" style="--h:1340px">
+<div class="sec-head"><span class="sec-num">§8</span><h2 id="h-la-funzione-involucro">La funzione involucro</h2><span class="slides">slide 54–55</span></div>
+<p><code>primoR(m, d)</code> va chiamata con il valore giusto di <code>d</code>, cioè <code>m - 1</code>, e dà la risposta sbagliata per i numeri minori di 2. Chi vuole sapere se un numero è primo non dovrebbe occuparsi di nessuna delle due cose.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Funzione involucro (slide 54)</span></p><p>Una <strong>funzione involucro</strong> (<em>wrapper</em>) è una funzione non ricorsiva che:</p>
+<ul>
+<li>prepara la chiamata ricorsiva, impostando gli indici della ricorsione;</li>
+<li>gestisce i casi speciali o non validi;</li>
+<li>nasconde i dettagli, offrendo a chi la usa un prototipo con i soli parametri che servono.</li>
+</ul>
+</div>
+<p><strong>Come si legge.</strong> L&#39;involucro è la funzione «pubblica», la ricorsiva è quella che lavora. L&#39;involucro chiama la ricorsiva una volta; la ricorsiva chiama sé stessa. All&#39;esame l&#39;esercizio ricorsivo ha proprio questa forma: una funzione <code>e2</code>, l&#39;involucro, e una <code>e2R</code>, la ricorsiva.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">bool</span> primoR(<span class="kw">int</span> m, <span class="kw">int</span> d) {
+    <span class="kw">if</span> (d &lt; 2)
+        <span class="kw">return</span> <span class="kw">true</span>; <span class="cm">// Caso base: nessun divisore rimasto (H0 valida)</span>
+    <span class="kw">return</span> (m % d != 0) &amp;&amp; primoR(m, d - 1); <span class="cm">// AND logico, cortocircuitato</span>
+}
+<span class="kw">bool</span> primo(<span class="kw">int</span> m) {
+    <span class="kw">if</span> (m &lt;= 1) <span class="kw">return</span> <span class="kw">false</span>;   <span class="cm">// casi non primi</span>
+    <span class="kw">return</span> primoR(m, m - 1);    <span class="cm">// inizializza d = m-1</span>
+}
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">for</span> (<span class="kw">int</span> m = 0; m &lt;= 12; m++)
+        printf(<span class="str">&quot;%2d -&gt; %s\n&quot;</span>, m, primo(m) ? <span class="str">&quot;primo&quot;</span> : <span class="str">&quot;composto&quot;</span>);
+}</code></pre>
+<p>Ora 0 e 1 risultano «composto», cioè non primi, e gli altri come prima. Nella slide 55 la chiamata ricorsiva è scritta <code>primoR(m, n - 1)</code>: <code>n</code> non è dichiarata, e gcc dice</p>
+<pre class="code" data-lingua="text"><code>s55.c:6:38: error: 'n' undeclared (first use in this function)
+    6 |     return (m % d != 0) &amp;&amp; primoR(m, n - 1); // AND logico, cortocircuitato
+      |                                      ^</code></pre>
+<p>Qui sopra c&#39;è la versione corretta, con <code>d - 1</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Perché il controllo <code>m &lt;= 1</code> sta nell&#39;involucro e non dentro <code>primoR</code>?</span></summary><div class="ans"><p>Perché va fatto una volta sola, all&#39;inizio. Dentro <code>primoR</code> verrebbe ripetuto a ogni chiamata, e si mescolerebbe con il caso base, che riguarda <code>d</code> e non <code>m</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Involucro: prepara gli indici, tratta i casi speciali, chiama la ricorsiva una volta.</li>
+<li>Chi usa la funzione chiama l&#39;involucro.</li>
+</ul>
+</div>
+</section>
+
+<section id="ricorsione-non-lineare-fibonacci" aria-labelledby="h-ricorsione-non-lineare-fibonacci" style="--h:1860px">
+<div class="sec-head"><span class="sec-num">§9</span><h2 id="h-ricorsione-non-lineare-fibonacci">Ricorsione non lineare: Fibonacci</h2><span class="slides">slide 56–58</span></div>
+<p>La successione di Fibonacci comincia con 0 e 1, e ogni termine dopo è la somma dei due precedenti: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34…</p>
+<div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="F(n) = \begin{cases} 0 &amp; \text{se } n = 0 \\ 1 &amp; \text{se } n = 1 \\ F(n-1) + F(n-2) &amp; \text{se } n \ge 2 \end{cases}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:4.32em;vertical-align:-1.91em;"></span><span class="minner"><span class="mopen"><span class="delimsizing mult"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.35em;"><span style="top:-2.2em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎩</span></span></span><span style="top:-2.192em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-3.15em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎨</span></span></span><span style="top:-4.292em;"><span class="pstrut" style="height:3.15em;"></span><span style="height:0.316em;width:0.8889em;"><svg xmlns="http://www.w3.org/2000/svg" width="0.8889em" height="0.316em" style="width:0.8889em" viewBox="0 0 888.89 316" preserveAspectRatio="xMinYMin"><path d="M384 0 H504 V316 H384z M384 0 H504 V316 H384z"/></svg></span></span><span style="top:-4.6em;"><span class="pstrut" style="height:3.15em;"></span><span class="delimsizinginner delim-size4"><span>⎧</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.85em;"><span></span></span></span></span></span></span><span class="mord"><span class="mtable"><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">0</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord">1</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span><span class="arraycolsep" style="width:1em;"></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.41em;"><span style="top:-4.41em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">se </span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">0</span></span></span><span style="top:-2.97em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">se </span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">1</span></span></span><span style="top:-1.53em;"><span class="pstrut" style="height:3.008em;"></span><span class="mord"><span class="mord text"><span class="mord">se </span></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.91em;"><span></span></span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></div>
+<p>La definizione è ricorsiva, con due casi base, e nel passo compaiono <strong>due</strong> termini precedenti. Il codice la ricopia:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> fib(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0)
+        <span class="kw">return</span> 0;      <span class="cm">// caso base 1</span>
+    <span class="kw">if</span> (n == 1)
+        <span class="kw">return</span> 1;      <span class="cm">// caso base 2</span>
+    <span class="cm">// passo induttivo</span>
+    <span class="kw">return</span> fib(n - 1) + fib(n - 2);
+}</code></pre>
+<div class="box def"><p class="box-label"><span>Definizione · Ricorsione non lineare (slide 57)</span></p><p>Una funzione ricorsiva che nel passo induttivo fa <strong>più di una</strong> chiamata ricorsiva è una ricorsione <strong>non lineare</strong>, o ramificata.</p>
+</div>
+<p><strong>Come si legge.</strong> Le chiamate non formano più una catena ma un <strong>albero</strong>: ogni chiamata ne genera due, che a loro volta ne generano altre due, fino ai casi base.</p>
+<figure class="grafico" id="grafico-4"><div class="g-quadro" style="aspect-ratio:560/347"><svg viewBox="0 0 560 347" role="img" aria-label="L'albero delle chiamate di `fib(4)`: nove chiamate per un risultato che vale 3. `fib(2)` viene calcolata due volte da capo, `fib(1)` tre volte: la funzione non ricorda i risultati già trovati" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-4-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-4-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-4-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-4-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-4-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-4-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-4-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-4-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-linea g-grigio" d="M257.6 44.77L179.2 92.35"/><path class="g-linea g-grigio" d="M302.4 44.77L431.2 92.35"/><path class="g-linea g-grigio" d="M151.2 128.73L106.4 176.3"/><path class="g-linea g-grigio" d="M184.8 128.73L240.8 176.3"/><path class="g-linea g-grigio" d="M431.2 128.73L397.6 176.3"/><path class="g-linea g-grigio" d="M464.8 128.73L498.4 176.3"/><path class="g-linea g-grigio" d="M78.4 212.68L50.4 260.25"/><path class="g-linea g-grigio" d="M112 212.68L140 260.25"/></svg><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:8.06%">fib(4)</span><span class="g-et g-c g-testo g-blu" style="left:30.00%;top:32.26%">fib(3)</span><span class="g-et g-c g-testo g-viola" style="left:80.00%;top:32.26%">fib(2)</span><span class="g-et g-c g-testo g-viola" style="left:17.00%;top:56.45%">fib(2)</span><span class="g-et g-c g-testo g-ambra" style="left:44.00%;top:56.45%">fib(1)</span><span class="g-et g-c g-testo g-ambra" style="left:70.00%;top:56.45%">fib(1)</span><span class="g-et g-c g-testo g-verde" style="left:91.00%;top:56.45%">fib(0)</span><span class="g-et g-c g-testo g-ambra" style="left:8.00%;top:80.65%">fib(1)</span><span class="g-et g-c g-testo g-verde" style="left:27.00%;top:80.65%">fib(0)</span><span class="g-et g-c g-testo g-grigio" style="left:56.00%;top:92.74%">9 chiamate in tutto</span></div><figcaption>L&#39;albero delle chiamate di <code>fib(4)</code>: nove chiamate per un risultato che vale 3. <code>fib(2)</code> viene calcolata due volte da capo, <code>fib(1)</code> tre volte: la funzione non ricorda i risultati già trovati</figcaption></figure>
+<p>Il prezzo è il numero di chiamate. Le ho contate:</p>
+<div class="table-wrap"><table><thead><tr><th><code>n</code></th><th><code>fib(n)</code></th><th>chiamate</th></tr></thead><tbody><tr><td>4</td><td>3</td><td>9</td></tr>
+<tr><td>5</td><td>5</td><td>15</td></tr>
+<tr><td>10</td><td>55</td><td>177</td></tr>
+<tr><td>30</td><td>832040</td><td>2 692 537</td></tr></tbody></table></div>
+<p>Per <code>fib(30)</code> più di due milioni e mezzo di chiamate, quasi tutte per ricalcolare valori già calcolati. Le slide la chiamano una ricorsione «inefficiente ma elegante». La versione con il ciclo del <a href="Lab04_iterazioni.html">Lab04</a> fa trenta somme.</p>
+<p>Nello stack, però, i frame non sono mai nove insieme: in ogni istante ci sono solo quelli di un ramo, dalla radice alla chiamata in corso. Per <code>fib(4)</code> al massimo quattro.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Nell&#39;albero di <code>fib(5)</code> quante volte compare <code>fib(3)</code>? E quante foglie <code>fib(1)</code> e <code>fib(0)</code> ci sono in tutto?</span></summary><div class="ans"><p><code>fib(3)</code> compare due volte: una sotto <code>fib(5)</code> e una sotto <code>fib(4)</code>. Le foglie sono otto: cinque <code>fib(1)</code> e tre <code>fib(0)</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Non lineare: più di una chiamata ricorsiva nel passo. Le chiamate formano un albero.</li>
+<li><code>fib</code> ricorsiva ricalcola gli stessi valori molte volte: 15 chiamate per <code>fib(5)</code>.</li>
+</ul>
+</div>
+</section>
+
+<section id="i-simboli-di-questa-lezione" aria-labelledby="h-i-simboli-di-questa-lezione" style="--h:640px">
+<div class="sec-head"><span class="sec-num">§10</span><h2 id="h-i-simboli-di-questa-lezione">I simboli di questa lezione</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Simbolo</th><th>Si legge</th><th>Vuol dire</th><th>Esempio</th></tr></thead><tbody><tr><td><span class="katex" role="math" aria-label="n!"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">n</span><span class="mclose">!</span></span></span></span></td><td>«n fattoriale»</td><td>il prodotto degli interi da 1 a <span class="katex" role="math" aria-label="n"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>; <span class="katex" role="math" aria-label="0! = 1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">0</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></td><td><span class="katex" role="math" aria-label="4! = 24"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">4</span><span class="mclose">!</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span></span></span></span></td></tr>
+<tr><td><span class="katex" role="math" aria-label="\prod_{k=1}^{n} k"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.104em;vertical-align:-0.2997em;"></span><span class="mop"><span class="mop op-symbol small-op" style="position:relative;top:0em;">∏</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8043em;"><span style="top:-2.4003em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.0315em;">k</span><span class="mrel mtight">=</span><span class="mord mtight">1</span></span></span></span><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2997em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span></span></span></span></td><td>«prodotto per k da 1 a n»</td><td>la stessa cosa, scritta come ciclo</td><td><code>fattoriale_iterativo</code></td></tr>
+<tr><td><span class="katex" role="math" aria-label="F(n)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></td><td>«effe di n»</td><td>il termine numero <span class="katex" role="math" aria-label="n"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> di Fibonacci</td><td><span class="katex" role="math" aria-label="F(5) = 5"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">F</span><span class="mopen">(</span><span class="mord">5</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></td></tr>
+<tr><td><span class="katex" role="math" aria-label="H_0(d)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mclose">)</span></span></span></span></td><td>«acca zero di d»</td><td>l&#39;ipotesi «nessun numero da 2 a <span class="katex" role="math" aria-label="d"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span> divide <span class="katex" role="math" aria-label="m"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span>»</td><td><code>primoR(m, d)</code></td></tr>
+<tr><td><span class="katex" role="math" aria-label="\land"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5556em;"></span><span class="mord">∧</span></span></span></span>, <code>&amp;&amp;</code></td><td>«e»</td><td>combinazione di un «per ogni» ricorsivo</td><td><code>(m % d != 0) &amp;&amp; primoR(m, d - 1)</code></td></tr>
+<tr><td><span class="katex" role="math" aria-label="\lor"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5556em;"></span><span class="mord">∨</span></span></span></span>, <code>\|\|</code></td><td>«o»</td><td>combinazione di un «esiste» ricorsivo</td><td><code>(m % d == 0) \|\| esisteDivisoreR(m, d - 1)</code></td></tr>
+<tr><td><code>fR</code>, <code>f</code></td><td>«effe erre», «effe»</td><td>la funzione ricorsiva e il suo involucro</td><td><code>primoR</code> e <code>primo</code></td></tr></tbody></table></div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:2040px">
+<div class="sec-head"><span class="sec-num">§11</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<p>All&#39;esame il secondo esercizio al PC è una funzione <strong>ricorsiva</strong>: di solito un involucro <code>e2</code> e una ricorsiva <code>e2R</code>, con il tipo di ricorsione imposto dal testo. Le regole: nelle funzioni ricorsive <strong>niente cicli</strong> (<code>for</code>, <code>while</code>, <code>do</code>); più <code>return</code> sono ammesse; compilazione con <code>-Wall -Werror</code>. C&#39;è poi un esercizio a mano sullo stato della memoria, dove le chiamate ricorsive compaiono spesso. Di questa lezione servono:</p>
+<ol>
+<li><strong>caso base e passo induttivo</strong> scritti come due rami di un <code>if</code>, con il caso base per primo;</li>
+<li><strong>il valore del caso base</strong>: 0 per una somma, 1 per un prodotto, <code>true</code> per un «per ogni», <code>false</code> per un «esiste»;</li>
+<li><strong><code>&amp;&amp;</code> e <code>||</code> con il cortocircuito</strong> al posto della sentinella;</li>
+<li><strong>prologo o epilogo</strong>: decidere se il lavoro va prima o dopo la chiamata ricorsiva;</li>
+<li><strong>l&#39;involucro</strong>: controlli e valori iniziali fuori dalla funzione ricorsiva;</li>
+<li><strong>lo stack di una ricorsione</strong>: un frame per chiamata, con i suoi valori di <code>n</code>.</li>
+</ol>
+<h3 id="una-domanda-sul-modello-letta-insieme">Una domanda sul modello, letta insieme</h3>
+<p>Gli esercizi ricorsivi degli appelli che ho lavorano su array, che sono l&#39;argomento della <a href="10B_ricorsione_array.html">10B</a>. Questo ha la stessa forma, involucro più ricorsiva, su un numero intero.</p>
+<p>«Scrivere una funzione <code>e2</code> che riceve un intero <code>n</code> e una cifra <code>c</code>, e ritorna <code>true</code> se la cifra <code>c</code> compare nella scrittura decimale di <code>n</code>. Se <code>c</code> non è compresa tra 0 e 9, <code>e2</code> ritorna <code>false</code>. Per i numeri negativi si considera il valore assoluto. <code>e2</code> è un involucro e chiama la funzione ricorsiva <code>e2R</code>, che non contiene cicli.»</p>
+<p><strong>In pratica chiede</strong>: «esiste una cifra di <code>n</code> uguale a <code>c</code>». Un «esiste» ricorsivo, dove a ogni passo si stacca l&#39;ultima cifra.</p>
+<p><strong>Soluzione.</strong></p>
+<ol>
+<li>L&#39;ultima cifra di <code>n</code> è <code>n % 10</code>; il resto del numero è <code>n / 10</code>. È la riduzione.</li>
+<li>Caso base: <code>n</code> ha una cifra sola, cioè <code>n &lt; 10</code>. La risposta è <code>n == c</code>.</li>
+<li>Passo: <code>(n % 10 == c) || e2R(n / 10, c)</code>.</li>
+<li>L&#39;involucro controlla <code>c</code>, toglie il segno e chiama <code>e2R</code>.</li>
+</ol>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> e2R(<span class="kw">int</span> n, <span class="kw">int</span> c) {
+    <span class="kw">if</span> (n &lt; 10) {
+        <span class="kw">return</span> n == c;                          <span class="cm">// caso base: una cifra sola</span>
+    }
+    <span class="kw">return</span> (n % 10 == c) || e2R(n / 10, c);     <span class="cm">// &quot;esiste&quot;: test locale OR resto</span>
+}
+
+<span class="kw">bool</span> e2(<span class="kw">int</span> n, <span class="kw">int</span> c) {
+    <span class="kw">bool</span> risposta = <span class="kw">false</span>;
+    <span class="kw">if</span> (0 &lt;= c &amp;&amp; c &lt;= 9) {
+        <span class="kw">if</span> (n &lt; 0) {
+            n = -n;
+        }
+        risposta = e2R(n, c);
+    }
+    <span class="kw">return</span> risposta;
+}</code></pre>
+<p>Provata: <code>e2(2026, 6)</code> e <code>e2(-303, 3)</code> danno <code>true</code>; <code>e2(2026, 5)</code> e <code>e2(7, 12)</code> danno <code>false</code>; <code>e2(0, 0)</code> dà <code>true</code>. Il caso base qui non è il numero «vuoto» ma il numero di una cifra: così lo 0 viene trattato come un numero con la cifra 0.</p>
+<div class="box idea metodo"><p class="box-label"><span>Metodo · Scrivere una funzione ricorsiva</span></p><ol>
+<li>Trova il parametro che misura il problema e come si riduce: <code>n - 1</code>, <code>n / 10</code>, <code>d - 1</code>.</li>
+<li>Scrivi il caso base: il problema più piccolo, e il suo risultato.</li>
+<li>Scrivi il passo: la porzione minima, la chiamata sul resto, l&#39;operazione che combina (<code>+</code>, <code>*</code>, <code>&amp;&amp;</code>, <code>||</code>).</li>
+<li>Decidi se il lavoro va nel prologo o nell&#39;epilogo.</li>
+<li>Controlli sugli argomenti e valori iniziali vanno in un involucro.</li>
+<li>Prova a mano il caso base e un caso con due o tre chiamate, disegnando la catena.</li>
+</ol>
+</div>
+<h3 id="errori-da-evitare">Errori da evitare</h3>
+<ul>
+<li>Dimenticare il caso base, o scriverlo in modo che non venga mai raggiunto.</li>
+<li>Chiamare la funzione sullo stesso problema, senza ridurlo: <code>f(n)</code> dentro <code>f(n)</code>.</li>
+<li>Mettere un ciclo in una funzione ricorsiva: all&#39;esame non è ammesso.</li>
+<li>Usare il valore sbagliato nel caso base: 0 per un prodotto azzera tutto.</li>
+<li>Scrivere <code>&amp;</code> e <code>|</code> al posto di <code>&amp;&amp;</code> e <code>||</code>: senza cortocircuito la catena non si ferma.</li>
+<li>Fare i controlli sugli argomenti dentro la ricorsiva invece che nell&#39;involucro.</li>
+</ul>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:2230px">
+<div class="sec-head"><span class="sec-num">§12</span><h2 id="h-quiz">Quiz</h2><span class="slides">come all'esame</span></div>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="singola"><div class="q-testo">Che cosa restituisce una funzione ricorsiva nel caso base di una somma, come <code>somma(0)</code> per la somma dei primi <code>n</code> naturali?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>n</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">niente: il caso base non ha un risultato</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">1, come nel fattoriale</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">0, il valore che non cambia una somma</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il risultato della chiamata <code>somma(-1)</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La combinazione è una somma, e sommare 0 non cambia niente. La più insidiosa è 1: è il valore giusto per un prodotto, e con la somma darebbe sempre un risultato più grande di uno.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Quante chiamate di <code>fattoriale</code> vengono fatte in tutto per calcolare <code>fattoriale(6)</code>?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="7" data-toll="1e-9"><span class="q-giusto" hidden>7</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Con 6, 5, 4, 3, 2, 1 e 0: una in più del numero, per il caso base.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Dove va la <code>printf</code> per stampare i numeri da 1 a <code>n</code> in ordine crescente con una ricorsione che riduce <code>n</code> di uno?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">non importa: l&#39;ordine è lo stesso</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">in un ciclo dentro la funzione</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">prima della chiamata ricorsiva, nel prologo</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">dopo la chiamata ricorsiva, nell&#39;epilogo</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">nel caso base</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>L&#39;epilogo viene eseguito risalendo, quindi con gli argomenti in ordine crescente. La più insidiosa è «prima della chiamata ricorsiva, nel prologo»: lì la stampa uscirebbe da <code>n</code> a 1.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Che cosa stampa <code>multipliC(4, 3)</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>4 8 12</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>0 3 6 9 12</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>3 6 9</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>3 6 9 12</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>12 9 6 3</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>I primi quattro multipli non nulli di 3, in ordine crescente perché la stampa è nell&#39;epilogo. La più insidiosa è <code>4 8 12</code>: sono i multipli di 4, cioè i due parametri scambiati.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">In <code>return (m % d != 0) &amp;&amp; primoR(m, d - 1);</code> che cosa succede quando <code>m % d</code> vale 0?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">la funzione restituisce <code>true</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">la chiamata ricorsiva viene fatta lo stesso e il risultato è <code>false</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">la chiamata ricorsiva non viene fatta e la funzione restituisce <code>false</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">la funzione continua fino a <code>d &lt; 2</code> e poi restituisce <code>false</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il programma si ferma con un errore</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>&amp;&amp;</code> valuta il secondo operando solo se il primo è vero: è il cortocircuito, che ferma la catena. La più insidiosa è «la chiamata ricorsiva viene fatta lo stesso e il risultato è <code>false</code>»: sarebbe così con <code>&amp;</code>, e il risultato sarebbe uguale ma con tutte le chiamate fino in fondo.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Qual è il caso base giusto per una funzione ricorsiva che risponde a «esiste un divisore di <code>m</code> tra 2 e <code>d</code>»?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>if (d &lt; 2) return true;</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>if (d == m) return false;</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>if (d &lt; 2) return false;</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>if (m % d == 0) return true;</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">non serve un caso base</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Quando non restano numeri da provare non c&#39;è nessun testimone: «esiste» sul vuoto è falso. La più insidiosa è <code>if (d &lt; 2) return true;</code>, che è il caso base del «per ogni».</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Quante chiamate di <code>fib</code> vengono fatte in tutto per calcolare <code>fib(5)</code>?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="15" data-toll="1e-9"><span class="q-giusto" hidden>15</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Una per <code>fib(5)</code>, più le 9 dell&#39;albero di <code>fib(4)</code> e le 5 di quello di <code>fib(3)</code>.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Perché il controllo <code>m &lt;= 1</code> del test di primalità sta nella funzione involucro?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché altrimenti lo stack andrebbe in overflow</span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché la funzione ricorsiva non conosce il valore di <code>m</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché nelle funzioni ricorsive non si possono usare gli <code>if</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché è un caso speciale da trattare una volta sola, prima di cominciare la ricorsione</span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché l&#39;involucro è più veloce della funzione ricorsiva</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>L&#39;involucro prepara la chiamata e gestisce i casi non validi; la ricorsiva fa solo il lavoro ripetuto. La più insidiosa è «perché la funzione ricorsiva non conosce il valore di <code>m</code>»: lo conosce, è un suo parametro, ma controllarlo a ogni chiamata sarebbe lavoro ripetuto per niente.</div></li></ol></div>
+</section>
+
+<section id="esercizi" aria-labelledby="h-esercizi" style="--h:1530px">
+<div class="sec-head"><span class="sec-num">§13</span><h2 id="h-esercizi">Esercizi</h2><span class="slides">con soluzioni</span></div>
+<article class="ex" id="esercizio-1"><h3>1 · Riscaldamento: la somma dei primi n naturali (slide 39) <span class="lvl">base</span></h3><p>Scrivi <code>int somma(int n)</code>, ricorsiva, che calcola <span class="katex" role="math" aria-label="0 + 1 + 2 + \dots + n"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="minner">⋯</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span>. Di&#39; qual è il caso base e qual è la combinazione.</p>
+<details class="sol"><summary>Soluzione</summary><p>Caso base <code>n == 0</code>, con risultato 0. Combinazione: <code>n +</code> il risultato per <code>n - 1</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> somma(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span> 0;
+    }
+    <span class="kw">else</span> {
+        <span class="kw">return</span> n + somma(n - 1);
+    }
+}</code></pre>
+<p>Provata: <code>somma(4)</code> dà 10, <code>somma(100)</code> dà 5050.</p>
+</details></article>
+<article class="ex" id="esercizio-2"><h3>2 · Riscaldamento: la potenza (slide 39) <span class="lvl">base</span></h3><p>Scrivi <code>int potenza(int a, int n)</code>, ricorsiva, che calcola <span class="katex" role="math" aria-label="a^n"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> per <code>n &gt;= 0</code>. Quale parametro controlla la ricorsione e quale è di contesto?</p>
+<details class="sol"><summary>Soluzione</summary><p><code>n</code> controlla la ricorsione, <code>a</code> è di contesto. Caso base <span class="katex" role="math" aria-label="a^0 = 1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>; passo <span class="katex" role="math" aria-label="a^n = a \cdot a^{n-1}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> potenza(<span class="kw">int</span> a, <span class="kw">int</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span> 1;
+    }
+    <span class="kw">else</span> {
+        <span class="kw">return</span> a * potenza(a, n - 1);
+    }
+}</code></pre>
+<p>Provata: <code>potenza(2, 10)</code> dà 1024, <code>potenza(3, 4)</code> dà 81.</p>
+</details></article>
+<article class="ex" id="esercizio-3"><h3>3 · Contare le cifre (slide 40) <span class="lvl">medio</span></h3><p>Scrivi <code>int contaCifre(int n)</code>, ricorsiva, che ritorna quante cifre decimali ha <code>n</code>, per <code>n &gt;= 0</code>. Attenzione: 0 ha una cifra.</p>
+<details class="sol"><summary>Soluzione</summary><p>La riduzione toglie l&#39;ultima cifra con <code>n / 10</code>. Il caso base è il numero di una cifra sola, non lo zero: così <code>contaCifre(0)</code> vale 1.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> contaCifre(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt; 10) {
+        <span class="kw">return</span> 1;
+    }
+    <span class="kw">else</span> {
+        <span class="kw">return</span> 1 + contaCifre(n / 10);
+    }
+}</code></pre>
+<p>Provata: 1 per 0 e per 7, 4 per 2026.</p>
+</details></article>
+<article class="ex" id="esercizio-4"><h3>4 · Sommare le cifre (slide 40) <span class="lvl">medio</span></h3><p>Scrivi <code>int sommaCifre(int n)</code>, ricorsiva, che ritorna la somma delle cifre decimali di <code>n</code>, per <code>n &gt;= 0</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>L&#39;ultima cifra è <code>n % 10</code>, il resto del numero <code>n / 10</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> sommaCifre(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt; 10) {
+        <span class="kw">return</span> n;
+    }
+    <span class="kw">else</span> {
+        <span class="kw">return</span> n % 10 + sommaCifre(n / 10);
+    }
+}</code></pre>
+<p>Provata: 10 per 2026, 27 per 999.</p>
+</details></article>
+<article class="ex" id="esercizio-5"><h3>5 · Multipli in ordine decrescente <span class="lvl">medio</span></h3><p>Scrivi <code>void multipliD(int n, const int m)</code> che stampa i primi <code>n</code> multipli non nulli di <code>m</code> dal più grande al più piccolo. Usa un solo <code>if</code>, senza <code>else</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>La stampa va nel prologo. Con la condizione <code>n &gt; 0</code> il caso base è il ramo che non c&#39;è: quando <code>n</code> vale 0 la funzione non fa niente.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> multipliD(<span class="kw">int</span> n, <span class="kw">const</span> <span class="kw">int</span> m) {
+    <span class="kw">if</span> (n &gt; 0) {
+        printf(<span class="str">&quot;%d &quot;</span>, m * n);
+        multipliD(n - 1, m);
+    }
+}</code></pre>
+<p>Provata: <code>multipliD(3, 4)</code> stampa <code>12 8 4</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-6"><h3>6 · Quante cifre pari, nello stile di <code>e2</code> <span class="lvl">tipo esame</span></h3><p>Scrivi una funzione <code>e2</code> che riceve un intero <code>n</code> e ritorna quante delle sue cifre decimali sono pari. Per i numeri negativi si considera il valore assoluto. <code>e2</code> è un involucro e chiama la ricorsiva <code>e2R</code>, senza cicli.</p>
+<details class="sol"><summary>Soluzione</summary><p>È un conteggio: caso base il numero di una cifra, che vale 1 se la cifra è pari e 0 altrimenti; combinazione con la somma.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> contaPariR(<span class="kw">int</span> n) {
+    <span class="kw">int</span> questa = (n % 10) % 2 == 0 ? 1 : 0;
+    <span class="kw">if</span> (n &lt; 10) {
+        <span class="kw">return</span> questa;
+    }
+    <span class="kw">return</span> questa + contaPariR(n / 10);
+}
+
+<span class="kw">int</span> contaPari(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt; 0) {
+        n = -n;
+    }
+    <span class="kw">return</span> contaPariR(n);
+}</code></pre>
+<p>Qui le due funzioni si chiamano <code>contaPari</code> e <code>contaPariR</code> per non confonderle con quelle della sezione «Verso l&#39;esame»: all&#39;esame si chiamerebbero <code>e2</code> e <code>e2R</code>. Provata: 4 per 2026, dove le cifre sono tutte pari; 0 per 135; 1 per 0; 2 per −48.</p>
+</details></article>
+<article class="ex" id="esercizio-7"><h3>7 · Il massimo comun divisore con Euclide <span class="lvl">difficile</span></h3><p>L&#39;algoritmo di Euclide dice che il massimo comun divisore di <code>a</code> e <code>b</code> è uguale a quello di <code>b</code> e del resto di <code>a</code> diviso <code>b</code>, e che con <code>b</code> uguale a 0 il risultato è <code>a</code>. Scrivi <code>int mcdR(int a, int b)</code> per <code>a &gt;= 0</code> e <code>b &gt;= 0</code>. Che cosa garantisce che la ricorsione termina?</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="kw">int</span> mcdR(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">if</span> (b == 0) {
+        <span class="kw">return</span> a;
+    }
+    <span class="kw">return</span> mcdR(b, a % b);
+}</code></pre>
+<p>Termina perché il secondo argomento diminuisce a ogni chiamata: <code>a % b</code> è sempre minore di <code>b</code>, e non può scendere sotto 0. Qui la combinazione non c&#39;è: il risultato della chiamata ricorsiva viene restituito così com&#39;è. Provata: <code>mcdR(84, 30)</code> dà 6, <code>mcdR(17, 5)</code> dà 1, <code>mcdR(0, 9)</code> dà 9.</p>
+</details></article>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:580px">
+<div class="sec-head"><span class="sec-num">§14</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>Quali sono i due elementi di ogni funzione ricorsiva?</span></summary><div class="ans"><p>Il caso base, che ferma la catena e dà subito il risultato, e il passo induttivo, con la riduzione del problema e la combinazione dei risultati.</p>
+</div></details>
+<details class="qa"><summary><span>Che cosa succede nello stack durante una ricorsione?</span></summary><div class="ans"><p>Ogni chiamata crea un frame nuovo con i suoi parametri e le sue variabili locali. Lo stack cresce fino al caso base, poi i frame vengono tolti uno alla volta mentre i risultati risalgono.</p>
+</div></details>
+<details class="qa"><summary><span>Che differenza c&#39;è tra prologo ed epilogo?</span></summary><div class="ans"><p>Il prologo è il codice prima della chiamata ricorsiva, eseguito scendendo; l&#39;epilogo quello dopo, eseguito risalendo. La posizione del lavoro decide l&#39;ordine in cui viene fatto.</p>
+</div></details>
+<details class="qa"><summary><span>Come si scrive un «per ogni» ricorsivo? E un «esiste»?</span></summary><div class="ans"><p>«Per ogni»: caso base <code>true</code>, e nel passo il test locale <code>&amp;&amp;</code> la chiamata. «Esiste»: caso base <code>false</code>, e nel passo il test locale <code>||</code> la chiamata.</p>
+</div></details>
+<details class="qa"><summary><span>A che cosa serve una funzione involucro?</span></summary><div class="ans"><p>A preparare la prima chiamata con gli indici giusti e a trattare i casi speciali una volta sola. Chi la usa vede un prototipo con i soli parametri che gli servono.</p>
+</div></details>
+<details class="qa"><summary><span>Quando una ricorsione è non lineare, e che cosa comporta?</span></summary><div class="ans"><p>Quando il passo fa più di una chiamata ricorsiva. Le chiamate formano un albero, e il loro numero può crescere molto in fretta, come per Fibonacci.</p>
+</div></details></div>
+</section>
+
+<section id="glossario" aria-labelledby="h-glossario" style="--h:840px">
+<div class="sec-head"><span class="sec-num">§15</span><h2 id="h-glossario">Glossario</h2><span class="slides">termini</span></div>
+<dl class="gloss">
+<div><dt>Funzione ricorsiva</dt><dd>Funzione che, per risolvere un problema, chiama sé stessa su un problema più piccolo.</dd></div>
+<div><dt>Caso base</dt><dd>La condizione che ferma la catena delle chiamate; il risultato si calcola subito.</dd></div>
+<div><dt>Passo induttivo</dt><dd>Il ramo che riduce il problema, fa la chiamata ricorsiva e combina i risultati.</dd></div>
+<div><dt>Riduzione</dt><dd>La divisione del problema in una porzione minima e nel resto, affidato alla chiamata ricorsiva.</dd></div>
+<div><dt>Combinazione</dt><dd>L&#39;operazione che unisce il risultato locale con quello della chiamata ricorsiva.</dd></div>
+<div><dt>Ricorsione lineare</dt><dd>Ricorsione in cui ogni chiamata ne genera al più un&#39;altra: le chiamate formano una catena.</dd></div>
+<div><dt>Ricorsione non lineare</dt><dd>Ricorsione in cui il passo fa più chiamate: le chiamate formano un albero.</dd></div>
+<div><dt>Espansione, contrazione</dt><dd>Le due metà dell&#39;esecuzione: le chiamate che scendono fino al caso base e i ritorni che risalgono.</dd></div>
+<div><dt>Prologo, epilogo</dt><dd>Il codice prima e dopo la chiamata ricorsiva, eseguito scendendo e risalendo.</dd></div>
+<div><dt>Profondità</dt><dd>Il numero di chiamate in corso nello stesso momento, al massimo.</dd></div>
+<div><dt>Stack overflow</dt><dd>Errore durante l&#39;esecuzione: lo stack ha superato la sua dimensione massima.</dd></div>
+<div><dt>Funzione involucro</dt><dd>Funzione non ricorsiva che prepara la chiamata della ricorsiva e gestisce i casi speciali.</dd></div>
+<div><dt>Parametro di contesto</dt><dd>Parametro che passa uguale da una chiamata all&#39;altra e serve solo a calcolare il risultato.</dd></div>
+</dl>
+</section>
+
+<section id="checklist" aria-labelledby="h-checklist" style="--h:550px">
+<div class="sec-head"><span class="sec-num">§16</span><h2 id="h-checklist">Checklist</h2><span class="pill" id="check-progress">0 su 10</span></div>
+<p>Spunta quando sai fare la cosa senza guardare gli appunti. Le spunte restano salvate in questo browser.</p>
+<ul class="checklist" data-chiave="prog1-10A-checklist">
+<li><label><input type="checkbox" id="chk-1"><span>So riconoscere caso base, riduzione e combinazione in una funzione ricorsiva.</span></label></li>
+<li><label><input type="checkbox" id="chk-2"><span>So scrivere il fattoriale ricorsivo e seguirne la catena di chiamate.</span></label></li>
+<li><label><input type="checkbox" id="chk-3"><span>So disegnare lo stack di una ricorsione in un istante dato.</span></label></li>
+<li><label><input type="checkbox" id="chk-4"><span>So dire che cosa stampa una funzione con la stampa nel prologo o nell&#39;epilogo.</span></label></li>
+<li><label><input type="checkbox" id="chk-5"><span>So distinguere il parametro che controlla la ricorsione da quelli di contesto.</span></label></li>
+<li><label><input type="checkbox" id="chk-6"><span>So scrivere un «per ogni» e un «esiste» ricorsivi con &amp;&amp; e ||.</span></label></li>
+<li><label><input type="checkbox" id="chk-7"><span>So spiegare a che cosa serve il cortocircuito in una ricorsione.</span></label></li>
+<li><label><input type="checkbox" id="chk-8"><span>So scrivere una funzione involucro per una funzione ricorsiva.</span></label></li>
+<li><label><input type="checkbox" id="chk-9"><span>So disegnare l&#39;albero delle chiamate di fib e contare le chiamate.</span></label></li>
+<li><label><input type="checkbox" id="chk-10"><span>So scegliere il valore giusto per il caso base: 0, 1, true o false.</span></label></li>
+</ul>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Slide «Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto» (10A_ricorsione), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.</li>
+<li>Tutti i programmi sono stati compilati con gcc 16.1 (<code>-Wall -Werror</code>) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. Il numero di chiamate di <code>fib</code> l&#39;ho contato con un contatore. Le soluzioni degli esercizi delle slide 39 e 40, <code>esisteDivisoreR</code> e l&#39;esercizio sul modello sono miei.</li>
+<li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">Raccolta di esercizi d&#39;esame</a>: forma dell&#39;esercizio ricorsivo, con involucro e funzione ricorsiva.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

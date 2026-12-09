@@ -378,7 +378,7 @@ Ricostruita dai Moodle 2025/26 degli stessi docenti; da confermare lezione per l
 | 11 | Ricerca binaria · correttezza (invarianti, sentinelle, asserzioni) | Lab10 ricorsione 2: intervalli, dicotomica, coppie di array, matrici |
 | 12 | Ultime lezioni (dicembre) | — |
 
-Nel 2026/27 il canale B ha scambiato due argomenti rispetto a questa tabella: la memoria dinamica (slide 08A) è stata fatta nella settimana 8, martedì 17 e mercoledì 18/11, e le matrici (slide 09A) sono state fatte nella settimana 9, martedì 24 e mercoledì 25/11. Il laboratorio del turno B2 di lunedì 16/11 è stato annullato; il Lab07 (operazioni su array) è stato lunedì 23/11.
+Nel 2026/27 il canale B ha scambiato due argomenti rispetto a questa tabella: la memoria dinamica (slide 08A) è stata fatta nella settimana 8, martedì 17 e mercoledì 18/11, e le matrici (slide 09A) sono state fatte nella settimana 9, martedì 24 e mercoledì 25/11. Il laboratorio del turno B2 di lunedì 16/11 è stato annullato; il Lab07 (operazioni su array) è stato lunedì 23/11. Nella settimana 10 (dal 30 novembre) il Moodle ha tre gruppi di slide, ricorsione (10A), ricorsione su array (10B) e ricerca binaria (11A), con le registrazioni di martedì 01/12, mercoledì 02/12 e venerdì 04/12 (recupero dell'11/11), e il Lab08 (matrici) di lunedì 30/11. Nella settimana 11 (dal 7 dicembre) c'è il Lab09 (ricorsione, parte 1) di lunedì 07/12; martedì 08/12 era festa.
 
 Nota: la colonna laboratori è indicativa e assume un laboratorio a settimana. Nel 2025/26 (Moodle id=3461) le settimane 4 e 8 sono state senza laboratorio e la sequenza reale è stata Lab01 sett. 2, Lab02 sett. 3, Lab03 sett. 5, Lab04 sett. 6, Lab05 sett. 7, Lab06 sett. 9, Lab07 sett. 10, Lab08 sett. 11, Lab09 sett. 12, Lab10 sett. 13. Nel 2026/27 (University Planner) il turno T2 ha 13 date, ogni lunedì dal 05/10 al 21/12 più l'11/01; il turno T1 ne ha 11, ogni martedì dal 06/10 al 22/12 tranne il 27/10 e l'08/12 (festivo), più il 12/01. Quale laboratorio si fa in ciascuna settimana va verificato sul Moodle del canale B.
 
@@ -501,6 +501,11 @@ Scheda completa del corso: `corso.md`. Esercizi d'esame tipo: `esercizi_esame.md
 | 08A | 17/11 e 18/11/2026 | Memoria dinamica | `lezioni/08A_memoria_dinamica.md` · HTML: `appunti/PROG1/08A_memoria_dinamica.html` | limiti dello stack e puntatore pendente (`function returns address of local variable`), heap, `malloc` e `free` con `<stdlib.h>`, `sizeof`, controllo del `NULL`, tabella dei blocchi dello heap, `leggiArray`, sei errori tipici con i messaggi veri di gcc 16.1 (uso dopo `free`, doppia `free`, memoria non inizializzata, perdita di memoria), stack e heap a confronto, `selectCopy` in tre fasi (contare, allocare, copiare), proprietà della memoria e `strdup`, funzione d'esame `e3` sul modello degli appelli; disegni dello stato della memoria. Lezioni di martedì 17 e mercoledì 18/11 (registrazioni su Moodle) |
 | Lab07 | 23/11/2026 (B2); B1 probabilmente 24/11 | Laboratorio 07: operazioni su array | `lezioni/Lab07_operazioni_su_array.md` · HTML: `appunti/PROG1/Lab07_operazioni_su_array.html` | tre domande sui puntatori (`int* a, b;`, puntatore a puntatore `int**`, `*p++` e `(*p)++`), modello dimensione-capacità e parametri (`size_t* p_aLen` quando la dimensione cambia; la dimensione passata per valore compila e non funziona), trasformazione, filtro selettivo, riduzione sul posto, duplicazione selettiva (controllo della capacità prima di ogni scrittura), Lab07-Es1 «Regole trasformazione array» (`trasforma_array`), le stesse operazioni con lo heap in tre fasi (`filtra_heap`, `duplica_heap`), stringhe con l'aritmetica dei puntatori (`codifica`, `decodifica`; `const char*` solo per chi legge), `elimina_vocali` con `pSrc` e `pDst` (Lab07-Es3), intervalli semiaperti `[left, right)` (`somma_intervallo`, `intervallo_uguale`, `cerca_sottosequenza`; `assert(len >= 0)` con `size_t` è sempre vero; `i + 1 < right` e non `i < right - 1`), `my_strlen` e `my_strcmp`, match con al più n errori (Lab07-Es4), funzione `solo_ultime` sul modello del pre-esame 2023/24; 6 disegni. Codice di partenza e testi CodeRunner non disponibili: regole e formati dalle soluzioni di uno studente del 2025/26, soluzioni mie |
 | 09A | 24/11 e 25/11/2026 | Matrici | `lezioni/09A_matrici.md` · HTML: `appunti/PROG1/09A_matrici.html` | matrici in C (`int m[ROWS][COLS]`), inizializzazione, ordine per righe e formula `i * COLS + j`, cicli annidati, matrici come parametri (dimensioni prima della matrice; `int m[][]` non compila), `sommaMatrice`, `sommaMatrici`, `trasponiMatrice` (ciclo interno da `i + 1`), `prodottoScalareMatrice`, `prodottoMatrici`, `ricercaMaxPos`, `verificaTuttiPari`, `existsRowAllZeros`, funzione d'esame `e1` (esiste una riga non decrescente); soluzioni mie per gli esercizi della slide 58; disegni della memoria. Lezioni di martedì 24 e mercoledì 25/11 (registrazioni su Moodle) |
+| Lab08 | 30/11/2026 (B2); B1 probabilmente 01/12 | Laboratorio 08: matrici | `lezioni/Lab08_matrici.md` · HTML: `appunti/PROG1/Lab08_matrici.html` | matrice rettangolare con dimensione nota in compilazione (`int m[ROWS][COLS]`) e in esecuzione (`size_t rows, size_t cols, int m[rows][cols]`), `mat[i]` come array della riga, le sei funzioni di `rettangolari.c` (`matrici_uguali`, `init_alternate`, `imposta_riga`, `imposta_colonna`, `elem_div_riga`, `elem_div_mat`), controllo di un sudoku con righe, colonne e riquadri (`(q / 3) * 3`, `(q % 3) * 3`), coppie riga-colonna di numeri pari e non negativi, statistiche sugli iris con una dimensione per riga (media, minimo e massimo con due puntatori, filtro sul posto), ricerca di una sottomatrice (`r0 + rb <= ra`; fuori dal bordo si legge la riga dopo), cambio treni con una matrice quadrata di 0 e 1, tris; 5 disegni. Il codice iniziale e i testi CodeRunner 2026/27 non li ho: `rettangolari.c`, `iris.c`, tris e «Righe e colonne» sono quelli del 2025/26, Sudoku e Sottomatrice hanno una specifica scritta da me |
+| 10A | 01/12/2026 | Ricorsione | `lezioni/10A_ricorsione.md` · HTML: `appunti/PROG1/10A_ricorsione.html` | funzione ricorsiva, caso base e passo induttivo (riduzione e combinazione), ricorsione lineare, i biscotti in forma iterativa e ricorsiva, fattoriale, un frame per chiamata e lo stack di `fattoriale(2)`, espansione e contrazione, stack overflow, equivalenza con l'iterazione, prologo ed epilogo (`stampaD`, `stampaC`), parametri di contesto (`multipliC`), «per ogni» ricorsivo con `&&` e cortocircuito (`primoR`), «esiste» con `\|\|`, funzione involucro (`primo`), ricorsione non lineare e albero di `fib` (15 chiamate per `fib(5)`, 2 692 537 per `fib(30)`), `e2`/`e2R` sul modello d'esame; 4 disegni. Sviste delle slide: slide 55 `primoR(m, n - 1)` non compila (`'n' undeclared`), slide 44 «prologo… in contrazione», slide 53 dà 1 come primo |
+| 10B | 02/12/2026 | Ricorsione su array | `lezioni/10B_ricorsione_array.md` · HTML: `appunti/PROG1/10B_ricorsione_array.html` | array come testa e coda (`[x\|xs]`), ricorsione strutturale, `sommaR` con indice e involucro, schema a indice crescente su `[i, aLen)`, stampa nei due versi, conteggio, minimo e massimo con l'elemento neutro (`INT_MAX`, `INT_MIN`), `allR` e `anyR`, `findFirstR` con la sentinella `aLen`, `strlenR`, intervalli semiaperti `[left, right)` (crescente, decrescente, mista; contro-variante e co-variante), palindroma con i salti (11 chiamate per «Ai lati d'Italia»), `e2` del pre-esame 2023/24 (contro-variante con capacità); 4 disegni |
+| 11A | 04/12/2026 (recupero dell'11/11) | Ricerca binaria | `lezioni/11A_ricerca_binaria.md` · HTML: `appunti/PROG1/11A_ricerca_binaria.html` | costo della ricerca lineare, che cosa si scarta in un array ordinato, predicato `Q(i)` e punto di discontinuità `k` (primo indice con `a[k] >= key`, o `aLen`), intervallo `[left, right)` e invariante di separazione (`left <= k <= right`), punto medio `left + (right - left) / 2`, le due decisioni `left = m + 1` e `right = m` (con `left = m` non termina), `binarySearch` iterativa con il controllo finale, tabelle dei passi per `key = 5` e `key = 6`, costo logaritmico (3 giri per 7 elementi, 9–10 per mille, 19–20 per un milione), `lowerBoundR` con involucro e 8 test, ricorsione dicotomica del pre-esame 2023/24 (due chiamate, caso base `r - l == 1`); 4 disegni. Confrontata con la ricerca lineare su 20 000 array |
+| Lab09 | 07/12/2026 (B2); B1 probabilmente 15/12 | Laboratorio 09: ricorsione (parte 1) | `lezioni/Lab09_ricorsione_1.md` · HTML: `appunti/PROG1/Lab09_ricorsione_1.html` | ricorsione crescente e decrescente, «per ogni» ed «esiste» ricorsivi, ricorsione aritmetica (`mcd_euclideR`, `somma_dispariR`, `prodotto_multipli_in_intervalloR`, `esiste_divisore_in_intervalloR`), stringhe con `*pStr` e `pStr + 1` (`stampa_strR`, `stampa_rev_strR`, `str_ugualiR`, `conta_caratteriR`, `converti_caratteriR`, `filtra_carattere` con due puntatori, `capovolgi_str`), delezione di basi (`prefixR`), array (`array_uguali`, `indice_elem_massimo`, `copia_maggiori_di` e `filtro_intervallo` con due indici), sottoinsieme ricorsivo con lettura ricorsiva, Euclide esteso (`mcd_euclideExtR`, identità di Bézout, MCD negativo con operandi negativi), slalom sciistico; domanda del pre-esame 2023/24 sulle stringhe (`"banana"` → `"bna"`); 2 disegni. Codice iniziale e testi CodeRunner del 2025/26; lo slalom confrontato con la ricerca esaustiva su 185 000 casi. Svista delle slide aggiuntive: slide 7, manca un «non» |
 
 ## Fili conduttori (da ricollegare nelle prossime lezioni)
 
@@ -10132,42 +10137,33 @@ Il modello è quello della [02B](02B_assegnamento_memory_model.html), con qualch
 Siccome FP non si muove, ogni dato del frame ha una posizione fissa rispetto a lui, un **offset** (una distanza in byte): i parametri stanno sopra, a offset positivi, le variabili locali sotto, a offset negativi.
 
 ```grafico
-titolo: Lo stack durante una chiamata, nel modello delle slide. In alto gli indirizzi più alti. Sopra la linea di FP stanno le cose preparate dal chiamante (posto per il risultato, parametri, indirizzo di ritorno) e l'FP salvato; sotto, le variabili locali della funzione chiamata, fino a SP. Il codice sta in basso, lontano
-x: 0 12.4
-y: 0 7.6
+titolo: Lo stack durante una chiamata, nel modello delle slide. In alto gli indirizzi più alti. Sopra la linea di FP stanno le cose preparate dal chiamante (posto per il risultato, parametri, indirizzo di ritorno) e l'FP salvato, a offset positivi; sotto, fino a SP, le variabili locali della funzione chiamata, a offset negativi. Il codice sta in basso, lontano
+x: 0 10
+y: 0 9.3
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 3.20 6.65 6.80 6.65 6.80 7.20 3.20 7.20 | blu | pieno
-testo: 5.00 6.93 | blu | "variabili locali del chiamante"
-poligono: 3.20 6.10 6.80 6.10 6.80 6.65 3.20 6.65 | verde | pieno
-testo: 5.00 6.38 | verde | "posto per il risultato"
-poligono: 3.20 5.55 6.80 5.55 6.80 6.10 3.20 6.10 | rosa | pieno
-testo: 5.00 5.83 | rosa | "parametri"
-poligono: 3.20 5.00 6.80 5.00 6.80 5.55 3.20 5.55 | ambra | pieno
-testo: 5.00 5.28 | ambra | "indirizzo di ritorno"
-poligono: 3.20 4.45 6.80 4.45 6.80 5.00 3.20 5.00 | accento | pieno
-testo: 5.00 4.73 | accento | "FP salvato"
-poligono: 3.20 3.90 6.80 3.90 6.80 4.45 3.20 4.45 | blu | pieno
-testo: 5.00 4.18 | blu | "variabili locali"
-poligono: 3.20 3.35 6.80 3.35 6.80 3.90 3.20 3.90 | blu | pieno
-testo: 5.00 3.63 | blu | "del chiamato"
-poligono: 3.20 1.30 6.80 1.30 6.80 3.35 3.20 3.35 | grigio
-testo: 5.00 2.33 | grigio | "libero"
-poligono: 3.20 0.40 6.80 0.40 6.80 1.20 3.20 1.20 | ambra
-testo: 5.00 0.80 | ambra | "codice"
-freccia: 1.4 4.45 3.15 4.45 | accento
-testo: 0.9 4.45 | accento | "FP"
-freccia: 1.4 3.35 3.15 3.35 | blu
-testo: 0.9 3.35 | blu | "SP"
-segmento: 7.05 7.20 7.05 6.65 | blu
-testo: 7.25 6.93 | blu | e | "frame del chiamante"
-segmento: 7.05 6.65 7.05 4.45 | rosa
-testo: 7.25 5.80 | rosa | e | "preparato nella chiamata"
-testo: 7.25 5.30 | grigio | e | "offset positivi: FP+4, FP+8, …"
-segmento: 7.05 4.45 7.05 3.35 | blu
-testo: 7.25 4.15 | blu | e | "frame del chiamato"
-testo: 7.25 3.65 | grigio | e | "offset negativi: FP−4, FP−8"
+poligono: 2.2 8.2 9.6 8.2 9.6 9.0 2.2 9.0 | blu | pieno
+testo: 5.9 8.60 | blu | "variabili locali del chiamante"
+poligono: 2.2 7.4 9.6 7.4 9.6 8.2 2.2 8.2 | verde | pieno
+testo: 5.9 7.80 | verde | "posto per il risultato"
+poligono: 2.2 6.0 9.6 6.0 9.6 7.4 2.2 7.4 | rosa | pieno
+testo: 5.9 7.02 | rosa | "parametri"
+testo: 5.9 6.38 | rosa | "in FP+8, FP+12"
+poligono: 2.2 5.2 9.6 5.2 9.6 6.0 2.2 6.0 | ambra | pieno
+testo: 5.9 5.60 | ambra | "indirizzo di ritorno"
+poligono: 2.2 4.4 9.6 4.4 9.6 5.2 2.2 5.2 | accento | pieno
+testo: 5.9 4.80 | accento | "FP salvato"
+poligono: 2.2 3.0 9.6 3.0 9.6 4.4 2.2 4.4 | blu | pieno
+testo: 5.9 4.02 | blu | "variabili locali del chiamato"
+testo: 5.9 3.38 | blu | "in FP−4, FP−8"
+poligono: 2.2 1.4 9.6 1.4 9.6 3.0 2.2 3.0 | grigio
+testo: 5.9 2.20 | grigio | "libero"
+poligono: 2.2 0.3 9.6 0.3 9.6 1.1 2.2 1.1 | ambra
+testo: 5.9 0.70 | ambra | "codice"
+freccia: 0.95 4.4 2.15 4.4 | accento
+testo: 0.5 4.4 | accento | "FP"
+freccia: 0.95 3.0 2.15 3.0 | blu
+testo: 0.5 3.0 | blu | "SP"
 ```
 
 > [!DEF] Stack frame (slide 5–6)
@@ -10205,48 +10201,47 @@ int main(void) {
 Stampa `Risultato: 13`. `main` chiama `sumSquares`, che chiama `square` due volte, prima con 2 e poi con 3. Lo stack passa per sette stati:
 
 ```grafico
-titolo: Lo stack di `main → sumSquares → square`, istante per istante, da sinistra a destra. Ogni chiamata aggiunge un frame in fondo, ogni ritorno lo toglie. Il frame più in basso è quello attivo; gli altri sono sospesi e aspettano
-x: 0 12.4
-y: 0 4.6
+titolo: Lo stack di `main → sumSquares → square`, istante per istante: prima la riga in alto, da sinistra a destra, poi quella in basso. Ogni chiamata aggiunge un frame in fondo, ogni ritorno lo toglie. Il frame più in basso è quello attivo; gli altri sono sospesi e aspettano
+x: 0 10
+y: 1.5 9.8
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 0.20 3.20 1.75 3.20 1.75 4.00 0.20 4.00 | blu | pieno
-testo: 0.98 3.60 | blu | "main"
-testo: 0.98 4.3 | grigio | "1"
-poligono: 1.95 3.20 3.50 3.20 3.50 4.00 1.95 4.00 | blu
-testo: 2.73 3.60 | blu | "main"
-poligono: 1.95 2.40 3.50 2.40 3.50 3.20 1.95 3.20 | viola | pieno
-testo: 2.73 2.80 | viola | "sumSq"
-testo: 2.73 4.3 | grigio | "2"
-poligono: 3.70 3.20 5.25 3.20 5.25 4.00 3.70 4.00 | blu
-testo: 4.48 3.60 | blu | "main"
-poligono: 3.70 2.40 5.25 2.40 5.25 3.20 3.70 3.20 | viola
-testo: 4.48 2.80 | viola | "sumSq"
-poligono: 3.70 1.60 5.25 1.60 5.25 2.40 3.70 2.40 | ambra | pieno
-testo: 4.48 2.00 | ambra | "square(2)"
-testo: 4.48 4.3 | grigio | "3"
-poligono: 5.45 3.20 7.00 3.20 7.00 4.00 5.45 4.00 | blu
-testo: 6.23 3.60 | blu | "main"
-poligono: 5.45 2.40 7.00 2.40 7.00 3.20 5.45 3.20 | viola | pieno
-testo: 6.23 2.80 | viola | "sumSq"
-testo: 6.23 4.3 | grigio | "4"
-poligono: 7.20 3.20 8.75 3.20 8.75 4.00 7.20 4.00 | blu
-testo: 7.98 3.60 | blu | "main"
-poligono: 7.20 2.40 8.75 2.40 8.75 3.20 7.20 3.20 | viola
-testo: 7.98 2.80 | viola | "sumSq"
-poligono: 7.20 1.60 8.75 1.60 8.75 2.40 7.20 2.40 | ambra | pieno
-testo: 7.98 2.00 | ambra | "square(3)"
-testo: 7.98 4.3 | grigio | "5"
-poligono: 8.95 3.20 10.50 3.20 10.50 4.00 8.95 4.00 | blu
-testo: 9.72 3.60 | blu | "main"
-poligono: 8.95 2.40 10.50 2.40 10.50 3.20 8.95 3.20 | viola | pieno
-testo: 9.72 2.80 | viola | "sumSq"
-testo: 9.72 4.3 | grigio | "6"
-poligono: 10.70 3.20 12.25 3.20 12.25 4.00 10.70 4.00 | blu | pieno
-testo: 11.47 3.60 | blu | "main"
-testo: 11.47 4.3 | grigio | "7"
-testo: 6.2 0.35 | grigio | "pieno = frame attivo · vuoto = sospeso"
+testo: 1.25 9.35 | grigio | "1"
+poligono: 0.15 8.2 2.35 8.2 2.35 8.95 0.15 8.95 | blu | pieno
+testo: 1.25 8.57 | blu | "main"
+testo: 3.75 9.35 | grigio | "2"
+poligono: 2.65 8.2 4.85 8.2 4.85 8.95 2.65 8.95 | blu
+testo: 3.75 8.57 | blu | "main"
+poligono: 2.65 7.45 4.85 7.45 4.85 8.2 2.65 8.2 | viola | pieno
+testo: 3.75 7.82 | viola | "sumSq"
+testo: 6.25 9.35 | grigio | "3"
+poligono: 5.15 8.2 7.3500000000000005 8.2 7.3500000000000005 8.95 5.15 8.95 | blu
+testo: 6.25 8.57 | blu | "main"
+poligono: 5.15 7.45 7.3500000000000005 7.45 7.3500000000000005 8.2 5.15 8.2 | viola
+testo: 6.25 7.82 | viola | "sumSq"
+poligono: 5.15 6.7 7.3500000000000005 6.7 7.3500000000000005 7.45 5.15 7.45 | ambra | pieno
+testo: 6.25 7.08 | ambra | "square(2)"
+testo: 8.75 9.35 | grigio | "4"
+poligono: 7.65 8.2 9.850000000000001 8.2 9.850000000000001 8.95 7.65 8.95 | blu
+testo: 8.75 8.57 | blu | "main"
+poligono: 7.65 7.45 9.850000000000001 7.45 9.850000000000001 8.2 7.65 8.2 | viola | pieno
+testo: 8.75 7.82 | viola | "sumSq"
+testo: 1.25 5.65 | grigio | "5"
+poligono: 0.15 4.5 2.35 4.5 2.35 5.25 0.15 5.25 | blu
+testo: 1.25 4.88 | blu | "main"
+poligono: 0.15 3.75 2.35 3.75 2.35 4.5 0.15 4.5 | viola
+testo: 1.25 4.12 | viola | "sumSq"
+poligono: 0.15 3.0 2.35 3.0 2.35 3.75 0.15 3.75 | ambra | pieno
+testo: 1.25 3.38 | ambra | "square(3)"
+testo: 3.75 5.65 | grigio | "6"
+poligono: 2.65 4.5 4.85 4.5 4.85 5.25 2.65 5.25 | blu
+testo: 3.75 4.88 | blu | "main"
+poligono: 2.65 3.75 4.85 3.75 4.85 4.5 2.65 4.5 | viola | pieno
+testo: 3.75 4.12 | viola | "sumSq"
+testo: 6.25 5.65 | grigio | "7"
+poligono: 5.15 4.5 7.3500000000000005 4.5 7.3500000000000005 5.25 5.15 5.25 | blu | pieno
+testo: 6.25 4.88 | blu | "main"
+testo: 5 2.1 | grigio | "pieno = frame attivo · vuoto = sospeso"
 ```
 
 In ogni istante c'è **una sola funzione attiva**, quella con il frame in fondo alla pila, e una fila di funzioni **sospese**, che aspettano che la chiamata sotto di loro finisca. Al passo 3, per esempio, `square(2)` è attiva, mentre `sumSquares` e `main` sono sospese a metà di un'istruzione.
@@ -10273,43 +10268,39 @@ int main(void) {
 Stampa `Risultato: 33`, cioè $9 + 24$. Con l'esecuzione ferma alla riga di `risultato`, lo stack è questo:
 
 ```grafico
-titolo: Lo stack della slide 12, con l'esecuzione ferma alla riga 6 di `sommaProdotto(2, 3, 4)`. In alto il frame di `main` con il posto per `r`, poi le copie dei parametri, i dati di controllo, e sotto FP le variabili locali di `sommaProdotto`. `x, y, z` e `a, b, c` hanno gli stessi valori ma sono celle diverse
-x: 0 12.4
-y: 0 7.2
+titolo: Lo stack della slide 12, con l'esecuzione ferma alla riga 6 di `sommaProdotto(2, 3, 4)`. In alto il frame di `main` con il posto per `r`, poi le copie dei parametri, i dati di controllo, e sotto FP le variabili locali di `sommaProdotto`, fino a SP. `x, y, z` e `a, b, c` hanno gli stessi valori ma sono celle diverse
+x: 0 10
+y: 0.2 9.75
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 3.00 6.30 6.60 6.30 6.60 6.80 3.00 6.80 | blu | pieno
-testo: 4.80 6.55 | blu | "int x = 2"
-poligono: 3.00 5.80 6.60 5.80 6.60 6.30 3.00 6.30 | blu | pieno
-testo: 4.80 6.05 | blu | "int y = 3"
-poligono: 3.00 5.30 6.60 5.30 6.60 5.80 3.00 5.80 | blu | pieno
-testo: 4.80 5.55 | blu | "int z = 4"
-poligono: 3.00 4.80 6.60 4.80 6.60 5.30 3.00 5.30 | verde | pieno
-testo: 4.80 5.05 | verde | "int r = ?"
-poligono: 3.00 4.30 6.60 4.30 6.60 4.80 3.00 4.80 | rosa | pieno
-testo: 4.80 4.55 | rosa | "int a = 2"
-poligono: 3.00 3.80 6.60 3.80 6.60 4.30 3.00 4.30 | rosa | pieno
-testo: 4.80 4.05 | rosa | "int b = 3"
-poligono: 3.00 3.30 6.60 3.30 6.60 3.80 3.00 3.80 | rosa | pieno
-testo: 4.80 3.55 | rosa | "int c = 4"
-poligono: 3.00 2.80 6.60 2.80 6.60 3.30 3.00 3.30 | grigio | pieno
-testo: 4.80 3.05 | grigio | "dati di controllo"
-poligono: 3.00 2.30 6.60 2.30 6.60 2.80 3.00 2.80 | blu | pieno
-testo: 4.80 2.55 | blu | "int somma = 9"
-poligono: 3.00 1.80 6.60 1.80 6.60 2.30 3.00 2.30 | blu | pieno
-testo: 4.80 2.05 | blu | "int prodotto = 24"
-poligono: 3.00 1.30 6.60 1.30 6.60 1.80 3.00 1.80 | blu | pieno
-testo: 4.80 1.55 | blu | "int risultato = 33"
-freccia: 1.4 2.80 2.95 2.80 | accento
-testo: 0.9 2.80 | accento | "FP"
-freccia: 1.4 1.30 2.95 1.30 | blu
-testo: 0.9 1.30 | blu | "SP"
-segmento: 6.85 6.80 6.85 2.80 | blu
-testo: 7.05 4.80 | blu | e | "frame di main (fino a FP)"
-segmento: 6.85 2.80 6.85 1.30 | ambra
-testo: 7.05 2.05 | ambra | e | "frame di sommaProdotto"
-testo: 7.05 5.05 | verde | e | "qui finirà il 33"
+testo: 6 9.36 | blu | "frame di main"
+poligono: 2.4 8.28 9.6 8.28 9.6 9.0 2.4 9.0 | blu | pieno
+testo: 6 8.64 | blu | "int x = 2"
+poligono: 2.4 7.56 9.6 7.56 9.6 8.28 2.4 8.28 | blu | pieno
+testo: 6 7.92 | blu | "int y = 3"
+poligono: 2.4 6.84 9.6 6.84 9.6 7.56 2.4 7.56 | blu | pieno
+testo: 6 7.20 | blu | "int z = 4"
+poligono: 2.4 6.12 9.6 6.12 9.6 6.84 2.4 6.84 | verde | pieno
+testo: 6 6.48 | verde | "int r = ? ← qui finirà il 33"
+poligono: 2.4 5.4 9.6 5.4 9.6 6.12 2.4 6.12 | rosa | pieno
+testo: 6 5.76 | rosa | "int a = 2 (copia di x)"
+poligono: 2.4 4.68 9.6 4.68 9.6 5.4 2.4 5.4 | rosa | pieno
+testo: 6 5.04 | rosa | "int b = 3 (copia di y)"
+poligono: 2.4 3.96 9.6 3.96 9.6 4.68 2.4 4.68 | rosa | pieno
+testo: 6 4.32 | rosa | "int c = 4 (copia di z)"
+poligono: 2.4 3.24 9.6 3.24 9.6 3.96 2.4 3.96 | grigio | pieno
+testo: 6 3.60 | grigio | "dati di controllo"
+poligono: 2.4 2.52 9.6 2.52 9.6 3.24 2.4 3.24 | ambra | pieno
+testo: 6 2.88 | ambra | "int somma = 9"
+poligono: 2.4 1.8 9.6 1.8 9.6 2.52 2.4 2.52 | ambra | pieno
+testo: 6 2.16 | ambra | "int prodotto = 24"
+poligono: 2.4 1.08 9.6 1.08 9.6 1.8 2.4 1.8 | ambra | pieno
+testo: 6 1.44 | ambra | "int risultato = 33"
+freccia: 1.0 3.24 2.35 3.24 | accento
+testo: 0.5 3.24 | accento | "FP"
+freccia: 1.0 1.08 2.35 1.08 | blu
+testo: 0.5 1.08 | blu | "SP"
+testo: 6 0.62 | ambra | "frame di sommaProdotto"
 ```
 
 - `a`, `b`, `c` sono **copie** di `x`, `y`, `z`: celle diverse con gli stessi valori.
@@ -10361,34 +10352,29 @@ Il ritorno disfa la chiamata in ordine inverso.
 6. Lo stato è come prima della chiamata, e il chiamante legge il valore di ritorno.
 
 ```grafico
-titolo: Chiamata e ritorno come due sequenze speculari. A sinistra quello che succede scendendo nella funzione, a destra quello che succede risalendo, dal basso verso l'alto. Ogni passo del ritorno disfa un passo della chiamata
-x: 0 12.4
-y: 0 6
+titolo: Chiamata e ritorno come due sequenze speculari. In ogni riquadro la riga con ↓ è un passo della chiamata e quella con ↑ è il passo del ritorno che lo disfa. La chiamata si legge scendendo, il ritorno risalendo dal basso
+x: 0 10
+y: 0.2 9.2
 assi: no
 griglia: no
-proporzioni: libere
-testo: 3.1 5.6 | rosa | "chiamata"
-testo: 9.3 5.6 | verde | "ritorno"
-poligono: 0.3 4.4 5.9 4.4 5.9 5.1 0.3 5.1 | rosa | pieno
-testo: 3.1 4.75 | rosa | "posto per il risultato, parametri"
-poligono: 0.3 3.4 5.9 3.4 5.9 4.1 0.3 4.1 | ambra | pieno
-testo: 3.1 3.75 | ambra | "indirizzo di ritorno, salto"
-poligono: 0.3 2.4 5.9 2.4 5.9 3.1 0.3 3.1 | accento | pieno
-testo: 3.1 2.75 | accento | "salva FP, poi FP = SP"
-poligono: 0.3 1.4 5.9 1.4 5.9 2.1 0.3 2.1 | blu | pieno
-testo: 3.1 1.75 | blu | "riserva le variabili locali"
-poligono: 6.5 4.4 12.1 4.4 12.1 5.1 6.5 5.1 | rosa | pieno
-testo: 9.3 4.75 | rosa | "toglie i parametri, legge il risultato"
-poligono: 6.5 3.4 12.1 3.4 12.1 4.1 6.5 4.1 | ambra | pieno
-testo: 9.3 3.75 | ambra | "ripristina il PC"
-poligono: 6.5 2.4 12.1 2.4 12.1 3.1 6.5 3.1 | accento | pieno
-testo: 9.3 2.75 | accento | "ripristina FP"
-poligono: 6.5 1.4 12.1 1.4 12.1 2.1 6.5 2.1 | blu | pieno
-testo: 9.3 1.75 | blu | "scrive il risultato, SP = FP"
-freccia: 3.1 1.3 3.1 0.6 | grigio
-freccia: 3.1 0.6 9.3 0.6 | grigio
-freccia: 9.3 0.6 9.3 1.3 | grigio
-testo: 6.2 0.3 | grigio | "corpo della funzione"
+testo: 2.1 8.78 | rosa | "chiamata ↓"
+testo: 8.0 8.78 | verde | "↑ ritorno"
+poligono: 0.9 6.9 9.1 6.9 9.1 8.4 0.9 8.4 | rosa | pieno
+testo: 5 7.98 | rosa | "↓ posto per il risultato, parametri"
+testo: 5 7.32 | rosa | "↑ toglie i parametri, legge il risultato"
+poligono: 0.9 5.15 9.1 5.15 9.1 6.65 0.9 6.65 | ambra | pieno
+testo: 5 6.23 | ambra | "↓ indirizzo di ritorno, salto"
+testo: 5 5.57 | ambra | "↑ ripristina il PC"
+poligono: 0.9 3.4 9.1 3.4 9.1 4.9 0.9 4.9 | accento | pieno
+testo: 5 4.48 | accento | "↓ salva FP, poi FP = SP"
+testo: 5 3.82 | accento | "↑ ripristina FP"
+poligono: 0.9 1.65 9.1 1.65 9.1 3.15 0.9 3.15 | blu | pieno
+testo: 5 2.73 | blu | "↓ riserva le variabili locali"
+testo: 5 2.07 | blu | "↑ scrive il risultato, SP = FP"
+freccia: 0.45 8.4 0.45 1.1 | grigio
+segmento: 0.45 1.1 9.55 1.1 | grigio
+freccia: 9.55 1.1 9.55 8.4 | grigio
+testo: 5 0.62 | grigio | "corpo della funzione"
 ```
 
 La slide 29 riassume: la chiamata rende espliciti il contesto della funzione, l'indirizzo di ritorno, i dati locali e il ripristino del chiamante. Nelle CPU vere i dettagli cambiano (in x86 il risultato di solito passa in un registro, non sullo stack), ma la logica è la stessa.
@@ -10489,30 +10475,31 @@ Stampa `x = 20, y = 10`.
 
 ```grafico
 titolo: Lo scambio della slide 47: nel frame di `swap` i parametri `pA` e `pB` contengono gli indirizzi di `x` e `y`, che stanno nel frame di `main`. Con `*pA` e `*pB` la funzione legge e scrive proprio quelle celle
-x: 0 12.4
-y: 0 5.4
+x: 0 10
+y: 0.1 6.4
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 3.20 4.45 6.60 4.45 6.60 5.00 3.20 5.00 | blu | pieno
-testo: 4.90 4.73 | blu | "int x = 10"
-poligono: 3.20 3.90 6.60 3.90 6.60 4.45 3.20 4.45 | blu | pieno
-testo: 4.90 4.18 | blu | "int y = 20"
-poligono: 3.20 3.35 6.60 3.35 6.60 3.90 3.20 3.90 | rosa | pieno
-testo: 4.90 3.63 | rosa | "int* pA = &x"
-poligono: 3.20 2.80 6.60 2.80 6.60 3.35 3.20 3.35 | rosa | pieno
-testo: 4.90 3.08 | rosa | "int* pB = &y"
-poligono: 3.20 2.25 6.60 2.25 6.60 2.80 3.20 2.80 | grigio | pieno
-testo: 4.90 2.53 | grigio | "dati di controllo"
-poligono: 3.20 1.70 6.60 1.70 6.60 2.25 3.20 2.25 | ambra | pieno
-testo: 4.90 1.98 | ambra | "int tmp = 10"
-freccia: 6.65 3.63 7.90 3.93 | rosa
-freccia: 7.90 3.93 6.70 4.73 | rosa
-freccia: 6.65 3.08 8.80 3.48 | viola
-freccia: 8.80 3.48 6.70 4.18 | viola
-testo: 9.00 3.45 | grigio | e | "*pA è x, *pB è y"
-testo: 1.6 4.45 | blu | "main"
-testo: 1.6 2.25 | ambra | "swap"
+poligono: 2.3 5.3 6.9 5.3 6.9 6.1 2.3 6.1 | blu | pieno
+testo: 4.6 5.70 | blu | "int x = 10"
+poligono: 2.3 4.5 6.9 4.5 6.9 5.3 2.3 5.3 | blu | pieno
+testo: 4.6 4.90 | blu | "int y = 20"
+poligono: 2.3 3.7 6.9 3.7 6.9 4.5 2.3 4.5 | rosa | pieno
+testo: 4.6 4.10 | rosa | "int* pA = &x"
+poligono: 2.3 2.9 6.9 2.9 6.9 3.7 2.3 3.7 | viola | pieno
+testo: 4.6 3.30 | viola | "int* pB = &y"
+poligono: 2.3 2.1 6.9 2.1 6.9 2.9 2.3 2.9 | grigio | pieno
+testo: 4.6 2.50 | grigio | "dati di controllo"
+poligono: 2.3 1.3 6.9 1.3 6.9 2.1 2.3 2.1 | ambra | pieno
+testo: 4.6 1.70 | ambra | "int tmp = 10"
+segmento: 6.95 4.1 7.9 4.1 | rosa
+segmento: 7.9 4.1 7.9 5.7 | rosa
+freccia: 7.9 5.7 7.0 5.7 | rosa
+segmento: 6.95 3.3 8.9 3.3 | viola
+segmento: 8.9 3.3 8.9 4.9 | viola
+freccia: 8.9 4.9 7.0 4.9 | viola
+testo: 1.15 5.3 | blu | "main"
+testo: 1.15 2.9 | ambra | "swap"
+testo: 5 0.62 | grigio | "*pA è la cella di x, *pB quella di y"
 ```
 
 Il passaggio è ancora per valore: quello che viene copiato è l'**indirizzo**. Ma con l'indirizzo in mano, `swap` legge e scrive direttamente nelle celle di `x` e `y`.
@@ -11182,34 +11169,33 @@ Questo è il motivo profondo per cui le sentinelle partono da quei valori: **il 
 
 ```grafico
 titolo: Le due sentinelle. In alto «esiste»: parte da false e diventa true al primo testimone (in verde). In basso «per ogni»: parte da true e diventa false al primo controesempio (in rosa). In tutti e due i casi il ciclo si ferma lì, e con l'array vuoto la sentinella resta com'era
-x: 0 12.4
-y: 0 5
+x: 0 10
+y: 0.6 7.9
 assi: no
 griglia: no
-proporzioni: libere
-testo: 1.3 4.1 | blu | "esiste pari?"
-poligono: 3.0 3.7 4.4 3.7 4.4 4.5 3.0 4.5 | grigio
-testo: 3.7 4.1 | grigio | "7"
-poligono: 4.4 3.7 5.8 3.7 5.8 4.5 4.4 4.5 | grigio
-testo: 5.1 4.1 | grigio | "3"
-poligono: 5.8 3.7 7.2 3.7 7.2 4.5 5.8 4.5 | verde | pieno
-testo: 6.5 4.1 | verde | "8"
-poligono: 7.2 3.7 8.6 3.7 8.6 4.5 7.2 4.5 | grigio | tratteggio
-testo: 7.9 4.1 | grigio | "5"
-testo: 10.5 4.1 | verde | "true, i = 2"
-testo: 1.3 3.1 | grigio | "false → false → true: stop"
-testo: 1.3 1.9 | blu | "tutti positivi?"
-poligono: 3.0 1.5 4.4 1.5 4.4 2.3 3.0 2.3 | grigio
-testo: 3.7 1.9 | grigio | "5"
-poligono: 4.4 1.5 5.8 1.5 5.8 2.3 4.4 2.3 | rosa | pieno
-testo: 5.1 1.9 | rosa | "-1"
-poligono: 5.8 1.5 7.2 1.5 7.2 2.3 5.8 2.3 | grigio | tratteggio
-testo: 6.5 1.9 | grigio | "4"
-poligono: 7.2 1.5 8.6 1.5 8.6 2.3 7.2 2.3 | grigio | tratteggio
-testo: 7.9 1.9 | grigio | "9"
-testo: 10.5 1.9 | rosa | "false, i = 1"
-testo: 1.3 0.9 | grigio | "true → false: stop"
-testo: 6.2 0.25 | grigio | "tratteggiate: caselle mai guardate"
+testo: 0.2 7.4 | blu | e | "esiste pari?"
+poligono: 0.4 5.9 1.7 5.9 1.7 6.9 0.4 6.9 | grigio
+testo: 1.05 6.4 | grigio | "7"
+poligono: 1.7 5.9 3 5.9 3 6.9 1.7 6.9 | grigio
+testo: 2.35 6.4 | grigio | "3"
+poligono: 3.0 5.9 4.3 5.9 4.3 6.9 3.0 6.9 | verde | pieno
+testo: 3.65 6.4 | verde | "8"
+poligono: 4.3 5.9 5.6 5.9 5.6 6.9 4.3 6.9 | grigio | tratteggio
+testo: 4.95 6.4 | grigio | "5"
+testo: 5.8 6.4 | verde | e | "true, i = 2"
+testo: 0.2 5.4 | grigio | e | "false → false → true: stop"
+testo: 0.2 4.2 | blu | e | "tutti positivi?"
+poligono: 0.4 2.7 1.7 2.7 1.7 3.7 0.4 3.7 | grigio
+testo: 1.05 3.2 | grigio | "5"
+poligono: 1.7 2.7 3 2.7 3 3.7 1.7 3.7 | rosa | pieno
+testo: 2.35 3.2 | rosa | "-1"
+poligono: 3.0 2.7 4.3 2.7 4.3 3.7 3.0 3.7 | grigio | tratteggio
+testo: 3.65 3.2 | grigio | "4"
+poligono: 4.3 2.7 5.6 2.7 5.6 3.7 4.3 3.7 | grigio | tratteggio
+testo: 4.95 3.2 | grigio | "9"
+testo: 5.8 3.2 | rosa | e | "false, i = 1"
+testo: 0.2 2.2 | grigio | e | "true → false: stop"
+testo: 5 1.15 | grigio | "tratteggiate: caselle mai guardate"
 ```
 
 ::: prova Un array è vuoto. Che cosa rispondono «tutti gli elementi sono pari» ed «esiste un elemento pari»?
@@ -11289,35 +11275,34 @@ L'esempio delle slide: `b = {18, 9, 30}`, e si copiano gli elementi maggiori o u
 
 ```grafico
 titolo: Selezione con il modello dimensione-capacità: da `b = {18, 9, 30}` si copiano in `a` gli elementi maggiori o uguali a 18. Due indici: `i` scorre `b`, `aLen` dice dove scrivere in `a`. Alla fine `aLen` vale 2: le celle `[0, 2)` sono valide, la cella 2 resta libera
-x: 0 12.4
-y: 0 4.4
+x: 0 10
+y: 0.1 5.6
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 1.60 2.90 3.00 2.90 3.00 3.70 1.60 3.70 | blu | pieno
-testo: 2.30 3.30 | blu | "18"
-testo: 2.30 3.95 | grigio | "b[0]"
-poligono: 1.60 0.60 3.00 0.60 3.00 1.40 1.60 1.40 | verde | pieno
-testo: 2.30 1.00 | verde | "18"
-testo: 2.30 0.3 | grigio | "a[0]"
-poligono: 3.00 2.90 4.40 2.90 4.40 3.70 3.00 3.70 | blu
-testo: 3.70 3.30 | blu | "9"
-testo: 3.70 3.95 | grigio | "b[1]"
-poligono: 3.00 0.60 4.40 0.60 4.40 1.40 3.00 1.40 | verde | pieno
-testo: 3.70 1.00 | verde | "30"
-testo: 3.70 0.3 | grigio | "a[1]"
-poligono: 4.40 2.90 5.80 2.90 5.80 3.70 4.40 3.70 | blu | pieno
-testo: 5.10 3.30 | blu | "30"
-testo: 5.10 3.95 | grigio | "b[2]"
-poligono: 4.40 0.60 5.80 0.60 5.80 1.40 4.40 1.40 | grigio
-testo: 5.10 1.00 | grigio | "?"
-testo: 5.10 0.3 | grigio | "a[2]"
-testo: 0.7 3.3 | blu | "b"
-testo: 0.7 1.0 | verde | "a"
-freccia: 2.30 2.85 2.30 1.45 | verde
-freccia: 5.10 2.85 3.70 1.45 | verde
-testo: 7.4 3.3 | grigio | e | "9 < 18: non passa il filtro"
-testo: 7.4 1.0 | grigio | e | "aLen = 2, aCap = 3"
+testo: 1.9 5.1 | grigio | "b[0]"
+testo: 3.3 5.1 | grigio | "b[1]"
+testo: 4.7 5.1 | grigio | "b[2]"
+poligono: 1.2 3.9 2.6 3.9 2.6 4.8 1.2 4.8 | blu | pieno
+testo: 1.9 4.35 | blu | "18"
+poligono: 2.6 3.9 4 3.9 4 4.8 2.6 4.8 | blu
+testo: 3.3 4.35 | blu | "9"
+poligono: 4.0 3.9 5.4 3.9 5.4 4.8 4.0 4.8 | blu | pieno
+testo: 4.7 4.35 | blu | "30"
+testo: 0.55 4.35 | blu | "b"
+testo: 5.5 4.35 | grigio | e | "9 < 18: non passa"
+freccia: 1.9 3.85 1.9 1.95 | verde
+freccia: 4.7 3.85 3.3 1.95 | verde
+poligono: 1.2 1.0 2.6 1.0 2.6 1.9 1.2 1.9 | verde | pieno
+testo: 1.9 1.45 | verde | "18"
+poligono: 2.6 1.0 4 1.0 4 1.9 2.6 1.9 | verde | pieno
+testo: 3.3 1.45 | verde | "30"
+poligono: 4.0 1.0 5.4 1.0 5.4 1.9 4.0 1.9 | grigio
+testo: 4.7 1.45 | grigio | "?"
+testo: 0.55 1.45 | verde | "a"
+testo: 5.5 1.45 | grigio | e | "aLen = 2, aCap = 3"
+testo: 1.9 0.55 | grigio | "a[0]"
+testo: 3.3 0.55 | grigio | "a[1]"
+testo: 4.7 0.55 | grigio | "a[2]"
 ```
 
 Gli elementi copiati **non hanno lo stesso indice** in `a` e in `b`: il 30 è `b[2]` ma diventa `a[1]`. Servono due indici: `i` scorre `b`, un secondo indice dice dove scrivere in `a`. Alla fine quel secondo indice è proprio il numero di elementi copiati.
@@ -11396,44 +11381,37 @@ Per le coppie si usa l'indice del secondo elemento: la coppia `i` è `(a[i-1], a
 
 ```grafico
 titolo: Indici degli elementi e indici delle coppie. Con 5 elementi le coppie adiacenti sono 4, e la coppia numero `i` è `(a[i-1], a[i])`: gli indici delle coppie vanno da 1 a `aLen - 1`, cioè l'intervallo `[1, aLen)`
-x: 0 12.4
-y: 0 3.6
+x: 0 10
+y: 0.2 4.0
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 1.60 1.80 3.20 1.80 3.20 2.60 1.60 2.60 | blu | pieno
-testo: 2.40 2.20 | blu | "2"
-testo: 2.40 2.95 | grigio | "0"
-poligono: 3.20 1.80 4.80 1.80 4.80 2.60 3.20 2.60 | blu | pieno
-testo: 4.00 2.20 | blu | "4"
-testo: 4.00 2.95 | grigio | "1"
-poligono: 4.80 1.80 6.40 1.80 6.40 2.60 4.80 2.60 | blu | pieno
-testo: 5.60 2.20 | blu | "4"
-testo: 5.60 2.95 | grigio | "2"
-poligono: 6.40 1.80 8.00 1.80 8.00 2.60 6.40 2.60 | blu | pieno
-testo: 7.20 2.20 | blu | "6"
-testo: 7.20 2.95 | grigio | "3"
-poligono: 8.00 1.80 9.60 1.80 9.60 2.60 8.00 2.60 | blu | pieno
-testo: 8.80 2.20 | blu | "9"
-testo: 8.80 2.95 | grigio | "4"
-segmento: 2.40 1.6 2.40 1.3 | ambra
-segmento: 4.00 1.6 4.00 1.3 | ambra
-segmento: 2.40 1.3 4.00 1.3 | ambra
-testo: 3.20 0.9 | ambra | "1"
-segmento: 4.00 1.6 4.00 1.3 | ambra
-segmento: 5.60 1.6 5.60 1.3 | ambra
-segmento: 4.00 1.3 5.60 1.3 | ambra
-testo: 4.80 0.9 | ambra | "2"
-segmento: 5.60 1.6 5.60 1.3 | ambra
-segmento: 7.20 1.6 7.20 1.3 | ambra
-segmento: 5.60 1.3 7.20 1.3 | ambra
-testo: 6.40 0.9 | ambra | "3"
-segmento: 7.20 1.6 7.20 1.3 | ambra
-segmento: 8.80 1.6 8.80 1.3 | ambra
-segmento: 7.20 1.3 8.80 1.3 | ambra
-testo: 8.00 0.9 | ambra | "4"
-testo: 0.6 2.95 | grigio | "elementi"
-testo: 0.6 0.9 | ambra | "coppie"
+testo: 1.1 3.4 | grigio | "elementi"
+testo: 1.1 1.0 | ambra | "coppie"
+poligono: 2.3 2.0 3.8 2.0 3.8 2.9 2.3 2.9 | blu | pieno
+testo: 3.05 2.45 | blu | "2"
+testo: 3.05 3.4 | grigio | "0"
+segmento: 3.05 1.8 3.05 1.5 | ambra
+poligono: 3.8 2.0 5.3 2.0 5.3 2.9 3.8 2.9 | blu | pieno
+testo: 4.55 2.45 | blu | "4"
+testo: 4.55 3.4 | grigio | "1"
+segmento: 4.55 1.8 4.55 1.5 | ambra
+poligono: 5.3 2.0 6.8 2.0 6.8 2.9 5.3 2.9 | blu | pieno
+testo: 6.05 2.45 | blu | "4"
+testo: 6.05 3.4 | grigio | "2"
+segmento: 6.05 1.8 6.05 1.5 | ambra
+poligono: 6.8 2.0 8.3 2.0 8.3 2.9 6.8 2.9 | blu | pieno
+testo: 7.55 2.45 | blu | "6"
+testo: 7.55 3.4 | grigio | "3"
+segmento: 7.55 1.8 7.55 1.5 | ambra
+poligono: 8.3 2.0 9.8 2.0 9.8 2.9 8.3 2.9 | blu | pieno
+testo: 9.05 2.45 | blu | "9"
+testo: 9.05 3.4 | grigio | "4"
+segmento: 9.05 1.8 9.05 1.5 | ambra
+segmento: 3.05 1.5 9.05 1.5 | ambra
+testo: 3.8 1.0 | ambra | "1"
+testo: 5.3 1.0 | ambra | "2"
+testo: 6.8 1.0 | ambra | "3"
+testo: 8.3 1.0 | ambra | "4"
 ```
 
 Con $N \ge 1$ elementi le coppie sono $N - 1$; con 0 o 1 elemento non ce ne sono. Ordinato diventa una proprietà «per ogni»:
@@ -11484,7 +11462,7 @@ L'esempio della slide 69, con `{6, 2, -8, 10, 4}`:
 ```grafico
 titolo: Il bubble sort della slide 69 su `{6, 2, -8, 10, 4}`, una riga per fase. In ogni fase si confrontano le coppie adiacenti da sinistra a destra e si scambiano quelle in ordine sbagliato. Alla fine di ogni fase il più grande dei rimasti è arrivato in fondo (in verde). Nella terza fase non c'è nessuno scambio: l'array è ordinato
 x: 0 12.4
-y: 0 4.4
+y: -0.75 4.4
 assi: no
 griglia: no
 proporzioni: libere
@@ -11531,7 +11509,8 @@ poligono: 8.90 0.40 10.00 0.40 10.00 1.10 8.90 1.10 | verde | pieno
 testo: 9.45 0.75 | verde | "6"
 poligono: 10.00 0.40 11.10 0.40 11.10 1.10 10.00 1.10 | verde | pieno
 testo: 10.55 0.75 | verde | "10"
-testo: 5.3 0.75 | grigio | o | "fase 3: nessuno scambio"
+testo: 5.3 0.75 | grigio | o | "dopo la fase 3"
+testo: 8.35 -0.22 | grigio | "fase 3: nessuno scambio"
 ```
 
 1. **Fase 1**: 6 e 2 si scambiano, poi 6 e −8, poi 6 e 10 restano, poi 10 e 4 si scambiano: `{2, -8, 6, 4, 10}`. Il 10, il più grande, è «salito» in fondo come una bolla.
@@ -13883,6 +13862,2823 @@ Test d'ipotesi | Schema con una variabile sentinella: si parte da un'ipotesi e s
 - Slide «Matrici. Array multidimensionali, algoritmi per gestire dati su più dimensioni» (09A_matrici), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 23 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. I corpi di `trasponiMatrice`, `prodottoScalareMatrice` e `prodottoMatrici` e le soluzioni dei due esercizi della slide 58 sono miei.
 - [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio iterativo del pre-esame 2023/24.
+
+
+---
+
+<!-- FILE: contesto_ai/PROG1/lezioni/10A_ricorsione.md -->
+> File: `contesto_ai/PROG1/lezioni/10A_ricorsione.md`
+
+```yaml
+corso: PROG1
+lezione: 10A
+titolo: Ricorsione
+data: 2026-12-01
+docenti: Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Programmazione I · Teoria · Canale B · Lezione 10A
+descrizione: >-
+  Appunti della lezione 10A di Programmazione I (canale B): funzioni ricorsive, caso base e passo induttivo, riduzione
+  e combinazione, il fattoriale, la ricorsione nello stack, espansione e contrazione, prologo ed epilogo, parametri di
+  contesto, il test di primalità come «per ogni» ricorsivo, la funzione involucro, Fibonacci e la ricorsione non
+  lineare, con tutti i programmi provati, quiz ed esercizi.
+lede: >-
+  Una funzione ricorsiva fa una piccola parte del lavoro e affida il resto a una chiamata di sé stessa su un problema
+  più piccolo, fino a un caso che si risolve subito. All'esame c'è un esercizio intero da scrivere così, senza cicli.
+materiale: slide
+scheda:
+  Slide: 10A_ricorsione («Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto») · 58 pagine
+  Lezione: martedì 01/12 (registrazioni della settimana anche il 02 e il 04/12)
+  Corso: Prof. Elvio Amparore · A.A. 2026/27
+  Tempo di studio: 100 minuti, con carta e penna per seguire lo stack
+fonte: >-
+  Slide «Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto»
+  (10A_ricorsione), Programmazione I – Teoria, canale B, A.A. 2026/27
+appunti_html: appunti/PROG1/10A_ricorsione.html
+genera_html: true
+```
+
+## In breve
+
+- Una funzione **ricorsiva** chiama sé stessa su un problema più piccolo. Ha sempre un **caso base**, che si risolve subito, e un **passo induttivo**, che riduce il problema e combina i risultati.
+- Nel passo induttivo ci sono due fasi: la **riduzione** (una porzione minima da fare subito, il resto a una nuova chiamata) e la **combinazione** (si unisce il risultato locale con quello della chiamata).
+- Ogni chiamata ricorsiva ha il **suo frame** nello stack, con i suoi parametri e le sue variabili locali. Lo stack cresce fino al caso base e poi si svuota.
+- La catena ha due versi: le chiamate **in espansione** e i ritorni **in contrazione**. Quello che sta prima della chiamata ricorsiva (**prologo**) viene eseguito scendendo, quello che sta dopo (**epilogo**) risalendo.
+- «Per ogni» diventa un `&&` tra il test locale e la chiamata ricorsiva, «esiste» un `||`. Il cortocircuito ferma la catena al primo test che decide.
+- Una **funzione involucro** prepara la prima chiamata e gestisce i casi speciali: chi usa la funzione chiama l'involucro, non la ricorsiva.
+- La ricorsione è **lineare** se ogni chiamata ne fa al più un'altra, **non lineare** se ne fa di più: le chiamate di Fibonacci formano un albero.
+
+> [!CANALI]
+> **Canale B.** Sul Moodle del corso queste slide sono nella settimana del 30 novembre, insieme alla [10B](10B_ricorsione_array.html) e alla [11A](11A_ricerca_binaria.html), con tre registrazioni: martedì 01/12, mercoledì 02/12 e venerdì 04/12 (il recupero della lezione dell'11/11, dalle 15 alle 17). Quale gruppo di slide sia stato fatto in quale giorno il Moodle non lo dice: ho messo una lezione per giorno, nell'ordine dei file. Servono le funzioni della [06A](06A_funzioni.html), lo stack e i frame della [06B](06B_chiamata_funzioni.html), i test d'ipotesi con «per ogni» ed «esiste» della [07A](07A_algoritmi_su_array.html) e l'induzione di [Fondamenti](../FDA/18_induzione.html).
+>
+> **Canali A e C.** Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L'esame è unico, e l'esercizio ricorsivo c'è per tutti.
+>
+> **Cinque avvisi sulle slide.**
+>
+> - Slide 44: il titolo dice che in `stampaD` la stampa avviene «nel prologo, durante la catena di ritorni in contrazione». Il prologo si esegue durante le chiamate **in espansione**.
+> - Slide 45: la traccia di `stampaC` ha le righe intitolate `stampaD`.
+> - Slide 24: «calcola `fattoriale(1)`» con `n = 1`: la chiamata è `fattoriale(0)`.
+> - Slide 53: `primoR(m, m-1)` risponde «primo» anche per 1. Lo corregge l'involucro della slide 55.
+> - Slide 55: nel corpo di `primoR` c'è `primoR(m, n - 1)`, ma `n` non esiste: non si compila. Il messaggio è riportato sotto.
+>
+> Tutti i programmi li ho compilati con gcc 16.1, con `-Wall -Werror`, ed eseguiti. Le soluzioni degli esercizi delle slide 39 e 40 sono mie.
+
+## Che cos'è una funzione ricorsiva (slide 2–10)
+
+Per calcolare il fattoriale di 5 basta conoscere quello di 4 e moltiplicarlo per 5. Per quello di 4 basta quello di 3, e così via fino al fattoriale di 0, che vale 1 e non ha bisogno di nient'altro. Il problema si riduce a uno uguale ma più piccolo, finché diventa immediato.
+
+Una **funzione ricorsiva** fa proprio questo: per risolvere un problema chiama sé stessa su un problema più piccolo. Il motto delle slide: «Fai il meno possibile e delega il resto».
+
+L'esempio di Amparore è una scatola di biscotti da finire. In forma iterativa è un ciclo:
+
+```c
+int mangiaIterativo(int numBiscotti) {
+    int soddisfazione = 0;
+    while (numBiscotti > 0) {
+        soddisfazione += mangia(numBiscotti);
+        numBiscotti--;
+    }
+    return soddisfazione;
+}
+```
+
+Tutto il lavoro avviene dentro una sola attivazione della funzione. In forma ricorsiva il ragionamento è un altro: «Ci sono ancora biscotti? Se no, ho finito. Se sì, ne mangio **uno**, e il resto della scatola lo finisce un'altra chiamata».
+
+```c
+int mangiaRicorsivo(int numBiscotti) {
+    if (numBiscotti == 0) {
+        // Caso base: nessun biscotto rimasto
+        return 0; // Valore di base per il caso "vuoto"
+    }
+    else {
+        // Passo induttivo
+        // Riduzione: separo un biscotto dal resto
+        int biscotto = numBiscotti;
+        mangia(biscotto); // Mangio subito quel biscotto
+        // Ricorsione: finisco i biscotti rimanenti
+        int soddisfazione = mangiaRicorsivo(numBiscotti - 1);
+        // Combinazione: combino il risultato per un elemento con il resto
+        return soddisfazione + 1;
+    }
+}
+```
+
+Con una `mangia` che restituisce 1, tutte e due danno 4 per una scatola da 4. La differenza è dove sta la ripetizione: nell'iterativa in un ciclo, nella ricorsiva in una catena di chiamate, e ogni chiamata fa una cosa sola.
+
+::: prova `mangiaRicorsivo(3)`: quante volte viene chiamata la funzione in tutto, e con quali argomenti?
+Quattro volte: con 3, 2, 1 e 0. L'ultima è il caso base, che non mangia niente e restituisce 0.
+:::
+
+> [!RICORDA]
+> - Ricorsiva: una funzione che chiama sé stessa su un problema più piccolo.
+> - Ogni chiamata fa una porzione minima del lavoro e delega il resto.
+
+## Caso base e passo induttivo (slide 11–12)
+
+Ogni funzione ricorsiva ha due pezzi, e si riconoscono in qualunque esempio.
+
+> [!DEF] Gli elementi di una funzione ricorsiva (slide 11)
+> 1. **Caso base**, o condizione d'arresto: la condizione che ferma la catena delle chiamate. Il risultato si calcola subito, senza altre chiamate.
+> 2. **Passo induttivo**, o passo ricorsivo, in due fasi:
+>    - **riduzione**: il problema viene diviso in una porzione minima, che la funzione risolve subito, e nel resto, che viene affidato a una nuova chiamata ricorsiva;
+>    - **combinazione**: la funzione unisce il risultato della porzione minima con quello della chiamata ricorsiva.
+
+**Come si legge.** I nomi vengono dall'induzione di [Fondamenti](../FDA/18_induzione.html): il caso base è il passo base, e nel passo induttivo si usa il risultato per il problema più piccolo come lì si usa l'ipotesi induttiva. Per i biscotti: caso base la scatola vuota, con risultato 0; riduzione «un biscotto e il resto»; combinazione «più 1».
+
+Lo schema che ne esce, per la ricorsione con una sola chiamata:
+
+```c
+int funzione(int n) {
+    if (n == 0) {                   // condizione del caso base
+        return 0;                   // soluzione del caso base
+    }
+    else {
+        // passo ricorsivo: riduzione + combinazione
+        return 1 + funzione(n - 1);
+    }
+}
+```
+
+Al posto di `n == 0`, di `0` e di `1 + …` ogni funzione mette i suoi. Senza il caso base la funzione si chiamerebbe all'infinito. Quando nel corpo non c'è nessun ramo senza la chiamata, gcc se ne accorge:
+
+```text
+inf.c:1:5: error: infinite recursion detected [-Werror=infinite-recursion]
+    1 | int senzaBase(int n) { return n * senzaBase(n - 1); }
+      |     ^~~~~~~~~
+```
+
+Un caso base che c'è ma non viene mai raggiunto, invece, il compilatore non lo vede: per esempio `n == 0` come caso base e una chiamata con `n` negativo.
+
+> [!DEF] Ricorsione lineare (slide 3)
+> La ricorsione è **lineare** (o naturale) quando da ogni invocazione deriva al massimo **una** nuova chiamata ricorsiva.
+
+**Come si legge.** Le chiamate non si ramificano: formano una catena, una dopo l'altra, fino al caso base. È il tipo di ricorsione di quasi tutta la lezione, e quello dell'esame.
+
+::: prova Nello schema qui sopra, quale riga è la riduzione e dove avviene la combinazione?
+La riduzione è il passaggio da `n` a `n - 1` nell'argomento della chiamata. La combinazione è `1 + …`, che viene calcolata quando la chiamata ricorsiva è tornata.
+:::
+
+> [!RICORDA]
+> - Caso base: ferma la catena e dà subito il risultato.
+> - Passo induttivo: riduzione (porzione minima + resto) e combinazione.
+> - Lineare: al più una chiamata ricorsiva per invocazione.
+
+## Il fattoriale (slide 13–16)
+
+Il fattoriale di un numero è il prodotto di tutti gli interi da 1 fino a lui. Per 4 è $4! = 4 \cdot 3 \cdot 2 \cdot 1 = 24$. La definizione che usano le slide è già ricorsiva:
+
+$$n! = \begin{cases} 1 & \text{se } n = 0 \\ n \cdot (n-1)! & \text{se } n > 0 \end{cases}$$
+
+Si legge: «il fattoriale di 0 è 1; il fattoriale di un numero più grande è quel numero per il fattoriale del precedente». È ricorsiva perché a destra compare di nuovo il fattoriale, ma di un numero più piccolo.
+
+| Elemento | Nel fattoriale |
+|---|---|
+| parametro che misura il problema | `n`: quante moltiplicazioni restano |
+| caso base | `n == 0` |
+| soluzione del caso base | 1 |
+| riduzione | da `n` a `n - 1` |
+| combinazione | `n * (n-1)!` |
+
+```c
+#include <stdio.h>
+// Funzione ricorsiva per il fattoriale
+int fattoriale(int n) {
+    if (n == 0) {
+        // --- Caso base ---
+        return 1;
+    }
+    else {
+        // --- Passo induttivo ---
+        // Fase di riduzione: il problema n! viene ridotto a (n-1)!
+        // Fase di combinazione: il risultato finale è n * (n-1)!
+        return n * fattoriale(n - 1);
+    }
+}
+int main(void) {
+    int n = 5;
+    printf("Il fattoriale di %d è %d\n", n, fattoriale(n));
+}
+```
+
+Stampa `Il fattoriale di 5 è 120`.
+
+```grafico
+titolo: La catena di `fattoriale(3)`. Scendendo ogni chiamata si ferma a metà della moltiplicazione e ne fa partire un'altra; il caso base restituisce 1, e risalendo ogni chiamata completa il suo prodotto
+x: 0 10
+y: 0.2 9.2
+assi: no
+griglia: no
+testo: 2.3 8.78 | rosa | "espansione ↓"
+testo: 7.8 8.78 | verde | "↑ contrazione"
+poligono: 0.9 6.9 9.1 6.9 9.1 8.4 0.9 8.4 | blu | pieno
+testo: 5 7.98 | blu | "↓ fattoriale(3) = 3 · fattoriale(2)"
+testo: 5 7.32 | blu | "↑ ritorna 3 · 2 = 6"
+poligono: 0.9 5.15 9.1 5.15 9.1 6.65 0.9 6.65 | viola | pieno
+testo: 5 6.23 | viola | "↓ fattoriale(2) = 2 · fattoriale(1)"
+testo: 5 5.57 | viola | "↑ ritorna 2 · 1 = 2"
+poligono: 0.9 3.4 9.1 3.4 9.1 4.9 0.9 4.9 | ambra | pieno
+testo: 5 4.48 | ambra | "↓ fattoriale(1) = 1 · fattoriale(0)"
+testo: 5 3.82 | ambra | "↑ ritorna 1 · 1 = 1"
+poligono: 0.9 1.65 9.1 1.65 9.1 3.15 0.9 3.15 | verde | pieno
+testo: 5 2.73 | verde | "fattoriale(0): caso base"
+testo: 5 2.07 | verde | "↑ ritorna 1"
+freccia: 0.45 8.4 0.45 1.65 | grigio
+freccia: 9.55 1.65 9.55 8.4 | grigio
+testo: 5 0.9 | grigio | "risultato finale: 6"
+```
+
+> [!TRAPPOLA] Il risultato esce presto dall'int
+> Il fattoriale cresce in fretta. Con un `int` da 32 bit, `fattoriale(12)` dà 479001600, che è giusto, ma `fattoriale(13)` stampa 1932053504, mentre $13!$ vale 6227020800: il prodotto ha superato il massimo rappresentabile. Non è un difetto della ricorsione: succede uguale con il ciclo.
+
+::: prova Scrivi la catena di `fattoriale(4)`: quante chiamate, quante moltiplicazioni, che risultato?
+Cinque chiamate, con 4, 3, 2, 1 e 0. Quattro moltiplicazioni, fatte risalendo: $1 \cdot 1$, $2 \cdot 1$, $3 \cdot 2$, $4 \cdot 6$. Risultato 24.
+:::
+
+> [!RICORDA]
+> - `fattoriale(n)`: caso base `n == 0` con risultato 1, passo `n * fattoriale(n - 1)`.
+> - Le moltiplicazioni vengono fatte risalendo, dopo il caso base.
+
+## La ricorsione nello stack (slide 17–35)
+
+Nella [06B](06B_chiamata_funzioni.html) ogni chiamata di funzione crea un frame nello stack, con i parametri, le variabili locali e i dati di controllo per tornare indietro. Con la ricorsione non cambia niente: ogni chiamata ricorsiva crea un **nuovo frame**, anche se la funzione è sempre la stessa. Il codice è uno solo, ma viene eseguito più volte insieme, ogni volta con i suoi dati.
+
+Le slide seguono passo per passo questo programma, dove il risultato della chiamata ricorsiva viene messo in una variabile locale per vederlo nello stack:
+
+```c
+#include <stdio.h>
+int fattoriale(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    else {
+        int result = fattoriale(n - 1);
+        return n * result;
+    }
+}
+int main(void) {
+    int num = 2;
+    int fatt = fattoriale(num);
+    printf("%d\n", fatt);
+}
+```
+
+Stampa `2`. Nelle slide il `main` finisce con l'assegnamento a `fatt`: con `-Wall -Werror` una variabile mai usata è un errore (`unused variable 'fatt'`), per questo qui c'è la stampa.
+
+Nel momento in cui `fattoriale(0)` sta per eseguire `return 1`, lo stack contiene quattro frame:
+
+```grafico
+titolo: Lo stack quando la ricorsione tocca il fondo, per `fattoriale(2)`. Quattro frame, uno per chiamata in corso: i tre in alto sono sospesi sulla riga della chiamata ricorsiva, con `result` e `fatt` ancora da scrivere. Solo l'ultimo è attivo
+x: 0 10
+y: 0.3 8.6
+assi: no
+griglia: no
+poligono: 2.4 7.48 9.6 7.48 9.6 8.2 2.4 8.2 | blu
+testo: 6 7.84 | blu | "main: num = 2, fatt = ??"
+poligono: 2.4 6.76 9.6 6.76 9.6 7.48 2.4 7.48 | grigio
+testo: 6 7.12 | grigio | "dati di controllo"
+poligono: 2.4 6.04 9.6 6.04 9.6 6.76 2.4 6.76 | viola
+testo: 6 6.4 | viola | "fattoriale(2): n = 2, result = ??"
+poligono: 2.4 5.32 9.6 5.32 9.6 6.04 2.4 6.04 | grigio
+testo: 6 5.68 | grigio | "dati di controllo"
+poligono: 2.4 4.6 9.6 4.6 9.6 5.32 2.4 5.32 | ambra
+testo: 6 4.96 | ambra | "fattoriale(1): n = 1, result = ??"
+poligono: 2.4 3.88 9.6 3.88 9.6 4.6 2.4 4.6 | grigio
+testo: 6 4.24 | grigio | "dati di controllo"
+poligono: 2.4 3.16 9.6 3.16 9.6 3.88 2.4 3.88 | verde | pieno
+testo: 6 3.52 | verde | "fattoriale(0): n = 0"
+freccia: 1.0 3.88 2.35 3.88 | accento
+testo: 0.5 3.88 | accento | "FP"
+freccia: 1.0 3.16 2.35 3.16 | blu
+testo: 0.5 3.16 | blu | "SP"
+poligono: 2.4 1.5 9.6 1.5 9.6 3.16 2.4 3.16 | grigio | tratteggio
+testo: 6 2.33 | grigio | "libero"
+testo: 6 0.85 | grigio | "pieno = frame attivo · vuoto = sospeso"
+```
+
+Da qui comincia la risalita, e i frame vengono tolti uno alla volta:
+
+| Momento | Frame nello stack | Che cosa succede |
+|---|---|---|
+| `fattoriale(0)` ritorna | `main`, `fattoriale(2)`, `fattoriale(1)` | in `fattoriale(1)`: `result = 1`, poi ritorna $1 \cdot 1 = 1$ |
+| `fattoriale(1)` ritorna | `main`, `fattoriale(2)` | in `fattoriale(2)`: `result = 1`, poi ritorna $2 \cdot 1 = 2$ |
+| `fattoriale(2)` ritorna | `main` | `fatt = 2` |
+
+Le slide danno un nome alle due metà del percorso.
+
+> [!DEF] Espansione e contrazione (slide 33–35)
+> - **Catena di chiamate in espansione**: lo stack cresce. Ogni chiamata riduce il problema e ne fa partire un'altra, fino al caso base. In questa fase il risultato non c'è ancora: si accumulano chiamate in sospeso.
+> - **Catena di ritorni in contrazione**: lo stack decresce. Dal caso base in poi ogni frame termina, restituisce il suo risultato e viene tolto. È qui che avviene la combinazione.
+
+**Come si legge.** Una funzione ricorsiva viene eseguita in due tempi: l'andata, fino in fondo, e il ritorno. Il numero di frame al momento del caso base si chiama **profondità** della ricorsione: per `fattoriale(n)` sono `n + 1` frame della funzione, più quello di `main`.
+
+Senza un caso base raggiungibile lo stack continua a crescere finché supera la dimensione massima: il programma termina con un errore di **stack overflow**.
+
+Ogni algoritmo ricorsivo si può riscrivere in forma iterativa, e viceversa, a patto di avere una memoria dove tenere lo stato intermedio: è il principio della slide 36, che risale ai lavori di Church e Turing del 1936. Per il fattoriale le due versioni sono queste:
+
+```c
+int fattorialeR(int n) {
+    if (n == 0) {
+        return 1;
+    }
+    else {
+        return n * fattorialeR(n - 1);
+    }
+}
+int fattoriale_iterativo(int n) {
+    int prodotto = 1;
+    for (int k = 1; k <= n; k++) {
+        prodotto *= k;
+    }
+    return prodotto;
+}
+```
+
+Il ciclo fa in modo esplicito la stessa fila di moltiplicazioni che la versione ricorsiva costruisce con lo stack. È la differenza tra la definizione ricorsiva e la produttoria $n! = \prod_{k=1}^{n} k$.
+
+::: prova Quanti frame di `fattoriale` ci sono nello stack nel momento più profondo di `fattoriale(5)`? E subito dopo il ritorno di `fattoriale(3)`?
+Sei: per 5, 4, 3, 2, 1 e 0. Dopo il ritorno di `fattoriale(3)` ne restano due, quelli di `fattoriale(5)` e `fattoriale(4)`.
+:::
+
+> [!RICORDA]
+> - Un frame per ogni chiamata in corso, anche della stessa funzione.
+> - Espansione: lo stack cresce fino al caso base. Contrazione: si svuota, e si combinano i risultati.
+> - Senza caso base raggiungibile: stack overflow.
+
+## Prologo ed epilogo (slide 41–45)
+
+Il problema: stampare i numeri da 0 a `n`, una volta in ordine decrescente e una in ordine crescente. Le due funzioni sono quasi uguali, e la differenza mostra come le due catene decidono l'ordine in cui il codice viene eseguito.
+
+> [!DEF] Prologo ed epilogo di una funzione ricorsiva (slide 42)
+> In una funzione ricorsiva lineare, il **prologo** sono le istruzioni scritte **prima** della chiamata ricorsiva: vengono eseguite durante la catena di chiamate in espansione. L'**epilogo** sono le istruzioni scritte **dopo**: vengono eseguite durante la catena di ritorni in contrazione.
+
+**Come si legge.** Il prologo di `f(5)` viene eseguito prima di quello di `f(4)`, e così via: gli argomenti scorrono in ordine decrescente. L'epilogo di `f(5)` viene eseguito per ultimo, quando tutte le chiamate sotto sono tornate: gli argomenti scorrono in ordine crescente. Qui «prologo» ed «epilogo» sono parti del codice della funzione, non i due momenti della chiamata della 06B.
+
+```c
+void stampaD(int n) {
+    if (n == 0) {
+        printf("0 "); // Caso base: stampa e termina
+    } else {
+        // Prologo: la funzione stampa il valore corrente
+        printf("%d ", n);
+        // Si procede con il sottoproblema (n-1)
+        stampaD(n - 1);
+        // Epilogo: vuoto
+    }
+}
+void stampaC(int n) {
+    if (n == 0) {
+        printf("0 "); // Caso base: stampa e termina
+    } else {
+        // Prologo: vuoto
+        // Si procede con il sottoproblema (n-1)
+        stampaC(n - 1);
+        // Epilogo: quando le chiamate tornano indietro,
+        // si stampa il valore corrente
+        printf("%d ", n);
+    }
+}
+```
+
+`stampaD(5)` stampa `5 4 3 2 1 0`, `stampaC(5)` stampa `0 1 2 3 4 5`. L'unica differenza è la posizione della `printf` rispetto alla chiamata.
+
+```grafico
+titolo: La stessa catena `f(3) → f(2) → f(1) → f(0)` percorsa due volte. A sinistra, scendendo, si eseguono i prologhi: gli argomenti vanno da 3 a 1. A destra, risalendo, gli epiloghi: da 1 a 3. Una stampa nel prologo esce in ordine decrescente, una nell'epilogo in ordine crescente
+x: 0 10
+y: 0.3 7.6
+assi: no
+griglia: no
+testo: 2.5 7.15 | rosa | "espansione ↓"
+testo: 7.5 7.15 | verde | "↑ contrazione"
+poligono: 0.3 5.7 4.7 5.7 4.7 6.6 0.3 6.6 | rosa | pieno
+testo: 2.5 6.15 | rosa | "prologo di f(3)"
+poligono: 0.3 4.5 4.7 4.5 4.7 5.4 0.3 5.4 | rosa | pieno
+testo: 2.5 4.95 | rosa | "prologo di f(2)"
+poligono: 0.3 3.3 4.7 3.3 4.7 4.2 0.3 4.2 | rosa | pieno
+testo: 2.5 3.75 | rosa | "prologo di f(1)"
+poligono: 5.3 5.7 9.7 5.7 9.7 6.6 5.3 6.6 | verde | pieno
+testo: 7.5 6.15 | verde | "epilogo di f(3)"
+poligono: 5.3 4.5 9.7 4.5 9.7 5.4 5.3 5.4 | verde | pieno
+testo: 7.5 4.95 | verde | "epilogo di f(2)"
+poligono: 5.3 3.3 9.7 3.3 9.7 4.2 5.3 4.2 | verde | pieno
+testo: 7.5 3.75 | verde | "epilogo di f(1)"
+poligono: 2.8 1.7 7.2 1.7 7.2 2.6 2.8 2.6 | ambra | pieno
+testo: 5 2.15 | ambra | "f(0): caso base"
+freccia: 2.5 3.25 3.6 2.65 | grigio
+freccia: 6.4 2.65 7.5 3.25 | grigio
+testo: 5 0.95 | grigio | "si legge: giù a sinistra, su a destra"
+```
+
+::: prova Che cosa stampa una funzione che ha la `printf("%d ", n)` sia nel prologo sia nell'epilogo, chiamata con 2? Nel caso base stampa `0 `.
+`2 1 0 1 2`. Scendendo stampa 2 e 1, il caso base stampa 0, risalendo stampa 1 e 2.
+:::
+
+> [!RICORDA]
+> - Prologo: prima della chiamata ricorsiva, eseguito scendendo.
+> - Epilogo: dopo la chiamata ricorsiva, eseguito risalendo.
+> - Dove metti il lavoro decide l'ordine in cui viene fatto.
+
+## Più parametri: i multipli (slide 46–47)
+
+Una funzione ricorsiva può avere più parametri, con ruoli diversi: uno **controlla la ricorsione**, e si riduce a ogni chiamata fino al caso base; gli altri sono **parametri di contesto**, che restano uguali e servono a calcolare il risultato.
+
+L'esempio: stampare in ordine crescente i primi `n` multipli non nulli di `m`.
+
+```c
+#include <stdio.h>
+void multipliC(int n, const int m) {
+    if (n == 0) {
+        return;  // Caso base: nessuna stampa
+    } else {
+        // Espansione: scende nella ricorsione
+        multipliC(n - 1, m);
+        // Contrazione: stampa durante la risalita
+        printf("%d ", m * n);
+    }
+}
+int main(void) {
+   multipliC(3, 4);
+   return 0;
+}
+```
+
+Stampa `4 8 12`. Somiglia alla `stampaC`, con due differenze:
+
+- ogni valore stampato è `m * n`, e `m` passa uguale da una chiamata all'altra. Il `const` lo dice anche al compilatore;
+- i multipli richiesti sono quelli per `n` da 1 in su, quindi il caso base, `n == 0`, **non stampa niente**. Un caso base «vuoto» è normale: corrisponde a un problema che non ha niente da fare.
+
+::: prova Come cambia `multipliC` per stampare i multipli in ordine decrescente, `12 8 4`?
+La `printf` va spostata prima della chiamata ricorsiva, nel prologo. Il resto è uguale.
+:::
+
+> [!RICORDA]
+> - Un parametro controlla la ricorsione e si riduce; gli altri sono contesto e restano uguali.
+> - Il caso base può non fare niente.
+
+## «Per ogni» ricorsivo: i numeri primi (slide 48–53)
+
+Un intero maggiore di 1 è primo se nessun numero tra 2 e lui escluso lo divide. È un «per ogni» della [07A](07A_algoritmi_su_array.html), e si può scrivere senza ciclo: la ricorsione scorre i divisori possibili.
+
+Le due ipotesi del test, con `d` che varia sui divisori possibili:
+
+- $H_0$: `m` è primo, cioè $\forall d \in [2, m) : d$ non divide `m`;
+- $H_1$: `m` è composto, cioè $\exists d \in [2, m) : d$ divide `m`.
+
+Un «per ogni» è un AND di tutte le condizioni: (2 non divide `m`) e (3 non divide `m`) e … e (`m - 1` non divide `m`). Staccando l'ultima condizione dal resto si ottiene la forma ricorsiva:
+
+$$H_0(d) = (d \text{ non divide } m) \land H_0(d - 1)$$
+
+Si legge: «nessun numero da 2 a `d` divide `m`» equivale a «`d` non lo divide, e nessun numero da 2 a `d - 1` lo divide». Quando `d` scende sotto 2 non restano divisori da controllare, e l'ipotesi è vera: è il caso base, lo stesso «vero sul vuoto» della 07A.
+
+```c
+#include <stdbool.h>
+#include <stdio.h>
+// Test ricorsivo di primalità:
+//  H0: "m è primo" (ipotesi da confermare)
+//  H1: "m è composto" (ipotesi alternativa)
+bool primoR(int m, int d) {
+    if (d < 2)
+        return true; // Caso base: nessun divisore rimasto (H0 valida)
+    return (m % d != 0) && primoR(m, d - 1); // AND logico, cortocircuitato
+}
+int main(void) {
+    for (int m = 1; m <= 12; m++)
+        printf("%2d -> %s\n", m, primoR(m, m-1) ? "primo" : "composto");
+}
+```
+
+Come è fatta:
+
+- **riduzione**: il test locale è `m % d != 0`, il resto del problema è lo stesso test per `d - 1`;
+- **combinazione**: l'AND logico tra il risultato locale e quello della chiamata. È `&&` che traduce il «per ogni»;
+- **cortocircuito**: se `m % d != 0` è falso, `&&` non valuta il secondo operando, e la chiamata ricorsiva non parte. La catena si ferma al primo divisore trovato, come la sentinella nella condizione di un ciclo.
+
+Con `m = 9` la prima chiamata è `primoR(9, 8)`. I test su 8, 7, 6, 5 e 4 passano; con `d = 3` il resto è 0, `&&` si ferma e tutte le chiamate in sospeso restituiscono `false`.
+
+Il programma stampa «primo» per 2, 3, 5, 7 e 11, «composto» per 4, 6, 8, 9, 10 e 12. Ma stampa «primo» anche per 1, che primo non è: con `m = 1` la chiamata è `primoR(1, 0)`, che finisce subito nel caso base. Lo sistema la sezione dopo.
+
+Per un «esiste» lo schema è lo stesso con `||` e il caso base a `false`:
+
+```c
+bool esisteDivisoreR(int m, int d) {
+    if (d < 2) {
+        return false;   // Caso base: nessun divisore rimasto, nessun testimone
+    }
+    return (m % d == 0) || esisteDivisoreR(m, d - 1);
+}
+```
+
+`esisteDivisoreR(9, 8)` dà `true`, `esisteDivisoreR(7, 6)` dà `false`.
+
+| | «per ogni» | «esiste» |
+|---|---|---|
+| caso base (dominio vuoto) | `return true;` | `return false;` |
+| combinazione | test locale `&&` chiamata | test locale `\|\|` chiamata |
+| la catena si ferma | al primo test falso | al primo test vero |
+
+::: prova Con `primoR(15, 14)`, a quale valore di `d` si ferma la discesa? Quante chiamate di `primoR` sono state fatte?
+A `d = 5`: è il primo divisore che si incontra scendendo da 14. Le chiamate sono dieci, per `d` da 14 a 5.
+:::
+
+> [!RICORDA]
+> - «Per ogni»: caso base `true`, combinazione con `&&`.
+> - «Esiste»: caso base `false`, combinazione con `||`.
+> - Il cortocircuito fa da sentinella: la chiamata ricorsiva non parte quando il risultato è già deciso.
+
+## La funzione involucro (slide 54–55)
+
+`primoR(m, d)` va chiamata con il valore giusto di `d`, cioè `m - 1`, e dà la risposta sbagliata per i numeri minori di 2. Chi vuole sapere se un numero è primo non dovrebbe occuparsi di nessuna delle due cose.
+
+> [!DEF] Funzione involucro (slide 54)
+> Una **funzione involucro** (*wrapper*) è una funzione non ricorsiva che:
+>
+> - prepara la chiamata ricorsiva, impostando gli indici della ricorsione;
+> - gestisce i casi speciali o non validi;
+> - nasconde i dettagli, offrendo a chi la usa un prototipo con i soli parametri che servono.
+
+**Come si legge.** L'involucro è la funzione «pubblica», la ricorsiva è quella che lavora. L'involucro chiama la ricorsiva una volta; la ricorsiva chiama sé stessa. All'esame l'esercizio ricorsivo ha proprio questa forma: una funzione `e2`, l'involucro, e una `e2R`, la ricorsiva.
+
+```c
+#include <stdbool.h>
+#include <stdio.h>
+bool primoR(int m, int d) {
+    if (d < 2)
+        return true; // Caso base: nessun divisore rimasto (H0 valida)
+    return (m % d != 0) && primoR(m, d - 1); // AND logico, cortocircuitato
+}
+bool primo(int m) {
+    if (m <= 1) return false;   // casi non primi
+    return primoR(m, m - 1);    // inizializza d = m-1
+}
+int main(void) {
+    for (int m = 0; m <= 12; m++)
+        printf("%2d -> %s\n", m, primo(m) ? "primo" : "composto");
+}
+```
+
+Ora 0 e 1 risultano «composto», cioè non primi, e gli altri come prima. Nella slide 55 la chiamata ricorsiva è scritta `primoR(m, n - 1)`: `n` non è dichiarata, e gcc dice
+
+```text
+s55.c:6:38: error: 'n' undeclared (first use in this function)
+    6 |     return (m % d != 0) && primoR(m, n - 1); // AND logico, cortocircuitato
+      |                                      ^
+```
+
+Qui sopra c'è la versione corretta, con `d - 1`.
+
+::: prova Perché il controllo `m <= 1` sta nell'involucro e non dentro `primoR`?
+Perché va fatto una volta sola, all'inizio. Dentro `primoR` verrebbe ripetuto a ogni chiamata, e si mescolerebbe con il caso base, che riguarda `d` e non `m`.
+:::
+
+> [!RICORDA]
+> - Involucro: prepara gli indici, tratta i casi speciali, chiama la ricorsiva una volta.
+> - Chi usa la funzione chiama l'involucro.
+
+## Ricorsione non lineare: Fibonacci (slide 56–58)
+
+La successione di Fibonacci comincia con 0 e 1, e ogni termine dopo è la somma dei due precedenti: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34…
+
+$$F(n) = \begin{cases} 0 & \text{se } n = 0 \\ 1 & \text{se } n = 1 \\ F(n-1) + F(n-2) & \text{se } n \ge 2 \end{cases}$$
+
+La definizione è ricorsiva, con due casi base, e nel passo compaiono **due** termini precedenti. Il codice la ricopia:
+
+```c
+int fib(int n) {
+    if (n == 0)
+        return 0;      // caso base 1
+    if (n == 1)
+        return 1;      // caso base 2
+    // passo induttivo
+    return fib(n - 1) + fib(n - 2);
+}
+```
+
+> [!DEF] Ricorsione non lineare (slide 57)
+> Una funzione ricorsiva che nel passo induttivo fa **più di una** chiamata ricorsiva è una ricorsione **non lineare**, o ramificata.
+
+**Come si legge.** Le chiamate non formano più una catena ma un **albero**: ogni chiamata ne genera due, che a loro volta ne generano altre due, fino ai casi base.
+
+```grafico
+titolo: L'albero delle chiamate di `fib(4)`: nove chiamate per un risultato che vale 3. `fib(2)` viene calcolata due volte da capo, `fib(1)` tre volte: la funzione non ricorda i risultati già trovati
+x: 0 10
+y: 0.4 6.6
+assi: no
+griglia: no
+testo: 5 6.1 | blu | "fib(4)"
+segmento: 4.6 5.8 3.2 4.95 | grigio
+segmento: 5.4 5.8 7.7 4.95 | grigio
+testo: 3 4.6 | blu | "fib(3)"
+testo: 8 4.6 | viola | "fib(2)"
+segmento: 2.7 4.3 1.9 3.45 | grigio
+segmento: 3.3 4.3 4.3 3.45 | grigio
+segmento: 7.7 4.3 7.1 3.45 | grigio
+segmento: 8.3 4.3 8.9 3.45 | grigio
+testo: 1.7 3.1 | viola | "fib(2)"
+testo: 4.4 3.1 | ambra | "fib(1)"
+testo: 7 3.1 | ambra | "fib(1)"
+testo: 9.1 3.1 | verde | "fib(0)"
+segmento: 1.4 2.8 0.9 1.95 | grigio
+segmento: 2.0 2.8 2.5 1.95 | grigio
+testo: 0.8 1.6 | ambra | "fib(1)"
+testo: 2.7 1.6 | verde | "fib(0)"
+testo: 5.6 0.85 | grigio | "9 chiamate in tutto"
+```
+
+Il prezzo è il numero di chiamate. Le ho contate:
+
+| `n` | `fib(n)` | chiamate |
+|---|---|---|
+| 4 | 3 | 9 |
+| 5 | 5 | 15 |
+| 10 | 55 | 177 |
+| 30 | 832040 | 2 692 537 |
+
+Per `fib(30)` più di due milioni e mezzo di chiamate, quasi tutte per ricalcolare valori già calcolati. Le slide la chiamano una ricorsione «inefficiente ma elegante». La versione con il ciclo del [Lab04](Lab04_iterazioni.html) fa trenta somme.
+
+Nello stack, però, i frame non sono mai nove insieme: in ogni istante ci sono solo quelli di un ramo, dalla radice alla chiamata in corso. Per `fib(4)` al massimo quattro.
+
+::: prova Nell'albero di `fib(5)` quante volte compare `fib(3)`? E quante foglie `fib(1)` e `fib(0)` ci sono in tutto?
+`fib(3)` compare due volte: una sotto `fib(5)` e una sotto `fib(4)`. Le foglie sono otto: cinque `fib(1)` e tre `fib(0)`.
+:::
+
+> [!RICORDA]
+> - Non lineare: più di una chiamata ricorsiva nel passo. Le chiamate formano un albero.
+> - `fib` ricorsiva ricalcola gli stessi valori molte volte: 15 chiamate per `fib(5)`.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $n!$ | «n fattoriale» | il prodotto degli interi da 1 a $n$; $0! = 1$ | $4! = 24$ |
+| $\prod_{k=1}^{n} k$ | «prodotto per k da 1 a n» | la stessa cosa, scritta come ciclo | `fattoriale_iterativo` |
+| $F(n)$ | «effe di n» | il termine numero $n$ di Fibonacci | $F(5) = 5$ |
+| $H_0(d)$ | «acca zero di d» | l'ipotesi «nessun numero da 2 a $d$ divide $m$» | `primoR(m, d)` |
+| $\land$, `&&` | «e» | combinazione di un «per ogni» ricorsivo | `(m % d != 0) && primoR(m, d - 1)` |
+| $\lor$, `\|\|` | «o» | combinazione di un «esiste» ricorsivo | `(m % d == 0) \|\| esisteDivisoreR(m, d - 1)` |
+| `fR`, `f` | «effe erre», «effe» | la funzione ricorsiva e il suo involucro | `primoR` e `primo` |
+
+## Verso l'esame
+
+All'esame il secondo esercizio al PC è una funzione **ricorsiva**: di solito un involucro `e2` e una ricorsiva `e2R`, con il tipo di ricorsione imposto dal testo. Le regole: nelle funzioni ricorsive **niente cicli** (`for`, `while`, `do`); più `return` sono ammesse; compilazione con `-Wall -Werror`. C'è poi un esercizio a mano sullo stato della memoria, dove le chiamate ricorsive compaiono spesso. Di questa lezione servono:
+
+1. **caso base e passo induttivo** scritti come due rami di un `if`, con il caso base per primo;
+2. **il valore del caso base**: 0 per una somma, 1 per un prodotto, `true` per un «per ogni», `false` per un «esiste»;
+3. **`&&` e `||` con il cortocircuito** al posto della sentinella;
+4. **prologo o epilogo**: decidere se il lavoro va prima o dopo la chiamata ricorsiva;
+5. **l'involucro**: controlli e valori iniziali fuori dalla funzione ricorsiva;
+6. **lo stack di una ricorsione**: un frame per chiamata, con i suoi valori di `n`.
+
+### Una domanda sul modello, letta insieme
+
+Gli esercizi ricorsivi degli appelli che ho lavorano su array, che sono l'argomento della [10B](10B_ricorsione_array.html). Questo ha la stessa forma, involucro più ricorsiva, su un numero intero.
+
+«Scrivere una funzione `e2` che riceve un intero `n` e una cifra `c`, e ritorna `true` se la cifra `c` compare nella scrittura decimale di `n`. Se `c` non è compresa tra 0 e 9, `e2` ritorna `false`. Per i numeri negativi si considera il valore assoluto. `e2` è un involucro e chiama la funzione ricorsiva `e2R`, che non contiene cicli.»
+
+**In pratica chiede**: «esiste una cifra di `n` uguale a `c`». Un «esiste» ricorsivo, dove a ogni passo si stacca l'ultima cifra.
+
+**Soluzione.**
+
+1. L'ultima cifra di `n` è `n % 10`; il resto del numero è `n / 10`. È la riduzione.
+2. Caso base: `n` ha una cifra sola, cioè `n < 10`. La risposta è `n == c`.
+3. Passo: `(n % 10 == c) || e2R(n / 10, c)`.
+4. L'involucro controlla `c`, toglie il segno e chiama `e2R`.
+
+```c
+bool e2R(int n, int c) {
+    if (n < 10) {
+        return n == c;                          // caso base: una cifra sola
+    }
+    return (n % 10 == c) || e2R(n / 10, c);     // "esiste": test locale OR resto
+}
+
+bool e2(int n, int c) {
+    bool risposta = false;
+    if (0 <= c && c <= 9) {
+        if (n < 0) {
+            n = -n;
+        }
+        risposta = e2R(n, c);
+    }
+    return risposta;
+}
+```
+
+Provata: `e2(2026, 6)` e `e2(-303, 3)` danno `true`; `e2(2026, 5)` e `e2(7, 12)` danno `false`; `e2(0, 0)` dà `true`. Il caso base qui non è il numero «vuoto» ma il numero di una cifra: così lo 0 viene trattato come un numero con la cifra 0.
+
+> [!METODO] Scrivere una funzione ricorsiva
+> 1. Trova il parametro che misura il problema e come si riduce: `n - 1`, `n / 10`, `d - 1`.
+> 2. Scrivi il caso base: il problema più piccolo, e il suo risultato.
+> 3. Scrivi il passo: la porzione minima, la chiamata sul resto, l'operazione che combina (`+`, `*`, `&&`, `||`).
+> 4. Decidi se il lavoro va nel prologo o nell'epilogo.
+> 5. Controlli sugli argomenti e valori iniziali vanno in un involucro.
+> 6. Prova a mano il caso base e un caso con due o tre chiamate, disegnando la catena.
+
+### Errori da evitare
+
+- Dimenticare il caso base, o scriverlo in modo che non venga mai raggiunto.
+- Chiamare la funzione sullo stesso problema, senza ridurlo: `f(n)` dentro `f(n)`.
+- Mettere un ciclo in una funzione ricorsiva: all'esame non è ammesso.
+- Usare il valore sbagliato nel caso base: 0 per un prodotto azzera tutto.
+- Scrivere `&` e `|` al posto di `&&` e `||`: senza cortocircuito la catena non si ferma.
+- Fare i controlli sugli argomenti dentro la ricorsiva invece che nell'involucro.
+
+## Quiz
+
+```quiz
+D: Che cosa restituisce una funzione ricorsiva nel caso base di una somma, come `somma(0)` per la somma dei primi `n` naturali?
++ 0, il valore che non cambia una somma
+- 1, come nel fattoriale
+- `n`
+- niente: il caso base non ha un risultato
+- il risultato della chiamata `somma(-1)`
+= La combinazione è una somma, e sommare 0 non cambia niente. La più insidiosa è 1: è il valore giusto per un prodotto, e con la somma darebbe sempre un risultato più grande di uno.
+
+D: Quante chiamate di `fattoriale` vengono fatte in tutto per calcolare `fattoriale(6)`?
+N: 7
+= Con 6, 5, 4, 3, 2, 1 e 0: una in più del numero, per il caso base.
+
+D: Dove va la `printf` per stampare i numeri da 1 a `n` in ordine crescente con una ricorsione che riduce `n` di uno?
++ dopo la chiamata ricorsiva, nell'epilogo
+- prima della chiamata ricorsiva, nel prologo
+- nel caso base
+- in un ciclo dentro la funzione
+- non importa: l'ordine è lo stesso
+= L'epilogo viene eseguito risalendo, quindi con gli argomenti in ordine crescente. La più insidiosa è «prima della chiamata ricorsiva, nel prologo»: lì la stampa uscirebbe da `n` a 1.
+
+D: Che cosa stampa `multipliC(4, 3)`?
++ `3 6 9 12`
+- `12 9 6 3`
+- `0 3 6 9 12`
+- `4 8 12`
+- `3 6 9`
+= I primi quattro multipli non nulli di 3, in ordine crescente perché la stampa è nell'epilogo. La più insidiosa è `4 8 12`: sono i multipli di 4, cioè i due parametri scambiati.
+
+D: In `return (m % d != 0) && primoR(m, d - 1);` che cosa succede quando `m % d` vale 0?
++ la chiamata ricorsiva non viene fatta e la funzione restituisce `false`
+- la chiamata ricorsiva viene fatta lo stesso e il risultato è `false`
+- la funzione restituisce `true`
+- la funzione continua fino a `d < 2` e poi restituisce `false`
+- il programma si ferma con un errore
+= `&&` valuta il secondo operando solo se il primo è vero: è il cortocircuito, che ferma la catena. La più insidiosa è «la chiamata ricorsiva viene fatta lo stesso e il risultato è `false`»: sarebbe così con `&`, e il risultato sarebbe uguale ma con tutte le chiamate fino in fondo.
+
+D: Qual è il caso base giusto per una funzione ricorsiva che risponde a «esiste un divisore di `m` tra 2 e `d`»?
++ `if (d < 2) return false;`
+- `if (d < 2) return true;`
+- `if (d == m) return false;`
+- `if (m % d == 0) return true;`
+- non serve un caso base
+= Quando non restano numeri da provare non c'è nessun testimone: «esiste» sul vuoto è falso. La più insidiosa è `if (d < 2) return true;`, che è il caso base del «per ogni».
+
+D: Quante chiamate di `fib` vengono fatte in tutto per calcolare `fib(5)`?
+N: 15
+= Una per `fib(5)`, più le 9 dell'albero di `fib(4)` e le 5 di quello di `fib(3)`.
+
+D: Perché il controllo `m <= 1` del test di primalità sta nella funzione involucro?
++ perché è un caso speciale da trattare una volta sola, prima di cominciare la ricorsione
+- perché nelle funzioni ricorsive non si possono usare gli `if`
+- perché la funzione ricorsiva non conosce il valore di `m`
+- perché altrimenti lo stack andrebbe in overflow
+- perché l'involucro è più veloce della funzione ricorsiva
+= L'involucro prepara la chiamata e gestisce i casi non validi; la ricorsiva fa solo il lavoro ripetuto. La più insidiosa è «perché la funzione ricorsiva non conosce il valore di `m`»: lo conosce, è un suo parametro, ma controllarlo a ogni chiamata sarebbe lavoro ripetuto per niente.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: la somma dei primi n naturali (slide 39)
+Scrivi `int somma(int n)`, ricorsiva, che calcola $0 + 1 + 2 + \dots + n$. Di' qual è il caso base e qual è la combinazione.
+::: soluzione
+Caso base `n == 0`, con risultato 0. Combinazione: `n +` il risultato per `n - 1`.
+```c
+int somma(int n) {
+    if (n == 0) {
+        return 0;
+    }
+    else {
+        return n + somma(n - 1);
+    }
+}
+```
+Provata: `somma(4)` dà 10, `somma(100)` dà 5050.
+:::
+
+::: esercizio base Riscaldamento: la potenza (slide 39)
+Scrivi `int potenza(int a, int n)`, ricorsiva, che calcola $a^n$ per `n >= 0`. Quale parametro controlla la ricorsione e quale è di contesto?
+::: soluzione
+`n` controlla la ricorsione, `a` è di contesto. Caso base $a^0 = 1$; passo $a^n = a \cdot a^{n-1}$.
+```c
+int potenza(int a, int n) {
+    if (n == 0) {
+        return 1;
+    }
+    else {
+        return a * potenza(a, n - 1);
+    }
+}
+```
+Provata: `potenza(2, 10)` dà 1024, `potenza(3, 4)` dà 81.
+:::
+
+::: esercizio medio Contare le cifre (slide 40)
+Scrivi `int contaCifre(int n)`, ricorsiva, che ritorna quante cifre decimali ha `n`, per `n >= 0`. Attenzione: 0 ha una cifra.
+::: soluzione
+La riduzione toglie l'ultima cifra con `n / 10`. Il caso base è il numero di una cifra sola, non lo zero: così `contaCifre(0)` vale 1.
+```c
+int contaCifre(int n) {
+    if (n < 10) {
+        return 1;
+    }
+    else {
+        return 1 + contaCifre(n / 10);
+    }
+}
+```
+Provata: 1 per 0 e per 7, 4 per 2026.
+:::
+
+::: esercizio medio Sommare le cifre (slide 40)
+Scrivi `int sommaCifre(int n)`, ricorsiva, che ritorna la somma delle cifre decimali di `n`, per `n >= 0`.
+::: soluzione
+L'ultima cifra è `n % 10`, il resto del numero `n / 10`.
+```c
+int sommaCifre(int n) {
+    if (n < 10) {
+        return n;
+    }
+    else {
+        return n % 10 + sommaCifre(n / 10);
+    }
+}
+```
+Provata: 10 per 2026, 27 per 999.
+:::
+
+::: esercizio medio Multipli in ordine decrescente
+Scrivi `void multipliD(int n, const int m)` che stampa i primi `n` multipli non nulli di `m` dal più grande al più piccolo. Usa un solo `if`, senza `else`.
+::: soluzione
+La stampa va nel prologo. Con la condizione `n > 0` il caso base è il ramo che non c'è: quando `n` vale 0 la funzione non fa niente.
+```c
+void multipliD(int n, const int m) {
+    if (n > 0) {
+        printf("%d ", m * n);
+        multipliD(n - 1, m);
+    }
+}
+```
+Provata: `multipliD(3, 4)` stampa `12 8 4`.
+:::
+
+::: esercizio esame Quante cifre pari, nello stile di `e2`
+Scrivi una funzione `e2` che riceve un intero `n` e ritorna quante delle sue cifre decimali sono pari. Per i numeri negativi si considera il valore assoluto. `e2` è un involucro e chiama la ricorsiva `e2R`, senza cicli.
+::: soluzione
+È un conteggio: caso base il numero di una cifra, che vale 1 se la cifra è pari e 0 altrimenti; combinazione con la somma.
+```c
+int contaPariR(int n) {
+    int questa = (n % 10) % 2 == 0 ? 1 : 0;
+    if (n < 10) {
+        return questa;
+    }
+    return questa + contaPariR(n / 10);
+}
+
+int contaPari(int n) {
+    if (n < 0) {
+        n = -n;
+    }
+    return contaPariR(n);
+}
+```
+Qui le due funzioni si chiamano `contaPari` e `contaPariR` per non confonderle con quelle della sezione «Verso l'esame»: all'esame si chiamerebbero `e2` e `e2R`. Provata: 4 per 2026, dove le cifre sono tutte pari; 0 per 135; 1 per 0; 2 per −48.
+:::
+
+::: esercizio difficile Il massimo comun divisore con Euclide
+L'algoritmo di Euclide dice che il massimo comun divisore di `a` e `b` è uguale a quello di `b` e del resto di `a` diviso `b`, e che con `b` uguale a 0 il risultato è `a`. Scrivi `int mcdR(int a, int b)` per `a >= 0` e `b >= 0`. Che cosa garantisce che la ricorsione termina?
+::: soluzione
+```c
+int mcdR(int a, int b) {
+    if (b == 0) {
+        return a;
+    }
+    return mcdR(b, a % b);
+}
+```
+Termina perché il secondo argomento diminuisce a ogni chiamata: `a % b` è sempre minore di `b`, e non può scendere sotto 0. Qui la combinazione non c'è: il risultato della chiamata ricorsiva viene restituito così com'è. Provata: `mcdR(84, 30)` dà 6, `mcdR(17, 5)` dà 1, `mcdR(0, 9)` dà 9.
+:::
+
+## Domande di ripasso
+
+::: domanda Quali sono i due elementi di ogni funzione ricorsiva?
+Il caso base, che ferma la catena e dà subito il risultato, e il passo induttivo, con la riduzione del problema e la combinazione dei risultati.
+:::
+
+::: domanda Che cosa succede nello stack durante una ricorsione?
+Ogni chiamata crea un frame nuovo con i suoi parametri e le sue variabili locali. Lo stack cresce fino al caso base, poi i frame vengono tolti uno alla volta mentre i risultati risalgono.
+:::
+
+::: domanda Che differenza c'è tra prologo ed epilogo?
+Il prologo è il codice prima della chiamata ricorsiva, eseguito scendendo; l'epilogo quello dopo, eseguito risalendo. La posizione del lavoro decide l'ordine in cui viene fatto.
+:::
+
+::: domanda Come si scrive un «per ogni» ricorsivo? E un «esiste»?
+«Per ogni»: caso base `true`, e nel passo il test locale `&&` la chiamata. «Esiste»: caso base `false`, e nel passo il test locale `||` la chiamata.
+:::
+
+::: domanda A che cosa serve una funzione involucro?
+A preparare la prima chiamata con gli indici giusti e a trattare i casi speciali una volta sola. Chi la usa vede un prototipo con i soli parametri che gli servono.
+:::
+
+::: domanda Quando una ricorsione è non lineare, e che cosa comporta?
+Quando il passo fa più di una chiamata ricorsiva. Le chiamate formano un albero, e il loro numero può crescere molto in fretta, come per Fibonacci.
+:::
+
+## Glossario
+
+```glossario
+Funzione ricorsiva | Funzione che, per risolvere un problema, chiama sé stessa su un problema più piccolo.
+Caso base | La condizione che ferma la catena delle chiamate; il risultato si calcola subito.
+Passo induttivo | Il ramo che riduce il problema, fa la chiamata ricorsiva e combina i risultati.
+Riduzione | La divisione del problema in una porzione minima e nel resto, affidato alla chiamata ricorsiva.
+Combinazione | L'operazione che unisce il risultato locale con quello della chiamata ricorsiva.
+Ricorsione lineare | Ricorsione in cui ogni chiamata ne genera al più un'altra: le chiamate formano una catena.
+Ricorsione non lineare | Ricorsione in cui il passo fa più chiamate: le chiamate formano un albero.
+Espansione, contrazione | Le due metà dell'esecuzione: le chiamate che scendono fino al caso base e i ritorni che risalgono.
+Prologo, epilogo | Il codice prima e dopo la chiamata ricorsiva, eseguito scendendo e risalendo.
+Profondità | Il numero di chiamate in corso nello stesso momento, al massimo.
+Stack overflow | Errore durante l'esecuzione: lo stack ha superato la sua dimensione massima.
+Funzione involucro | Funzione non ricorsiva che prepara la chiamata della ricorsiva e gestisce i casi speciali.
+Parametro di contesto | Parametro che passa uguale da una chiamata all'altra e serve solo a calcolare il risultato.
+```
+
+## Checklist
+
+```checklist
+- So riconoscere caso base, riduzione e combinazione in una funzione ricorsiva.
+- So scrivere il fattoriale ricorsivo e seguirne la catena di chiamate.
+- So disegnare lo stack di una ricorsione in un istante dato.
+- So dire che cosa stampa una funzione con la stampa nel prologo o nell'epilogo.
+- So distinguere il parametro che controlla la ricorsione da quelli di contesto.
+- So scrivere un «per ogni» e un «esiste» ricorsivi con && e ||.
+- So spiegare a che cosa serve il cortocircuito in una ricorsione.
+- So scrivere una funzione involucro per una funzione ricorsiva.
+- So disegnare l'albero delle chiamate di fib e contare le chiamate.
+- So scegliere il valore giusto per il caso base: 0, 1, true o false.
+```
+
+## Fonti
+
+- Slide «Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto» (10A_ricorsione), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
+- Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. Il numero di chiamate di `fib` l'ho contato con un contatore. Le soluzioni degli esercizi delle slide 39 e 40, `esisteDivisoreR` e l'esercizio sul modello sono miei.
+- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): forma dell'esercizio ricorsivo, con involucro e funzione ricorsiva.
+
+
+---
+
+<!-- FILE: contesto_ai/PROG1/lezioni/10B_ricorsione_array.md -->
+> File: `contesto_ai/PROG1/lezioni/10B_ricorsione_array.md`
+
+```yaml
+corso: PROG1
+lezione: 10B
+titolo: Ricorsione su array
+data: 2026-12-02
+docenti: Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Programmazione I · Teoria · Canale B · Lezione 10B
+descrizione: >-
+  Appunti della lezione 10B di Programmazione I (canale B): l'array come testa e coda, la somma ricorsiva con indice e
+  involucro, lo schema a indice crescente, stampa nei due versi, conteggio, minimo e massimo con l'elemento neutro,
+  «per ogni» ed «esiste» ricorsivi, ricerca del primo indice, lunghezza di una stringa, intervalli semiaperti
+  [left, right) e la palindroma con i salti, con tutti i programmi provati, quiz ed esercizi.
+lede: >-
+  Un array è un elemento seguito da un array più corto: è già una struttura ricorsiva. Tutti gli schemi della 07A,
+  somma, conteggio, massimo, «per ogni», «esiste», ricerca, si riscrivono senza cicli, con un indice che avanza a ogni
+  chiamata. È la forma dell'esercizio ricorsivo dell'esame.
+materiale: slide
+scheda:
+  Slide: 10B_ricorsione_array («Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array») · 55 pagine
+  Lezione: mercoledì 02/12 (registrazioni della settimana anche il 01 e il 04/12)
+  Corso: Prof. Elvio Amparore · A.A. 2026/27
+  Tempo di studio: 100 minuti, con gcc a portata di mano
+fonte: >-
+  Slide «Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array»
+  (10B_ricorsione_array), Programmazione I – Teoria, canale B, A.A. 2026/27
+appunti_html: appunti/PROG1/10B_ricorsione_array.html
+genera_html: true
+```
+
+## In breve
+
+- Un array non vuoto è una **testa**, il primo elemento, seguita da una **coda**, che è un array più corto. L'array vuoto è il caso base.
+- In C la coda non si costruisce: si passa lo stesso array con un **indice** `i` che dice da dove comincia la parte ancora da guardare. Caso base `i == aLen`, passo su `a[i]`, chiamata con `i + 1`.
+- Una **funzione involucro** fa partire la ricorsione con `i = 0`.
+- Lavoro nel **prologo**: gli elementi vengono trattati da sinistra a destra. Nell'**epilogo**: da destra a sinistra.
+- Il valore del caso base è l'**elemento neutro** della combinazione: 0 per somma e conteggio, `INT_MAX` per il minimo, `INT_MIN` per il massimo, `true` per «per ogni», `false` per «esiste».
+- Per la ricerca il caso base restituisce il valore sentinella `aLen`.
+- Lo schema più generale lavora su un **intervallo semiaperto** `[left, right)`, che si restringe da sinistra, da destra o da tutti e due i lati. Caso base: intervallo vuoto.
+
+> [!CANALI]
+> **Canale B.** Sul Moodle del corso queste slide sono nella settimana del 30 novembre, tra la [10A](10A_ricorsione.html) e la [11A](11A_ricerca_binaria.html), con tre registrazioni: martedì 01/12, mercoledì 02/12 e venerdì 04/12. Quale gruppo di slide sia stato fatto in quale giorno il Moodle non lo dice: ho messo una lezione per giorno, nell'ordine dei file. Servono la ricorsione della [10A](10A_ricorsione.html) (caso base, passo induttivo, prologo ed epilogo, involucro), gli array come parametri della [06B](06B_chiamata_funzioni.html) e gli schemi della [07A](07A_algoritmi_su_array.html).
+>
+> **Canali A e C.** Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L'esame è unico.
+>
+> **I nomi dell'esame.** Negli esercizi d'esame la ricorsione con l'indice che cresce si chiama **contro-variante**, quella con l'indice che decresce **co-variante**. Queste slide dicono «indice crescente» e «decrescente». Il tipo chiesto dal testo va rispettato: una soluzione giusta del tipo sbagliato non vale.
+>
+> **Un avviso sulle slide.** Nelle slide 29–41 la condizione `Cond` è usata senza essere definita: negli appunti è una funzione scritta sopra ogni esempio. Tutti i programmi li ho compilati con gcc 16.1, con `-Wall -Werror`, ed eseguiti.
+
+## L'array come testa e coda (slide 2–6)
+
+Nella [10A](10A_ricorsione.html) la ricorsione lavorava su un numero, che diventava più piccolo a ogni chiamata. Si può fare lo stesso con un array, perché un array si descrive in termini di sé stesso: togliendo il primo elemento resta un array più corto.
+
+> [!DEF] Definizione ricorsiva di array (slide 3 e 6)
+> Un array è l'array vuoto, oppure un elemento di **testa** (*head*) seguito da una **coda** (*tail*), che è a sua volta un array. In simboli: `array = [] | [x|xs]`, dove `[x|xs]` vuol dire «l'elemento `x` seguito dalla coda `xs`».
+
+**Come si legge.** `[3, 7, 4]` è `[3|[7, 4]]`: testa 3, coda `[7, 4]`. A sua volta `[7, 4]` è `[7|[4]]`, e `[4]` è `[4|[]]`: testa 4, coda vuota. Testa e coda esistono solo per un array non vuoto. Quando una struttura è definita così, la ricorsione che la segue si chiama **ricorsione strutturale**.
+
+```grafico
+titolo: L'array `[3, 7, 4]` visto in modo ricorsivo: una testa, in ambra, e una coda, in blu, che è un array più corto. Si ripete finché la coda è vuota
+x: 0 10
+y: 0.3 5.6
+assi: no
+griglia: no
+poligono: 1.0 4.0 2.4 4.0 2.4 4.9 1.0 4.9 | ambra | pieno
+testo: 1.7 4.45 | ambra | "3"
+poligono: 2.4 4.0 3.8 4.0 3.8 4.9 2.4 4.9 | blu | pieno
+testo: 3.1 4.45 | blu | "7"
+poligono: 3.8 4.0 5.2 4.0 5.2 4.9 3.8 4.9 | blu | pieno
+testo: 4.5 4.45 | blu | "4"
+testo: 5.5 4.45 | grigio | e | "testa 3, coda [7, 4]"
+poligono: 2.4 2.6 3.8 2.6 3.8 3.5 2.4 3.5 | ambra | pieno
+testo: 3.1 3.05 | ambra | "7"
+poligono: 3.8 2.6 5.2 2.6 5.2 3.5 3.8 3.5 | blu | pieno
+testo: 4.5 3.05 | blu | "4"
+testo: 5.5 3.05 | grigio | e | "testa 7, coda [4]"
+poligono: 3.8 1.2 5.2 1.2 5.2 2.1 3.8 2.1 | ambra | pieno
+testo: 4.5 1.65 | ambra | "4"
+testo: 5.5 1.65 | grigio | e | "testa 4, coda vuota"
+testo: 5 0.65 | grigio | "coda vuota: caso base"
+```
+
+Un'operazione su un array si descrive allora in due righe:
+
+- **caso base**: l'array vuoto, per cui il risultato è noto subito. La somma di un array vuoto è 0; la stampa di un array vuoto non stampa niente;
+- **passo induttivo**, su un array non vuoto: la porzione minima è la testa, il resto del problema è la coda, affidata alla chiamata ricorsiva. La combinazione unisce il risultato della coda con l'informazione della testa.
+
+::: prova Scrivi `[5, 9, -2]` nella forma testa e coda, fino alla coda vuota.
+`[5|[9, -2]]`, poi `[9|[-2]]`, poi `[-2|[]]`.
+:::
+
+> [!RICORDA]
+> - Array = vuoto, oppure testa seguita da una coda che è un array.
+> - Caso base: array vuoto. Passo: lavoro sulla testa, ricorsione sulla coda.
+
+## La somma ricorsiva (slide 7–9)
+
+Con testa e coda la somma si definisce in due righe:
+
+- `sommaR([]) = 0`
+- `sommaR([x|xs]) = x + sommaR(xs)`
+
+Su `[3, 7, 4]`: $3 + \text{sommaR}([7, 4]) = 3 + (7 + \text{sommaR}([4])) = 3 + (7 + (4 + 0)) = 14$.
+
+In C un array non si può «accorciare» togliendo la testa. Si passa sempre lo stesso array, con in più un **indice di ricorsione** `i`: la coda ancora da sommare è la parte dall'indice `i` in poi.
+
+```c
+#include <stddef.h>
+
+int sommaR(const size_t aLen, const int a[], size_t i) {
+    // Caso base: coda array vuota
+    if (i == aLen) {
+        return 0;
+    }
+    // Passo ricorsivo: testa + sommaR(coda)
+    return a[i] + sommaR(aLen, a, i + 1);
+}
+
+int somma(const size_t aLen, const int a[]) {
+    return sommaR(aLen, a, 0);
+}
+```
+
+- **Parametri**: l'array, come sempre con lunghezza e dati, e l'indice `i`. `aLen` e `a` sono parametri di contesto: passano uguali a ogni chiamata.
+- **Caso base**: `i == aLen`. Dall'indice `aLen` in poi non ci sono elementi: la coda è vuota.
+- **Passo**: la testa è `a[i]`, la coda comincia a `i + 1`.
+- **Involucro**: `somma` fa partire la ricorsione da `i = 0`. Chi usa la funzione non vede l'indice.
+
+```grafico
+titolo: La catena di `sommaR` su `[3, 7, 4]`. Scendendo l'indice avanza e la coda si accorcia; il caso base, con `i == aLen`, restituisce 0, e risalendo ogni chiamata aggiunge la sua testa
+x: 0 10
+y: 0.2 9.2
+assi: no
+griglia: no
+testo: 2.3 8.78 | rosa | "espansione ↓"
+testo: 7.8 8.78 | verde | "↑ contrazione"
+poligono: 0.9 6.9 9.1 6.9 9.1 8.4 0.9 8.4 | blu | pieno
+testo: 5 7.98 | blu | "↓ i = 0: 3 + sommaR(…, 1)"
+testo: 5 7.32 | blu | "↑ ritorna 3 + 11 = 14"
+poligono: 0.9 5.15 9.1 5.15 9.1 6.65 0.9 6.65 | viola | pieno
+testo: 5 6.23 | viola | "↓ i = 1: 7 + sommaR(…, 2)"
+testo: 5 5.57 | viola | "↑ ritorna 7 + 4 = 11"
+poligono: 0.9 3.4 9.1 3.4 9.1 4.9 0.9 4.9 | ambra | pieno
+testo: 5 4.48 | ambra | "↓ i = 2: 4 + sommaR(…, 3)"
+testo: 5 3.82 | ambra | "↑ ritorna 4 + 0 = 4"
+poligono: 0.9 1.65 9.1 1.65 9.1 3.15 0.9 3.15 | verde | pieno
+testo: 5 2.73 | verde | "i = 3 = aLen: caso base"
+testo: 5 2.07 | verde | "↑ ritorna 0"
+freccia: 0.45 8.4 0.45 1.65 | grigio
+freccia: 9.55 1.65 9.55 8.4 | grigio
+testo: 5 0.9 | grigio | "risultato finale: 14"
+```
+
+Come per ogni array passato a una funzione, nello stack non c'è nessuna copia: ogni frame di `sommaR` contiene l'indirizzo dello stesso array, `aLen` e il suo valore di `i`.
+
+::: prova Che cosa restituisce `somma(0, a)`? Quante chiamate di `sommaR` vengono fatte?
+0, con una sola chiamata: `sommaR(0, a, 0)` è subito nel caso base, perché `i == aLen`. L'array non viene mai letto.
+:::
+
+> [!RICORDA]
+> - La coda non si costruisce: è la parte dell'array da `i` in poi.
+> - Caso base `i == aLen`, passo su `a[i]`, chiamata con `i + 1`.
+> - L'involucro fa partire `i` da 0.
+
+## Lo schema con l'indice crescente (slide 10–11)
+
+Tutte le funzioni di questa lezione hanno la stessa forma. Qui è riempita con un esempio che la usa tutta: una funzione che stampa ogni elemento scendendo e risalendo, e conta quanti ne ha visti.
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+size_t visitaR(const size_t aLen, const int a[], size_t i) {
+    if (i == aLen) {
+        return 0;                               // valore base
+    }
+    // PROLOGO: opera seguendo la catena delle chiamate in espansione
+    printf("giu %d ", a[i]);
+    // Riduzione e combinazione
+    size_t retVal = 1 + visitaR(aLen, a, i + 1);
+    // EPILOGO: opera seguendo la catena dei ritorni in contrazione
+    printf("su %d ", a[i]);
+    return retVal;
+}
+// Involucro
+size_t visita(const size_t aLen, const int a[]) {
+    return visitaR(aLen, a, 0);
+}
+```
+
+Su `[3, 7, 4]` stampa `giu 3 giu 7 giu 4 su 4 su 7 su 3` e restituisce 3.
+
+La ricorsione è definita sull'intervallo semiaperto `[i, aLen)`: sono gli indici ancora da guardare. A ogni chiamata l'intervallo perde il suo primo indice, e quando è vuoto, cioè `i == aLen`, c'è il caso base. Durante tutta la ricorsione vale $0 \le i \le aLen$.
+
+Siccome `i` cresce, il **prologo** incontra gli elementi da sinistra a destra, `a[0]`, `a[1]`, …, e l'**epilogo** da destra a sinistra. È il contrario della [10A](10A_ricorsione.html), dove il parametro decresceva.
+
+::: prova In `visitaR`, con un array di 5 elementi, quanti frame della funzione ci sono nello stack quando viene eseguito il caso base?
+Sei: uno per ogni valore di `i` da 0 a 5. Quello con `i == 5` è il caso base.
+:::
+
+> [!RICORDA]
+> - Intervallo ancora da guardare: `[i, aLen)`. Vuoto quando `i == aLen`.
+> - Indice crescente: prologo da sinistra a destra, epilogo da destra a sinistra.
+
+## Stampare nei due versi (slide 12–17)
+
+Stampare un array dal primo all'ultimo elemento e dall'ultimo al primo sono lo stesso codice, con la `printf` spostata.
+
+- `stampaArrayC([x|xs])`: stampa `x`, poi stampa la coda.
+- `stampaArrayD([x|xs])`: stampa la coda, poi stampa `x`.
+
+```c
+#include <stddef.h>
+#include <stdio.h>
+
+void stampaArrayC_rec(const size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return; // base
+    // PROLOGO: stampa a[i]
+    printf("%d ", a[i]);
+    stampaArrayC_rec(aLen, a, i + 1); // riduzione
+}
+// involucro (wrapper)
+void stampaArrayC(const size_t aLen, const int a[]) {
+    stampaArrayC_rec(aLen, a, 0);
+}
+
+void stampaArrayD_rec(const size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return; // base
+    stampaArrayD_rec(aLen, a, i + 1); // riduzione
+    // EPILOGO: stampa a[i]
+    printf("%d ", a[i]);
+}
+// involucro (wrapper)
+void stampaArrayD(const size_t aLen, const int a[]) {
+    stampaArrayD_rec(aLen, a, 0);
+}
+```
+
+Su `[3, 7, 4]` la prima stampa `3 7 4`, la seconda `4 7 3`. Caso base e riduzione sono identici: in `stampaArrayD` le tre chiamate scendono senza stampare niente, e le stampe avvengono al ritorno, con `i` che vale 2, poi 1, poi 0.
+
+In una funzione `void` il caso base è un `return;` senza valore: l'array vuoto non ha niente da stampare.
+
+::: prova Che cosa stampa `stampaArrayD` su `[1, 2, 3, 4]`? In che momento viene stampato l'1?
+`4 3 2 1`. L'1 viene stampato per ultimo, nell'epilogo della prima chiamata, quando tutte le altre sono già tornate.
+:::
+
+> [!RICORDA]
+> - `printf` prima della chiamata: ordine dell'array. Dopo la chiamata: ordine rovesciato.
+
+## Contare gli elementi che contano (slide 18–21)
+
+Contare quanti elementi soddisfano una condizione è una somma, dove ogni elemento vale 1 se soddisfa la condizione e 0 se no. Con «non negativo» come condizione:
+
+- `countNonNegR([]) = 0`
+- `countNonNegR([x|xs]) = 1 + countNonNegR(xs)` se `x` è non negativo
+- `countNonNegR([x|xs]) = countNonNegR(xs)` altrimenti
+
+```c
+#include <stddef.h>
+
+size_t countNonNegR(const size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return 0;  // caso base: sequenza finita
+    return (a[i] >= 0 ? 1 : 0) + countNonNegR(aLen, a, i + 1);
+}
+// involucro: inizializza ricorsione con i=0
+size_t countNonNeg(const size_t aLen, const int a[]) {
+    return countNonNegR(aLen, a, 0);
+}
+```
+
+Su `[3, -1, 5]` restituisce 2. Il tipo di ritorno è `size_t`, perché è un conteggio. L'operatore `? :` trasforma la condizione nel numero da sommare; le due righe della definizione diventano una sola.
+
+::: prova Come cambia la funzione per contare gli elementi pari?
+Cambia solo la condizione: `(a[i] % 2 == 0 ? 1 : 0) + …`. Caso base, riduzione e combinazione restano gli stessi.
+:::
+
+> [!RICORDA]
+> - Conteggio: caso base 0, e nel passo 1 oppure 0 più il conteggio della coda.
+
+## Minimo e massimo (slide 22–25)
+
+Il minimo di un array è il più piccolo tra la testa e il minimo della coda. Il problema è il caso base: qual è il minimo di un array vuoto?
+
+Serve un valore che, confrontato con qualunque elemento, perda sempre: l'**elemento neutro** del minimo. Per gli interi è il più grande `int` che esiste, `INT_MAX`; per il massimo è il più piccolo, `INT_MIN`. Stanno in `<limits.h>`.
+
+```c
+#include <stddef.h>
+#include <limits.h>   // INT_MAX / INT_MIN
+
+int minArrayR(size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return INT_MAX; // elemento neutro minimo
+    int tailMin = minArrayR(aLen, a, i + 1);  // riduzione
+    return (a[i] < tailMin) ? a[i] : tailMin; // combinazione
+}
+// involucro: inizializza ricorsione con i=0
+int minArray(size_t aLen, const int a[]) {
+    return minArrayR(aLen, a, 0);
+}
+
+int maxArrayR(size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return INT_MIN; // elemento neutro massimo
+    int tailMax = maxArrayR(aLen, a, i + 1);  // riduzione
+    return (a[i] > tailMax) ? a[i] : tailMax; // combinazione
+}
+// involucro: inizializza ricorsione con i=0
+int maxArray(size_t aLen, const int a[]) {
+    return maxArrayR(aLen, a, 0);
+}
+```
+
+Su `{5, 9, -2, 6, 1, 4}` il minimo è −2 e il massimo 9. Il risultato della chiamata ricorsiva viene salvato in una variabile locale, `tailMin`, perché serve due volte: nel confronto e come possibile risultato. Scrivendo la chiamata due volte la funzione smetterebbe di essere lineare.
+
+È la stessa idea dello 0 per la somma: il valore del caso base è quello che non cambia il risultato della combinazione.
+
+| Combinazione | Elemento neutro |
+|---|---|
+| somma, conteggio | 0 |
+| prodotto | 1 |
+| minimo | `INT_MAX` |
+| massimo | `INT_MIN` |
+| «per ogni», `&&` | `true` |
+| «esiste», `\|\|` | `false` |
+
+> [!TRAPPOLA] Il minimo di un array vuoto
+> `minArray(0, a)` restituisce 2147483647, cioè `INT_MAX`: non è un elemento dell'array, è il segnale che l'array era vuoto. Chi chiama la funzione deve saperlo, oppure l'involucro deve trattare a parte l'array vuoto. Lo stesso valore esce anche da un array che contiene davvero `INT_MAX`: i due casi non si distinguono.
+
+::: prova Perché scrivere `return (a[i] < minArrayR(aLen, a, i + 1)) ? a[i] : minArrayR(aLen, a, i + 1);` è una cattiva idea?
+Perché la chiamata ricorsiva può venire fatta due volte per ogni elemento. Ogni chiamata ne genera due, e il numero totale raddoppia a ogni livello, come per Fibonacci.
+:::
+
+> [!RICORDA]
+> - Caso base = elemento neutro: `INT_MAX` per il minimo, `INT_MIN` per il massimo.
+> - Il risultato della chiamata va salvato in una variabile, non ricalcolato.
+
+## «Per ogni» ed «esiste» (slide 26–39)
+
+Sono i due test d'ipotesi della [07A](07A_algoritmi_su_array.html), senza sentinella e senza ciclo.
+
+«Tutti gli elementi soddisfano `Cond`» è vero quando lo soddisfa la testa **e** lo soddisfano tutti gli elementi della coda. Sull'array vuoto è vero, per vacuità: non ci sono controesempi.
+
+- `allR([]) = true`
+- `allR([x|xs]) = Cond(x) ∧ allR(xs)`
+
+«Esiste un elemento che soddisfa `Cond`» è vero quando lo soddisfa la testa **oppure** ne esiste uno nella coda. Sull'array vuoto è falso: non ci sono testimoni.
+
+- `anyR([]) = false`
+- `anyR([x|xs]) = Cond(x) ∨ anyR(xs)`
+
+```c
+#include <stddef.h>
+#include <stdbool.h>
+
+bool Cond(const int x) {
+    return x >= 0;
+}
+
+bool allR(size_t aLen, const int a[], size_t i) {
+    // Caso base: nessuna evidenza contro H0 → true
+    if (i == aLen)
+        return true;
+    // Passo induttivo con cortocircuitazione:
+    // Cond deve valere per l'elemento corrente
+    // e ricorsivamente per tutta la coda
+    return Cond(a[i]) && allR(aLen, a, i + 1);
+}
+// involucro
+bool all(size_t aLen, const int a[]) {
+    return allR(aLen, a, 0);
+}
+
+bool anyR(size_t aLen, const int a[], size_t i) {
+    // Caso base: nessun testimone contro H0 → false
+    if (i == aLen)
+        return false;
+    // Passo induttivo con cortocircuitazione:
+    // Cond deve valere per l'elemento corrente
+    // oppure ricorsivamente per almeno un elemento della coda
+    return Cond(a[i]) || anyR(aLen, a, i + 1);
+}
+// involucro
+bool any(size_t aLen, const int a[]) {
+    return anyR(aLen, a, 0);
+}
+```
+
+Con `Cond(x)` uguale a «`x` è non negativo»:
+
+- `all` su `[3, 0, 5]`: tre test veri, si arriva al caso base, `true` risale per tutta la catena;
+- `all` su `[3, -1, 5]`: con `i = 1` il test è falso, `&&` non fa partire la chiamata sulla coda, e `false` risale. Il 5 non viene mai guardato;
+- `any` su `[-3, -5, 8, -7]`: con `i = 2` il test è vero, `||` si ferma, `true` risale;
+- `any` su `[-3, -5, -7]`: tre test falsi, caso base, `false`.
+
+Le slide scrivono anche una versione con due `if`, che fa le stesse cose:
+
+```c
+bool allR_if(size_t aLen, const int a[], size_t i) {
+    // Caso base: nessuna evidenza contro H0 → true
+    if (i == aLen)
+        return true;
+    // Porzione minima: se trovo controesempio, rifiuto H0
+    if (!Cond(a[i]))
+        return false;
+    // Altrimenti continuo la ricerca di controesempi a H0
+    return allR_if(aLen, a, i + 1);
+}
+```
+
+Nella versione con `&&` il cortocircuito fa il lavoro del secondo `if`.
+
+::: prova `all` e `any` vengono chiamate su un array vuoto. Che cosa restituiscono? E qual è la relazione tra `all` con `Cond` e `any` con la condizione negata?
+`all` dà `true`, `any` dà `false`. «Tutti soddisfano `Cond`» è la negazione di «esiste uno che non la soddisfa»: sono le due ipotesi $H_0$ e $H_1$ dello stesso test.
+:::
+
+> [!RICORDA]
+> - `allR`: caso base `true`, passo `Cond(a[i]) && allR(…, i + 1)`.
+> - `anyR`: caso base `false`, passo `Cond(a[i]) || anyR(…, i + 1)`.
+> - Il cortocircuito ferma la discesa al primo elemento che decide.
+
+## Trovare il primo indice (slide 40–43)
+
+Sapere che un elemento esiste spesso non basta: serve sapere **dove**. La funzione restituisce l'indice del primo elemento che soddisfa `Cond`, oppure il valore sentinella `aLen` se non ce n'è nessuno, come la ricerca lineare della 07A.
+
+```c
+#include <stddef.h>
+#include <stdbool.h>
+
+bool pari(const int x) {
+    return x % 2 == 0;
+}
+
+size_t findFirstR(size_t aLen, const int a[], size_t i) {
+    if (i == aLen)
+        return aLen; // base: ritorna valore sentinella
+    if (pari(a[i]))
+        return i; // short-circuit: trovato!
+    else
+        return findFirstR(aLen, a, i + 1);
+}
+// involucro
+size_t findFirst(size_t aLen, const int a[]) {
+    return findFirstR(aLen, a, 0);
+}
+```
+
+Su `[3, 5, 8, 7]` restituisce 2: alla terza chiamata la condizione è vera e l'indice 2 risale senza essere toccato. Su `[3, 5, 7]` si arriva al caso base e risale 3, cioè `aLen`, che non è un indice valido.
+
+Qui non c'è combinazione: il risultato della chiamata sulla coda viene restituito così com'è. Tutto il lavoro è nel prologo, ed è per questo che l'indice trovato è il **primo**.
+
+::: prova Sia `k` il risultato di `findFirst`. Che cosa si sa degli elementi con indice minore di `k`?
+Che nessuno soddisfa la condizione: la funzione è passata da tutti loro, e ha proseguito. Vale anche quando `k == aLen`: nessun elemento dell'array la soddisfa.
+:::
+
+> [!RICORDA]
+> - Ricerca: caso base con la sentinella `aLen`, `return i` appena la condizione è vera.
+> - Nessuna combinazione: il risultato risale invariato.
+
+## La lunghezza di una stringa (slide 44–45)
+
+Una stringa non ha una lunghezza da passare: finisce con `'\0'`. Il caso base è allora il terminatore, e la coda è la stringa che comincia dal carattere dopo, cioè il puntatore `s + 1`.
+
+```c
+#include <stddef.h>
+
+size_t strlenR(const char* s) {
+    // Caso base: terminatore NUL, quindi lunghezza 0
+    if (*s == '\0')
+        return 0;
+    // Passo induttivo: 1 (carattere corrente) + lunghezza del suffisso
+    return 1 + strlenR(s + 1);
+}
+```
+
+`strlenR("Ciao")` vale $1 + (1 + (1 + (1 + 0))) = 4$. Niente indice e niente involucro: il puntatore `s` fa da indice, la testa è `*s` e la coda è `s + 1`.
+
+::: prova Che cosa restituisce `strlenR("")`? E quante chiamate servono per una stringa di 10 caratteri?
+0: il primo carattere è già il terminatore. Per 10 caratteri servono 11 chiamate, una per carattere più il caso base.
+:::
+
+> [!RICORDA]
+> - Stringhe: caso base `*s == '\0'`, testa `*s`, coda `s + 1`.
+
+## Intervalli semiaperti generali (slide 46–49)
+
+Finora l'intervallo degli indici validi si accorciava sempre dallo stesso lato, quello sinistro. Lo schema generale ha due indici, e l'intervallo `[left, right)` può restringersi da tutte e due le parti.
+
+> [!DEF] Ricorsione su un intervallo semiaperto (slide 47)
+> Con $0 \le left \le right \le len$:
+>
+> - **caso base**: `left >= right`, intervallo vuoto;
+> - **passo induttivo**: si usa `a[left]` e si ricorre su `[left+1, right)`, oppure si usa `a[right-1]` e si ricorre su `[left, right-1)`;
+> - **involucro**: fa partire `left` da 0 e `right` da `len`.
+
+**Come si legge.** L'intervallo contiene gli indici ancora da guardare; `right - left` è quanti sono, e a ogni chiamata diminuisce: per questo la ricorsione termina. L'ultimo elemento dell'intervallo è `a[right-1]`, non `a[right]`, perché `right` è escluso.
+
+```grafico
+titolo: Tre modi di restringere l'intervallo `[left, right)`, in blu gli indici ancora da guardare. Crescente: si usa `a[left]` e avanza `left`. Decrescente: si usa `a[right-1]` e arretra `right`. Mista: si muovono tutti e due
+x: 0 10
+y: 0.2 7.4
+assi: no
+griglia: no
+testo: 0.3 6.95 | grigio | e | "crescente: [left+1, right)"
+poligono: 0.6 5.7 2.0 5.7 2.0 6.5 0.6 6.5 | ambra | pieno
+poligono: 2.0 5.7 3.4 5.7 3.4 6.5 2.0 6.5 | blu | pieno
+poligono: 3.4 5.7 4.8 5.7 4.8 6.5 3.4 6.5 | blu | pieno
+poligono: 4.8 5.7 6.2 5.7 6.2 6.5 4.8 6.5 | blu | pieno
+poligono: 6.2 5.7 7.6 5.7 7.6 6.5 6.2 6.5 | blu | pieno
+testo: 1.3 6.1 | ambra | "usato"
+testo: 0.3 4.55 | grigio | e | "decrescente: [left, right-1)"
+poligono: 0.6 3.3 2.0 3.3 2.0 4.1 0.6 4.1 | blu | pieno
+poligono: 2.0 3.3 3.4 3.3 3.4 4.1 2.0 4.1 | blu | pieno
+poligono: 3.4 3.3 4.8 3.3 4.8 4.1 3.4 4.1 | blu | pieno
+poligono: 4.8 3.3 6.2 3.3 6.2 4.1 4.8 4.1 | blu | pieno
+poligono: 6.2 3.3 7.6 3.3 7.6 4.1 6.2 4.1 | ambra | pieno
+testo: 6.9 3.7 | ambra | "usato"
+testo: 0.3 2.15 | grigio | e | "mista: [left+1, right-1)"
+poligono: 0.6 0.9 2.0 0.9 2.0 1.7 0.6 1.7 | ambra | pieno
+poligono: 2.0 0.9 3.4 0.9 3.4 1.7 2.0 1.7 | blu | pieno
+poligono: 3.4 0.9 4.8 0.9 4.8 1.7 3.4 1.7 | blu | pieno
+poligono: 4.8 0.9 6.2 0.9 6.2 1.7 4.8 1.7 | blu | pieno
+poligono: 6.2 0.9 7.6 0.9 7.6 1.7 6.2 1.7 | ambra | pieno
+testo: 1.3 1.3 | ambra | "usato"
+testo: 6.9 1.3 | ambra | "usato"
+```
+
+Lo schema di prima è il caso particolare con `left` che cresce e `right` fermo a `aLen`. Il caso con `left` fermo a 0 e `right` che decresce è la ricorsione a indice decrescente, quella che all'esame si chiama co-variante: si lavora su `a[right-1]` e il caso base è `right == 0`. La somma, scritta così:
+
+```c
+#include <stddef.h>
+
+// Ricorsione a indice decrescente: somma degli elementi in [0, n)
+int sommaDecR(const int a[], size_t n) {
+    if (n == 0) {
+        return 0;                       // intervallo vuoto
+    }
+    return sommaDecR(a, n - 1) + a[n - 1];
+}
+
+int sommaDec(const size_t aLen, const int a[]) {
+    return sommaDecR(a, aLen);
+}
+```
+
+Dà 14 su `[3, 7, 4]`, come `sommaR`. Qui la lunghezza stessa fa da indice: l'involucro passa `aLen`, e a ogni chiamata il problema è «gli stessi dati, con un elemento in meno in fondo».
+
+::: prova In `sommaDecR` l'elemento usato è `a[n - 1]`. Perché non `a[n]`?
+Perché l'intervallo è `[0, n)`, con `n` escluso: l'ultimo indice valido è `n - 1`. Alla prima chiamata `n` vale `aLen`, e `a[aLen]` sarebbe fuori dall'array.
+:::
+
+> [!RICORDA]
+> - `[left, right)`: caso base `left >= right`, lunghezza `right - left`.
+> - Da sinistra: uso `a[left]`, poi `[left+1, right)`. Da destra: uso `a[right-1]`, poi `[left, right-1)`.
+> - Indice crescente = contro-variante, decrescente = co-variante.
+
+## La palindroma con i salti (slide 50–54)
+
+Il problema che usa tutte e due le estremità: dire se una frase è palindroma guardando solo lettere e cifre, senza distinguere maiuscole e minuscole. «Ai lati d'Italia» lo è: tolti gli spazi e l'apostrofo, si legge uguale nei due versi.
+
+Si confrontano il primo e l'ultimo carattere dell'intervallo, e si stringe da tutti e due i lati. Un carattere che non è alfanumerico viene saltato, stringendo solo dal suo lato.
+
+| Situazione | Che cosa fa la funzione |
+|---|---|
+| `left >= right` | caso base: `true` |
+| `s[left]` non alfanumerico | salta: ricorsione su `[left+1, right)` |
+| `s[right-1]` non alfanumerico | salta: ricorsione su `[left, right-1)` |
+| tutti e due alfanumerici e diversi | `false` |
+| tutti e due alfanumerici e uguali | ricorsione su `[left+1, right-1)` |
+
+```c
+#include <stddef.h>   // size_t
+#include <stdbool.h>  // bool
+#include <string.h>   // strlen
+#include <ctype.h>    // isalnum, tolower
+// Ricorsione su intervallo semiaperto [left, right)
+bool palSkipR(const char s[], size_t left, size_t right) {
+    if (left >= right)
+        return true; // Caso base: intervallo vuoto
+    // Se carattere a sinistra non è alfanumerico, salta e ricorri
+    if (!isalnum(s[left]))
+        return palSkipR(s, left + 1, right);
+    // Se carattere a destra non è alfanumerico, salta e ricorri
+    if (!isalnum(s[right - 1]))
+        return palSkipR(s, left, right - 1);
+    // Entrambi alfanumerici: confronta (case-insensitive)
+    if (tolower(s[left]) != tolower(s[right - 1]))
+        return false; // short circuit se troviamo coppia diversa
+    // Riduci entrambi i lati e continua ricorsione
+    return palSkipR(s, left + 1, right - 1);
+}
+bool is_palindrome_skip_nonalnum(const char s[]) { // Involucro
+    return palSkipR(s, 0, strlen(s));
+}
+```
+
+```grafico
+titolo: «Ai lati d'Italia», 16 caratteri. In rosa i tre che non sono alfanumerici e vengono saltati: due spazi e l'apostrofo. Gli altri si confrontano a coppie dalle estremità verso il centro, senza distinguere maiuscole e minuscole; la `d`, da sola al centro, si confronta con sé stessa
+x: 0 10
+y: 0.3 3.4
+assi: no
+griglia: no
+poligono: 0.2 1.6 0.8 1.6 0.8 2.5 0.2 2.5 | blu | pieno
+testo: 0.5 2.05 | blu | "A"
+poligono: 0.8 1.6 1.4 1.6 1.4 2.5 0.8 2.5 | blu | pieno
+testo: 1.1 2.05 | blu | "i"
+poligono: 1.4 1.6 2.0 1.6 2.0 2.5 1.4 2.5 | rosa | pieno
+poligono: 2.0 1.6 2.6 1.6 2.6 2.5 2.0 2.5 | blu | pieno
+testo: 2.3 2.05 | blu | "l"
+poligono: 2.6 1.6 3.2 1.6 3.2 2.5 2.6 2.5 | blu | pieno
+testo: 2.9 2.05 | blu | "a"
+poligono: 3.2 1.6 3.8 1.6 3.8 2.5 3.2 2.5 | blu | pieno
+testo: 3.5 2.05 | blu | "t"
+poligono: 3.8 1.6 4.4 1.6 4.4 2.5 3.8 2.5 | blu | pieno
+testo: 4.1 2.05 | blu | "i"
+poligono: 4.4 1.6 5.0 1.6 5.0 2.5 4.4 2.5 | rosa | pieno
+poligono: 5.0 1.6 5.6 1.6 5.6 2.5 5.0 2.5 | verde | pieno
+testo: 5.3 2.05 | verde | "d"
+poligono: 5.6 1.6 6.2 1.6 6.2 2.5 5.6 2.5 | rosa | pieno
+testo: 5.9 2.05 | rosa | "'"
+poligono: 6.2 1.6 6.8 1.6 6.8 2.5 6.2 2.5 | blu | pieno
+testo: 6.5 2.05 | blu | "I"
+poligono: 6.8 1.6 7.4 1.6 7.4 2.5 6.8 2.5 | blu | pieno
+testo: 7.1 2.05 | blu | "t"
+poligono: 7.4 1.6 8.0 1.6 8.0 2.5 7.4 2.5 | blu | pieno
+testo: 7.7 2.05 | blu | "a"
+poligono: 8.0 1.6 8.6 1.6 8.6 2.5 8.0 2.5 | blu | pieno
+testo: 8.3 2.05 | blu | "l"
+poligono: 8.6 1.6 9.2 1.6 9.2 2.5 8.6 2.5 | blu | pieno
+testo: 8.9 2.05 | blu | "i"
+poligono: 9.2 1.6 9.8 1.6 9.8 2.5 9.2 2.5 | blu | pieno
+testo: 9.5 2.05 | blu | "a"
+testo: 0.5 2.95 | grigio | "0"
+testo: 5.3 2.95 | grigio | "8"
+testo: 9.5 2.95 | grigio | "15"
+testo: 5 0.85 | grigio | "rosa: saltati · blu: confrontati a coppie"
+```
+
+La catena, sull'esempio: `[0, 16)` confronta `A` e `a`, uguali; `[1, 15)` confronta `i` e `i`; `[2, 14)` trova uno spazio a sinistra e lo salta; poi `l`, `a`, `t` e `i` con `I`; `[7, 10)` salta lo spazio a sinistra; `[8, 10)` salta l'apostrofo a destra; `[8, 9)` confronta la `d` con sé stessa; `[9, 8)` è vuoto, e risale `true`.
+
+In tutto 11 chiamate per 16 caratteri. La funzione dà `true` anche per `"Anna"`, per la stringa vuota e per `"!?"`, che non ha caratteri da confrontare; dà `false` per `"Ciao"`.
+
+In ogni chiamata la funzione sceglie **una sola** delle tre riduzioni: la ricorsione resta lineare. E siccome a ogni chiamata l'intervallo si accorcia di uno o di due, la ricorsione termina.
+
+::: prova Con `"a,b"`, scrivi gli intervalli delle chiamate e il risultato.
+`[0, 3)`: `a` e `b` sono alfanumerici e diversi, quindi `false` subito, con una sola chiamata. La virgola non viene nemmeno guardata.
+:::
+
+> [!RICORDA]
+> - Due indici, tre riduzioni possibili: da sinistra, da destra, da tutti e due i lati.
+> - A ogni chiamata se ne sceglie una sola: la ricorsione resta lineare.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| `[]` | «array vuoto» | l'array senza elementi: il caso base | `sommaR([]) = 0` |
+| `[x\|xs]` | «x seguito da xs» | testa `x` e coda `xs` | `[3\|[7, 4]]` |
+| `head`, `tail` | «testa», «coda» | il primo elemento e l'array di tutti gli altri | `head([3, 7, 4]) = 3` |
+| `[i, aLen)` | «da i ad aLen escluso» | gli indici ancora da guardare | caso base `i == aLen` |
+| `[left, right)` | «da left a right escluso» | intervallo semiaperto che si restringe | caso base `left >= right` |
+| `INT_MAX`, `INT_MIN` | «int max», «int min» | il più grande e il più piccolo `int` | elementi neutri di minimo e massimo |
+| `fR`, `f` | «effe erre», «effe» | la funzione ricorsiva e il suo involucro | `sommaR` e `somma` |
+
+## Verso l'esame
+
+All'esame l'esercizio ricorsivo al PC è quasi sempre su un array: un involucro `e2` e una ricorsiva `e2R`, con il tipo di ricorsione scritto nel testo. Nelle funzioni ricorsive i cicli non sono ammessi; più `return` sì. Di questa lezione servono:
+
+1. **lo schema con l'indice**: caso base `i == aLen`, lavoro su `a[i]`, chiamata con `i + 1`, involucro con `i = 0`;
+2. **lo schema a indice decrescente**: caso base `n == 0`, lavoro su `a[n-1]`, chiamata con `n - 1`;
+3. **il valore del caso base** per ogni tipo di combinazione;
+4. **prologo o epilogo** quando l'ordine conta: stampe, copie in un altro array;
+5. **i parametri di contesto**, compresi quelli puntatore, che passano uguali a tutte le chiamate;
+6. **gli intervalli semiaperti**, senza confondere `right` con l'ultimo indice.
+
+### Una domanda vera, letta insieme
+
+*Pre-esame 2023/24, esercizio ricorsivo.* «`e2` prende un array (`aLen`, `a`), un secondo array (`*p_bLen`, `b`) e un valore `val`; è un involucro che chiama la ricorsiva `e2R`. `e2R` considera ciascun elemento di `a`: se è strettamente maggiore di `val` copia in `b` la differenza con `val`. Al più `*p_bLen` elementi vengono scritti; alla fine `*p_bLen` contiene il numero di elementi effettivamente scritti.» Il tipo chiesto era la ricorsione contro-variante.
+
+**In pratica chiede**: una selezione con dimensione e capacità, come nella [07A](07A_algoritmi_su_array.html), scritta senza ciclo. All'ingresso `*p_bLen` è la capacità di `b`; all'uscita è la sua dimensione.
+
+**Soluzione.**
+
+1. L'involucro salva la capacità in una variabile, azzera `*p_bLen` e chiama `e2R` con `i = 0`.
+2. `e2R` è contro-variante: indice crescente, caso base `i == aLen`.
+3. Il lavoro va nel **prologo**, prima della chiamata: così gli elementi finiscono in `b` nello stesso ordine in cui stanno in `a`.
+4. Si copia solo se l'elemento passa il test **e** c'è ancora posto.
+5. `p_bLen`, `cap`, `b` e `val` sono parametri di contesto.
+
+```c
+#include <stddef.h>
+
+void e2R(size_t aLen, const int a[], size_t *p_bLen, size_t cap, int b[], int val, size_t i) {
+    if (i < aLen) {
+        if (a[i] > val && *p_bLen < cap) {
+            b[*p_bLen] = a[i] - val;
+            *p_bLen = *p_bLen + 1;
+        }
+        e2R(aLen, a, p_bLen, cap, b, val, i + 1);
+    }
+}
+
+void e2(size_t aLen, const int a[], size_t *p_bLen, int b[], int val) {
+    size_t cap = *p_bLen;      // capacità di b in ingresso
+    *p_bLen = 0;               // caso iniziale: nessun elemento scritto
+    e2R(aLen, a, p_bLen, cap, b, val, 0);
+}
+```
+
+Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `a = {5, 1, 9, 3, 7}`, `val = 3` e capacità 5 scrive `{2, 6, 4}` e lascia 3 in `*p_bLen`; con capacità 2 scrive `{2, 6}` e lascia 2; con l'array vuoto lascia 0. Il caso base qui è il ramo che manca: quando `i == aLen` la funzione non fa niente.
+
+> [!METODO] Una funzione ricorsiva su un array
+> 1. Leggi nel testo il tipo di ricorsione: indice crescente, decrescente, oppure intervallo `[left, right)`.
+> 2. Scrivi il caso base: intervallo vuoto, con il valore neutro della combinazione.
+> 3. Scrivi la porzione minima: il test o il conto su `a[i]`, su `a[n-1]`, oppure sulle due estremità.
+> 4. Scrivi la chiamata sull'intervallo più corto e l'operazione che combina.
+> 5. Se l'ordine conta, decidi tra prologo ed epilogo.
+> 6. Scrivi l'involucro con gli indici iniziali, e prova a mano l'array vuoto e uno di due elementi.
+
+### Errori da evitare
+
+- Usare un ciclo nella funzione ricorsiva.
+- Dimenticare l'involucro, o farlo partire con l'indice sbagliato.
+- Scrivere il caso base come `i == aLen - 1`: con `size_t` e l'array vuoto, `aLen - 1` è un numero enorme.
+- Usare `a[right]` in un intervallo `[left, right)`.
+- Fare due volte la stessa chiamata ricorsiva invece di salvarne il risultato.
+- Scrivere una ricorsione a indice crescente quando il testo chiede quella decrescente, o viceversa.
+
+## Quiz
+
+```quiz
+D: In `sommaR(aLen, a, i)`, che cosa rappresenta l'indice `i`?
++ il punto da cui comincia la parte dell'array ancora da sommare
+- il numero di elementi già sommati più uno
+- l'ultimo indice valido dell'array
+- la somma calcolata fino a quel momento
+- il numero di chiamate ancora da fare
+= La coda è l'intervallo `[i, aLen)`. La più insidiosa è «il numero di elementi già sommati più uno»: gli elementi prima di `i` sono proprio `i`, ma in `sommaR` non sono stati ancora sommati da nessuno, perché le somme si fanno risalendo.
+
+D: Quante chiamate di `sommaR` vengono fatte per sommare un array di 6 elementi, contando anche il caso base?
+N: 7
+= Una per ogni valore di `i` da 0 a 6.
+
+D: Che cosa stampa `stampaArrayD` sull'array `[2, 4, 6]`?
++ `6 4 2`
+- `2 4 6`
+- `6 4`
+- `2 4 6 6 4 2`
+- niente
+= La `printf` è nell'epilogo, quindi gli elementi escono dall'ultimo al primo. La più insidiosa è `2 4 6`, che è l'uscita di `stampaArrayC`, con la `printf` nel prologo.
+
+D: Qual è il valore giusto per il caso base di una funzione ricorsiva che calcola il massimo di un array di `int`?
++ `INT_MIN`
+- `INT_MAX`
+- 0
+- `a[0]`
+- -1
+= Serve un valore che perda il confronto con qualunque elemento. La più insidiosa è 0: funziona finché l'array ha almeno un elemento positivo, e sbaglia con un array di soli negativi.
+
+D: `all` con la condizione «non negativo» viene chiamata su `[3, -1, 5]`. Quali elementi vengono letti?
++ 3 e −1
+- 3, −1 e 5
+- solo −1
+- solo 3
+- nessuno
+= Con `i = 1` la condizione è falsa e `&&` non fa partire la chiamata sulla coda. La più insidiosa è «3, −1 e 5»: sarebbe così senza il cortocircuito.
+
+D: `findFirst` cerca il primo elemento pari in `[3, 5, 7]`. Che cosa restituisce?
+N: 3
+= Non ci sono elementi pari: risale il valore sentinella `aLen`, che per questo array è 3.
+
+D: In una ricorsione sull'intervallo `[left, right)`, qual è l'ultimo elemento dell'intervallo e quando l'intervallo è vuoto?
++ l'ultimo è `a[right-1]`; è vuoto quando `left >= right`
+- l'ultimo è `a[right]`; è vuoto quando `left > right`
+- l'ultimo è `a[right-1]`; è vuoto quando `left == right - 1`
+- l'ultimo è `a[right]`; è vuoto quando `left == right`
+- l'ultimo è `a[left]`; è vuoto quando `right == 0`
+= `right` è escluso dall'intervallo. La più insidiosa è «l'ultimo è `a[right-1]`; è vuoto quando `left == right - 1`»: con `left == right - 1` l'intervallo ha ancora un elemento.
+
+D: Quante chiamate di `palSkipR` servono per la stringa `"abba"`, contando anche il caso base?
+N: 3
+= `[0, 4)` confronta le due `a`, `[1, 3)` le due `b`, `[2, 2)` è vuoto.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: il prodotto
+Scrivi `int prodottoR(size_t aLen, const int a[], size_t i)` e il suo involucro `prodotto`, che moltiplica tutti gli elementi. Che cosa deve restituire sull'array vuoto?
+::: soluzione
+1, l'elemento neutro del prodotto.
+```c
+int prodottoR(size_t aLen, const int a[], size_t i) {
+    if (i == aLen) {
+        return 1;
+    }
+    return a[i] * prodottoR(aLen, a, i + 1);
+}
+
+int prodotto(size_t aLen, const int a[]) {
+    return prodottoR(aLen, a, 0);
+}
+```
+Provata: 84 per `{3, 7, 4}`, 1 per l'array vuoto.
+:::
+
+::: esercizio base Riscaldamento: contare le occorrenze
+Scrivi `size_t contaR(size_t aLen, const int a[], int key, size_t i)` con l'involucro `conta`, che dice quante volte `key` compare nell'array. Quali parametri sono di contesto?
+::: soluzione
+`aLen`, `a` e `key` sono di contesto; `i` controlla la ricorsione.
+```c
+size_t contaR(size_t aLen, const int a[], int key, size_t i) {
+    if (i == aLen) {
+        return 0;
+    }
+    return (a[i] == key ? 1 : 0) + contaR(aLen, a, key, i + 1);
+}
+
+size_t conta(size_t aLen, const int a[], int key) {
+    return contaR(aLen, a, key, 0);
+}
+```
+Provata: su `{4, 7, 4, 1, 4}` dà 3 per 4 e 0 per 9.
+:::
+
+::: esercizio medio Ordinato, senza cicli
+Scrivi `bool ordinatoR(size_t aLen, const int a[], size_t i)` con l'involucro `ordinato`, che dice se l'array è ordinato in modo non decrescente. Ricorda dalla 07A che la proprietà riguarda le coppie `(a[i-1], a[i])`.
+::: soluzione
+È un «per ogni» sulle coppie, con `i` in `[1, aLen)`. Il caso base è `i >= aLen`, e non `i == aLen`: con l'array vuoto l'involucro parte da 1, che è già oltre `aLen`.
+```c
+bool ordinatoR(size_t aLen, const int a[], size_t i) {
+    if (i >= aLen) {
+        return true;
+    }
+    return a[i - 1] <= a[i] && ordinatoR(aLen, a, i + 1);
+}
+
+bool ordinato(size_t aLen, const int a[]) {
+    return ordinatoR(aLen, a, 1);
+}
+```
+Provata: `true` per `{2, 4, 4, 7}`, per un elemento solo e per l'array vuoto; `false` per `{2, 5, 3, 7}`.
+:::
+
+::: esercizio medio Rovesciare sul posto
+Scrivi `void rovesciaR(int a[], size_t left, size_t right)` che rovescia gli elementi dell'intervallo `[left, right)` scambiando le estremità, e l'involucro `rovescia(size_t aLen, int a[])`.
+::: soluzione
+Ricorsione mista: a ogni chiamata l'intervallo perde un elemento per lato. Con zero o un elemento non c'è niente da scambiare.
+```c
+void rovesciaR(int a[], size_t left, size_t right) {
+    if (right - left >= 2) {
+        int tmp = a[left];
+        a[left] = a[right - 1];
+        a[right - 1] = tmp;
+        rovesciaR(a, left + 1, right - 1);
+    }
+}
+
+void rovescia(size_t aLen, int a[]) {
+    rovesciaR(a, 0, aLen);
+}
+```
+La condizione è scritta con `right - left`, la lunghezza dell'intervallo: vale perché l'involucro garantisce `left <= right`, e con passi di uno per lato i due indici non si scavalcano mai finché la lunghezza è almeno 2. Provata: `{1, 2, 3, 4, 5}` diventa `{5, 4, 3, 2, 1}`, `{1, 2}` diventa `{2, 1}`, l'array vuoto resta vuoto.
+:::
+
+::: esercizio esame Multipli di k, co-variante
+«Scrivere una funzione `e2` che riceve un array di interi (`aLen`, `a`) e un intero `k` diverso da 0, e ritorna quanti elementi di `a` sono multipli di `k`. `e2` è un involucro e chiama la funzione ricorsiva `e2R`, che deve essere co-variante e non contiene cicli.»
+::: soluzione
+Co-variante vuol dire indice decrescente: la lunghezza fa da indice, il caso base è `n == 0` e si lavora su `a[n-1]`.
+```c
+size_t multipliR(const int a[], size_t n, int k) {
+    if (n == 0) {
+        return 0;
+    }
+    return multipliR(a, n - 1, k) + (a[n - 1] % k == 0 ? 1 : 0);
+}
+
+size_t multipli(size_t aLen, const int a[], int k) {
+    return multipliR(a, aLen, k);
+}
+```
+Qui le due funzioni si chiamano `multipli` e `multipliR` per non confonderle con quelle della sezione «Verso l'esame»: all'esame sarebbero `e2` e `e2R`. Provata: su `{6, 7, -9, 0, 4}` con `k = 3` dà 3, perché 6, −9 e 0 sono multipli di 3; sull'array vuoto dà 0.
+:::
+
+::: esercizio difficile L'ultimo indice
+Scrivi `size_t findLastR(size_t aLen, const int a[], int key, size_t i)` a indice **crescente**, con l'involucro `findLast`, che restituisce l'indice dell'ultima occorrenza di `key`, oppure `aLen` se non c'è. Dove va fatto il confronto, nel prologo o nell'epilogo?
+::: soluzione
+Nell'epilogo: prima si chiede alla coda se contiene `key`; solo se la coda risponde «no», cioè restituisce `aLen`, si guarda la testa.
+```c
+size_t findLastR(size_t aLen, const int a[], int key, size_t i) {
+    if (i == aLen) {
+        return aLen;
+    }
+    size_t dopo = findLastR(aLen, a, key, i + 1);
+    if (dopo == aLen && a[i] == key) {
+        return i;
+    }
+    return dopo;
+}
+
+size_t findLast(size_t aLen, const int a[], int key) {
+    return findLastR(aLen, a, key, 0);
+}
+```
+Qui non c'è cortocircuito: la funzione scende sempre fino in fondo, perché l'ultima occorrenza può essere ovunque. Provata: su `{4, 7, 4, 1}` dà 2 per 4, 3 per 1 e 4 per 9.
+:::
+
+## Domande di ripasso
+
+::: domanda In che senso un array è una struttura ricorsiva?
+È l'array vuoto, oppure una testa seguita da una coda che è a sua volta un array. Un'operazione si definisce dicendo che cosa fa sul vuoto e come combina la testa con il risultato sulla coda.
+:::
+
+::: domanda Come si rappresenta la coda in C?
+Con lo stesso array e un indice `i`: la coda è la parte da `i` in poi, cioè l'intervallo `[i, aLen)`. Per le stringhe basta il puntatore `s + 1`.
+:::
+
+::: domanda Perché serve l'involucro?
+Perché la funzione ricorsiva ha un parametro in più, l'indice, che chi la usa non deve conoscere. L'involucro lo fa partire dal valore giusto.
+:::
+
+::: domanda Che cosa si intende per elemento neutro, e perché è il valore del caso base?
+È il valore che non cambia il risultato della combinazione: 0 per la somma, 1 per il prodotto, `INT_MAX` per il minimo, `true` per `&&`. Il caso base rappresenta l'array vuoto, che non deve contribuire al risultato.
+:::
+
+::: domanda Che differenza c'è tra ricorsione a indice crescente e decrescente?
+Crescente: caso base `i == aLen`, si lavora su `a[i]`, si chiama con `i + 1`. Decrescente: caso base `n == 0`, si lavora su `a[n-1]`, si chiama con `n - 1`. All'esame si chiamano contro-variante e co-variante.
+:::
+
+::: domanda Come funziona la palindroma con i salti?
+Lavora su un intervallo `[left, right)`. Salta da sinistra o da destra i caratteri non alfanumerici e confronta le due estremità senza distinguere maiuscole e minuscole. Se sono uguali stringe da tutti e due i lati, finché l'intervallo è vuoto.
+:::
+
+## Glossario
+
+```glossario
+Ricorsione strutturale | Ricorsione che segue la definizione ricorsiva di una struttura dati, come testa e coda per un array.
+Testa (head) | Il primo elemento di un array non vuoto.
+Coda (tail) | L'array di tutti gli elementi dopo la testa.
+Indice di ricorsione | Il parametro che dice dove comincia la parte dell'array ancora da guardare.
+Elemento neutro | Il valore che non cambia il risultato di un'operazione: è il valore del caso base.
+Intervallo semiaperto | L'insieme degli indici da left compreso a right escluso, scritto [left, right).
+Ricorsione crescente (contro-variante) | Ricorsione in cui l'indice parte da 0 e cresce fino ad aLen.
+Ricorsione decrescente (co-variante) | Ricorsione in cui l'indice parte da aLen e decresce fino a 0, lavorando su a[n-1].
+Ricorsione mista | Ricorsione su [left, right) in cui l'intervallo si restringe da tutti e due i lati.
+Valore sentinella | Valore fuori dall'intervallo valido usato per dire «non trovato»: qui aLen.
+Palindroma | Sequenza che si legge uguale nei due versi.
+```
+
+## Checklist
+
+```checklist
+- So scrivere un array nella forma testa e coda.
+- So scrivere la somma ricorsiva con indice e involucro.
+- So dire in che ordine vengono trattati gli elementi nel prologo e nell'epilogo.
+- So scrivere conteggio, minimo e massimo ricorsivi con il valore giusto nel caso base.
+- So scrivere «per ogni» ed «esiste» ricorsivi su un array.
+- So scrivere la ricerca del primo indice con il valore sentinella.
+- So scrivere una funzione ricorsiva su una stringa usando il terminatore.
+- So scrivere una ricorsione a indice decrescente.
+- So lavorare con un intervallo semiaperto [left, right) senza sbagliare l'ultimo indice.
+- So seguire a mano la palindroma con i salti.
+```
+
+## Fonti
+
+- Slide «Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array» (10B_ricorsione_array), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 55 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
+- Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti. `visitaR`, `sommaDecR` e le soluzioni degli esercizi sono miei.
+- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo del pre-esame 2023/24 e nomi dei tipi di ricorsione.
+
+
+---
+
+<!-- FILE: contesto_ai/PROG1/lezioni/11A_ricerca_binaria.md -->
+> File: `contesto_ai/PROG1/lezioni/11A_ricerca_binaria.md`
+
+```yaml
+corso: PROG1
+lezione: 11A
+titolo: Ricerca binaria
+data: 2026-12-04
+docenti: Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Programmazione I · Teoria · Canale B · Lezione 11A
+descrizione: >-
+  Appunti della lezione 11A di Programmazione I (canale B): il costo della ricerca lineare, che cosa permette un array
+  ordinato, il punto di discontinuità, l'intervallo di ricerca [left, right) e l'invariante di separazione, il
+  dimezzamento, la ricerca binaria iterativa e ricorsiva, due esecuzioni passo per passo, il numero di passi e il
+  logaritmo, la ricorsione dicotomica dell'esame, con tutti i programmi provati, quiz ed esercizi.
+lede: >-
+  In un array ordinato un solo confronto con l'elemento di mezzo butta via metà degli elementi. Ripetendolo, un
+  milione di elementi si esaurisce in venti passi. Il difficile non è l'idea ma i dettagli: quale metà tenere, dove
+  mettere gli estremi, quando fermarsi. Li decide un invariante.
+materiale: slide
+scheda:
+  Slide: 11A_ricerca_binaria («Ricerca binaria. Algoritmi su sequenze ordinate, proprietà degli intervalli, ricerca dicotomica iterativa e ricorsiva») · 36 pagine
+  Lezione: venerdì 04/12, 15–17 (recupero dell'11/11; registrazioni della settimana anche il 01 e il 02/12)
+  Corso: Prof. Elvio Amparore · A.A. 2026/27
+  Tempo di studio: 90 minuti, con carta e penna per le tabelle dei passi
+fonte: >-
+  Slide «Ricerca binaria. Algoritmi su sequenze ordinate, proprietà degli intervalli, ricerca dicotomica iterativa e
+  ricorsiva» (11A_ricerca_binaria), Programmazione I – Teoria, canale B, A.A. 2026/27
+appunti_html: appunti/PROG1/11A_ricerca_binaria.html
+genera_html: true
+```
+
+## In breve
+
+- La **ricerca lineare** guarda gli elementi uno per uno: nel caso peggiore fa tanti confronti quanti sono gli elementi.
+- In un array **ordinato** un confronto con un elemento qualsiasi `a[m]` dice da che parte sta la chiave, e permette di scartare tutto il resto.
+- Si cerca il **punto di discontinuità** `k`: il più piccolo indice con `a[k] >= key`, oppure `aLen` se non c'è. Se `a[k]` è uguale a `key`, quella è la prima occorrenza.
+- L'**intervallo di ricerca** `[left, right)` contiene gli indici ancora da guardare. L'**invariante di separazione**: prima di `left` tutti minori di `key`, da `right` in poi tutti maggiori o uguali.
+- A ogni passo si guarda l'elemento di mezzo: se è minore di `key`, `left = m + 1`; altrimenti `right = m`. Quando `left == right`, quello è `k`.
+- I passi sono circa $\log_2$ della lunghezza: 3 per 7 elementi, 10 per mille, 20 per un milione.
+- La versione **ricorsiva** ha come caso base l'intervallo vuoto e fa una sola chiamata, su una delle due metà.
+
+> [!CANALI]
+> **Canale B.** Sul Moodle del corso queste slide sono nella settimana del 30 novembre, dopo la [10A](10A_ricorsione.html) e la [10B](10B_ricorsione_array.html), con tre registrazioni: martedì 01/12, mercoledì 02/12 e venerdì 04/12, che è il recupero della lezione annullata l'11/11 (15–17, Aula C). Quale gruppo di slide sia stato fatto in quale giorno il Moodle non lo dice: ho messo una lezione per giorno, nell'ordine dei file. Servono la ricerca lineare e gli invarianti della [07A](07A_algoritmi_su_array.html), gli intervalli semiaperti della [10B](10B_ricorsione_array.html) e, per la versione ricorsiva, la [10A](10A_ricorsione.html). Il gioco «indovina il numero» del [Lab04](Lab04_iterazioni.html) era già una ricerca per dimezzamento.
+>
+> **Canali A e C.** Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L'esame è unico.
+>
+> **Due avvisi sulle slide.**
+>
+> - Slide 32: il numero di iterazioni $\log_2(aLen)$ è indicato come «caso medio». Questa versione dell'algoritmo non esce mai prima: fa sempre quel numero di giri, uno in più o uno in meno, anche quando la chiave è il primo elemento guardato. Le ho contate, e sono nella sezione sui passi.
+> - Slide 36: il `main` di prova non ha `return 0;`. In C è ammesso per `main`, e si compila.
+>
+> Tutti i programmi li ho compilati con gcc 16.1, con `-Wall -Werror`, ed eseguiti. La ricerca binaria l'ho confrontata con quella lineare su 20 000 array ordinati a caso: stesso esito e stessa posizione.
+
+## La ricerca lineare e il suo costo (slide 2–4)
+
+Per cercare un valore in un array qualsiasi non c'è scelta: si guardano gli elementi uno dopo l'altro, dal primo in poi, finché lo si trova o finiscono. È la ricerca lineare della [07A](07A_algoritmi_su_array.html), con la sentinella nella condizione e il valore `aLen` per «non trovato».
+
+```c
+#include <stddef.h>  // size_t
+#include <stdbool.h> // bool
+#include <assert.h>  // assert
+// ricercaLineare
+//  Cerca la prima occorrenza di key nell'array a di lunghezza aLen.
+//  Ritorna true se trovato (e scrive l'indice in *pos),
+//          false altrimenti (e imposta *pos al valore sentinella aLen).
+bool ricercaLineare(const size_t aLen, const int a[],
+                    const int key, size_t* pos)
+{
+    assert(pos != NULL && (aLen == 0 || a != NULL));
+    bool trovato = false; // ipotesi iniziale H0: non trovato
+    *pos = aLen;          // valore sentinella per "non trovato"
+    for (size_t i = 0; i < aLen && !trovato; i++) {
+        if (a[i] == key) {
+            *pos = i;
+            trovato = true;
+        }
+    }
+    return trovato;
+}
+```
+
+Quanti giri fa il ciclo dipende da dove sta la chiave. Con un array di N elementi:
+
+| Caso | Quando | Giri |
+|---|---|---|
+| migliore | la chiave è il primo elemento | 1 |
+| peggiore | la chiave è l'ultimo elemento, o non c'è | N |
+| medio | la chiave è in una posizione a caso | circa N / 2 |
+
+Il costo è proporzionale alla lunghezza: con il doppio degli elementi servono, in media, il doppio dei passi. Per un milione di elementi, mezzo milione di confronti in media e un milione quando la chiave non c'è.
+
+::: prova In un array di 200 elementi tutti diversi, quanti confronti `a[i] == key` fa la ricerca lineare se la chiave è all'indice 49? E se non c'è?
+50 se è all'indice 49: gli indici da 0 a 49. Se non c'è, 200.
+:::
+
+> [!RICORDA]
+> - Ricerca lineare: funziona su qualunque array, costa fino a N confronti.
+> - Raddoppiano gli elementi, raddoppiano i passi.
+
+## Che cosa regala l'ordine (slide 5–9)
+
+Se l'array è ordinato, un confronto dice molto di più di «è lui» o «non è lui». Le slide lavorano su questo array, ordinato in modo non decrescente, con la chiave 5:
+
+| indice | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|---|
+| valore | 1 | 3 | 5 | 5 | 5 | 7 | 9 |
+
+Si prende un indice `m` qualsiasi e si guarda `a[m]`.
+
+- Con `m = 1`: `a[1]` vale 3, minore della chiave. Siccome l'array è ordinato, anche tutto quello che sta **a sinistra** di `m` è minore o uguale a 3, quindi minore della chiave. La chiave, se c'è, sta solo a destra di `m`.
+- Con `m = 4`: `a[4]` vale 5, maggiore o uguale alla chiave. Tutto quello che sta **a destra** di `m` è maggiore o uguale a 5. La **prima** occorrenza della chiave, se c'è, è `m` stesso oppure sta alla sua sinistra.
+
+In generale, per qualunque `m`:
+
+| Se… | allora… | e la prima occorrenza, se esiste… |
+|---|---|---|
+| `a[m] < key` | tutti gli elementi con indice `<= m` sono minori di `key` | sta a destra di `m` |
+| `a[m] >= key` | tutti gli elementi con indice `>= m` sono maggiori o uguali a `key` | è `m`, oppure sta a sinistra di `m` |
+
+Un solo confronto scarta un intero pezzo dell'array, senza guardarlo. Ripetendo, il pezzo che resta si restringe fino a una posizione sola.
+
+::: prova Con lo stesso array e la chiave 7, si guarda `m = 2`. Quali indici si possono scartare?
+`a[2]` vale 5, minore di 7: si scartano gli indici 0, 1 e 2. La chiave, se c'è, ha indice almeno 3.
+:::
+
+> [!RICORDA]
+> - `a[m] < key`: via `m` e tutto quello che sta alla sua sinistra.
+> - `a[m] >= key`: via tutto quello che sta a destra di `m`; `m` resta candidato.
+> - Funziona solo se l'array è ordinato.
+
+## Il punto di discontinuità (slide 10–13)
+
+Conviene cambiare domanda. Invece di «dov'è la chiave?», che può non avere risposta, si chiede: «qual è il primo elemento che **non è minore** della chiave?». Questa domanda ha sempre una risposta, e da lì si capisce in un confronto se la chiave c'è.
+
+Per ogni indice `i` si guarda se vale `key <= a[i]`. Le slide chiamano questa condizione $Q(i)$. Con la chiave 5:
+
+```grafico
+titolo: Il predicato `Q(i)`, cioè `key <= a[i]`, sull'array delle slide con `key = 5`. Siccome l'array è ordinato, `Q` vale 0 per un tratto iniziale e poi 1 fino in fondo: cambia una volta sola. Il primo indice in cui vale 1 è il punto di discontinuità `k`, qui 2
+x: 0 10
+y: 0.3 5.9
+assi: no
+griglia: no
+testo: 0.7 4.45 | grigio | "a"
+poligono: 1.3 4.0 2.5 4.0 2.5 4.9 1.3 4.9 | grigio
+testo: 1.9 4.45 | grigio | "1"
+poligono: 2.5 4.0 3.7 4.0 3.7 4.9 2.5 4.9 | grigio
+testo: 3.1 4.45 | grigio | "3"
+poligono: 3.7 4.0 4.9 4.0 4.9 4.9 3.7 4.9 | verde | pieno
+testo: 4.3 4.45 | verde | "5"
+poligono: 4.9 4.0 6.1 4.0 6.1 4.9 4.9 4.9 | verde | pieno
+testo: 5.5 4.45 | verde | "5"
+poligono: 6.1 4.0 7.3 4.0 7.3 4.9 6.1 4.9 | verde | pieno
+testo: 6.7 4.45 | verde | "5"
+poligono: 7.3 4.0 8.5 4.0 8.5 4.9 7.3 4.9 | verde | pieno
+testo: 7.9 4.45 | verde | "7"
+poligono: 8.5 4.0 9.7 4.0 9.7 4.9 8.5 4.9 | verde | pieno
+testo: 9.1 4.45 | verde | "9"
+testo: 0.7 5.35 | grigio | "i"
+testo: 1.9 5.35 | grigio | "0"
+testo: 3.1 5.35 | grigio | "1"
+testo: 4.3 5.35 | grigio | "2"
+testo: 5.5 5.35 | grigio | "3"
+testo: 6.7 5.35 | grigio | "4"
+testo: 7.9 5.35 | grigio | "5"
+testo: 9.1 5.35 | grigio | "6"
+testo: 0.7 3.35 | grigio | "Q"
+testo: 1.9 3.35 | rosa | "0"
+testo: 3.1 3.35 | rosa | "0"
+testo: 4.3 3.35 | verde | "1"
+testo: 5.5 3.35 | verde | "1"
+testo: 6.7 3.35 | verde | "1"
+testo: 7.9 3.35 | verde | "1"
+testo: 9.1 3.35 | verde | "1"
+freccia: 4.3 1.9 4.3 2.95 | accento
+testo: 4.3 1.5 | accento | "k = 2"
+testo: 5 0.75 | grigio | "a sinistra di k: minori di key"
+```
+
+> [!DEF] Punto di discontinuità (slide 11–12)
+> Il **punto di discontinuità** è il più piccolo indice `k` in `[0, aLen)` per cui vale `key <= a[k]`. Se nessun elemento è maggiore o uguale a `key`, per convenzione `k = aLen`.
+
+**Come si legge.** `k` è il confine tra gli elementi minori della chiave, che stanno tutti prima, e quelli maggiori o uguali, che stanno da `k` in poi. Esiste sempre, ed è unico. È anche la posizione in cui andrebbe inserita la chiave per lasciare l'array ordinato.
+
+Trovato `k`, la ricerca si chiude con un controllo:
+
+- se `k < aLen` e `a[k] == key`, la chiave c'è, e `k` è l'indice della sua **prima** occorrenza;
+- se `k == aLen`, oppure `a[k] > key`, la chiave non c'è.
+
+Con la chiave 6 sullo stesso array, `k` vale 5: è l'indice del 7, il primo elemento non minore di 6. E `a[5]` non è 6: la chiave non c'è.
+
+::: prova Sull'array `{1, 3, 5, 5, 5, 7, 9}`, qual è il punto di discontinuità per le chiavi 0, 4, 9 e 10? In quali casi la chiave c'è?
+Per 0 è 0; per 4 è 2; per 9 è 6; per 10 è 7, cioè `aLen`. La chiave c'è solo per 9, perché `a[6]` vale 9. Per 0 e per 4 l'elemento in `k` è più grande della chiave.
+:::
+
+> [!RICORDA]
+> - `k` = primo indice con `a[k] >= key`, oppure `aLen`.
+> - Prima di `k` tutti minori di `key`; da `k` in poi tutti maggiori o uguali.
+> - La chiave c'è se e solo se `k < aLen` e `a[k] == key`.
+
+## L'intervallo di ricerca e l'invariante (slide 14–17)
+
+L'algoritmo tiene due indici, `left` e `right`, che delimitano l'intervallo semiaperto `[left, right)` degli elementi **ancora da esaminare**. All'inizio è tutto l'array, `[0, aLen)`. A ogni passo l'intervallo si restringe, e una proprietà resta sempre vera.
+
+> [!DEF] Invariante di separazione (slide 17)
+> Durante tutta la ricerca valgono due proprietà:
+>
+> 1. $\forall i < left : a[i] < key$
+> 2. $\forall i \ge right : a[i] \ge key$
+
+**Come si legge.** Tutto quello che sta prima di `left` è già stato scartato come «troppo piccolo». Tutto quello che sta da `right` in poi è «maggiore o uguale alla chiave». Di quello che sta in mezzo non si sa ancora niente. All'inizio le due proprietà sono vere a vuoto: prima dell'indice 0 e da `aLen` in poi non ci sono elementi.
+
+Dalle due proprietà viene la conseguenza che serve:
+
+$$left \le k \le right$$
+
+Il punto di discontinuità non può stare prima di `left`, perché lì gli elementi sono minori della chiave. E non può stare dopo `right`, perché `a[right]`, se esiste, è già maggiore o uguale alla chiave. `k` può anche coincidere con `right`: `right` non è nell'intervallo degli elementi da guardare, ma è una posizione possibile per il confine.
+
+La strategia è allora: restringere l'intervallo **senza rompere l'invariante**, finché `left == right`. A quel punto, stretto tra due numeri uguali, `k` è per forza quel numero.
+
+::: prova A un certo punto della ricerca di `key = 5` vale `left = 2` e `right = 3`. Che cosa dice l'invariante su `a[0]`, `a[1]`, `a[2]` e `a[3]`?
+`a[0]` e `a[1]` sono minori di 5. `a[3]` e tutti quelli dopo sono maggiori o uguali a 5. Su `a[2]` non dice niente: è l'unico elemento ancora da esaminare.
+:::
+
+> [!RICORDA]
+> - `[left, right)`: gli elementi ancora da esaminare.
+> - Invariante: prima di `left` tutti `< key`; da `right` in poi tutti `>= key`.
+> - Quindi `left <= k <= right`, e quando `left == right` si è trovato `k`.
+
+## Dimezzare: le due decisioni (slide 18–21)
+
+Quale elemento dell'intervallo conviene guardare? Quello di mezzo: qualunque sia l'esito del confronto, se ne va circa metà dell'intervallo.
+
+```c
+size_t m = left + (right - left) / 2;
+```
+
+È il punto medio, scritto in modo da non uscire dai limiti del tipo. La forma `(left + right) / 2` dà lo stesso risultato, ma con indici molto grandi la somma può superare il massimo rappresentabile. Finché `left < right`, vale `left <= m < right`: `m` è sempre un indice dell'intervallo.
+
+Poi si guarda `a[m]`, e ci sono due casi.
+
+**Caso 1: `a[m] < key`.** Tutti gli elementi fino a `m` compreso sono minori della chiave. Decisione: `left = m + 1`. La proprietà 1 dell'invariante resta vera con il nuovo `left`; la 2 non è stata toccata.
+
+**Caso 2: `a[m] >= key`.** Tutti gli elementi da `m` in poi sono maggiori o uguali alla chiave. Decisione: `right = m`. La proprietà 2 resta vera con il nuovo `right`; la 1 non è stata toccata. L'indice `m` esce dall'intervallo degli elementi da guardare, ma resta una posizione possibile per `k`, perché adesso `right` è proprio `m`.
+
+```grafico
+titolo: Un passo della ricerca. Si calcola `m` e si guarda `a[m]`: se è minore della chiave si scarta la metà sinistra, `m` compreso; altrimenti si scarta la metà destra e `m` diventa il nuovo `right`. In tutti e due i casi vale ancora `left <= k <= right`, e si ripete finché l'intervallo è vuoto
+x: 0 10
+y: 0.3 8.6
+assi: no
+griglia: no
+poligono: 1.8 7.2 8.2 7.2 8.2 8.2 1.8 8.2 | blu | pieno
+testo: 5 7.7 | blu | "m = left + (right - left) / 2"
+freccia: 3.6 7.15 2.6 6.25 | grigio
+freccia: 6.4 7.15 7.4 6.25 | grigio
+poligono: 0.3 4.5 4.8 4.5 4.8 6.2 0.3 6.2 | rosa | pieno
+testo: 2.55 5.75 | rosa | "a[m] < key"
+testo: 2.55 4.95 | rosa | "left = m + 1"
+poligono: 5.2 4.5 9.7 4.5 9.7 6.2 5.2 6.2 | verde | pieno
+testo: 7.45 5.75 | verde | "a[m] >= key"
+testo: 7.45 4.95 | verde | "right = m"
+freccia: 2.6 4.45 3.6 3.55 | grigio
+freccia: 7.4 4.45 6.4 3.55 | grigio
+poligono: 1.8 2.5 8.2 2.5 8.2 3.5 1.8 3.5 | ambra | pieno
+testo: 5 3.0 | ambra | "left < right? sì: ripeti"
+freccia: 5 2.45 5 1.75 | grigio
+testo: 5 1.3 | accento | "no: left = k = right"
+```
+
+Perché si arriva sempre alla fine: in tutti e due i casi l'intervallo diventa più corto di almeno un elemento. Nel caso 1 perde `m` e tutto quello che sta alla sua sinistra; nel caso 2 perde `m` e tutto quello che sta alla sua destra.
+
+> [!TRAPPOLA] `left = m` non termina
+> Nel caso 1 va scritto `left = m + 1`, non `left = m`. Con un intervallo di un solo elemento, per esempio `[4, 5)`, il punto medio è 4, uguale a `left`: assegnare `left = m` non cambia niente, e il ciclo gira per sempre. Nel caso 2, invece, `right = m` va bene, perché `m` è sempre minore di `right`. E `right = m - 1` sarebbe un errore di tipo diverso: butterebbe via `m`, che può essere proprio `k`.
+
+::: prova Con `left = 4` e `right = 7`, quanto vale `m`? Quale intervallo resta nei due casi?
+`m = 4 + 3 / 2 = 5`. Se `a[5] < key` resta `[6, 7)`; altrimenti resta `[4, 5)`.
+:::
+
+> [!RICORDA]
+> - `m = left + (right - left) / 2`.
+> - `a[m] < key`: `left = m + 1`. Altrimenti: `right = m`.
+> - L'intervallo si accorcia a ogni passo, e l'invariante resta vero.
+
+## Il codice (slide 22)
+
+Messi insieme l'intervallo, il punto medio, le due decisioni e il controllo finale:
+
+```c
+#include <stddef.h>  // size_t
+#include <stdbool.h> // bool
+#include <assert.h>  // assert
+// Cerca la PRIMA occorrenza di key in a[0..aLen).
+// Ritorna true se trovata, scrive l'indice in *pos.
+// Ritorna false altrimenti, scrive aLen in *pos (sentinella).
+bool binarySearch(const size_t aLen, const int a[],
+                  const int key, size_t *pos)
+{
+    assert(pos != NULL && (aLen == 0 || a != NULL));
+    size_t left = 0, right = aLen;  // intervallo [left, right)
+    while (left < right) {
+        size_t m = left + (right - left) / 2;
+        if (a[m] < key) {
+            left  = m + 1;  // Caso (1.) conserva [m+1, right)
+        } else { // a[m] >= key
+            right = m;      // Caso (2.) conserva [left, m)
+        }
+    }
+    // left == right, quindi l'invariante implica left==k==right
+    if (left < aLen && a[left] == key) {
+        *pos = left;  // prima occorrenza
+    } else {
+        *pos = aLen;  // sentinella per "non trovato"
+    }
+    return (*pos != aLen);
+}
+```
+
+Da notare:
+
+- il ciclo **non contiene nessun confronto di uguaglianza**. Non cerca la chiave: cerca il confine `k`. Che la chiave ci sia o no si decide dopo, con un solo `if`;
+- nell'`if` finale `left < aLen` viene **prima** di `a[left] == key`: se `k` vale `aLen`, il cortocircuito evita di leggere fuori dall'array;
+- con l'array vuoto il ciclo non parte, `left` vale 0 che è `aLen`, e la funzione risponde «non trovato»;
+- una sola `return`, nessun `break`: rispetta le regole d'esame per le funzioni iterative. La versione che esce dal ciclo appena trova `a[m] == key` avrebbe bisogno di una sentinella in più, e con i duplicati non darebbe la prima occorrenza.
+
+La precondizione, che il codice non controlla: l'array deve essere ordinato in modo non decrescente. Su un array non ordinato la funzione termina lo stesso, ma la risposta non vuol dire niente.
+
+::: prova Perché non basta scrivere `if (a[left] == key)` dopo il ciclo?
+Perché `left` può valere `aLen`, quando tutti gli elementi sono minori della chiave o l'array è vuoto. `a[aLen]` è fuori dall'array.
+:::
+
+> [!RICORDA]
+> - Il ciclo trova `k`; l'`if` finale decide se la chiave c'è.
+> - `left < aLen && a[left] == key`, in quest'ordine.
+> - Precondizione: array ordinato.
+
+## Due esecuzioni passo per passo (slide 23–30)
+
+Le slide seguono l'algoritmo sull'array `{1, 3, 5, 5, 5, 7, 9}`, una volta con una chiave che c'è e una con una che non c'è.
+
+**Chiave 5.**
+
+| Passo | `[left, right)` | `m` | `a[m]` | Decisione | Nuovo intervallo |
+|---|---|---|---|---|---|
+| 1 | `[0, 7)` | 3 | 5 | `a[m] >= key`: `right = m` | `[0, 3)` |
+| 2 | `[0, 3)` | 1 | 3 | `a[m] < key`: `left = m + 1` | `[2, 3)` |
+| 3 | `[2, 3)` | 2 | 5 | `a[m] >= key`: `right = m` | `[2, 2)`, vuoto |
+
+Fine del ciclo con `left == right == 2`. Controllo: `2 < 7` e `a[2] == 5`. Trovata, alla posizione 2.
+
+```grafico
+titolo: La ricerca di `key = 5` in tre passi. In blu l'intervallo ancora da esaminare, in ambra l'elemento di mezzo che viene guardato, in grigio quello che è già stato scartato. Al primo passo l'algoritmo guarda proprio un 5, ma non si ferma: continua finché ha isolato il primo
+x: 0 10
+y: 0.2 7.6
+assi: no
+griglia: no
+testo: 5 7.15 | grigio | "indici 0–6, valori 1 3 5 5 5 7 9"
+testo: 0.7 6.05 | grigio | "1"
+poligono: 1.3 5.6 2.5 5.6 2.5 6.5 1.3 6.5 | blu | pieno
+testo: 1.9 6.05 | blu | "1"
+poligono: 2.5 5.6 3.7 5.6 3.7 6.5 2.5 6.5 | blu | pieno
+testo: 3.1 6.05 | blu | "3"
+poligono: 3.7 5.6 4.9 5.6 4.9 6.5 3.7 6.5 | blu | pieno
+testo: 4.3 6.05 | blu | "5"
+poligono: 4.9 5.6 6.1 5.6 6.1 6.5 4.9 6.5 | ambra | pieno
+testo: 5.5 6.05 | ambra | "5"
+poligono: 6.1 5.6 7.3 5.6 7.3 6.5 6.1 6.5 | blu | pieno
+testo: 6.7 6.05 | blu | "5"
+poligono: 7.3 5.6 8.5 5.6 8.5 6.5 7.3 6.5 | blu | pieno
+testo: 7.9 6.05 | blu | "7"
+poligono: 8.5 5.6 9.7 5.6 9.7 6.5 8.5 6.5 | blu | pieno
+testo: 9.1 6.05 | blu | "9"
+testo: 0.7 4.35 | grigio | "2"
+poligono: 1.3 3.9 2.5 3.9 2.5 4.8 1.3 4.8 | blu | pieno
+testo: 1.9 4.35 | blu | "1"
+poligono: 2.5 3.9 3.7 3.9 3.7 4.8 2.5 4.8 | ambra | pieno
+testo: 3.1 4.35 | ambra | "3"
+poligono: 3.7 3.9 4.9 3.9 4.9 4.8 3.7 4.8 | blu | pieno
+testo: 4.3 4.35 | blu | "5"
+poligono: 4.9 3.9 6.1 3.9 6.1 4.8 4.9 4.8 | grigio
+testo: 5.5 4.35 | grigio | "5"
+poligono: 6.1 3.9 7.3 3.9 7.3 4.8 6.1 4.8 | grigio
+testo: 6.7 4.35 | grigio | "5"
+poligono: 7.3 3.9 8.5 3.9 8.5 4.8 7.3 4.8 | grigio
+testo: 7.9 4.35 | grigio | "7"
+poligono: 8.5 3.9 9.7 3.9 9.7 4.8 8.5 4.8 | grigio
+testo: 9.1 4.35 | grigio | "9"
+testo: 0.7 2.65 | grigio | "3"
+poligono: 1.3 2.2 2.5 2.2 2.5 3.1 1.3 3.1 | grigio
+testo: 1.9 2.65 | grigio | "1"
+poligono: 2.5 2.2 3.7 2.2 3.7 3.1 2.5 3.1 | grigio
+testo: 3.1 2.65 | grigio | "3"
+poligono: 3.7 2.2 4.9 2.2 4.9 3.1 3.7 3.1 | ambra | pieno
+testo: 4.3 2.65 | ambra | "5"
+poligono: 4.9 2.2 6.1 2.2 6.1 3.1 4.9 3.1 | grigio
+testo: 5.5 2.65 | grigio | "5"
+poligono: 6.1 2.2 7.3 2.2 7.3 3.1 6.1 3.1 | grigio
+testo: 6.7 2.65 | grigio | "5"
+poligono: 7.3 2.2 8.5 2.2 8.5 3.1 7.3 3.1 | grigio
+testo: 7.9 2.65 | grigio | "7"
+poligono: 8.5 2.2 9.7 2.2 9.7 3.1 8.5 3.1 | grigio
+testo: 9.1 2.65 | grigio | "9"
+freccia: 4.3 1.2 4.3 2.1 | accento
+testo: 4.3 0.8 | accento | "left = right = k = 2"
+```
+
+**Chiave 6.**
+
+| Passo | `[left, right)` | `m` | `a[m]` | Decisione | Nuovo intervallo |
+|---|---|---|---|---|---|
+| 1 | `[0, 7)` | 3 | 5 | `a[m] < key`: `left = m + 1` | `[4, 7)` |
+| 2 | `[4, 7)` | 5 | 7 | `a[m] >= key`: `right = m` | `[4, 5)` |
+| 3 | `[4, 5)` | 4 | 5 | `a[m] < key`: `left = m + 1` | `[5, 5)`, vuoto |
+
+Fine con `left == right == 5`. Controllo: `5 < 7`, ma `a[5]` vale 7 e non 6. Non trovata: in `*pos` va `aLen`, cioè 7. Il 5 è comunque un'informazione: è il posto dove il 6 andrebbe inserito.
+
+::: prova Fai la tabella per la chiave 9 sullo stesso array.
+Passo 1: `[0, 7)`, `m = 3`, `a[m] = 5 < 9`, resta `[4, 7)`. Passo 2: `m = 5`, `a[m] = 7 < 9`, resta `[6, 7)`. Passo 3: `m = 6`, `a[m] = 9 >= 9`, resta `[6, 6)`. Controllo: `a[6] == 9`, trovata alla posizione 6.
+:::
+
+> [!RICORDA]
+> - Tre colonne da tenere a mano: l'intervallo, `m`, la decisione.
+> - Chiave presente o assente, il ciclo finisce allo stesso modo: decide il controllo finale.
+
+## Quanti passi servono (slide 31–32)
+
+La lunghezza dell'intervallo a ogni passo si dimezza, più o meno: `aLen`, poi `aLen / 2`, `aLen / 4`, `aLen / 8`… fino a zero. Il numero di passi è il numero di volte che si può dimezzare `aLen`.
+
+Lo stesso numero, visto al contrario: quante volte bisogna raddoppiare 1 per arrivare ad `aLen`. È il più piccolo esponente $e$ per cui $2^e \ge aLen$, cioè circa il **logaritmo in base 2** di `aLen`. Per 1000 elementi: $2^{10} = 1024$, quindi circa 10 passi.
+
+Ho contato i giri del ciclo per tutte le chiavi possibili, presenti e assenti:
+
+| Elementi | Giri del ciclo | Ricerca lineare, caso peggiore |
+|---|---|---|
+| 7 | 3 | 7 |
+| 100 | 6 o 7 | 100 |
+| 1000 | 9 o 10 | 1000 |
+| 1 000 000 | 19 o 20 | 1 000 000 |
+
+Il costo è **logaritmico**: raddoppiando gli elementi, il numero di passi aumenta di uno solo.
+
+In questa versione il numero di giri quasi non dipende dalla chiave: il ciclo va sempre avanti fino all'intervallo vuoto, anche se ha guardato la chiave al primo colpo. Con 7 elementi sono sempre 3 giri. La ricerca lineare, quando la chiave è il primo elemento, ne fa 1: sugli array piccoli o con la chiave in testa non c'è guadagno. Il guadagno arriva con le dimensioni.
+
+Il prezzo è la precondizione: l'array deve essere già ordinato. Se va ordinato apposta, con il bubble sort della 07A, quel lavoro costa molto più di una ricerca lineare; conviene quando sullo stesso array si fanno molte ricerche.
+
+::: prova Quanti giri al massimo per un array di 2000 elementi? E di 4000?
+11 e 12: $2^{11} = 2048$ e $2^{12} = 4096$. Raddoppiando gli elementi, un giro in più.
+:::
+
+> [!RICORDA]
+> - Ricerca binaria: circa $\log_2(aLen)$ passi. Un milione di elementi, 20 passi.
+> - Raddoppiano gli elementi, un passo in più.
+> - Serve l'array ordinato.
+
+## La versione ricorsiva (slide 33–36)
+
+L'algoritmo lavora su un intervallo `[left, right)` che si restringe: è lo schema della [10B](10B_ricorsione_array.html), con una differenza. Lì l'intervallo perdeva un elemento per chiamata; qui ne perde metà.
+
+- **Caso base**: intervallo vuoto, `left == right`. Per l'invariante quel valore è `k`.
+- **Passo induttivo**: si calcola `m` e si ricorre su una sola delle due metà, `[m+1, right)` oppure `[left, m)`.
+
+```c
+#include <stdio.h>
+#include <stddef.h>   // size_t
+#include <stdbool.h>  // bool
+#include <assert.h>   // assert
+// lowerBoundR ritorna il punto di discontinuità k
+//   cioè l'indice minimo k con a[k] >= key;
+//   se tutti < key, ritorna aLen.
+//   Precondizione: a è ordinato non-decrescente.
+size_t lowerBoundR(const int a[], const size_t left, const size_t right, const int key) {
+    if (left == right) {
+        return left; // caso base: intervallo vuoto [left, left)
+    }
+    size_t m = left + (right - left) / 2;
+    if (a[m] < key) {
+        return lowerBoundR(a, m + 1, right, key); // Caso (1.) conserva [m+1, right)
+    } else { // a[m] >= key
+        return lowerBoundR(a, left, m, key);      // Caso (2.) conserva [left, m)
+    }
+}
+
+// binarySearch (involucro)
+// esito booleano + sentinella se assente.
+//  Se trovato: *pos = indice della PRIMA occorrenza, ritorna true.
+//  Altrimenti: *pos = aLen (sentinella), ritorna false.
+bool binarySearch(const size_t aLen, const int a[], int key, size_t* pos) {
+    assert(pos != NULL && (aLen == 0 || a != NULL));
+    size_t k = lowerBoundR(a, 0, aLen, key); // ricerca su [0, aLen)
+    if (k < aLen && a[k] == key) {
+        *pos = k;      // prima occorrenza
+    }
+    else {
+        *pos = aLen;   // sentinella per "non trovato"
+    }
+    return (*pos != aLen);
+}
+
+void testBinarySearch(const size_t aLen, const int a[],
+                     int key, bool expectedFound, size_t expectedPos)
+{
+    size_t pos;
+    bool found = binarySearch(aLen, a, key, &pos);
+    // verifica del risultato
+    printf("TEST %s: key=%2d, found=%d (atteso %d), pos=%2zu (atteso %2zu)\n",
+           (found == expectedFound && pos == expectedPos) ? "OK" : "FAIL",
+           key, found, expectedFound, pos, expectedPos);
+}
+int main(void) {
+    #define LEN  7
+    int a[LEN] = {1, 3, 5, 5, 5, 7, 9};
+    printf("Ricerca binaria\n");
+    // presenza (prima occorrenza)
+    testBinarySearch(LEN, a, 1,  true, 0);   // bordo sinistro
+    testBinarySearch(LEN, a, 5,  true, 2);   // duplicati: prima occorrenza di 5
+    testBinarySearch(LEN, a, 7,  true, 5);   // valore singolo interno
+    testBinarySearch(LEN, a, 9,  true, 6);   // bordo destro
+    // assenza (sentinella)
+    testBinarySearch(LEN, a, 6,  false, LEN);  // tra 5 e 7
+    testBinarySearch(LEN, a, 0,  false, LEN);  // minore del minimo
+    testBinarySearch(LEN, a, 10, false, LEN);  // maggiore del massimo
+    testBinarySearch(LEN, a, 4,  false, LEN);  // tra 3 e 5
+}
+```
+
+Tutti e otto i test stampano `TEST OK`. La divisione dei compiti è quella della 10A: la funzione ricorsiva, `lowerBoundR`, trova `k`; l'involucro, `binarySearch`, fa partire la ricorsione da `[0, aLen)` e fa il controllo finale.
+
+Tre osservazioni:
+
+- nel passo ci sono due chiamate ricorsive scritte, ma ne viene eseguita **una sola**: la ricorsione è lineare, una catena;
+- non c'è combinazione: il risultato della chiamata risale invariato fino all'involucro;
+- la catena è corta. Per un milione di elementi la profondità è una ventina di frame, non un milione come per la somma ricorsiva della 10B.
+
+Gli otto test coprono i casi che vanno sempre provati: i due bordi, un valore con duplicati, un valore unico, e per l'assenza una chiave più piccola di tutti, una più grande di tutti e due in mezzo.
+
+::: prova Scrivi la catena delle chiamate di `lowerBoundR` per `key = 6` sull'array delle slide.
+`lowerBoundR(a, 0, 7, 6)` → `lowerBoundR(a, 4, 7, 6)` → `lowerBoundR(a, 4, 5, 6)` → `lowerBoundR(a, 5, 5, 6)`, che è il caso base e restituisce 5. Sono gli stessi intervalli della tabella della versione iterativa.
+:::
+
+> [!RICORDA]
+> - Caso base: `left == right`, si restituisce `left`.
+> - Passo: una sola chiamata, su `[m+1, right)` o su `[left, m)`.
+> - L'involucro fa partire da `[0, aLen)` e controlla `a[k]`.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| `key` | «chiave» | il valore cercato | `key = 5` |
+| $Q(i)$ | «cu di i» | la condizione `key <= a[i]` | 0, 0, 1, 1, 1, 1, 1 |
+| `k` | «cappa» | punto di discontinuità: primo indice con `a[k] >= key`, o `aLen` | 2 per la chiave 5 |
+| `[left, right)` | «da left a right escluso» | gli indici ancora da esaminare | `[0, 7)` all'inizio |
+| `m` | «emme» | il punto medio, `left + (right - left) / 2` | 3 per `[0, 7)` |
+| $\log_2 n$ | «logaritmo in base 2 di n» | quante volte si dimezza $n$ per arrivare a 1 | $\log_2 1024 = 10$ |
+
+## Verso l'esame
+
+All'esame la ricerca binaria tocca tre esercizi: la funzione **ricorsiva** al PC, quando il testo chiede una «ricorsione dicotomica»; l'esercizio a mano sulle **invarianti**, dove un ciclo come questo è un candidato naturale; e l'esercizio sullo stato della memoria, se le chiamate sono ricorsive. Di questa lezione servono:
+
+1. **l'intervallo semiaperto** `[left, right)` e il calcolo di `m`;
+2. **le due decisioni**, `left = m + 1` e `right = m`, e perché non sono simmetriche;
+3. **l'invariante di separazione** e la conseguenza `left <= k <= right`;
+4. **il controllo finale** con `left < aLen` per primo;
+5. **la tabella dei passi** fatta a mano;
+6. **lo schema dicotomico**: intervallo vuoto, intervallo di un elemento, divisione a metà.
+
+### Una domanda vera, letta insieme
+
+*Pre-esame 2023/24, esercizio ricorsivo.* «`e2R` esegue una ricorsione dicotomica e ritorna la somma degli elementi di `a` compresi tra `-val` e `+val`, estremi inclusi; 0 se l'array è vuoto.»
+
+**In pratica chiede**: una somma selettiva, come nella 10B, ma con il tipo di ricorsione imposto. «Dicotomica» all'esame vuol dire: dividere l'intervallo a metà e ricorrere su **tutte e due** le metà. Non è una ricerca: l'array non è ordinato e nessuna metà si può scartare.
+
+**Soluzione.**
+
+1. Intervallo `[l, r)`, con l'involucro che parte da `[0, aLen)`.
+2. Primo caso base: intervallo vuoto, `l == r`, risultato 0.
+3. Secondo caso base: un solo elemento, `r - l == 1`. È qui che si fa il lavoro: l'elemento conta se sta tra `-val` e `val`.
+4. Passo: `m` a metà, somma dei risultati su `[l, m)` e su `[m, r)`.
+
+```c
+#include <stddef.h>
+
+int e2R(const int a[], size_t l, size_t r, int val) {
+    if (l == r) {
+        return 0;                                  // intervallo vuoto
+    }
+    if (r - l == 1) {
+        return (a[l] >= -val && a[l] <= val) ? a[l] : 0;
+    }
+    size_t m = l + (r - l) / 2;
+    return e2R(a, l, m, val) + e2R(a, m, r, val);
+}
+int e2(size_t aLen, const int a[], int val) {
+    return e2R(a, 0, aLen, val);
+}
+```
+
+Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `{4, -7, 2, 9, -3}` e `val = 4` dà 3, cioè $4 + 2 - 3$; con l'array vuoto dà 0.
+
+```grafico
+titolo: La ricorsione dicotomica di `e2R` su un array di 4 elementi: ogni intervallo con più di un elemento si divide in due metà, e si ricorre su tutte e due. Le chiamate formano un albero; il lavoro vero si fa nelle foglie, gli intervalli di un elemento
+x: 0 10
+y: 0.4 6.2
+assi: no
+griglia: no
+poligono: 3.6 5.0 6.4 5.0 6.4 5.8 3.6 5.8 | blu | pieno
+testo: 5 5.4 | blu | "[0, 4)"
+segmento: 4.4 4.95 2.9 4.15 | grigio
+segmento: 5.6 4.95 7.1 4.15 | grigio
+poligono: 1.4 3.3 4.2 3.3 4.2 4.1 1.4 4.1 | viola | pieno
+testo: 2.8 3.7 | viola | "[0, 2)"
+poligono: 5.8 3.3 8.6 3.3 8.6 4.1 5.8 4.1 | viola | pieno
+testo: 7.2 3.7 | viola | "[2, 4)"
+segmento: 2.3 3.25 1.4 2.45 | grigio
+segmento: 3.3 3.25 3.8 2.45 | grigio
+segmento: 6.7 3.25 6.2 2.45 | grigio
+segmento: 7.7 3.25 8.6 2.45 | grigio
+poligono: 0.3 1.6 2.4 1.6 2.4 2.4 0.3 2.4 | verde | pieno
+testo: 1.35 2.0 | verde | "[0, 1)"
+poligono: 2.75 1.6 4.85 1.6 4.85 2.4 2.75 2.4 | verde | pieno
+testo: 3.8 2.0 | verde | "[1, 2)"
+poligono: 5.15 1.6 7.25 1.6 7.25 2.4 5.15 2.4 | verde | pieno
+testo: 6.2 2.0 | verde | "[2, 3)"
+poligono: 7.6 1.6 9.7 1.6 9.7 2.4 7.6 2.4 | verde | pieno
+testo: 8.65 2.0 | verde | "[3, 4)"
+testo: 5 0.85 | grigio | "7 chiamate per 4 elementi"
+```
+
+Le due cose da non confondere:
+
+| | Ricerca binaria | Ricorsione dicotomica d'esame |
+|---|---|---|
+| l'array | deve essere ordinato | qualsiasi |
+| le metà | `[left, m)` e `[m+1, right)`: `m` è già stato guardato | `[l, m)` e `[m, r)`: nessun elemento va perso |
+| chiamate nel passo | una sola | due |
+| forma delle chiamate | una catena di circa $\log_2 n$ | un albero che tocca tutti gli elementi |
+| casi base | intervallo vuoto | intervallo vuoto **e** intervallo di un elemento |
+
+> [!TRAPPOLA] Senza il caso `r - l == 1` non termina
+> Nella ricorsione dicotomica il caso base dell'intervallo di un elemento è indispensabile. Con `[l, l+1)` il punto medio è `l`: le due metà sono `[l, l)`, vuota, e `[l, l+1)`, cioè **lo stesso intervallo** di partenza. Senza quel caso base la funzione richiama sé stessa all'infinito. E trattare `l == r` come «un elemento» è l'errore opposto: con l'array vuoto leggerebbe `a[0]`.
+
+> [!METODO] Scrivere una ricerca binaria
+> 1. Decidi che cosa cerchi come confine: il primo indice con `a[i] >= key`.
+> 2. Intervallo `[left, right)` con `left = 0` e `right = aLen`.
+> 3. Scrivi l'invariante: che cosa sai di quello che sta prima di `left` e da `right` in poi.
+> 4. Ciclo `while (left < right)`, con `m = left + (right - left) / 2`.
+> 5. Due decisioni che conservano l'invariante: `left = m + 1` oppure `right = m`.
+> 6. Dopo il ciclo, controllo con `left < aLen` per primo.
+> 7. Prova a mano: array vuoto, un elemento, chiave più piccola di tutti, più grande di tutti, duplicati.
+
+### Errori da evitare
+
+- Usare la ricerca binaria su un array non ordinato.
+- Scrivere `left = m`: con un intervallo di un elemento il ciclo non termina.
+- Scrivere `right = m - 1`: si perde `m`, che può essere il confine; e con `size_t` e `m` uguale a 0 il risultato è un numero enorme.
+- Leggere `a[left]` dopo il ciclo senza controllare prima `left < aLen`.
+- Uscire dal ciclo con `break` appena `a[m] == key`: è vietato all'esame, e con i duplicati non dà la prima occorrenza.
+- Nella ricorsione dicotomica, dimenticare il caso base dell'intervallo di un elemento.
+
+## Quiz
+
+```quiz
+D: Sull'array ordinato `{2, 4, 4, 6, 8, 10}` con `key = 4`, qual è il punto di discontinuità `k`?
+N: 1
+= È il primo indice con `a[i] >= 4`: `a[0]` vale 2, `a[1]` vale 4.
+
+D: Nella ricerca binaria delle slide, che cosa si fa quando `a[m] >= key`?
++ `right = m`
+- `right = m - 1`
+- `left = m`
+- `left = m + 1`
+- si esce dal ciclo, perché la chiave è stata trovata
+= Da `m` in poi tutti gli elementi sono maggiori o uguali alla chiave, ma `m` può essere proprio il confine: resta come nuovo `right`. La più insidiosa è `right = m - 1`: scarterebbe `m`, e quando `a[m]` è la prima occorrenza la ricerca la perderebbe.
+
+D: Quanti giri fa il ciclo della ricerca binaria delle slide su un array ordinato di 7 elementi?
+N: 3
+= L'intervallo passa da 7 elementi a 3, poi a 1, poi a 0, qualunque sia la chiave.
+
+D: Perché nell'`if` dopo il ciclo si scrive `left < aLen && a[left] == key` e non il contrario?
++ perché `left` può valere `aLen`, e il cortocircuito evita di leggere fuori dall'array
+- perché `&&` valuta prima l'operando di destra
+- perché altrimenti il compilatore dà un errore con `-Wall -Werror`
+- perché `a[left] == key` è più lento da calcolare
+- non c'è differenza: l'ordine dei due operandi non conta
+= Quando tutti gli elementi sono minori della chiave il ciclo finisce con `left == aLen`. La più insidiosa è «non c'è differenza: l'ordine dei due operandi non conta»: il valore logico sarebbe lo stesso, ma prima di calcolarlo il programma leggerebbe `a[aLen]`.
+
+D: Che cosa dice l'invariante di separazione sugli elementi dell'intervallo `[left, right)`?
++ niente: sono gli elementi ancora da esaminare
+- che sono tutti uguali alla chiave
+- che sono tutti minori della chiave
+- che sono tutti maggiori o uguali alla chiave
+- che contengono di sicuro la chiave
+= L'invariante parla di quello che sta fuori: prima di `left` tutti minori, da `right` in poi tutti maggiori o uguali. La più insidiosa è «che contengono di sicuro la chiave»: la chiave può non esserci, e la sua prima occorrenza può anche essere all'indice `right`.
+
+D: Un array ordinato ha 1024 elementi. Di quanto aumenta il numero di giri della ricerca binaria se gli elementi diventano 2048?
++ di uno
+- raddoppia
+- di 1024
+- di dieci
+- non cambia
+= Ogni giro dimezza l'intervallo: il doppio degli elementi costa un dimezzamento in più. La più insidiosa è «raddoppia», che è il comportamento della ricerca lineare.
+
+D: Su `{1, 3, 5, 5, 5, 7, 9}` la ricerca binaria delle slide cerca `key = 4`. Che valore finisce in `*pos`?
+N: 7
+= Il punto di discontinuità è 2, ma `a[2]` vale 5 e non 4: non trovata, e in `*pos` va la sentinella `aLen`.
+
+D: (Sul modello del pre-esame 2023/24.) In una ricorsione dicotomica su `[l, r)` che somma degli elementi, perché serve il caso base `r - l == 1`?
++ perché dividendo un intervallo di un elemento una delle due metà è l'intervallo stesso, e la ricorsione non terminerebbe
+- perché l'intervallo vuoto non può essere un caso base
+- perché rende la funzione più veloce, ma si potrebbe togliere
+- perché con un solo elemento il punto medio non si può calcolare
+- perché all'esame sono vietate le funzioni con un solo caso base
+= Con `[l, l+1)` il punto medio è `l`, e la metà `[m, r)` è di nuovo `[l, l+1)`. La più insidiosa è «perché rende la funzione più veloce, ma si potrebbe togliere»: toglierlo porta a una ricorsione infinita.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: la tabella a mano
+Sull'array `{2, 4, 4, 6, 8, 10}` fai la tabella dei passi della ricerca binaria per `key = 8`. Che cosa restituisce la funzione, e che cosa scrive in `*pos`?
+::: soluzione
+| Passo | `[left, right)` | `m` | `a[m]` | Decisione |
+|---|---|---|---|---|
+| 1 | `[0, 6)` | 3 | 6 | minore: `left = 4` |
+| 2 | `[4, 6)` | 5 | 10 | maggiore o uguale: `right = 5` |
+| 3 | `[4, 5)` | 4 | 8 | maggiore o uguale: `right = 4` |
+
+Fine con `left == right == 4`; `a[4] == 8`. Restituisce `true` e scrive 4.
+:::
+
+::: esercizio base Riscaldamento: quanti passi
+Un elenco ordinato ha 500 nomi. Quanti confronti fa al massimo la ricerca lineare? E quanti giri, al massimo, la ricerca binaria delle slide?
+::: soluzione
+La lineare 500. La binaria 9: $2^8 = 256$ è meno di 500 e $2^9 = 512$ è almeno 500. Contati con un programma: per 500 elementi il ciclo fa 8 o 9 giri.
+:::
+
+::: esercizio medio Il confine destro
+Scrivi `size_t upperBoundR(const int a[], size_t left, size_t right, int key)`, ricorsiva, che restituisce il primo indice con `a[i] > key` (maggiore stretto), oppure `right` se non c'è. Come si usa insieme a `lowerBoundR` per contare le occorrenze di `key`?
+::: soluzione
+Cambia solo il confronto: si scarta la metà sinistra anche quando `a[m]` è uguale alla chiave.
+```c
+size_t upperBoundR(const int a[], size_t left, size_t right, int key) {
+    if (left == right) {
+        return left;
+    }
+    size_t m = left + (right - left) / 2;
+    if (a[m] <= key) {
+        return upperBoundR(a, m + 1, right, key);
+    }
+    return upperBoundR(a, left, m, key);
+}
+```
+Le occorrenze di `key` stanno tutte tra i due confini: sono `upperBoundR(a, 0, aLen, key) - lowerBoundR(a, 0, aLen, key)`. Provata sull'array delle slide: per 5 i confini sono 2 e 5, tre occorrenze; per 6 sono 5 e 5, nessuna. Su 20 000 array a caso il conteggio coincide con quello fatto con un ciclo.
+:::
+
+::: esercizio medio La radice quadrata intera
+Scrivi `unsigned radiceIntera(unsigned n)`, iterativa, che restituisce il più grande `r` con `r * r <= n`, cercandolo per dimezzamento. Scrivi l'invariante prima del codice.
+::: soluzione
+Non c'è un array: l'«array ordinato» sono i quadrati dei numeri, che crescono. Invariante: `lo * lo <= n` e `n < hi * hi`. Si parte da `lo = 0` e `hi = 65536`, perché con `unsigned` da 32 bit $65536^2 = 2^{32}$ è più grande di qualunque `n`. Ci si ferma quando tra `lo` e `hi` non c'è più nessun numero.
+```c
+unsigned radiceIntera(unsigned n) {
+    unsigned lo = 0, hi = 65536;        // invariante: lo*lo <= n < hi*hi
+    while (hi - lo > 1) {
+        unsigned m = lo + (hi - lo) / 2;
+        if (m * m <= n) {
+            lo = m;
+        } else {
+            hi = m;
+        }
+    }
+    return lo;
+}
+```
+Qui `lo = m` non blocca il ciclo, perché la condizione è `hi - lo > 1`: `m` è sempre strettamente tra i due. Provata: 0 per 0, 3 per 15, 4 per 16 e per 17, 1000 per 1 000 000, 65535 per 4 294 967 295. Sempre 16 giri.
+:::
+
+::: esercizio esame Contare i pari, dicotomica
+«Scrivere una funzione `e2` che riceve un array di interi (`aLen`, `a`) e ritorna quanti elementi sono pari. `e2` è un involucro e chiama la funzione ricorsiva `e2R`, che deve eseguire una ricorsione dicotomica e non contiene cicli.»
+::: soluzione
+Lo schema della domanda vera, con un conteggio al posto della somma.
+```c
+size_t contaPariR(const int a[], size_t l, size_t r) {
+    if (l == r) {
+        return 0;
+    }
+    if (r - l == 1) {
+        return a[l] % 2 == 0 ? 1 : 0;
+    }
+    size_t m = l + (r - l) / 2;
+    return contaPariR(a, l, m) + contaPariR(a, m, r);
+}
+
+size_t contaPari(size_t aLen, const int a[]) {
+    return contaPariR(a, 0, aLen);
+}
+```
+Qui le funzioni si chiamano `contaPari` e `contaPariR` per non confonderle con quelle della sezione «Verso l'esame»: all'esame sarebbero `e2` e `e2R`. Provata: 2 per `{4, -7, 2, 9, -3}`, 0 per l'array vuoto.
+:::
+
+::: esercizio difficile Dimostrare che l'invariante regge
+Dimostra che, se l'invariante di separazione vale prima di un giro del ciclo e l'array è ordinato, vale anche dopo. Poi spiega perché il ciclo termina.
+::: soluzione
+Prima del giro: ogni indice minore di `left` ha un elemento minore di `key`, e ogni indice da `right` in poi ne ha uno maggiore o uguale. Nel giro `left < right`, quindi `left <= m < right`.
+
+*Caso `a[m] < key`.* Il nuovo `left` è `m + 1`. Va controllata la proprietà 1 per gli indici minori di `m + 1`. Quelli minori del vecchio `left` erano già a posto. Per gli altri, da `left` a `m`, l'ordine dà `a[i] <= a[m]`, e `a[m] < key`. La proprietà 2 non cambia, perché `right` è lo stesso.
+
+*Caso `a[m] >= key`.* Il nuovo `right` è `m`. Va controllata la proprietà 2 per gli indici da `m` in poi. Quelli dal vecchio `right` in poi erano già a posto. Per gli altri, da `m` a `right - 1`, l'ordine dà `a[i] >= a[m]`, e `a[m] >= key`. La proprietà 1 non cambia.
+
+*Terminazione.* La lunghezza `right - left` è un numero naturale. Nel primo caso diventa `right - m - 1`, nel secondo `m - left`: tutte e due sono minori di `right - left`, perché `left <= m < right`. Una quantità naturale che diminuisce a ogni giro arriva a 0 in un numero finito di giri, e con `right - left == 0` il ciclo si ferma. È lo stesso tipo di argomento delle lezioni sugli invarianti di [Fondamenti](../FDA/20_invarianti_potenza_veloce.html).
+:::
+
+## Domande di ripasso
+
+::: domanda Perché la ricerca binaria ha bisogno di un array ordinato?
+Perché è l'ordine che permette, da un solo confronto con `a[m]`, di sapere qualcosa su tutti gli elementi a sinistra o a destra di `m` e scartarli senza guardarli.
+:::
+
+::: domanda Che cosa si intende per punto di discontinuità?
+Il più piccolo indice `k` con `a[k] >= key`, oppure `aLen` se non ce n'è. Divide l'array negli elementi minori della chiave e in quelli maggiori o uguali.
+:::
+
+::: domanda Che cosa dice l'invariante di separazione?
+Che ogni elemento prima di `left` è minore della chiave, e ogni elemento da `right` in poi è maggiore o uguale. Ne viene `left <= k <= right`.
+:::
+
+::: domanda Perché le due decisioni sono `left = m + 1` e `right = m`, e non simmetriche?
+Nel primo caso `a[m]` è minore della chiave: `m` non può essere il confine e si scarta. Nel secondo `a[m]` è maggiore o uguale: `m` può essere il confine, e resta come estremo destro escluso.
+:::
+
+::: domanda Quanti passi fa la ricerca binaria, e perché?
+Circa il logaritmo in base 2 della lunghezza, perché a ogni passo l'intervallo si dimezza. Per un milione di elementi sono una ventina.
+:::
+
+::: domanda Che differenza c'è tra la ricerca binaria ricorsiva e la ricorsione dicotomica dell'esame?
+La ricerca binaria ricorre su una sola metà e ha bisogno dell'array ordinato. La ricorsione dicotomica ricorre su tutte e due le metà, tocca tutti gli elementi e ha un caso base in più, l'intervallo di un elemento.
+:::
+
+## Glossario
+
+```glossario
+Ricerca lineare | Ricerca che esamina gli elementi uno per uno, dal primo in poi.
+Ricerca binaria (dicotomica) | Ricerca su un array ordinato che a ogni passo guarda l'elemento di mezzo e scarta metà dell'intervallo.
+Chiave (key) | Il valore cercato.
+Punto di discontinuità | Il primo indice con a[k] >= key, oppure aLen: il confine tra gli elementi minori della chiave e gli altri.
+Intervallo di ricerca | L'intervallo semiaperto [left, right) degli elementi ancora da esaminare.
+Invariante di separazione | Prima di left tutti minori della chiave; da right in poi tutti maggiori o uguali.
+Punto medio | L'indice m = left + (right - left) / 2.
+Costo logaritmico | Numero di passi proporzionale al logaritmo della lunghezza: raddoppiando gli elementi aumenta di uno.
+Ricorsione dicotomica | Ricorsione che divide l'intervallo a metà e ricorre su tutte e due le metà.
+Lower bound | Nome inglese del punto di discontinuità: il primo elemento non minore della chiave.
+```
+
+## Checklist
+
+```checklist
+- So dire quanti confronti fa la ricerca lineare nei casi migliore, peggiore e medio.
+- So che cosa si può scartare dopo un confronto con a[m] in un array ordinato.
+- So trovare a occhio il punto di discontinuità di una chiave.
+- So scrivere l'invariante di separazione e dire che cosa ne segue.
+- So calcolare il punto medio e scegliere tra left = m + 1 e right = m.
+- So scrivere la ricerca binaria iterativa con il controllo finale.
+- So fare la tabella dei passi a mano, per una chiave presente e per una assente.
+- So stimare il numero di passi con le potenze di 2.
+- So scrivere la versione ricorsiva con l'involucro.
+- So scrivere una ricorsione dicotomica con i due casi base.
+```
+
+## Fonti
+
+- Slide «Ricerca binaria. Algoritmi su sequenze ordinate, proprietà degli intervalli, ricerca dicotomica iterativa e ricorsiva» (11A_ricerca_binaria), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 36 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
+- Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti. La ricerca binaria è stata confrontata con quella lineare su 20 000 array ordinati a caso; i giri del ciclo sono contati con un contatore su tutte le chiavi possibili. `upperBoundR`, `radiceIntera` e le soluzioni degli esercizi sono miei.
+- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo dicotomico del pre-esame 2023/24.
 
 
 ---
@@ -20958,6 +23754,2400 @@ Match con errori | Uguaglianza tra due sequenze della stessa lunghezza, a meno d
 - Moodle del corso, settimana del 23 novembre (pagina visibile agli ospiti): i titoli dei quattro esercizi CodeRunner e la data della registrazione del laboratorio.
 - Soluzioni di uno studente del 2025/26 per tre esercizi CodeRunner del Lab07: da lì vengono le regole dell'esercizio sulla trasformazione e il formato di ingresso e di uscita. I testi ufficiali, e quelli del 2026/27, non li ho.
 - Tutti i programmi li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti sugli esempi citati; i messaggi del compilatore riportati sono quelli veri. Le funzioni, la domanda sul modello, i quiz e gli esercizi sono di questi appunti.
+
+
+---
+
+<!-- FILE: contesto_ai/PROG1/lezioni/Lab08_matrici.md -->
+> File: `contesto_ai/PROG1/lezioni/Lab08_matrici.md`
+
+```yaml
+corso: PROG1
+lezione: Lab08
+titolo: "Laboratorio 08: matrici"
+data: 2026-11-30
+docenti: Elisa Marengo (turno B2) e Valerio Basile (turno B1); teoria Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Canale B · Laboratorio 08 · Programmazione I
+descrizione: >-
+  Appunti dell'ottavo laboratorio di Programmazione I (canale B, Lab08): matrici rettangolari con dimensione nota in
+  compilazione e in esecuzione, le righe come array, le funzioni di rettangolari.c, il controllo di un sudoku con le
+  sotto-matrici, righe e colonne di numeri pari e non negativi, le statistiche sugli iris, la ricerca di una
+  sottomatrice e i collegamenti ferroviari con un cambio, con tutti i programmi provati.
+lede: >-
+  L'ottavo laboratorio è tutto sulle matrici della 09A. Gli esercizi cambiano vestito, sudoku, fiori, treni, ma sotto
+  ci sono sempre due cicli annidati e una o due sentinelle: il lavoro vero è capire quale «per ogni» e quale «esiste»
+  si stanno scrivendo.
+materiale: slide
+scheda:
+  Slide: Lab08 «Matrici», laboratorio canale B · 11 pagine, quattro esercizi su CodeRunner
+  Laboratorio: Elisa Marengo (turno B2, lun 30/11) e Valerio Basile (turno B1) · 14–17 · laboratorio Turing
+  Tempo di studio: 3 ore, davanti a un computer
+fonte: >-
+  Slide «Matrici» (Lezione nº 8 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27; per i file
+  rettangolari.c e iris.c e per il testo del tris, il materiale del laboratorio 2025/26
+appunti_html: appunti/PROG1/Lab08_matrici.html
+genera_html: true
+```
+
+## In breve
+
+- Una **matrice rettangolare** ha tutte le righe della stessa lunghezza. Gli indici di riga vanno da 0 a `ROWS` escluso, quelli di colonna da 0 a `COLS` escluso.
+- Con le dimensioni fissate da `#define` il prototipo è `void fn(int m[ROWS][COLS])`. Con le dimensioni decise durante l'esecuzione vanno passate **prima** della matrice: `void fn(size_t rows, size_t cols, int m[rows][cols])`.
+- `mat[i]` è l'**array della riga** `i`: si passa a qualunque funzione che lavora su un array.
+- Per una colonna non c'è la stessa scorciatoia: si scorre con un ciclo su `r`, tenendo fermo `c`.
+- Una **sotto-matrice** si visita con un angolo di partenza `(r0, c0)` e due indici che partono da 0: l'elemento è `mat[r0 + i][c0 + j]`.
+- Quasi ogni esercizio è una frase con «per ogni» ed «esiste»: una sentinella per quantificatore, quella interna dichiarata dentro il ciclo esterno.
+- Una matrice quadrata di 0 e 1 può descrivere dei **collegamenti**: `mat[i][j] == 1` vuol dire che da `i` si arriva a `j`.
+
+> [!CANALI]
+> **Canale B.** È l'ottavo laboratorio, al laboratorio Turing, dalle 14 alle 17: turno **B2** lunedì 30/11 con **Elisa Marengo** (sul Moodle del corso c'è la registrazione di quel giorno). Il turno **B1** con **Valerio Basile** dovrebbe averlo fatto martedì 01/12. Serve tutta la [09A](09A_matrici.html), e della [07A](07A_algoritmi_su_array.html) i test con «per ogni» ed «esiste».
+>
+> **Canali A e C.** Le slide 2026/27 dei canali A e C non le ho viste. Negli anni scorsi i laboratori erano gli stessi nei tre canali.
+>
+> **Il materiale che ho e quello che non ho.** Ho le slide, che per questo laboratorio sono solo undici e rimandano quasi tutto a Moodle. Non ho il «codice iniziale08» né i testi dei quattro esercizi CodeRunner del 2026/27. Che cosa ho usato al loro posto:
+>
+> - `rettangolari.c` e `iris.c`: i file del laboratorio **2025/26**, con le specifiche scritte nei commenti. Per gli iris i dati di quest'anno sono diversi: l'uscita attesa della slide 9 coincide con la mia solo in parte, e lo dico nella sezione;
+> - **Sudoku** (Lab08-Es1) e **Ricerca di sottomatrice** (Lab08-Es3): sono esercizi nuovi, di cui conosco il titolo e una riga di descrizione. Ho scritto io una specifica ragionevole: il formato di ingresso e di uscita del testo vero può essere diverso;
+> - **Righe e colonne pari e nonnegative** (Lab08-Es2): il testo del 2025/26, che ha lo stesso titolo;
+> - **Cambio treni** (Lab08-Es4): nel 2025/26 usava una matrice irregolare; la slide 11 di quest'anno parla di una matrice quadrata con `mat[i][j] == 1`. Ho tenuto le tre risposte del testo vecchio e la matrice nuova.
+>
+> Tutte le soluzioni sono mie. Tutti i programmi li ho compilati con `gcc -Wall -Werror` (gcc 16.1, Windows 11 a 64 bit) ed eseguiti sugli esempi riportati.
+
+## La matrice rettangolare, due sintassi (slide 2–4)
+
+Una matrice rettangolare è una tabella in cui tutte le righe hanno lo stesso numero di elementi, e quindi tutte le colonne hanno lo stesso numero di righe. La dimensione si scrive `ROWS × COLS`, righe prima delle colonne.
+
+```grafico
+titolo: Una matrice con 4 righe e 5 colonne. Gli indici di riga vanno da 0 a 3, quelli di colonna da 0 a 4. In ambra l'elemento `mat[2][3]`: riga 2, colonna 3
+x: 0 10
+y: 0.3 6.9
+assi: no
+griglia: no
+testo: 5.6 6.45 | grigio | "colonne: j da 0 a COLS escluso"
+testo: 2.9 5.75 | grigio | "0"
+testo: 4.25 5.75 | grigio | "1"
+testo: 5.6 5.75 | grigio | "2"
+testo: 6.95 5.75 | grigio | "3"
+testo: 8.3 5.75 | grigio | "4"
+testo: 1.6 4.95 | grigio | "0"
+testo: 1.6 4.05 | grigio | "1"
+testo: 1.6 3.15 | grigio | "2"
+testo: 1.6 2.25 | grigio | "3"
+poligono: 2.225 4.5 8.975 4.5 8.975 5.4 2.225 5.4 | blu
+poligono: 2.225 3.6 8.975 3.6 8.975 4.5 2.225 4.5 | blu
+poligono: 2.225 2.7 8.975 2.7 8.975 3.6 2.225 3.6 | blu
+poligono: 2.225 1.8 8.975 1.8 8.975 2.7 2.225 2.7 | blu
+segmento: 3.575 1.8 3.575 5.4 | blu
+segmento: 4.925 1.8 4.925 5.4 | blu
+segmento: 6.275 1.8 6.275 5.4 | blu
+segmento: 7.625 1.8 7.625 5.4 | blu
+testo: 2.9 4.95 | blu | "4"
+testo: 4.25 4.95 | blu | "3"
+testo: 5.6 4.95 | blu | "2"
+testo: 6.95 4.95 | blu | "-1"
+testo: 8.3 4.95 | blu | "-3"
+testo: 2.9 4.05 | blu | "3"
+testo: 4.25 4.05 | blu | "2"
+testo: 5.6 4.05 | blu | "0"
+testo: 6.95 4.05 | blu | "-2"
+testo: 8.3 4.05 | blu | "7"
+testo: 2.9 3.15 | blu | "2"
+testo: 4.25 3.15 | blu | "12"
+testo: 5.6 3.15 | blu | "6"
+poligono: 6.275 2.7 7.625 2.7 7.625 3.6 6.275 3.6 | ambra | pieno
+testo: 6.95 3.15 | ambra | "8"
+testo: 8.3 3.15 | blu | "-4"
+testo: 2.9 2.25 | blu | "1"
+testo: 4.25 2.25 | blu | "-3"
+testo: 5.6 2.25 | blu | "2"
+testo: 6.95 2.25 | blu | "2"
+testo: 8.3 2.25 | blu | "-4"
+testo: 0.7 3.6 | grigio | "i"
+testo: 5.6 0.95 | grigio | "righe: i da 0 a ROWS escluso"
+```
+
+In C ci sono due modi di fissare le dimensioni, e cambiano il prototipo delle funzioni.
+
+**Dimensione nota in compilazione.** Le dimensioni sono costanti, di solito con `#define`. La funzione le conosce già, e riceve solo la matrice.
+
+```c
+#include <stdio.h>
+#include <stddef.h>
+#define ROWS  4
+#define COLS  5
+
+// Prototipo
+void azzera(int m[ROWS][COLS]);
+
+int main(void) {
+    int mat[ROWS][COLS];
+    azzera(mat);                    // Chiamata
+    printf("%d\n", mat[3][4]);
+    return 0;
+}
+
+void azzera(int m[ROWS][COLS]) {
+    for (size_t i = 0; i < ROWS; i++) {
+        for (size_t j = 0; j < COLS; j++) {
+            m[i][j] = 0;
+        }
+    }
+}
+```
+
+**Dimensione nota in esecuzione** (dal C99). Le dimensioni sono variabili: possono essere lette da tastiera. La funzione le riceve come parametri, e devono venire **prima** della matrice, perché il tipo `int m[rows][cols]` le usa.
+
+```c
+#include <stdio.h>
+#include <stddef.h>
+
+// Prototipo
+void azzeraVar(const size_t rows, const size_t cols, int m[rows][cols]);
+
+int main(void) {
+    size_t rows = 4, cols = 5;
+    int mat[rows][cols];
+    azzeraVar(rows, cols, mat);     // Chiamata
+    printf("%d\n", mat[3][4]);
+    return 0;
+}
+
+void azzeraVar(const size_t rows, const size_t cols, int m[rows][cols]) {
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            m[i][j] = 0;
+        }
+    }
+}
+```
+
+Tutti e due stampano `0`. In tutti e due i casi alla funzione arriva l'indirizzo della matrice, non una copia: quello che la funzione scrive resta.
+
+| | Compilazione | Esecuzione |
+|---|---|---|
+| definizione | `int mat[ROWS][COLS];` | `int mat[rows][cols];` |
+| prototipo | `void fn(int m[ROWS][COLS]);` | `void fn(size_t rows, size_t cols, int m[rows][cols]);` |
+| chiamata | `fn(mat);` | `fn(rows, cols, mat);` |
+| inizializzazione con `{ … }` | sì | no: va riempita con un ciclo |
+| esercizi che la usano | `rettangolari.c`, `iris.c`, sudoku | quelli che leggono le dimensioni dall'ingresso |
+
+::: prova Un programma legge due numeri `r` e `c` e poi `r * c` interi. Quale delle due sintassi serve, e qual è il prototipo di una funzione che legge i dati?
+Quella con la dimensione nota in esecuzione. Prototipo: `void leggi_matrice(const size_t rows, const size_t cols, int mat[rows][cols]);`.
+:::
+
+> [!RICORDA]
+> - `mat[i][j]`: riga `i` in `[0, ROWS)`, colonna `j` in `[0, COLS)`.
+> - Dimensioni variabili: nel prototipo vengono prima della matrice.
+> - Alla funzione arriva l'indirizzo: le modifiche restano.
+
+## Una riga è un array (slide 5)
+
+Una matrice in C è un array di righe, e ogni riga è un array. L'espressione `mat[i]`, con un solo indice, è l'array della riga `i`: ha `COLS` elementi, e si può passare a qualunque funzione scritta per gli array.
+
+```c
+#include <stdio.h>
+#include <stddef.h>
+
+int somma_array(const size_t aLen, const int a[]) {
+    int somma = 0;
+    for (size_t i = 0; i < aLen; i++) {
+        somma += a[i];
+    }
+    return somma;
+}
+
+int main(void) {
+    size_t rows = 3, cols = 4;
+    int mat[rows][cols];
+    for (size_t i = 0; i < rows; i++) {
+        for (size_t j = 0; j < cols; j++) {
+            mat[i][j] = (int)(i * 10 + j);
+        }
+    }
+    for (size_t i = 0; i < rows; i++) {
+        printf("riga %zu: somma %d\n", i, somma_array(cols, mat[i]));
+    }
+    return 0;
+}
+```
+
+Stampa le somme 6, 46 e 86. La funzione `somma_array` non sa niente di matrici: riceve la lunghezza `cols` e l'indirizzo del primo elemento della riga.
+
+Funziona perché la matrice è memorizzata per righe: gli elementi di una riga sono vicini in memoria, uno dopo l'altro, come in un array. Per le colonne non è così: gli elementi di una colonna distano `cols` posti l'uno dall'altro, e non formano un array da passare. Una colonna si scorre con un ciclo su `r` e l'indice `c` fermo, oppure si copia prima in un array d'appoggio.
+
+::: prova Che cosa cambia nella chiamata per sommare la sola riga 2? E si può scrivere `somma_array(rows, mat[1])`?
+Per la riga 2: `somma_array(cols, mat[2])`. La seconda chiamata si compila, ma passa la lunghezza sbagliata: una riga ha `cols` elementi, non `rows`. Con `rows` minore di `cols` somma solo una parte della riga; con `rows` maggiore sconfina nella riga dopo.
+:::
+
+> [!RICORDA]
+> - `mat[i]` è l'array della riga `i`, lungo `cols`.
+> - Le colonne non sono array: ciclo su `r` con `c` fermo.
+
+## Es1: le funzioni di rettangolari.c (slide 6)
+
+Il primo esercizio è un file con un `main` già scritto, che fa da collaudo, e sei funzioni da completare su matrici 5 × 8 con le dimensioni fissate da `#define`. Le specifiche qui sotto sono quelle del file 2025/26.
+
+**`matrici_uguali`.** «Per ogni posizione, i due elementi sono uguali»: un «per ogni» su due indici, con una sola sentinella che ferma tutti e due i cicli.
+
+```c
+bool matrici_uguali(const int matA[ROWS][COLS],
+                    const int matB[ROWS][COLS])
+{
+    bool uguali = true;   // ipotesi: tutte le coppie di elementi sono uguali
+    for (size_t r = 0; r < ROWS && uguali; r++) {
+        for (size_t c = 0; c < COLS && uguali; c++) {
+            if (matA[r][c] != matB[r][c]) {
+                uguali = false;
+            }
+        }
+    }
+    return uguali;
+}
+```
+
+**`init_alternate`.** Riempie le righe di indice pari copiando l'array `pPari` e quelle di indice dispari copiando `pDispari`. Invece di scrivere due volte il ciclo interno, si sceglie prima da quale array copiare.
+
+```c
+void init_alternate(int mat[ROWS][COLS],
+                    const int* pPari, const int* pDispari)
+{
+    for (size_t r = 0; r < ROWS; r++) {
+        const int* pSorgente = (r % 2 == 0) ? pPari : pDispari;
+        for (size_t c = 0; c < COLS; c++) {
+            mat[r][c] = pSorgente[c];
+        }
+    }
+}
+```
+
+**`imposta_riga` e `imposta_colonna`.** Scrivono `val` in tutta una riga o in tutta una colonna; se l'indice non è valido non fanno niente. Il `main` le prova apposta con indici sbagliati: 5, 500, 8 e 25.
+
+```c
+void imposta_riga(int mat[ROWS][COLS], const size_t r, const int val)
+{
+    if (r < ROWS) {
+        for (size_t c = 0; c < COLS; c++) {
+            mat[r][c] = val;
+        }
+    }
+}
+
+void imposta_colonna(int mat[ROWS][COLS], const size_t c, const int val)
+{
+    if (c < COLS) {
+        for (size_t r = 0; r < ROWS; r++) {
+            mat[r][c] = val;
+        }
+    }
+}
+```
+
+Il controllo è solo `r < ROWS`: un `size_t` non è mai negativo, e scrivere anche `r >= 0` non aggiunge niente. Le due funzioni sono lo stesso ciclo con i ruoli scambiati: in una gira `c` e sta fermo `r`, nell'altra il contrario.
+
+**`elem_div_riga` e `elem_div_mat`.** Una riga ha un **elemento divisivo** in posizione `j` se tutti gli elementi della riga sono divisibili per quello di posto `j`. Una matrice è **divisiva** se ogni riga ha almeno una posizione divisiva.
+
+```c
+bool elem_div_riga(const int pRiga[COLS], const size_t j)
+{
+    bool divisivo = (j < COLS && pRiga[j] != 0);
+    for (size_t c = 0; c < COLS && divisivo; c++) {
+        if (pRiga[c] % pRiga[j] != 0) {
+            divisivo = false;
+        }
+    }
+    return divisivo;
+}
+
+bool elem_div_mat(const int mat[ROWS][COLS])
+{
+    bool tutte = true;                      // per ogni riga...
+    for (size_t r = 0; r < ROWS && tutte; r++) {
+        bool esiste = false;                // ...esiste una posizione divisiva
+        for (size_t j = 0; j < COLS && !esiste; j++) {
+            if (elem_div_riga(mat[r], j)) {
+                esiste = true;
+            }
+        }
+        if (!esiste) {
+            tutte = false;
+        }
+    }
+    return tutte;
+}
+```
+
+Qui ci sono tre quantificatori uno dentro l'altro: «**per ogni** riga **esiste** una posizione `j` per cui **per ogni** elemento della riga…». Il più interno è chiuso dentro `elem_div_riga`, che riceve la riga come array con `mat[r]`. Gli altri due sono le due sentinelle di `elem_div_mat`: quella esterna parte da `true`, quella interna da `false` ed è dichiarata dentro il ciclo esterno, così riparte da capo a ogni riga.
+
+Il valore iniziale `pRiga[j] != 0` evita una divisione per zero: se l'elemento di posto `j` è 0, il resto `pRiga[c] % 0` farebbe terminare il programma con un errore. Il file 2025/26 non dice che cosa fare in quel caso; ho scelto di rispondere `false`.
+
+Con queste sei funzioni il `main` del file stampa cinque volte `Ok.`. La matrice a righe alternate è quella attesa, e così quella con le righe e le colonne impostate. Non sono divisive né la matrice che alterna le righe `3 5 7 11 13 17 19 23` e `4 8 12 … 32`, né quella con tutte le righe uguali alla prima. Quella con tutte le righe `4 8 12 … 32` lo è.
+
+::: prova La riga `{4, 8, 12, 16, 20, 24, 28, 32}` ha un elemento divisivo? In quale posizione? E la riga `{6, 4, 12, 8, 2, 10, 14, 16}`?
+La prima sì, in posizione 0: tutti sono multipli di 4. La seconda sì, in posizione 4: tutti sono multipli di 2.
+:::
+
+> [!RICORDA]
+> - Un «per ogni» su tutta la matrice: una sentinella sola nelle due condizioni.
+> - «Per ogni riga esiste…»: due sentinelle, quella interna dichiarata dentro il ciclo esterno.
+> - Indici `size_t`: basta controllare `r < ROWS`.
+
+## Sudoku: Lab08-Es1 (slide 7)
+
+Un sudoku risolto è una griglia 9 × 9 in cui ogni riga, ogni colonna e ognuno dei nove riquadri 3 × 3 contiene tutte le cifre da 1 a 9, ognuna una volta. Il testo dell'esercizio non ce l'ho; la versione che ho risolto: il programma legge 81 interi, riga per riga, e stampa `VALIDO` se la griglia rispetta le tre regole, `NON VALIDO` altrimenti.
+
+I controlli sono 27, nove per tipo, e sono tutti lo stesso controllo: «questi nove valori sono le cifre da 1 a 9, senza ripetizioni». Conviene scriverlo una volta sola, su un array, e poi dargli da controllare una riga, una colonna o un riquadro.
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+#define N 9
+#define LATO 3
+
+// true se i 9 valori contengono ogni cifra da 1 a 9 una volta sola
+bool nove_cifre_diverse(const int valori[N]) {
+    bool vista[N + 1] = { false };          // vista[d]: la cifra d e' gia' comparsa
+    bool valido = true;
+    for (size_t i = 0; i < N && valido; i++) {
+        int d = valori[i];
+        if (d < 1 || d > N || vista[d]) {
+            valido = false;
+        } else {
+            vista[d] = true;
+        }
+    }
+    return valido;
+}
+
+bool righe_valide(const int g[N][N]) {
+    bool valido = true;
+    for (size_t r = 0; r < N && valido; r++) {
+        valido = nove_cifre_diverse(g[r]);  // una riga e' un array
+    }
+    return valido;
+}
+
+bool colonne_valide(const int g[N][N]) {
+    bool valido = true;
+    for (size_t c = 0; c < N && valido; c++) {
+        int colonna[N];
+        for (size_t r = 0; r < N; r++) {
+            colonna[r] = g[r][c];
+        }
+        valido = nove_cifre_diverse(colonna);
+    }
+    return valido;
+}
+
+bool riquadri_validi(const int g[N][N]) {
+    bool valido = true;
+    for (size_t q = 0; q < N && valido; q++) {
+        size_t r0 = (q / LATO) * LATO;      // riga dell'angolo in alto a sinistra
+        size_t c0 = (q % LATO) * LATO;      // colonna dello stesso angolo
+        int riquadro[N];
+        for (size_t i = 0; i < N; i++) {
+            riquadro[i] = g[r0 + i / LATO][c0 + i % LATO];
+        }
+        valido = nove_cifre_diverse(riquadro);
+    }
+    return valido;
+}
+
+int main(void) {
+    int g[N][N];
+    bool letto = true;
+    for (size_t r = 0; r < N && letto; r++) {
+        for (size_t c = 0; c < N && letto; c++) {
+            letto = (1 == scanf("%d", &g[r][c]));
+        }
+    }
+    if (letto && righe_valide(g) && colonne_valide(g) && riquadri_validi(g)) {
+        puts("VALIDO");
+    } else {
+        puts("NON VALIDO");
+    }
+    return 0;
+}
+```
+
+Tre modi diversi di consegnare nove valori alla stessa funzione:
+
+- una **riga** è già un array: `g[r]`;
+- una **colonna** va copiata in un array d'appoggio, con `r` che gira e `c` fermo;
+- un **riquadro** è una sotto-matrice 3 × 3. Si trova il suo angolo in alto a sinistra `(r0, c0)` e si visitano le nove caselle.
+
+```grafico
+titolo: I nove riquadri del sudoku, numerati con `q` da 0 a 8, e sotto ogni numero l'angolo in alto a sinistra `(r0, c0)`. La riga dell'angolo è `(q / 3) * 3`, la colonna `(q % 3) * 3`: la divisione intera dice in quale fascia orizzontale sta il riquadro, il resto in quale fascia verticale
+x: 0 10
+y: 0.2 9.4
+assi: no
+griglia: no
+poligono: 0.8 6.2 3.6 6.2 3.6 9.0 0.8 9.0 | blu
+testo: 2.2 7.95 | blu | "q = 0"
+testo: 2.2 7.25 | grigio | "(0, 0)"
+poligono: 3.6 6.2 6.4 6.2 6.4 9.0 3.6 9.0 | blu
+testo: 5.0 7.95 | blu | "q = 1"
+testo: 5.0 7.25 | grigio | "(0, 3)"
+poligono: 6.4 6.2 9.2 6.2 9.2 9.0 6.4 9.0 | blu
+testo: 7.8 7.95 | blu | "q = 2"
+testo: 7.8 7.25 | grigio | "(0, 6)"
+poligono: 0.8 3.4 3.6 3.4 3.6 6.2 0.8 6.2 | blu
+testo: 2.2 5.15 | blu | "q = 3"
+testo: 2.2 4.45 | grigio | "(3, 0)"
+poligono: 3.6 3.4 6.4 3.4 6.4 6.2 3.6 6.2 | ambra | pieno
+testo: 5.0 5.15 | ambra | "q = 4"
+testo: 5.0 4.45 | ambra | "(3, 3)"
+poligono: 6.4 3.4 9.2 3.4 9.2 6.2 6.4 6.2 | blu
+testo: 7.8 5.15 | blu | "q = 5"
+testo: 7.8 4.45 | grigio | "(3, 6)"
+poligono: 0.8 0.6 3.6 0.6 3.6 3.4 0.8 3.4 | blu
+testo: 2.2 2.35 | blu | "q = 6"
+testo: 2.2 1.65 | grigio | "(6, 0)"
+poligono: 3.6 0.6 6.4 0.6 6.4 3.4 3.6 3.4 | blu
+testo: 5.0 2.35 | blu | "q = 7"
+testo: 5.0 1.65 | grigio | "(6, 3)"
+poligono: 6.4 0.6 9.2 0.6 9.2 3.4 6.4 3.4 | blu
+testo: 7.8 2.35 | blu | "q = 8"
+testo: 7.8 1.65 | grigio | "(6, 6)"
+```
+
+Dentro il riquadro la stessa coppia di operazioni trasforma il contatore `i`, da 0 a 8, nei due scostamenti: `i / 3` è la riga dentro il riquadro, `i % 3` la colonna. È la formula `i * COLS + j` della 09A letta al contrario.
+
+L'array `vista` ha 10 caselle e non 9, per poter usare la cifra stessa come indice: `vista[d]` con `d` da 1 a 9; la casella 0 resta inutilizzata. Il controllo `d < 1 || d > N` viene **prima** di `vista[d]` nella stessa condizione: con una cifra fuori intervallo il cortocircuito evita di leggere fuori dall'array.
+
+L'ho provato con quattro griglie: una soluzione corretta dà `VALIDO`; la stessa con due caselle scambiate in una riga dà `NON VALIDO`, perché le righe vanno ancora bene ma due colonne no; un quadrato in cui ogni riga è la precedente spostata di un posto ha righe e colonne giuste e riquadri sbagliati; una griglia con uno 0 viene rifiutata.
+
+::: prova Per il riquadro `q = 5`, quali sono `r0` e `c0`? E quale casella della griglia viene letta con `i = 7`?
+`r0 = (5 / 3) * 3 = 3` e `c0 = (5 % 3) * 3 = 6`. Con `i = 7`: riga `3 + 7 / 3 = 5`, colonna `6 + 7 % 3 = 7`, cioè `g[5][7]`.
+:::
+
+> [!RICORDA]
+> - Lo stesso controllo su righe, colonne e riquadri: una funzione su un array di nove valori.
+> - Sotto-matrice: angolo `(r0, c0)` più gli scostamenti `i` e `j`.
+> - `q / 3` e `q % 3` trasformano un numero da 0 a 8 in una coppia riga-colonna.
+
+## Righe e colonne pari: Lab08-Es2 (slide 8)
+
+Il programma legge una matrice rettangolare e stampa tutte le coppie di indici `r c` per cui tutti i numeri della riga `r` **e** tutti quelli della colonna `c` sono pari e non negativi. L'ingresso: le dimensioni `rows` e `cols`, poi `rows * cols` interi. L'uscita: una coppia per riga. È il testo del 2025/26.
+
+La proprietà chiesta è fatta di due «per ogni» indipendenti, uno sulla riga e uno sulla colonna. Scritti come due funzioni, il `main` diventa la lettura della frase.
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+void leggi_matrice(const size_t rows, const size_t cols, int mat[rows][cols]) {
+    for (size_t r = 0; r < rows; r++) {
+        for (size_t c = 0; c < cols; c++) {
+            scanf("%d", &mat[r][c]);
+        }
+    }
+}
+
+bool pari_non_negativo(const int x) {
+    return x >= 0 && x % 2 == 0;
+}
+
+// per ogni c in [0, cols): mat[r][c] e' pari e non negativo
+bool riga_ok(const size_t rows, const size_t cols, int mat[rows][cols], const size_t r) {
+    bool ok = true;
+    for (size_t c = 0; c < cols && ok; c++) {
+        ok = pari_non_negativo(mat[r][c]);
+    }
+    return ok;
+}
+
+// per ogni r in [0, rows): mat[r][c] e' pari e non negativo
+bool colonna_ok(const size_t rows, const size_t cols, int mat[rows][cols], const size_t c) {
+    bool ok = true;
+    for (size_t r = 0; r < rows && ok; r++) {
+        ok = pari_non_negativo(mat[r][c]);
+    }
+    return ok;
+}
+
+int main(void) {
+    size_t rows, cols;
+    scanf("%zu %zu", &rows, &cols);
+    int mat[rows][cols];
+    leggi_matrice(rows, cols, mat);
+
+    for (size_t r = 0; r < rows; r++) {
+        if (riga_ok(rows, cols, mat, r)) {
+            for (size_t c = 0; c < cols; c++) {
+                if (colonna_ok(rows, cols, mat, c)) {
+                    printf("%zu %zu\n", r, c);
+                }
+            }
+        }
+    }
+    return 0;
+}
+```
+
+```grafico
+titolo: Una matrice 3 × 4. La riga 0 ha solo numeri pari e non negativi, e così le colonne 1 e 3, in verde. Le coppie stampate sono gli incroci tra una riga buona e una colonna buona: `0 1` e `0 3`
+x: 0 10
+y: 0.3 5.9
+assi: no
+griglia: no
+testo: 3.2 5.35 | grigio | "0"
+testo: 4.8 5.35 | verde | "1"
+testo: 6.4 5.35 | grigio | "2"
+testo: 8.0 5.35 | verde | "3"
+testo: 1.7 4.45 | verde | "0"
+testo: 1.7 3.55 | grigio | "1"
+testo: 1.7 2.65 | grigio | "2"
+poligono: 2.4 4.0 8.8 4.0 8.8 4.9 2.4 4.9 | verde | pieno
+poligono: 4.0 2.2 5.6 2.2 5.6 4.9 4.0 4.9 | verde | pieno
+poligono: 7.2 2.2 8.8 2.2 8.8 4.9 7.2 4.9 | verde | pieno
+poligono: 2.4 2.2 8.8 2.2 8.8 4.9 2.4 4.9 | grigio
+segmento: 2.4 3.1 8.8 3.1 | grigio
+segmento: 2.4 4.0 8.8 4.0 | grigio
+segmento: 4.0 2.2 4.0 4.9 | grigio
+segmento: 5.6 2.2 5.6 4.9 | grigio
+segmento: 7.2 2.2 7.2 4.9 | grigio
+testo: 3.2 4.45 | verde | "2"
+testo: 4.8 4.45 | verde | "4"
+testo: 6.4 4.45 | verde | "0"
+testo: 8.0 4.45 | verde | "6"
+testo: 3.2 3.55 | grigio | "1"
+testo: 4.8 3.55 | verde | "8"
+testo: 6.4 3.55 | grigio | "3"
+testo: 8.0 3.55 | verde | "2"
+testo: 3.2 2.65 | grigio | "4"
+testo: 4.8 2.65 | verde | "0"
+testo: 6.4 2.65 | grigio | "5"
+testo: 8.0 2.65 | verde | "8"
+testo: 5.6 1.3 | grigio | "stampa: 0 1 e 0 3"
+```
+
+Con l'ingresso della figura, `3 4` seguito da `2 4 0 6`, `1 8 3 2`, `4 0 5 8`, il programma stampa `0 1` e `0 3`. Con `2 2` e la matrice `1 2`, `3 4` non stampa niente.
+
+Due dettagli:
+
+- lo 0 è pari e non negativo: conta come buono;
+- in C il resto di un numero negativo dispari è negativo, `-3 % 2` vale −1. Il test `x % 2 == 0` per «pari» funziona con qualunque segno; quello sbagliato sarebbe `x % 2 == 1` per «dispari».
+
+Questa versione ricontrolla ogni colonna per ogni riga buona. Va bene per le dimensioni di un esercizio. Per non ripetere i controlli, si calcola una volta un array `bool colonnaBuona[cols]` e poi lo si consulta.
+
+::: prova Una matrice ha 2 righe buone e 3 colonne buone. Quante coppie stampa il programma?
+Sei: ogni riga buona con ogni colonna buona.
+:::
+
+> [!RICORDA]
+> - Due proprietà indipendenti: due funzioni, ognuna con la sua sentinella.
+> - `x % 2 == 0` riconosce i pari con qualunque segno.
+
+## Iris: statistiche riga per riga (slide 9)
+
+Il file `iris.c` contiene le lunghezze dei petali di tre specie di iris, dai dati di Fisher del 1936: una riga della matrice per specie, un elemento per fiore misurato. Le specie non hanno lo stesso numero di campioni, quindi la matrice ha 40 colonne di capacità, e un secondo array, `rags`, dice quanti elementi di ogni riga sono in uso. È il modello dimensione-capacità del [Lab07](Lab07_operazioni_su_array.html), con una dimensione per riga.
+
+Le funzioni da scrivere sono tre: la media di una riga, il minimo e il massimo di una riga restituiti con due puntatori, e un filtro sul posto che tiene solo i valori strettamente compresi tra il minimo e il massimo, aggiornando `rags[r]`.
+
+```c
+// calcola e ritorna la media dei valori alla riga r della matrice
+float media_riga(const float mat[ROWS][COLS],
+                 const size_t rags[ROWS],
+                 const size_t r)
+{
+    float somma = 0;
+    for (size_t c = 0; c < rags[r]; c++) {
+        somma += mat[r][c];
+    }
+    float media = 0;
+    if (rags[r] > 0) {
+        media = somma / (float)rags[r];
+    }
+    return media;
+}
+
+// trova il minimo ed il massimo dei valori alla riga r
+// della matrice. I valori trovati sono scritti in *pMin e *pMax
+void minmax_riga(const float mat[ROWS][COLS],
+                 const size_t rags[ROWS],
+                 const size_t r, float *pMin, float* pMax)
+{
+    *pMin = mat[r][0];
+    *pMax = mat[r][0];
+    for (size_t c = 1; c < rags[r]; c++) {
+        if (mat[r][c] < *pMin) {
+            *pMin = mat[r][c];
+        }
+        if (mat[r][c] > *pMax) {
+            *pMax = mat[r][c];
+        }
+    }
+}
+
+// filtra la riga r mantenendo solo gli elementi strettamente
+// maggiori di min e minori di max, e aggiorna rags[r]
+void filtra_riga_minmax(float mat[ROWS][COLS],
+                        size_t rags[ROWS],
+                        const size_t r,
+                        float min, float max)
+{
+    size_t scritti = 0;
+    for (size_t c = 0; c < rags[r]; c++) {
+        if (mat[r][c] > min && mat[r][c] < max) {
+            mat[r][scritti] = mat[r][c];
+            scritti++;
+        }
+    }
+    rags[r] = scritti;
+}
+```
+
+Tre cose da guardare:
+
+- i cicli vanno fino a `rags[r]`, non fino a `COLS`: le caselle oltre la dimensione della riga non contengono misure;
+- `media_riga` controlla la divisione per zero: dopo il filtro una riga potrebbe restare vuota;
+- `filtra_riga_minmax` è la riduzione sul posto del Lab07: un indice legge, l'altro scrive, e alla fine la dimensione diventa il numero di elementi scritti.
+
+Con i dati del file 2025/26 (23, 18 e 31 campioni) il programma stampa:
+
+```text
+Specie            Campioni Media  Estremi
+Iris Setosa          23    1.43   (min: 1.00 max: 1.70)
+Iris Versicolor      18    4.26   (min: 3.30 max: 4.90)
+Iris Virginica       31    5.62   (min: 4.50 max: 6.90)
+
+Dopo eliminazione valori estremi:
+Specie            Campioni Media
+Iris Setosa          19    1.41
+Iris Versicolor      16    4.28
+Iris Virginica       29    5.61
+```
+
+L'uscita attesa della slide 9 di quest'anno ha gli stessi minimi e massimi e la stessa riga per Iris Versicolor, ma per le altre due specie dà numeri diversi: 15 campioni con media 1,40 per la Setosa e 25 con media 5,68 per la Virginica dopo il filtro. Il file di quest'anno ha quindi dati in parte diversi: i numeri da ottenere sono quelli della slide, il codice è lo stesso.
+
+Il filtro toglie **tutti** i valori uguali al minimo o al massimo, non uno solo: nella Setosa il valore 1,7 compare tre volte, e spariscono tutte e tre le misure.
+
+::: prova Perché in `minmax_riga` il ciclo può partire da `c = 1`? Che cosa succede se la riga è vuota?
+Perché minimo e massimo partono già dal valore di `mat[r][0]`. Con la riga vuota quel valore non è una misura: la funzione dà per scontato che la riga abbia almeno un elemento, ed è una precondizione da scrivere nel commento.
+:::
+
+> [!RICORDA]
+> - Una riga con meno elementi della capacità: i cicli arrivano fino alla sua dimensione.
+> - Due risultati da una funzione: due parametri puntatore.
+> - Filtro sul posto: un indice legge, uno scrive, poi si aggiorna la dimensione.
+
+## Ricerca di sottomatrice: Lab08-Es3 (slide 10)
+
+Il programma riceve due matrici e dice se la seconda è una **sottomatrice** della prima, cioè se compare da qualche parte dentro la prima come blocco rettangolare di caselle vicine. Il testo non ce l'ho; nella mia versione l'ingresso sono le dimensioni e i dati della prima matrice, poi dimensioni e dati della seconda, e l'uscita è `SI` oppure `NO`.
+
+La frase da tradurre: «**esiste** una posizione `(r0, c0)` in cui, **per ogni** casella `(i, j)` della seconda matrice, l'elemento `a[r0 + i][c0 + j]` è uguale a `b[i][j]`». Un «esiste» fuori e un «per ogni» dentro: quattro cicli in tutto, due per quantificatore.
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+void leggi_matrice(const size_t rows, const size_t cols, int mat[rows][cols]) {
+    for (size_t r = 0; r < rows; r++) {
+        for (size_t c = 0; c < cols; c++) {
+            scanf("%d", &mat[r][c]);
+        }
+    }
+}
+
+// true se b coincide con il blocco di a che ha l'angolo in alto a sinistra in (r0, c0).
+// Precondizione: il blocco sta dentro a.
+bool blocco_uguale(const size_t ra, const size_t ca, int a[ra][ca],
+                   const size_t rb, const size_t cb, int b[rb][cb],
+                   const size_t r0, const size_t c0) {
+    bool uguale = true;
+    for (size_t i = 0; i < rb && uguale; i++) {
+        for (size_t j = 0; j < cb && uguale; j++) {
+            if (a[r0 + i][c0 + j] != b[i][j]) {
+                uguale = false;
+            }
+        }
+    }
+    return uguale;
+}
+
+// esiste una posizione (r0, c0) in cui b compare dentro a
+bool sottomatrice(const size_t ra, const size_t ca, int a[ra][ca],
+                  const size_t rb, const size_t cb, int b[rb][cb]) {
+    bool trovata = false;
+    if (rb <= ra && cb <= ca) {
+        for (size_t r0 = 0; r0 + rb <= ra && !trovata; r0++) {
+            for (size_t c0 = 0; c0 + cb <= ca && !trovata; c0++) {
+                trovata = blocco_uguale(ra, ca, a, rb, cb, b, r0, c0);
+            }
+        }
+    }
+    return trovata;
+}
+
+int main(void) {
+    size_t ra, ca;
+    scanf("%zu %zu", &ra, &ca);
+    int a[ra][ca];
+    leggi_matrice(ra, ca, a);
+    size_t rb, cb;
+    scanf("%zu %zu", &rb, &cb);
+    int b[rb][cb];
+    leggi_matrice(rb, cb, b);
+
+    puts(sottomatrice(ra, ca, a, rb, cb, b) ? "SI" : "NO");
+    return 0;
+}
+```
+
+```grafico
+titolo: La matrice `b`, 2 × 2, cercata dentro `a`, 3 × 4. Il blocco in ambra è quello con l'angolo in `(1, 1)`: lì i quattro elementi coincidono. Le posizioni da provare sono solo quelle in cui il blocco sta tutto dentro: `r0` in `[0, 2)` e `c0` in `[0, 3)`, sei in tutto
+x: 0 10
+y: 0.3 5.6
+assi: no
+griglia: no
+testo: 2.9 5.15 | grigio | "a"
+poligono: 0.5 1.4 5.3 1.4 5.3 4.7 0.5 4.7 | blu
+segmento: 0.5 2.5 5.3 2.5 | blu
+segmento: 0.5 3.6 5.3 3.6 | blu
+segmento: 1.7 1.4 1.7 4.7 | blu
+segmento: 2.9 1.4 2.9 4.7 | blu
+segmento: 4.1 1.4 4.1 4.7 | blu
+poligono: 1.7 1.4 4.1 1.4 4.1 3.6 1.7 3.6 | ambra | pieno
+testo: 1.1 4.15 | blu | "1"
+testo: 2.3 4.15 | blu | "2"
+testo: 3.5 4.15 | blu | "3"
+testo: 4.7 4.15 | blu | "4"
+testo: 1.1 3.05 | blu | "5"
+testo: 2.3 3.05 | ambra | "6"
+testo: 3.5 3.05 | ambra | "7"
+testo: 4.7 3.05 | blu | "8"
+testo: 1.1 1.95 | blu | "9"
+testo: 2.3 1.95 | ambra | "10"
+testo: 3.5 1.95 | ambra | "11"
+testo: 4.7 1.95 | blu | "12"
+testo: 8.0 5.15 | grigio | "b"
+poligono: 6.8 2.5 9.2 2.5 9.2 4.7 6.8 4.7 | ambra | pieno
+segmento: 6.8 3.6 9.2 3.6 | ambra
+segmento: 8.0 2.5 8.0 4.7 | ambra
+testo: 7.4 4.15 | ambra | "6"
+testo: 8.6 4.15 | ambra | "7"
+testo: 7.4 3.05 | ambra | "10"
+testo: 8.6 3.05 | ambra | "11"
+testo: 5 0.75 | grigio | "trovata con r0 = 1, c0 = 1"
+```
+
+Il punto delicato sono i limiti dei due cicli esterni. Il blocco con l'angolo in `(r0, c0)` occupa le righe da `r0` a `r0 + rb` escluso: sta dentro `a` solo se `r0 + rb <= ra`. Lo stesso per le colonne. La condizione è scritta come somma, `r0 + rb <= ra`, e non come `r0 <= ra - rb`: con `size_t`, se `rb` fosse più grande di `ra`, la sottrazione darebbe un numero enorme.
+
+> [!TRAPPOLA] Il blocco che esce dal bordo
+> Con `a` di 2 righe e 3 colonne, `1 2 3` e `4 5 6`, e `b` uguale a `3 4` sopra `6 7`, la risposta è `NO`. Senza il controllo sulle colonne il programma proverebbe anche `c0 = 2`, e leggerebbe `a[0][3]`. Quell'elemento non esiste, ma in memoria, dopo la fine della riga 0, c'è l'inizio della riga 1: il programma troverebbe proprio un 4, e crederebbe di aver trovato mezza sottomatrice. Nessun errore dal compilatore, nessun crash: solo una risposta che dipende da come è disposta la memoria.
+
+L'ho provato con sei coppie di matrici: il blocco della figura (`SI`), lo stesso con l'ultimo elemento cambiato (`NO`), una `b` con più righe di `a` (`NO`), una riga sola `11 12` nell'angolo in basso a destra (`SI`), due matrici identiche (`SI`) e il caso della trappola (`NO`).
+
+::: prova Con `a` di 4 righe e 6 colonne e `b` di 2 righe e 3 colonne, quante posizioni `(r0, c0)` vengono provate al massimo?
+Dodici: `r0` può valere 0, 1 o 2, e `c0` può valere 0, 1, 2 o 3.
+:::
+
+> [!RICORDA]
+> - «Esiste una posizione per cui per ogni casella…»: sentinella esterna `false`, interna `true`.
+> - Il blocco deve stare dentro: `r0 + rb <= ra` e `c0 + cb <= ca`.
+> - Fuori dal bordo di una riga non c'è un errore: c'è la riga dopo.
+
+## Cambio treni: Lab08-Es4 (slide 11)
+
+Una matrice quadrata descrive i collegamenti ferroviari tra `n` città: la città `i` è collegata alla città `j` se `mat[i][j] == 1`. Per ogni coppia di città chiesta, il programma dice se si va dall'una all'altra con un treno diretto, con un cambio, oppure no.
+
+Le risposte, dal testo 2025/26: `DIRETTO` se c'è il collegamento; `1 CAMBIO` se non c'è, ma esiste una città intermedia collegata a tutte e due; `NO` altrimenti. L'esempio delle slide: la città 0 raggiunge la 1 con un treno diretto; la 2 raggiunge la 4 con un cambio; la 0 non raggiunge la 3 in nessuno dei due modi.
+
+```grafico
+titolo: Cinque città e i loro collegamenti, come nell'esempio delle slide. Da 0 a 1 c'è un treno diretto. Da 2 a 4 no, ma tutte e due sono collegate alla città 1: un cambio. Da 0 a 3 non basta un cambio: l'unica vicina di 3 è la 4, che non è collegata a 0
+x: 0 10
+y: 0.4 6.2
+assi: no
+griglia: no
+segmento: 1.6 4.8 4.6 4.8 | grigio
+segmento: 1.6 4.8 3.0 2.2 | grigio
+segmento: 4.6 4.8 3.0 2.2 | grigio
+segmento: 4.6 4.8 7.4 3.4 | grigio
+segmento: 7.4 3.4 8.6 1.4 | grigio
+punto: 1.6 4.8 | blu
+punto: 4.6 4.8 | ambra
+punto: 3.0 2.2 | blu
+punto: 7.4 3.4 | blu
+punto: 8.6 1.4 | blu
+testo: 1.6 5.45 | blu | "città 0"
+testo: 4.6 5.45 | ambra | "città 1"
+testo: 3.0 1.55 | blu | "città 2"
+testo: 7.9 4.05 | blu | "città 4"
+testo: 8.3 0.8 | blu | "città 3"
+```
+
+La matrice della figura, con la città di partenza sulle righe:
+
+| | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| **0** | 0 | 1 | 1 | 0 | 0 |
+| **1** | 1 | 0 | 1 | 0 | 1 |
+| **2** | 1 | 1 | 0 | 0 | 0 |
+| **3** | 0 | 0 | 0 | 0 | 1 |
+| **4** | 0 | 1 | 0 | 1 | 0 |
+
+È **simmetrica**: se da `i` si va a `j`, si va anche da `j` a `i`, e `mat[i][j]` è uguale a `mat[j][i]`.
+
+«Con un cambio» è un «esiste»: esiste una città `middle` con `mat[from][middle] == 1` e `mat[middle][to] == 1`. Si scorre la riga di `from` e, insieme, la colonna di `to`.
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+void leggi_matrice(const size_t n, int mat[n][n]) {
+    for (size_t r = 0; r < n; r++) {
+        for (size_t c = 0; c < n; c++) {
+            scanf("%d", &mat[r][c]);
+        }
+    }
+}
+
+// esiste una citta' middle collegata sia a from sia a to
+bool un_cambio(const size_t n, int mat[n][n], const size_t from, const size_t to) {
+    bool esiste = false;
+    for (size_t middle = 0; middle < n && !esiste; middle++) {
+        if (mat[from][middle] == 1 && mat[middle][to] == 1) {
+            esiste = true;
+        }
+    }
+    return esiste;
+}
+
+int main(void) {
+    size_t n;
+    scanf("%zu", &n);
+    int mat[n][n];
+    leggi_matrice(n, mat);
+
+    size_t q;
+    scanf("%zu", &q);
+    for (size_t i = 0; i < q; i++) {
+        size_t from, to;
+        scanf("%zu %zu", &from, &to);
+        if (from >= n || to >= n) {
+            puts("NO");
+        } else if (mat[from][to] == 1) {
+            puts("DIRETTO");
+        } else if (un_cambio(n, mat, from, to)) {
+            puts("1 CAMBIO");
+        } else {
+            puts("NO");
+        }
+    }
+    return 0;
+}
+```
+
+Il formato d'ingresso che ho usato: `n`, poi le `n * n` caselle della matrice, poi il numero `q` di richieste e le `q` coppie `from to`. Con la matrice qui sopra e le richieste `0 1`, `2 4`, `0 3` e `3 1` il programma stampa `DIRETTO`, `1 CAMBIO`, `NO` e `1 CAMBIO`: da 3 a 1 si cambia a 4.
+
+L'ordine dei tre rami conta: prima il collegamento diretto, e solo se manca si cerca il cambio. Da 0 a 2 c'è il treno diretto, ma anche il percorso con cambio a 1: la risposta giusta è `DIRETTO`.
+
+::: prova Con la stessa matrice, che cosa risponde il programma alle richieste `1 3` e `2 3`?
+`1 3`: non c'è il diretto, ma 1 e 3 sono tutte e due collegate a 4, quindi `1 CAMBIO`. `2 3`: le vicine di 2 sono 0 e 1, e nessuna delle due è collegata a 3, quindi `NO`. Servirebbero due cambi.
+:::
+
+> [!RICORDA]
+> - `mat[i][j] == 1`: da `i` si arriva a `j`. La riga `i` elenca le città raggiungibili da `i`.
+> - Un cambio: esiste `middle` con `mat[from][middle]` e `mat[middle][to]` uguali a 1.
+> - Prima il caso diretto, poi quello con il cambio.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| `ROWS × COLS` | «righe per colonne» | la dimensione di una matrice | 4 × 5 |
+| `mat[i][j]` | «mat di i, j» | l'elemento della riga `i` e della colonna `j` | `mat[2][3]` |
+| `mat[i]` | «mat di i» | l'array della riga `i` | `somma_array(cols, mat[i])` |
+| `(r0, c0)` | «erre zero, ci zero» | l'angolo in alto a sinistra di una sotto-matrice | `a[r0 + i][c0 + j]` |
+| `q / 3`, `q % 3` | «q diviso 3», «q modulo 3» | la fascia orizzontale e quella verticale del riquadro `q` | per `q = 5`: 1 e 2 |
+| `rags[r]` | «rags di erre» | quanti elementi della riga `r` sono in uso | 23, 18, 31 |
+
+## Verso l'esame
+
+All'esame il primo esercizio al PC è una funzione **iterativa** `e1`, e spesso lavora su una matrice: negli appelli che ho, la domanda tipica è una proprietà con due quantificatori, come «esiste una riga in cui tutti gli elementi…». Le regole: una sola `return`, niente `break`, sentinelle nelle condizioni dei cicli, `-Wall -Werror`. Di questo laboratorio servono:
+
+1. **il prototipo** con le dimensioni prima della matrice;
+2. **due sentinelle** per due quantificatori, con quella interna dichiarata dentro il ciclo esterno;
+3. **righe e colonne**: saper scambiare i ruoli dei due indici;
+4. **le sotto-matrici**, con il controllo che il blocco stia dentro;
+5. **i casi limite**: zero righe, zero colonne, indici non validi.
+
+### Una domanda sul modello, letta insieme
+
+La domanda vera degli appelli su questo schema, «esiste una riga non decrescente», è svolta nella [09A](09A_matrici.html). Questa ha la stessa forma, sulle colonne, e con un conteggio al posto dell'«esiste».
+
+«Scrivere una funzione `e1` che riceve una matrice di interi (`rows`, `cols`, `m`) e ritorna il numero di colonne i cui elementi sono tutti pari e non negativi. Se la matrice non ha righe, ogni colonna va contata.»
+
+**In pratica chiede**: per ogni colonna, un «per ogni» sui suoi elementi; e un contatore delle colonne che lo superano.
+
+**Soluzione.**
+
+1. Il ciclo esterno gira sulle **colonne**: `c` fuori, `r` dentro.
+2. Per ogni colonna una sentinella `tutti`, che parte da `true` ed è dichiarata dentro il ciclo esterno.
+3. Il ciclo interno si ferma al primo elemento che non va bene.
+4. Dopo il ciclo interno, se la sentinella è ancora `true`, il contatore aumenta.
+5. Con zero righe il ciclo interno non parte e la sentinella resta `true`: ogni colonna viene contata, come chiede il testo.
+
+```c
+#include <stddef.h>
+#include <stdbool.h>
+
+size_t e1(const size_t rows, const size_t cols, int m[rows][cols]) {
+    size_t quante = 0;
+    for (size_t c = 0; c < cols; c++) {
+        bool tutti = true;      // ipotesi: tutta la colonna c e' pari e non negativa
+        for (size_t r = 0; r < rows && tutti; r++) {
+            if (m[r][c] < 0 || m[r][c] % 2 != 0) {
+                tutti = false;
+            }
+        }
+        if (tutti) {
+            quante++;
+        }
+    }
+    return quante;
+}
+```
+
+Provata: sulla matrice 3 × 4 della figura di «Righe e colonne pari» dà 2; su una matrice 2 × 2 di numeri dispari dà 0.
+
+> [!METODO] Una proprietà su righe o colonne
+> 1. Riscrivi la richiesta con «per ogni» ed «esiste», e decidi chi sta fuori e chi dentro.
+> 2. Il quantificatore esterno decide il ciclo esterno: righe o colonne.
+> 3. Una sentinella per quantificatore: `true` per «per ogni», `false` per «esiste».
+> 4. La sentinella interna si dichiara dentro il ciclo esterno.
+> 5. Ogni sentinella entra nella condizione del suo ciclo.
+> 6. Prova a mano con zero righe e con zero colonne.
+
+### Errori da evitare
+
+- Mettere le dimensioni dopo la matrice nel prototipo: `rows` e `cols` non sono ancora dichiarate.
+- Dichiarare la sentinella interna fuori dal ciclo esterno: dopo la prima riga non riparte più.
+- Scambiare gli indici quando si scorre una colonna: `m[c][r]` al posto di `m[r][c]`.
+- Passare una riga con la lunghezza sbagliata: `rows` al posto di `cols`.
+- Lasciare che una sotto-matrice esca dal bordo destro: si legge l'inizio della riga dopo.
+- Inizializzare con `{ … }` una matrice a dimensioni variabili: non si compila.
+
+## Quiz
+
+```quiz
+D: Quanti elementi ha la matrice `int mat[4][5];`?
+N: 20
+= Quattro righe di cinque elementi ciascuna.
+
+D: Quale prototipo va bene per una funzione che riceve una matrice con le dimensioni decise durante l'esecuzione?
++ `void fn(const size_t rows, const size_t cols, int m[rows][cols]);`
+- `void fn(int m[rows][cols], const size_t rows, const size_t cols);`
+- `void fn(int m[][], const size_t rows, const size_t cols);`
+- `void fn(const size_t rows, const size_t cols, int m);`
+- `void fn(const size_t rows, const size_t cols, int* m[]);`
+= Le dimensioni devono essere dichiarate prima del parametro che le usa. La più insidiosa è `void fn(int m[rows][cols], const size_t rows, const size_t cols);`: ha gli stessi parametri, ma quando il compilatore legge `m[rows][cols]` i nomi `rows` e `cols` non esistono ancora.
+
+D: `int mat[3][4];` e una funzione `int somma_array(const size_t aLen, const int a[]);`. Quale chiamata somma la riga 1?
++ `somma_array(4, mat[1])`
+- `somma_array(3, mat[1])`
+- `somma_array(4, mat[1][0])`
+- `somma_array(4, mat)`
+- `somma_array(12, mat[1])`
+= `mat[1]` è l'array della riga 1, che ha 4 elementi. La più insidiosa è `somma_array(3, mat[1])`: passa il numero di righe al posto della lunghezza della riga, e somma solo i primi tre elementi.
+
+D: Nel controllo del sudoku, per il riquadro `q = 7`, quanto vale `r0 = (q / 3) * 3`?
+N: 6
+= `7 / 3` vale 2 nella divisione intera, e `2 * 3` fa 6: il riquadro sta nella fascia più in basso.
+
+D: Nella funzione `elem_div_mat`, «per ogni riga esiste una posizione divisiva», dove va dichiarata la sentinella dell'«esiste» e con quale valore?
++ dentro il ciclo sulle righe, con valore `false`
+- prima del ciclo sulle righe, con valore `false`
+- dentro il ciclo sulle righe, con valore `true`
+- prima del ciclo sulle righe, con valore `true`
+- non serve: basta la sentinella del «per ogni»
+= Un «esiste» parte da `false`, e deve ripartire da capo a ogni riga. La più insidiosa è «prima del ciclo sulle righe, con valore `false`»: dopo la prima riga che ha una posizione divisiva resterebbe `true` per tutte le righe successive.
+
+D: Si cerca una matrice `b` di 2 righe e 2 colonne dentro una matrice `a` di 3 righe e 5 colonne. Quante posizioni `(r0, c0)` vanno provate al massimo?
+N: 8
+= `r0` può valere 0 o 1, `c0` può valere 0, 1, 2 o 3: due per quattro.
+
+D: Nella ricerca di una sottomatrice, che cosa succede se il ciclo su `c0` arriva fino a `ca` escluso, senza controllare che il blocco stia dentro?
++ il programma legge elementi oltre la fine della riga, che in memoria sono l'inizio della riga dopo, e può rispondere `SI` a torto
+- il compilatore segnala un errore con `-Wall -Werror`
+- il programma termina sempre con un errore durante l'esecuzione
+- non succede niente: gli indici oltre il bordo valgono 0
+- il programma risponde sempre `NO`
+= La matrice è memorizzata per righe, senza spazi tra una riga e l'altra. La più insidiosa è «il programma termina sempre con un errore durante l'esecuzione»: finché si resta dentro la memoria della matrice non c'è nessun errore, ed è per questo che lo sbaglio non si vede.
+
+D: Nell'esercizio dei treni, da 0 a 2 c'è un collegamento diretto, e anche un percorso con cambio a 1. Che cosa deve stampare il programma?
++ `DIRETTO`
+- `1 CAMBIO`
+- tutte e due le righe, `DIRETTO` e `1 CAMBIO`
+- `NO`
+- dipende dall'ordine in cui sono scritte le città nella matrice
+= `1 CAMBIO` vale solo quando il collegamento diretto non c'è: per questo il ramo del diretto viene controllato per primo. La più insidiosa è `1 CAMBIO`: il percorso con il cambio esiste davvero, ma il testo lo vuole solo come seconda scelta.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: la riga con la somma più grande
+Scrivi `size_t riga_massima(const size_t rows, const size_t cols, int mat[rows][cols])` che restituisce l'indice della riga con la somma più grande, usando `somma_array` sulle righe. Se più righe hanno la stessa somma, la prima. Precondizione: almeno una riga.
+::: soluzione
+Ricerca del massimo con la posizione, dove il «valore» di una riga è la sua somma.
+```c
+size_t riga_massima(const size_t rows, const size_t cols, int mat[rows][cols]) {
+    size_t migliore = 0;
+    int sommaMigliore = somma_array(cols, mat[0]);
+    for (size_t r = 1; r < rows; r++) {
+        int somma = somma_array(cols, mat[r]);
+        if (somma > sommaMigliore) {
+            sommaMigliore = somma;
+            migliore = r;
+        }
+    }
+    return migliore;
+}
+```
+Il confronto è con `>` stretto: a parità di somma resta la prima riga trovata. Provata sulla matrice `{1, 2, 3}`, `{9, 0, 1}`, `{4, 4, 2}`: le somme sono 6, 10 e 10, risultato 1.
+:::
+
+::: esercizio base Riscaldamento: matrice simmetrica
+Scrivi `bool simmetrica(const size_t n, int mat[n][n])` che dice se una matrice quadrata è simmetrica, cioè se `mat[i][j] == mat[j][i]` per ogni coppia di indici. Basta guardare metà matrice: quale?
+::: soluzione
+Basta la parte sopra la diagonale, `j > i`: ogni coppia di caselle specchiate viene confrontata una volta sola.
+```c
+bool simmetrica(const size_t n, int mat[n][n]) {
+    bool sim = true;
+    for (size_t i = 0; i < n && sim; i++) {
+        for (size_t j = i + 1; j < n && sim; j++) {
+            if (mat[i][j] != mat[j][i]) {
+                sim = false;
+            }
+        }
+    }
+    return sim;
+}
+```
+Provata: `true` per la matrice dei treni, `false` cambiando una sola casella fuori dalla diagonale.
+:::
+
+::: esercizio medio La colonna con la somma più grande
+Scrivi `size_t colonna_massima(const size_t rows, const size_t cols, int mat[rows][cols])`, come `riga_massima` ma sulle colonne. Qui `somma_array` non si può usare direttamente: perché?
+::: soluzione
+Perché una colonna non è un array: i suoi elementi non sono vicini in memoria. La somma si fa con un ciclo su `r`.
+```c
+size_t colonna_massima(const size_t rows, const size_t cols, int mat[rows][cols]) {
+    size_t migliore = 0;
+    int sommaMigliore = 0;
+    for (size_t c = 0; c < cols; c++) {
+        int somma = 0;
+        for (size_t r = 0; r < rows; r++) {
+            somma += mat[r][c];
+        }
+        if (c == 0 || somma > sommaMigliore) {
+            sommaMigliore = somma;
+            migliore = c;
+        }
+    }
+    return migliore;
+}
+```
+Il test `c == 0` fa partire il massimo dalla prima colonna senza dover scrivere due volte il ciclo sulla colonna. Provata sulla stessa matrice dell'esercizio prima: le somme delle colonne sono 14, 6 e 6, risultato 0.
+:::
+
+::: esercizio medio Il tris
+Dal laboratorio 2025/26: il programma legge una griglia 3 × 3 di caratteri `X`, `O` e `-` e stampa `X` se vince il giocatore X, `O` se vince O, `-` se non vince nessuno. Vince chi occupa una riga, una colonna o una delle due diagonali. Al massimo un giocatore vince. Suggerimento del testo: leggere con `scanf(" %c", …)`, con lo spazio prima di `%c`.
+::: soluzione
+Le otto linee del tris si descrivono tutte con una casella di partenza e una direzione: una sola funzione le controlla tutte.
+```c
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+#define LATO 3
+
+// true se il giocatore occupa tutta la linea che parte da (r0, c0)
+// e avanza di (dr, dc) a ogni passo
+bool linea(char g[LATO][LATO], const char giocatore,
+           const size_t r0, const size_t c0, const int dr, const int dc) {
+    bool tutta = true;
+    for (int k = 0; k < LATO && tutta; k++) {
+        if (g[(int)r0 + k * dr][(int)c0 + k * dc] != giocatore) {
+            tutta = false;
+        }
+    }
+    return tutta;
+}
+
+bool vince(char g[LATO][LATO], const char giocatore) {
+    bool vinto = linea(g, giocatore, 0, 0, 1, 1)              // diagonale principale
+              || linea(g, giocatore, 0, LATO - 1, 1, -1);     // l'altra diagonale
+    for (size_t i = 0; i < LATO && !vinto; i++) {
+        vinto = linea(g, giocatore, i, 0, 0, 1)               // riga i
+             || linea(g, giocatore, 0, i, 1, 0);              // colonna i
+    }
+    return vinto;
+}
+
+int main(void) {
+    char g[LATO][LATO];
+    for (size_t r = 0; r < LATO; r++) {
+        for (size_t c = 0; c < LATO; c++) {
+            scanf(" %c", &g[r][c]);
+        }
+    }
+    char esito = '-';
+    if (vince(g, 'X')) {
+        esito = 'X';
+    } else if (vince(g, 'O')) {
+        esito = 'O';
+    }
+    printf("%c\n", esito);
+    return 0;
+}
+```
+Lo spazio in `" %c"` fa saltare spazi e a capo prima di leggere il carattere; senza, `%c` leggerebbe anche quelli. Provato: la diagonale principale di X dà `X`, la riga centrale di O dà `O`, una griglia piena senza linee dà `-`, l'altra diagonale di O dà `O`, la prima colonna di O dà `O`.
+:::
+
+::: esercizio esame Esiste una colonna crescente
+«Scrivere una funzione `e1` che riceve una matrice di interi (`rows`, `cols`, `m`) e ritorna `true` se esiste una colonna i cui elementi sono in ordine strettamente crescente dall'alto verso il basso. Una colonna con meno di due elementi è crescente.» Regole d'esame: una sola `return`, niente `break`.
+::: soluzione
+«Esiste una colonna per cui per ogni coppia di elementi vicini…». Le coppie sono `(m[r-1][c], m[r][c])` con `r` da 1.
+```c
+bool colonna_crescente(const size_t rows, const size_t cols, int m[rows][cols]) {
+    bool esiste = false;
+    for (size_t c = 0; c < cols && !esiste; c++) {
+        bool crescente = true;
+        for (size_t r = 1; r < rows && crescente; r++) {
+            if (m[r - 1][c] >= m[r][c]) {
+                crescente = false;
+            }
+        }
+        if (crescente) {
+            esiste = true;
+        }
+    }
+    return esiste;
+}
+```
+Qui si chiama `colonna_crescente` per non confonderla con la `e1` della sezione «Verso l'esame». Con zero colonne dà `false`: non c'è nessuna colonna. Con una riga sola e almeno una colonna dà `true`. Provata sulla matrice `{1, 2, 3}`, `{9, 0, 1}`, `{4, 4, 2}`: nessuna colonna è crescente, `false`; sulla matrice `{1, 5}`, `{2, 4}`, `{3, 3}`: la colonna 0 lo è, `true`.
+:::
+
+::: esercizio difficile Quante volte compare
+Modifica la ricerca di sottomatrice: scrivi `size_t conta_blocchi(…)` con gli stessi parametri di `sottomatrice`, che restituisce in quante posizioni `b` compare dentro `a`, contando anche le posizioni che si sovrappongono.
+::: soluzione
+L'«esiste» diventa un conteggio: sparisce la sentinella esterna, e i due cicli esterni girano fino in fondo.
+```c
+size_t conta_blocchi(const size_t ra, const size_t ca, int a[ra][ca],
+                     const size_t rb, const size_t cb, int b[rb][cb]) {
+    size_t quante = 0;
+    if (rb <= ra && cb <= ca) {
+        for (size_t r0 = 0; r0 + rb <= ra; r0++) {
+            for (size_t c0 = 0; c0 + cb <= ca; c0++) {
+                if (blocco_uguale(ra, ca, a, rb, cb, b, r0, c0)) {
+                    quante++;
+                }
+            }
+        }
+    }
+    return quante;
+}
+```
+Provata: in una matrice 3 × 3 di soli zeri, un blocco 2 × 2 di zeri compare 4 volte; il blocco della figura compare 1 volta nella sua matrice.
+:::
+
+## Domande di ripasso
+
+::: domanda Che differenza c'è tra una matrice con dimensione nota in compilazione e una con dimensione nota in esecuzione?
+Nella prima le dimensioni sono costanti, e la funzione riceve solo la matrice. Nella seconda sono variabili: la funzione le riceve come parametri, prima della matrice, e la matrice non si può inizializzare con le graffe.
+:::
+
+::: domanda Perché una riga si può passare a una funzione su array e una colonna no?
+Perché la matrice è memorizzata per righe: gli elementi di una riga sono uno dopo l'altro in memoria, quelli di una colonna distano `cols` posti.
+:::
+
+::: domanda Come si visita una sotto-matrice?
+Con l'angolo in alto a sinistra `(r0, c0)` e due indici `i` e `j` che partono da 0: l'elemento è `mat[r0 + i][c0 + j]`. Prima va controllato che il blocco stia dentro la matrice.
+:::
+
+::: domanda Come si traduce «per ogni riga esiste un elemento…» in codice?
+Con due sentinelle: quella esterna parte da `true`; quella interna parte da `false` ed è dichiarata dentro il ciclo sulle righe. Dopo il ciclo interno, se quella interna è rimasta `false`, quella esterna diventa `false`.
+:::
+
+::: domanda Come si rappresentano dei collegamenti con una matrice?
+Con una matrice quadrata di 0 e 1: `mat[i][j] == 1` vuol dire che da `i` si arriva a `j`. Se i collegamenti valgono nei due versi, la matrice è simmetrica.
+:::
+
+## Glossario
+
+```glossario
+Matrice rettangolare | Matrice in cui tutte le righe hanno la stessa lunghezza.
+Dimensione nota in compilazione | Dimensioni fissate da costanti, di solito con #define.
+Dimensione nota in esecuzione | Dimensioni contenute in variabili, decise mentre il programma gira (dal C99).
+Array della riga | L'espressione mat[i]: la riga i vista come array di cols elementi.
+Sotto-matrice | Blocco rettangolare di caselle vicine dentro una matrice, individuato dall'angolo in alto a sinistra e dalle sue dimensioni.
+Riquadro | Nel sudoku, una delle nove sotto-matrici 3 × 3.
+Elemento divisivo | Elemento di una riga che divide tutti gli elementi della riga.
+Matrice simmetrica | Matrice quadrata con mat[i][j] uguale a mat[j][i] per ogni coppia di indici.
+Matrice dei collegamenti | Matrice quadrata di 0 e 1 in cui mat[i][j] == 1 indica un collegamento da i a j.
+```
+
+## Checklist
+
+```checklist
+- So scrivere definizione, prototipo e chiamata per una matrice con dimensioni costanti e con dimensioni variabili.
+- So passare una riga a una funzione che lavora su un array.
+- So scorrere una colonna tenendo fermo l'indice di colonna.
+- So scrivere un «per ogni» su tutta la matrice con una sola sentinella.
+- So scrivere «per ogni riga esiste…» con due sentinelle.
+- So trovare l'angolo di un riquadro del sudoku con divisione e resto.
+- So visitare una sotto-matrice e controllare che stia dentro i bordi.
+- So restituire due risultati con due parametri puntatore.
+- So filtrare una riga sul posto aggiornando la sua dimensione.
+- So leggere una matrice di collegamenti e cercare un percorso con un cambio.
+```
+
+## Fonti
+
+- Slide «Matrici» (Lezione nº 8 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: 11 pagine. Sul Moodle del corso sono nella settimana del 30 novembre, con gli esercizi CodeRunner Lab08-Es1 Sudoku, Lab08-Es2 Righe e colonne pari e nonnegative, Lab08-Es3 Ricerca di sottomatrice, Lab08-Es4 Cambio treni.
+- File `rettangolari.c` e `iris.c` e testi del tris e di «Righe e colonne» del laboratorio 2025/26, dalla raccolta degli studenti; testo di «Cambio treni» 2025/26 dalla soluzione di uno studente. I dati degli iris vengono da R. A. Fisher, «The use of multiple measurements in taxonomic problems», 1936.
+- Tutte le soluzioni sono mie. Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti sugli esempi riportati.
+
+
+---
+
+<!-- FILE: contesto_ai/PROG1/lezioni/Lab09_ricorsione_1.md -->
+> File: `contesto_ai/PROG1/lezioni/Lab09_ricorsione_1.md`
+
+```yaml
+corso: PROG1
+lezione: Lab09
+titolo: "Laboratorio 09: ricorsione (parte 1)"
+data: 2026-12-07
+docenti: Elisa Marengo (turno B2) e Valerio Basile (turno B1); teoria Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Canale B · Laboratorio 09 · Programmazione I
+descrizione: >-
+  Appunti del nono laboratorio di Programmazione I (canale B, Lab09): ricorsione crescente e decrescente, «per ogni» ed
+  «esiste» ricorsivi, ricorsione aritmetica, ricorsione su stringhe con i puntatori, la delezione di basi, ricorsione
+  su array con indice e involucro, il sottoinsieme ricorsivo, l'algoritmo di Euclide esteso e lo slalom sciistico,
+  con tutti i programmi provati.
+lede: >-
+  Il nono laboratorio è una palestra di funzioni ricorsive: una ventina, su numeri, stringhe e array. Sono tutte lo
+  stesso schema con tre scelte da fare, il caso base, la direzione e il posto del lavoro. In fondo c'è l'esercizio
+  che esce dallo schema: Euclide esteso.
+materiale: slide
+scheda:
+  Slide: Lab09 «Ricorsione (parte 1)», laboratorio canale B · 24 pagine, più 11 pagine extra su Euclide esteso · tre esercizi su CodeRunner
+  Laboratorio: Elisa Marengo (turno B2, lun 07/12) e Valerio Basile (turno B1) · 14–17 · laboratorio Turing
+  Tempo di studio: 3 ore, davanti a un computer
+fonte: >-
+  Slide «Ricorsione (parte 1)» (Lezione nº 9 di laboratorio) e slide aggiuntive «Algoritmo di Euclide esteso»,
+  Programmazione I – Laboratorio, canale B, A.A. 2026/27; per le specifiche delle funzioni e i testi degli esercizi,
+  il materiale del laboratorio 2025/26
+appunti_html: appunti/PROG1/Lab09_ricorsione_1.html
+genera_html: true
+```
+
+## In breve
+
+- Una ricorsione è **decrescente** se l'indice parte dal valore massimo e scende fino a 0, **crescente** se parte da 0, o dall'inizio della stringa, e sale fino alla fine.
+- «Per ogni» ricorsivo: caso base `true`, passo `Cond && chiamata`. «Esiste»: caso base `false`, passo `Cond || chiamata`. Il cortocircuito ferma la catena.
+- **Ricorsione aritmetica**: sui numeri, di solito decrescente, con il caso base a 0 o all'intervallo vuoto.
+- **Su stringhe**: il puntatore fa da indice. Caso base `*pStr == '\0'`, si lavora su `*pStr`, si ricorre su `pStr + 1`. Non serve l'involucro.
+- **Su array**: indice `i`, caso base `i == aLen`, involucro che parte da 0. Per scrivere in un secondo array, o sul posto, serve un secondo indice.
+- Nelle funzioni ricorsive **niente cicli**: anche leggere un array da tastiera si fa con una chiamata ricorsiva.
+- **Euclide esteso** calcola il massimo comun divisore e, risalendo, due coefficienti `x` e `y` con `a·x + b·y = MCD(a, b)`.
+
+> [!CANALI]
+> **Canale B.** È il nono laboratorio, al laboratorio Turing, dalle 14 alle 17: turno **B2** lunedì 07/12 con **Elisa Marengo** (sul Moodle del corso c'è la registrazione di quel giorno). Il turno **B1** con **Valerio Basile** è di martedì, e martedì 08/12 era festa: dal calendario il suo laboratorio successivo è martedì 15/12. Serve la teoria della [10A](10A_ricorsione.html) (caso base, passo induttivo, prologo ed epilogo, involucro) e della [10B](10B_ricorsione_array.html) (ricorsione su array e su stringhe).
+>
+> **Canali A e C.** Le slide 2026/27 dei canali A e C non le ho viste. Negli anni scorsi i laboratori erano gli stessi nei tre canali.
+>
+> **I nomi.** Le slide del laboratorio dicono ricorsione «crescente» e «decrescente»; negli esercizi d'esame si trovano «contro-variante» e «co-variante». Crescente è contro-variante, decrescente è co-variante.
+>
+> **Il materiale che ho e quello che non ho.** Ho le slide del laboratorio e le slide aggiuntive su Euclide esteso. Non ho il «codice iniziale09» (`aritmeticaR.c`, `base_stringheR.c`, `stringheR.c`, `base_arrayR.c`, `arrayR.c`) né i testi dei tre esercizi CodeRunner del 2026/27. Ho usato i file e i testi del laboratorio **2025/26**, che hanno gli stessi nomi: le specifiche delle funzioni sono quelle scritte nei loro commenti, e dove il file ha un `main` di collaudo le mie funzioni lo superano. Quest'anno qualche funzione può essere cambiata.
+>
+> **Un avviso sulle slide aggiuntive.** Slide 7: «Viceversa, se g divide d, allora il problema non ammette soluzioni intere». Manca un «non»: è quando `g` **non** divide `d` che non ci sono soluzioni.
+>
+> Tutte le soluzioni sono mie. Tutti i programmi li ho compilati con `gcc -Wall -Werror` (gcc 16.1, Windows 11 a 64 bit) ed eseguiti.
+
+## Due direzioni, due quantificatori (slide 2–6)
+
+Le prime slide ripassano i due elementi di ogni funzione ricorsiva, il caso base e il passo induttivo con riduzione e combinazione, e poi mettono in una pagina i quattro schemi che servono per metà degli esercizi.
+
+La domanda può essere «tutti i numeri della sequenza soddisfano `Cond`?» oppure «ne esiste almeno uno?». E la sequenza si può percorrere scendendo verso 0 o salendo verso il massimo.
+
+| | Decrescente | Crescente |
+|---|---|---|
+| caso base | `n == 0` | `n == nmax` |
+| chiamata ricorsiva | su `n - 1` | su `n + 1` |
+| «per ogni» | base `true`; passo `Cond(n) && fnR(n - 1)` | base `true`; passo `Cond(n) && fnR(n + 1)` |
+| «esiste» | base `false`; passo `Cond(n) \|\| fnR(n - 1)` | base `false`; passo `Cond(n) \|\| fnR(n + 1)` |
+| prima chiamata | con `nmax` | con 0 |
+
+In tutti e quattro il test locale sta **a sinistra** dell'operatore logico. Così il cortocircuito fa quello che deve: con `&&`, se il test è falso la chiamata ricorsiva non parte; con `||`, non parte se il test è vero.
+
+Un esempio per colonna: «nessun numero da 2 a `n` divide 97», decrescente, e «esiste un numero tra `n` e `nmax` escluso con il quadrato uguale a 144», crescente.
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+
+// decrescente: per ogni numero in [1, n], il numero non divide 97
+bool nessun_divisoreR(int n) {
+    if (n <= 1) {
+        return true;
+    }
+    return (97 % n != 0) && nessun_divisoreR(n - 1);
+}
+
+// crescente: esiste un numero in [n, nmax) il cui quadrato e' 144
+bool esiste_radiceR(int n, int nmax) {
+    if (n == nmax) {
+        return false;
+    }
+    return (n * n == 144) || esiste_radiceR(n + 1, nmax);
+}
+
+int main(void) {
+    printf("%d %d %d\n", nessun_divisoreR(96), esiste_radiceR(0, 20), esiste_radiceR(0, 10));
+    return 0;
+}
+```
+
+Stampa `1 1 0`: nessun numero da 2 a 96 divide 97, che è primo; 12 al quadrato fa 144; tra 0 e 9 non c'è nessuna radice di 144.
+
+::: prova In `esiste_radiceR(0, 20)`, quante chiamate vengono fatte in tutto?
+Tredici: per `n` da 0 a 12. Con `n = 12` il test è vero, e `||` non fa partire la chiamata con 13.
+:::
+
+> [!RICORDA]
+> - Decrescente: da `nmax` a 0. Crescente: da 0 a `nmax`.
+> - «Per ogni»: base `true`, `&&`. «Esiste»: base `false`, `||`.
+> - Il test locale a sinistra, la chiamata ricorsiva a destra.
+
+## Ricorsione aritmetica: Es1 (slide 8–11)
+
+Si parla di ricorsione aritmetica quando la funzione lavora su numeri, e ricalca una definizione matematica scritta in termini di sé stessa. Di solito è decrescente: si parte da `n`, ogni chiamata lo riduce, il caso base è 0 o un intervallo vuoto.
+
+Il file `aritmeticaR.c` chiede quattro funzioni. La prima ha già le formule nel commento:
+
+```c
+// ritorna il massimo comun divisore (MCD) tra a e b usando
+// l'algoritmo di Euclide per l'MCD:
+//   MCD(a, 0) = a
+//   MCD(a, b) = MCD(b, a mod b)
+int mcd_euclideR(int a, int b) {
+    // Caso base: MCD(a, 0) = a
+    if (b == 0) {
+        return a;
+    }
+    // Passo induttivo: MCD(a, b) = MCD(b, a mod b)
+    return mcd_euclideR(b, a % b);
+}
+```
+
+Le altre tre sono un accumulo, un prodotto e un «esiste», tutti su un intervallo di numeri che si accorcia da destra.
+
+```c
+// somma tutti gli interi dispari tra 0 ed n (incluso)
+int somma_dispariR(int n) {
+    if (n <= 0) {
+        return 0;                               // intervallo vuoto
+    }
+    return (n % 2 != 0 ? n : 0) + somma_dispariR(n - 1);
+}
+
+// prodotto dei multipli di k tra n_min ed n (inclusi); 1 se non ce ne sono
+int prodotto_multipli_in_intervalloR(int n_min, int n, int k) {
+    if (n < n_min) {
+        return 1;                               // intervallo vuoto
+    }
+    return (n % k == 0 ? n : 1) * prodotto_multipli_in_intervalloR(n_min, n - 1, k);
+}
+
+// true se esiste un numero tra n_min ed n (inclusi) che divide k
+bool esiste_divisore_in_intervalloR(int n_min, int n, int k) {
+    if (n < n_min) {
+        return false;                           // intervallo vuoto: nessun testimone
+    }
+    return (n != 0 && k % n == 0) || esiste_divisore_in_intervalloR(n_min, n - 1, k);
+}
+```
+
+Tre cose da notare:
+
+- il **caso base è l'intervallo vuoto**, `n < n_min`, non l'intervallo di un numero solo. Il valore è quello neutro: 0 per la somma, 1 per il prodotto, `false` per l'«esiste». Il `main` del file prova apposta un intervallo vuoto, da 8 a 7, e si aspetta 1 e `false`;
+- `n_min` e `k` sono **parametri invarianti**: passano uguali da una chiamata all'altra. Le slide li chiamano `arginv`;
+- un elemento che non conta contribuisce con il valore neutro: `n` oppure 0 nella somma, `n` oppure 1 nel prodotto.
+
+Con queste quattro funzioni i 24 controlli del `main` 2025/26 danno tutti `Ok`. Qualche valore: `MCD(2172, 3288)` è 12; la somma dei dispari fino a 15 è 64; il prodotto dei multipli di 10 tra 7 e 31 è 6000, cioè $10 \cdot 20 \cdot 30$.
+
+::: prova Che cosa restituisce `prodotto_multipli_in_intervalloR(12, 15, 1)`? E perché il caso base non può essere `n == n_min`?
+32760, cioè $12 \cdot 13 \cdot 14 \cdot 15$: con `k = 1` tutti i numeri sono multipli. Con `n == n_min` come caso base, una chiamata con l'intervallo già vuoto, come da 8 a 7, non lo incontrerebbe mai: `n` continuerebbe a scendere.
+:::
+
+> [!RICORDA]
+> - Caso base: l'intervallo vuoto, con il valore neutro.
+> - I parametri che non cambiano si passano uguali a ogni chiamata.
+> - Chi non conta contribuisce con il valore neutro.
+
+## Ricorsione su stringhe: Es2 ed Es3 (slide 13–17)
+
+Una stringa si percorre con l'aritmetica dei puntatori, e si presta alla ricorsione crescente: il puntatore fa da indice, e il terminatore fa da caso base.
+
+- **Caso base**: `*pStr == '\0'`.
+- **Passo induttivo**: si legge `*pStr`, si ricorre su `pStr + 1`.
+- **Involucro**: non serve. La prima chiamata riceve il puntatore all'inizio della stringa.
+
+```grafico
+titolo: La stringa «ciao» durante la ricorsione. Ogni chiamata riceve il puntatore a un carattere, in ambra, e passa alla successiva il puntatore al carattere dopo. La quinta chiamata trova il terminatore: è il caso base
+x: 0 10
+y: 0.3 5.6
+assi: no
+griglia: no
+poligono: 1.0 3.4 2.6 3.4 2.6 4.4 1.0 4.4 | ambra | pieno
+testo: 1.8 3.9 | ambra | "c"
+poligono: 2.6 3.4 4.2 3.4 4.2 4.4 2.6 4.4 | blu | pieno
+testo: 3.4 3.9 | blu | "i"
+poligono: 4.2 3.4 5.8 3.4 5.8 4.4 4.2 4.4 | blu | pieno
+testo: 5.0 3.9 | blu | "a"
+poligono: 5.8 3.4 7.4 3.4 7.4 4.4 5.8 4.4 | blu | pieno
+testo: 6.6 3.9 | blu | "o"
+poligono: 7.4 3.4 9.0 3.4 9.0 4.4 7.4 4.4 | verde | pieno
+testo: 8.2 3.9 | verde | "\0"
+freccia: 1.8 2.4 1.8 3.3 | accento
+testo: 1.8 2.0 | accento | "pStr"
+freccia: 3.4 2.4 3.4 3.3 | grigio
+testo: 3.6 1.3 | grigio | "pStr + 1"
+segmento: 3.4 1.6 3.4 2.4 | grigio
+freccia: 8.2 2.4 8.2 3.3 | verde
+testo: 8.0 2.0 | verde | "caso base"
+testo: 5 5.05 | grigio | "testa: *pStr · coda: pStr + 1"
+```
+
+Il file `base_stringheR.c` chiede di stampare una stringa, stamparla rovesciata e confrontarne due.
+
+```c
+// stampa la stringa, un carattere alla volta
+void stampa_strR(const char* pStr) {
+    if (*pStr != '\0') {
+        printf("%c", *pStr);            // prologo: prima stampo...
+        stampa_strR(pStr + 1);          // ...poi il resto
+    }
+}
+
+// stampa la stringa in ordine rovesciato
+void stampa_rev_strR(const char* pStr) {
+    if (*pStr != '\0') {
+        stampa_rev_strR(pStr + 1);      // prima il resto...
+        printf("%c", *pStr);            // ...epilogo: poi stampo
+    }
+}
+
+// true se le due stringhe sono uguali e della stessa lunghezza
+bool str_ugualiR(const char* pStrA, const char* pStrB) {
+    if (*pStrA == '\0') {
+        return *pStrB == '\0';          // caso base: la prima e' finita
+    }
+    return *pStrA == *pStrB && str_ugualiR(pStrA + 1, pStrB + 1);
+}
+```
+
+Le due stampe sono la stessa funzione con la `printf` spostata: nel prologo l'ordine è quello della stringa, nell'epilogo è rovesciato. `stampa_strR("Bora Bora")` stampa `Bora Bora`, l'altra `aroB aroB`.
+
+Nel confronto, la domanda della slide 16 è «qual è il caso base?». Le due stringhe avanzano insieme, e il caso base è la fine della **prima**: a quel punto sono uguali solo se è finita anche la seconda. Restituire `true` senza guardarla farebbe risultare uguali `"mela"` e `"melagrana"`. Il caso opposto, la seconda che finisce prima, non ha bisogno di un caso base suo: con `"melagrana"` e `"mela"`, alla quinta chiamata si confrontano la `g` e il terminatore, sono diversi, e `&&` ferma la catena prima di leggere oltre.
+
+Il file `stringheR.c` aggiunge funzioni che contano, verificano e modificano.
+
+```c
+// true se il carattere ch esiste nella stringa
+bool trova_carattereR(const char* pStr, char ch) {
+    if (*pStr == '\0') {
+        return false;
+    }
+    return *pStr == ch || trova_carattereR(pStr + 1, ch);
+}
+
+// numero di occorrenze del carattere ch nella stringa
+int conta_caratteriR(const char* pStr, char ch) {
+    if (*pStr == '\0') {
+        return 0;
+    }
+    return (*pStr == ch ? 1 : 0) + conta_caratteriR(pStr + 1, ch);
+}
+
+// true se tutti i caratteri della stringa sono lettere maiuscole
+bool tutte_maiuscoleR(const char* pStr) {
+    if (*pStr == '\0') {
+        return true;
+    }
+    return isupper((unsigned char)*pStr) && tutte_maiuscoleR(pStr + 1);
+}
+
+// maiuscole -> '$', minuscole -> '*', tutto il resto -> '-'
+void converti_caratteriR(char* pStr) {
+    if (*pStr != '\0') {
+        if (isupper((unsigned char)*pStr)) {
+            *pStr = '$';
+        } else if (islower((unsigned char)*pStr)) {
+            *pStr = '*';
+        } else {
+            *pStr = '-';
+        }
+        converti_caratteriR(pStr + 1);
+    }
+}
+```
+
+`converti_caratteriR` modifica la stringa, e per questo il suo parametro è `char*` senza `const`. Su `"Ciao, Mondo 42!"` produce `$***--$****----`. Le funzioni di `<ctype.h>` vogliono un valore da `unsigned char`: è il motivo della conversione.
+
+L'ultima richiede due puntatori, uno che legge e uno che scrive, come `elimina_vocali` del [Lab07](Lab07_operazioni_su_array.html). Qui l'involucro serve, per farli partire dallo stesso punto.
+
+```c
+// pSrc legge, pDest scrive: copia solo i caratteri diversi da ch
+void filtra_carattereR(const char* pSrc, char* pDest, char ch) {
+    if (*pSrc == '\0') {
+        *pDest = '\0';                              // chiude la stringa accorciata
+    } else if (*pSrc == ch) {
+        filtra_carattereR(pSrc + 1, pDest, ch);     // lo salto: avanza solo chi legge
+    } else {
+        *pDest = *pSrc;
+        filtra_carattereR(pSrc + 1, pDest + 1, ch); // lo tengo: avanzano tutti e due
+    }
+}
+
+// involucro: all'inizio lettura e scrittura partono dallo stesso punto
+void filtra_carattere(char* pStr, char ch) {
+    filtra_carattereR(pStr, pStr, ch);
+}
+```
+
+Togliendo la `m` da `"programmazione"` resta `"prograazione"`; togliendo la `a` da `"aaa"` resta la stringa vuota. Il caso base qui **fa** qualcosa: scrive il terminatore nel punto in cui è arrivata la scrittura. Senza, in fondo alla stringa resterebbero i caratteri vecchi.
+
+Nel passo ci sono due chiamate ricorsive scritte, ma in ogni esecuzione ne parte una sola: la ricorsione resta lineare.
+
+::: prova Che cosa restituisce `str_ugualiR("mela", "melagrana")`? A quale coppia di caratteri si ferma?
+`false`. I primi quattro caratteri coincidono; alla quinta chiamata la prima stringa è sul terminatore e la seconda sulla `g`. È il caso base, e la seconda stringa non è finita.
+:::
+
+> [!RICORDA]
+> - Stringhe: caso base `*pStr == '\0'`, lavoro su `*pStr`, chiamata su `pStr + 1`.
+> - Due stringhe insieme: quando finisce la prima, deve essere finita anche la seconda.
+> - Per togliere caratteri sul posto: due puntatori, e il terminatore scritto nel caso base.
+
+## Delezione di basi: Lab09-Es1 (slide 18)
+
+In genetica una delezione è la perdita di un tratto di una sequenza di DNA. Nell'esempio delle slide, da `ATTACGGTCATAGGCGATGGAC` sparisce `GTCAT`, e resta `ATTACG–AGGCGATGGAC`.
+
+Il testo del 2025/26: il programma legge due stringhe di al più 100 caratteri, `seq` e `del_seq`, e stampa `seq` mettendo un carattere `-` al posto di ogni occorrenza di `del_seq`. Con `TACGCACGAT` e `ACG` stampa `T-C-AT`. Tutte le funzioni devono essere ricorsive: niente `for`, `while`, `do`.
+
+Il suggerimento del testo è di scrivere due funzioni: una che dice se una stringa è **prefisso** di un'altra, e una che a ogni passo chiede alla prima «da qui comincia la sequenza da togliere?».
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+
+#define MAX_STR 101
+
+// true se pPre e' un prefisso di pStr
+bool prefixR(const char* pStr, const char* pPre) {
+    if (*pPre == '\0') {
+        return true;                    // prefisso finito: tutti i caratteri coincidevano
+    }
+    if (*pStr == '\0') {
+        return false;                   // la stringa e' finita prima del prefisso
+    }
+    return *pStr == *pPre && prefixR(pStr + 1, pPre + 1);
+}
+
+// puntatore al carattere n posizioni dopo pStr
+const char* avanzaR(const char* pStr, const char* pConta) {
+    if (*pConta == '\0') {
+        return pStr;
+    }
+    return avanzaR(pStr + 1, pConta + 1);
+}
+
+// stampa pSeq, con '-' al posto di ogni occorrenza di pDel
+void stampa_filtro_substrR(const char* pSeq, const char* pDel) {
+    if (*pSeq != '\0') {
+        if (prefixR(pSeq, pDel)) {
+            printf("-");
+            stampa_filtro_substrR(avanzaR(pSeq, pDel), pDel);  // salta tutta l'occorrenza
+        } else {
+            printf("%c", *pSeq);
+            stampa_filtro_substrR(pSeq + 1, pDel);
+        }
+    }
+}
+
+int main(void) {
+    char seq[MAX_STR];
+    char del_seq[MAX_STR];
+    if (2 == scanf("%100s %100s", seq, del_seq)) {
+        stampa_filtro_substrR(seq, del_seq);
+        printf("\n");
+    }
+    return 0;
+}
+```
+
+In `prefixR` l'ordine dei due casi base conta: prima «il prefisso è finito», poi «la stringa è finita». Se finiscono insieme, il prefisso coincide con tutta la stringa, e la risposta giusta è `true`.
+
+Dopo un'occorrenza bisogna saltare tanti caratteri quanti ne ha `del_seq`. Senza cicli non si può nemmeno chiamare una funzione che conta con un ciclo: `avanzaR` avanza i due puntatori insieme finché quello su `del_seq` arriva al terminatore, e restituisce l'altro. Nel commento `n` è la lunghezza di `pConta`.
+
+Provato: `TACGCACGAT` con `ACG` dà `T-C-AT`; la sequenza delle slide con `GTCAT` dà `ATTACG-AGGCGATGGAC`; `AAAA` con `AA` dà `--`; `AAA` con `AA` dà `-A`, perché la ricerca riparte dopo l'occorrenza tolta; `ACGT` con `TTT` resta `ACGT`.
+
+::: prova Con `seq = "GATTACA"` e `del_seq = "TA"`, che cosa stampa il programma?
+`GAT-CA`. La prima `T`, all'indice 2, è seguita da un'altra `T`, non da `A`: viene stampata. L'occorrenza `TA` comincia all'indice 3.
+:::
+
+> [!RICORDA]
+> - Un problema ricorsivo dentro un altro: una funzione ricorsiva ne chiama un'altra.
+> - Prefisso: prima il caso «prefisso finito», poi «stringa finita».
+> - Senza cicli, anche «avanza di `n` posti» è una ricorsione.
+
+## Ricorsione su array: Es5 ed Es6 (slide 19–22)
+
+Per gli array lo schema è quello della [10B](10B_ricorsione_array.html): un indice `i` sull'intervallo semiaperto `[0, len)`, caso base quando l'intervallo è finito, involucro che parte da 0.
+
+```c
+#include <stddef.h>
+
+// Modello di ricorsione crescente su array, riempito con la somma
+int fnR(const size_t aLen, const int a[], const size_t i)
+{
+    if (i == aLen)
+        return 0;                               // caso base: valore base
+    else
+        return a[i] + fnR(aLen, a, i + 1);      // E(a[i], fnR(aLen, a, i+1))
+}
+int fn(const size_t aLen, const int a[]) {      // involucro
+    return fnR(aLen, a, 0);
+}
+```
+
+I file `base_arrayR.c` e `arrayR.c` chiedono una decina di funzioni. Quelle che seguono lo schema senza sorprese, stampa, stampa rovesciata, tutti pari, somma dei dispari, raddoppio, sono negli esercizi in fondo o nella 10B. Qui ci sono le quattro che chiedono un'idea in più.
+
+**Due array insieme.** Il confronto delle lunghezze si fa una volta sola, nell'involucro; la ricorsiva lavora sapendo che sono uguali.
+
+```c
+// true se i due array sono uguali e della stessa lunghezza
+bool array_ugualiR(const size_t aLen, const int a[],
+                   const size_t bLen, const int b[], const size_t i) {
+    if (i == aLen) {
+        return true;
+    }
+    return a[i] == b[i] && array_ugualiR(aLen, a, bLen, b, i + 1);
+}
+
+bool array_uguali(const size_t aLen, const int a[],
+                  const size_t bLen, const int b[]) {
+    return aLen == bLen && array_ugualiR(aLen, a, bLen, b, 0);
+}
+```
+
+**Una posizione come risultato.** Per l'indice del massimo il lavoro va nell'epilogo: prima si chiede alla coda qual è il suo massimo, poi lo si confronta con `a[i]`.
+
+```c
+// indice dell'elemento piu' grande in [i, aLen); aLen se l'intervallo e' vuoto
+size_t indice_elem_massimoR(const size_t aLen, const int a[], const size_t i) {
+    if (i == aLen) {
+        return aLen;                            // sentinella: nessun elemento
+    }
+    size_t iCoda = indice_elem_massimoR(aLen, a, i + 1);
+    if (iCoda == aLen || a[i] >= a[iCoda]) {
+        return i;
+    }
+    return iCoda;
+}
+
+// se l'array e' vuoto ritorna -1 (convertito in size_t), come chiede il file
+size_t indice_elem_massimo(const size_t aLen, const int a[]) {
+    size_t iMax = indice_elem_massimoR(aLen, a, 0);
+    return (iMax == aLen) ? (size_t)-1 : iMax;
+}
+```
+
+Il risultato della chiamata sulla coda viene salvato in una variabile, perché serve più volte. Il confronto `>=` fa vincere, a parità di valore, l'elemento più a sinistra. Sulle profondità medie dei mari del file il massimo è all'indice 8, l'Oceano Pacifico con 4028 metri.
+
+Il file chiede −1 per l'array vuoto, ma il tipo di ritorno è `size_t`, che non ha numeri negativi: `(size_t)-1` è il più grande valore del tipo. Il `main` lo stampa convertendolo in `int`, e allora si rivede il −1.
+
+**Scrivere in un secondo array.** Servono due indici, come suggerisce il commento del file: `i` scorre `a`, `j` conta gli elementi già copiati in `b`.
+
+```c
+// i scorre a[], j conta gli elementi gia' copiati in b[]
+void copia_maggiori_diR(const size_t aLen, const int a[],
+                        size_t* p_bLen, int b[], const int val,
+                        const size_t i, const size_t j) {
+    if (i == aLen || j == *p_bLen) {
+        *p_bLen = j;                            // dimensione effettiva di b[]
+    } else if (a[i] >= val) {
+        b[j] = a[i];
+        copia_maggiori_diR(aLen, a, p_bLen, b, val, i + 1, j + 1);
+    } else {
+        copia_maggiori_diR(aLen, a, p_bLen, b, val, i + 1, j);
+    }
+}
+
+void copia_maggiori_di(const size_t aLen, const int a[],
+                       size_t* p_bLen, int b[], const int val) {
+    copia_maggiori_diR(aLen, a, p_bLen, b, val, 0, 0);
+}
+```
+
+All'ingresso `*p_bLen` è la capacità di `b`; all'uscita è il numero di elementi copiati. I casi base sono due, uniti da `||`: è finito `a`, oppure `b` è pieno. È solo nel caso base che `*p_bLen` viene riscritto: fino a quel momento continua a contenere la capacità, e il test `j == *p_bLen` la può leggere.
+
+Con `a = {32, 16, 48, 44, 12}` e `val = 20`: con capacità 2 copia `{32, 48}`, con capacità 10 copia `{32, 48, 44}`.
+
+**Filtrare sul posto.** Lo stesso schema, con `a` che fa sia da sorgente sia da destinazione: `i` legge, `j` scrive, e `j` non supera mai `i`.
+
+```c
+// i legge, j scrive: tiene gli elementi in [min, max]
+void filtro_intervalloR(size_t* p_aLen, int a[], const int min, const int max,
+                        const size_t i, const size_t j) {
+    if (i == *p_aLen) {
+        *p_aLen = j;
+    } else if (a[i] >= min && a[i] <= max) {
+        a[j] = a[i];
+        filtro_intervalloR(p_aLen, a, min, max, i + 1, j + 1);
+    } else {
+        filtro_intervalloR(p_aLen, a, min, max, i + 1, j);
+    }
+}
+
+void filtro_intervallo(size_t* p_aLen, int a[], const int min, const int max) {
+    filtro_intervalloR(p_aLen, a, min, max, 0, 0);
+}
+```
+
+Sull'array di 13 elementi del file, `{61, 39, 10, 70, 3, 88, 35, 49, 71, 89, 90, 6, 73}`, con l'intervallo da 35 a 71 restano i sei elementi `{61, 39, 70, 35, 49, 71}`.
+
+::: prova In `copia_maggiori_diR`, perché `*p_bLen = j` sta nel caso base e non nell'involucro, dopo la chiamata?
+Perché solo la chiamata che arriva al caso base conosce il valore finale di `j`: è un suo parametro, e non risale. L'involucro dovrebbe farselo restituire, cambiando il tipo di ritorno della funzione ricorsiva.
+:::
+
+> [!RICORDA]
+> - Un controllo da fare una volta sola va nell'involucro.
+> - Scrivere altrove, o sul posto: un indice che legge e uno che scrive.
+> - Il parametro puntatore viene aggiornato nel caso base, quando si conosce il totale.
+
+## Sottoinsieme ricorsivo: Lab09-Es2 (slide 23)
+
+Il programma legge due array e dice se ogni elemento del primo compare nel secondo, e viceversa. Nel file 2025/26 il `main` è già scritto: legge `aLen` e i suoi elementi, poi `bLen` e i suoi, stampa le due somme e poi i due risultati di `sottoinsieme`. Le funzioni da scrivere sono quattro, tutte ricorsive, **compresa la lettura**.
+
+```c
+#include <stdio.h>
+#include <stdbool.h>
+#include <stddef.h>
+
+// legge gli elementi di indice [i, aLen)
+void leggi_arrayR(const size_t aLen, int a[], const size_t i) {
+    if (i < aLen) {
+        scanf("%d", &a[i]);                 // prologo: prima leggo a[i]...
+        leggi_arrayR(aLen, a, i + 1);       // ...poi gli elementi dopo
+    }
+}
+
+void leggi_array(const size_t aLen, int a[]) {
+    leggi_arrayR(aLen, a, 0);
+}
+
+int somma_arrayR(const size_t aLen, const int a[], const size_t i) {
+    if (i == aLen) {
+        return 0;
+    }
+    return a[i] + somma_arrayR(aLen, a, i + 1);
+}
+
+int somma_array(const size_t aLen, const int a[]) {
+    return somma_arrayR(aLen, a, 0);
+}
+
+// esiste j in [j, aLen) con a[j] == val
+bool esiste_val_in_arrayR(const size_t aLen, const int a[], const int val, const size_t j) {
+    if (j == aLen) {
+        return false;
+    }
+    return a[j] == val || esiste_val_in_arrayR(aLen, a, val, j + 1);
+}
+
+bool esiste_val_in_array(const size_t aLen, const int a[], const int val) {
+    return esiste_val_in_arrayR(aLen, a, val, 0);
+}
+
+// per ogni i in [i, aLen): a[i] compare in b[]
+bool sottoinsiemeR(const size_t aLen, const int a[],
+                   const size_t bLen, const int b[], const size_t i) {
+    if (i == aLen) {
+        return true;
+    }
+    return esiste_val_in_array(bLen, b, a[i])
+        && sottoinsiemeR(aLen, a, bLen, b, i + 1);
+}
+
+bool sottoinsieme(const size_t aLen, const int a[],
+                  const size_t bLen, const int b[]) {
+    return sottoinsiemeR(aLen, a, bLen, b, 0);
+}
+
+int main(void) {
+    size_t aLen, bLen;
+
+    scanf("%zu", &aLen);
+    int a[aLen];
+    leggi_array(aLen, a);
+
+    scanf("%zu", &bLen);
+    int b[bLen];
+    leggi_array(bLen, b);
+
+    printf("%d %d\n", somma_array(aLen, a), somma_array(bLen, b));
+
+    printf("%d %d\n",
+           sottoinsieme(aLen, a, bLen, b),
+           sottoinsieme(bLen, b, aLen, a));
+    return 0;
+}
+```
+
+«`a` è un sottoinsieme di `b`» è la frase «**per ogni** elemento di `a` **esiste** un elemento di `b` uguale». Con i cicli sarebbero due cicli annidati e due sentinelle. Con la ricorsione sono **due funzioni ricorsive**, una per quantificatore: `sottoinsiemeR` fa il «per ogni» con `&&`, e come test locale chiama `esiste_val_in_array`, che fa l'«esiste» con `||`.
+
+Nella lettura la `scanf` deve stare nel **prologo**: gli elementi arrivano dall'ingresso nell'ordine degli indici. Mettendola dopo la chiamata ricorsiva, il primo numero letto finirebbe nell'ultima casella.
+
+Provato: con `3  4 9 4` e `5  1 4 7 9 2` stampa `17 23` e poi `1 0`. Il primo array è contenuto nel secondo, anche se il 4 è ripetuto; il secondo non è contenuto nel primo. Con `2  1 2` e `2  2 1` stampa `3 3` e `1 1`: l'ordine non conta.
+
+::: prova Che cosa risponde `sottoinsieme` quando il primo array è vuoto? E quando è vuoto il secondo, ma non il primo?
+Con il primo vuoto `true`: il «per ogni» è subito nel caso base. Con il secondo vuoto e il primo no, `false`: il primo elemento di `a` non si trova, perché l'«esiste» sul vuoto è falso.
+:::
+
+> [!RICORDA]
+> - Due quantificatori annidati: due funzioni ricorsive, una chiama l'altra.
+> - Anche la lettura è ricorsiva, con la `scanf` nel prologo.
+
+## Euclide esteso (slide extra 1–5)
+
+L'algoritmo di Euclide trova il massimo comun divisore con due righe: $MCD(a, 0) = a$ e $MCD(a, b) = MCD(b, a \bmod b)$. È la funzione `mcd_euclideR` di prima: il risultato del caso base risale invariato, senza combinazione.
+
+La versione **estesa** calcola anche due interi `x` e `y` per cui
+
+$$a \cdot x + b \cdot y = MCD(a, b)$$
+
+È l'identità di Bézout, la stessa della lezione [D15](../MDAG/D15_algoritmo_euclide_bezout.html) di Matematica Discreta, dove i coefficienti si trovano «risalendo» le divisioni a mano. La ricorsione fa la stessa risalita nell'epilogo.
+
+**Caso base**, `b == 0`. Il massimo comun divisore è `a`, e l'identità $a \cdot x + 0 \cdot y = a$ vale con `x = 1` e `y = 0`.
+
+**Passo induttivo.** Sia `r` il resto di `a` diviso `b`, e `q` il quoziente: $r = a - q \cdot b$. La chiamata ricorsiva su `(b, r)` restituisce due coefficienti, chiamiamoli `x1` e `y1`, con
+
+$$b \cdot x_1 + r \cdot y_1 = MCD(b, r)$$
+
+Sostituendo `r` e raccogliendo `a` e `b`:
+
+$$b \cdot x_1 + (a - q \cdot b) \cdot y_1 = a \cdot y_1 + b \cdot (x_1 - q \cdot y_1)$$
+
+Il coefficiente di `a` è `y1`, quello di `b` è `x1 - q * y1`. Sono i due valori da restituire.
+
+```c
+#include <stdio.h>
+
+int mcd_euclideExtR(int a, int b, int* pX, int* pY) {
+    // Caso base: b==0
+    if (b == 0) {
+        *pX = 1;
+        *pY = 0;
+        return a;
+    }
+    // Passo induttivo:
+    int x1, y1;
+    int mcd = mcd_euclideExtR(b, a % b, &x1, &y1);
+    *pX = y1;
+    *pY = x1 - (a / b) * y1;
+    return mcd;
+}
+
+int main(void) {
+    int x, y;
+    int g = mcd_euclideExtR(84, 30, &x, &y);
+    printf("MCD = %d, x = %d, y = %d, controllo: %d\n", g, x, y, 84 * x + 30 * y);
+    return 0;
+}
+```
+
+Stampa `MCD = 6, x = -1, y = 3, controllo: 6`: infatti $84 \cdot (-1) + 30 \cdot 3 = 6$.
+
+```grafico
+titolo: Euclide esteso su 84 e 30. Scendendo si fanno le divisioni, come nell'algoritmo normale. Il caso base fissa `x = 1`, `y = 0`; risalendo, ogni chiamata calcola i suoi coefficienti da quelli ricevuti: il nuovo `x` è il vecchio `y`, il nuovo `y` è il vecchio `x` meno il quoziente per il vecchio `y`
+x: 0 10
+y: 0.2 9.2
+assi: no
+griglia: no
+testo: 2.3 8.78 | rosa | "divisioni ↓"
+testo: 7.6 8.78 | verde | "↑ coefficienti"
+poligono: 0.9 6.9 9.1 6.9 9.1 8.4 0.9 8.4 | blu | pieno
+testo: 5 7.98 | blu | "↓ (84, 30): q = 2, resto 24"
+testo: 5 7.32 | blu | "↑ x = -1, y = 1 - 2·(-1) = 3"
+poligono: 0.9 5.15 9.1 5.15 9.1 6.65 0.9 6.65 | viola | pieno
+testo: 5 6.23 | viola | "↓ (30, 24): q = 1, resto 6"
+testo: 5 5.57 | viola | "↑ x = 1, y = 0 - 1·1 = -1"
+poligono: 0.9 3.4 9.1 3.4 9.1 4.9 0.9 4.9 | ambra | pieno
+testo: 5 4.48 | ambra | "↓ (24, 6): q = 4, resto 0"
+testo: 5 3.82 | ambra | "↑ x = 0, y = 1 - 4·0 = 1"
+poligono: 0.9 1.65 9.1 1.65 9.1 3.15 0.9 3.15 | verde | pieno
+testo: 5 2.73 | verde | "(6, 0): caso base, MCD = 6"
+testo: 5 2.07 | verde | "↑ x = 1, y = 0"
+freccia: 0.45 8.4 0.45 1.65 | grigio
+freccia: 9.55 1.65 9.55 8.4 | grigio
+testo: 5 0.9 | grigio | "84·(-1) + 30·3 = 6"
+```
+
+A ogni livello l'identità si può controllare: $24 \cdot 0 + 6 \cdot 1 = 6$, poi $30 \cdot 1 + 24 \cdot (-1) = 6$, poi $84 \cdot (-1) + 30 \cdot 3 = 6$.
+
+Come è fatta la funzione:
+
+- restituisce **tre** risultati: il massimo comun divisore con `return`, i due coefficienti con due parametri puntatore;
+- `x1` e `y1` sono variabili **locali** della chiamata: ogni frame ha le sue, e la chiamata sotto le riempie attraverso i loro indirizzi;
+- il lavoro è tutto nell'**epilogo**: i coefficienti si possono calcolare solo dopo che la chiamata ricorsiva è tornata;
+- `a / b` è il quoziente intero, `a % b` il resto.
+
+> [!TRAPPOLA] Con i numeri negativi il risultato può essere negativo
+> In C il resto ha il segno del dividendo, e la funzione può restituire un «massimo comun divisore» negativo: `mcd_euclideExtR(9, -7, &x, &y)` dà −1, con `x = 3` e `y = 4`. L'identità vale lo stesso, $9 \cdot 3 + (-7) \cdot 4 = -1$, ed è l'unica cosa che serve nell'esercizio dello slalom. Chi vuole il massimo comun divisore come numero positivo deve cambiare il segno a tutti e tre i risultati.
+
+::: prova Esegui a mano Euclide esteso su 17 e 5. Quali sono il massimo comun divisore e i coefficienti?
+Divisioni: (17, 5) con quoziente 3 e resto 2; (5, 2) con quoziente 2 e resto 1; (2, 1) con quoziente 2 e resto 0; (1, 0). Risalita: (1, 0); poi `x = 0`, `y = 1`; poi `x = 1`, `y = -2`; poi `x = -2`, `y = 7`. Controllo: $17 \cdot (-2) + 5 \cdot 7 = 1$.
+:::
+
+> [!RICORDA]
+> - Caso base `b == 0`: `x = 1`, `y = 0`.
+> - Passo: `x = y1`, `y = x1 - (a / b) * y1`.
+> - I coefficienti si calcolano risalendo, nell'epilogo.
+
+## Slalom sciistico: Lab09-Es3 (slide 24)
+
+Uno sciatore percorre una discesa lunga `c`. Per ogni unità di discesa sceglie se andare a destra, spostandosi di `a` metri in orizzontale, o a sinistra, spostandosi di `b` metri. Parte dalla posizione orizzontale 0 e deve arrivare in una posizione `d` compresa tra `d1` e `d2`, i limiti delle porte del traguardo.
+
+Con `x` discese a destra e `y` a sinistra, le condizioni sono tre:
+
+- **A.** $a \cdot x + b \cdot y = d$
+- **B.** $x + y = c$
+- **C.** $x \ge 0$, $y \ge 0$, e `d` nell'intervallo `[d1, d2)`
+
+Il programma legge `a`, `b`, `c`, `d1` e `d2` e stampa una riga `d=… x=… y=…` per ogni posizione finale valida, in ordine crescente di `d`. È il testo del 2025/26; l'esempio: con `a = 9`, `b = -7` e `c = 12`, la coppia `x = 9`, `y = 3` porta a 60, che sta in `[58, 83)`.
+
+Le slide aggiuntive risolvono il problema per un `d` fissato in quattro mosse.
+
+1. **Una soluzione di A.** Euclide esteso dà `g` e una coppia `(xBase, yBase)` con $a \cdot xBase + b \cdot yBase = g$. Se `g` non divide `d`, la A non ha soluzioni intere. Altrimenti, moltiplicando tutto per $d / g$, viene la soluzione $x_0 = (d / g) \cdot xBase$, $y_0 = (d / g) \cdot yBase$.
+2. **Tutte le soluzioni di A.** Posto $\delta_x = b / g$ e $\delta_y = a / g$, le soluzioni sono $x = x_0 + k \cdot \delta_x$ e $y = y_0 - k \cdot \delta_y$, per ogni intero `k`. Aggiungendo a `x` un multiplo di `b` e togliendo a `y` lo stesso multiplo di `a`, la somma $a \cdot x + b \cdot y$ non cambia.
+3. **Quella che rispetta B.** Sostituendo in $x + y = c$ si ricava $k = (c - x_0 - y_0) / (\delta_x - \delta_y)$. Se la divisione non è esatta, non c'è soluzione intera.
+4. **Il controllo di C.** La coppia trovata è unica: se `x` o `y` è negativo, per quel `d` non c'è soluzione.
+
+Nell'esempio: `g = -1`, `xBase = 3`, `yBase = 4`. Per `d = 60`: $x_0 = -180$, $y_0 = -240$, $\delta_x = 7$, $\delta_y = -9$. Poi $k = (12 + 180 + 240) / 16 = 27$, e quindi $x = -180 + 27 \cdot 7 = 9$ e $y = -240 + 27 \cdot 9 = 3$.
+
+Resta da provare tutti i `d` da `d1` a `d2` escluso: senza cicli, con una ricorsione crescente su `d`.
+
+```c
+#include <stdio.h>
+
+// MCD di a e b, con i coefficienti di Bezout: a * (*pX) + b * (*pY) == MCD
+int mcd_euclideExtR(int a, int b, int* pX, int* pY) {
+    // Caso base: b==0
+    if (b == 0) {
+        *pX = 1;
+        *pY = 0;
+        return a;
+    }
+    // Passo induttivo:
+    int x1, y1;
+    int mcd = mcd_euclideExtR(b, a % b, &x1, &y1);
+    *pX = y1;
+    *pY = x1 - (a / b) * y1;
+    return mcd;
+}
+
+// prova tutte le posizioni finali d in [d, d2), in ordine crescente
+void slalomR(const int a, const int b, const int c, const int d, const int d2,
+             const int g, const int xBase, const int yBase) {
+    if (d < d2) {
+        if (d % g == 0) {                       // [A.] ha soluzioni intere
+            int x0 = (d / g) * xBase;
+            int y0 = (d / g) * yBase;
+            int dx = b / g;
+            int dy = a / g;
+            if ((c - x0 - y0) % (dx - dy) == 0) {   // k intero: vale anche [B.]
+                int k = (c - x0 - y0) / (dx - dy);
+                int x = x0 + k * dx;
+                int y = y0 - k * dy;
+                if (x >= 0 && y >= 0) {         // [C.]
+                    printf("d=%d x=%d y=%d\n", d, x, y);
+                }
+            }
+        }
+        slalomR(a, b, c, d + 1, d2, g, xBase, yBase);
+    }
+}
+
+int main(void) {
+    int a, b, c, d1, d2;
+    if (5 == scanf("%d %d %d %d %d", &a, &b, &c, &d1, &d2) && a != b) {
+        int xBase, yBase;
+        int g = mcd_euclideExtR(a, b, &xBase, &yBase);
+        slalomR(a, b, c, d1, d2, g, xBase, yBase);
+    }
+    return 0;
+}
+```
+
+Con l'ingresso `9 -7 12 58 83` stampa
+
+```text
+d=60 x=9 y=3
+d=76 x=10 y=2
+```
+
+e con `3 5 4 12 21` le cinque righe da `d=12 x=4 y=0` a `d=20 x=0 y=4`.
+
+Euclide esteso viene chiamato una volta sola, nel `main`: `g`, `xBase` e `yBase` non dipendono da `d`, e passano come parametri invarianti. La stampa è nel prologo, quindi le righe escono in ordine crescente di `d`.
+
+Il programma esclude il caso `a == b`: lì $\delta_x - \delta_y$ vale 0 e la formula per `k` non si può usare. Con `a` uguale a `b` la direzione non conta, e l'unica posizione raggiungibile è $a \cdot c$.
+
+> [!NOTA] Un controllo indipendente
+> Dalla B si ricava $y = c - x$; sostituendo nella A si ottiene $(a - b) \cdot x = d - b \cdot c$, cioè una sola divisione. È un altro modo di arrivare alla stessa coppia, senza Euclide, ed è quello che ho usato per controllare il programma: su circa 185 000 casi a caso la soluzione trovata con Euclide esteso, o la sua assenza, coincide con quella trovata provando tutti gli `x` da 0 a `c`. L'esercizio però chiede di passare da Euclide esteso.
+
+::: prova Con `a = 4`, `b = 6` e `c = 3`, quali posizioni finali sono raggiungibili? Che cosa stampa il programma con `d1 = 0` e `d2 = 30`?
+Con 3 discese a destra 12; con 2 e 1, 14; con 1 e 2, 16; con 0 e 3, 18. Il programma stampa `d=12 x=3 y=0`, `d=14 x=2 y=1`, `d=16 x=1 y=2`, `d=18 x=0 y=3`.
+:::
+
+> [!RICORDA]
+> - Euclide esteso dà una soluzione; le altre si ottengono spostandosi di $\delta_x$ e $\delta_y$.
+> - Il vincolo sulla somma fissa `k`; i vincoli di segno si controllano alla fine.
+> - Il ciclo sui valori di `d` è una ricorsione crescente, con la stampa nel prologo.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| `fnR`, `fn` | «effe enne erre», «effe enne» | la funzione ricorsiva e il suo involucro | `somma_arrayR`, `somma_array` |
+| `nmax` | «enne max» | il valore da cui parte, o a cui arriva, l'indice | `fnR(nmax)` |
+| `arginv` | «argomenti invarianti» | i parametri che passano uguali a ogni chiamata | `n_min`, `k` |
+| `E(n, …)` | «e di enne» | l'operazione che combina il valore locale con il risultato della chiamata | `+`, `*`, `&&`, `\|\|` |
+| `*pStr`, `pStr + 1` | «il valore puntato», «pStr più uno» | la testa e la coda di una stringa | `*pStr == '\0'` |
+| $MCD(a, b)$ | «emme ci di di a e b» | il massimo comun divisore | $MCD(84, 30) = 6$ |
+| $a \bmod b$ | «a modulo b» | il resto della divisione di `a` per `b`: in C `a % b` | $84 \bmod 30 = 24$ |
+| $\delta_x$, $\delta_y$ | «delta x», «delta y» | i passi con cui si passa da una soluzione all'altra | $b / g$ e $a / g$ |
+
+## Verso l'esame
+
+Questo laboratorio è l'allenamento diretto per il secondo esercizio al PC dell'esame: un involucro `e2` e una funzione ricorsiva `e2R`, senza cicli, con il tipo di ricorsione scritto nel testo. Negli appelli che ho compaiono array e stringhe, spesso con una modifica sul posto. Di questo laboratorio servono:
+
+1. **i quattro schemi** della prima tabella, e il valore del caso base per ognuno;
+2. **la ricorsione su stringhe** con `*pStr` e `pStr + 1`;
+3. **i due indici**, o i due puntatori, per copiare e filtrare;
+4. **l'aggiornamento del parametro puntatore** nel caso base;
+5. **una funzione ricorsiva che ne chiama un'altra**, quando i quantificatori sono due.
+
+### Una domanda vera, letta insieme
+
+*Pre-esame 2023/24, esercizio ricorsivo.* «`e2R` modifica in-place la stringa: un carattere `c` viene mantenuto solo se non esistono altre occorrenze di `c` nel resto della stringa; la stringa va terminata con `'\0'`.» Esempio: `"banana"` diventa `"bna"`.
+
+**In pratica chiede**: `filtra_carattere` di questo laboratorio, dove però il criterio per tenere un carattere è a sua volta una ricerca: «esiste, più avanti, un carattere uguale?». «Nel resto della stringa» vuol dire **dopo** il carattere.
+
+**Soluzione.**
+
+1. Una funzione ausiliaria `esisteR(s, c)`: è `trova_carattereR`. Anche lei ricorsiva: nelle ricorsive i cicli sono vietati.
+2. `e2R` ha due puntatori: `r` legge, `w` scrive.
+3. Caso base: la lettura è sul terminatore. Si chiude la stringa scrivendo `'\0'` in `*w`.
+4. Se il carattere letto ricompare più avanti, si scarta: avanza solo `r`.
+5. Altrimenti si copia, e avanzano tutti e due.
+6. L'involucro fa partire `w` e `r` dallo stesso punto.
+
+```c
+#include <stdbool.h>
+
+bool esisteR(const char *s, char c) {
+    if (*s == '\0') {
+        return false;
+    }
+    if (*s == c) {
+        return true;
+    }
+    return esisteR(s + 1, c);
+}
+void e2R(char *w, const char *r) {           // w: dove scrivo, r: dove leggo (w <= r)
+    if (*r == '\0') {
+        *w = '\0';
+    } else if (esisteR(r + 1, *r)) {
+        e2R(w, r + 1);                        // c ricompare dopo: lo scarto
+    } else {
+        *w = *r;                              // nessuna occorrenza successiva: lo tengo
+        e2R(w + 1, r + 1);
+    }
+}
+void e2(char *s) {
+    e2R(s, s);
+}
+```
+
+Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: `"banana"` diventa `"bna"`, `"abc"` resta `"abc"`, `"aaaa"` diventa `"a"`, la stringa vuota resta vuota.
+
+La ricerca parte da `r + 1`, non da `r`: partendo da `r` ogni carattere troverebbe sé stesso, e la stringa diventerebbe vuota. E la scrittura non rovina la lettura, perché `w` non supera mai `r`: quello che viene sovrascritto è già stato letto.
+
+> [!METODO] Dall'enunciato alla funzione ricorsiva
+> 1. Che cosa si percorre: numeri, una stringa, un array? Scegli l'indice: `n`, un puntatore, `i`.
+> 2. In che verso: leggi nel testo se la ricorsione è crescente o decrescente.
+> 3. Caso base: sequenza vuota, con il valore neutro. Se c'è un parametro puntatore da aggiornare, di solito è qui.
+> 4. Lavoro locale, sul solo elemento corrente.
+> 5. Prologo o epilogo: l'ordine conta per stampe, letture e copie.
+> 6. Serve un secondo indice? Sì, se si scrive in un posto diverso da quello in cui si legge.
+> 7. Involucro con i valori iniziali; controlli da fare una volta sola.
+
+### Errori da evitare
+
+- Scrivere un ciclo «piccolo» dentro una funzione ricorsiva, per contare o per saltare caratteri.
+- Usare come caso base l'intervallo di un elemento invece di quello vuoto.
+- Dimenticare il terminatore dopo aver accorciato una stringa.
+- Mettere la `scanf` o la copia nell'epilogo quando l'ordine deve essere quello degli indici.
+- Aggiornare `*p_bLen` a ogni chiamata, perdendo la capacità che serve al test.
+- Cercare «un'altra occorrenza» partendo dal carattere stesso invece che da quello dopo.
+
+## Quiz
+
+```quiz
+D: Una funzione ricorsiva decrescente risponde a «esiste un numero tra 1 e `n` che soddisfa `Cond`». Quali sono il caso base e il passo?
++ caso base `false`; passo `Cond(n) || fnR(n - 1)`
+- caso base `true`; passo `Cond(n) || fnR(n - 1)`
+- caso base `false`; passo `Cond(n) && fnR(n - 1)`
+- caso base `true`; passo `Cond(n) && fnR(n - 1)`
+- caso base `false`; passo `Cond(n) || fnR(n + 1)`
+= Sull'intervallo vuoto non c'è nessun testimone, e basta che il test valga per `n` oppure per uno dei precedenti. La più insidiosa è «caso base `true`; passo `Cond(n) || fnR(n - 1)`»: con il caso base a `true` la funzione risponderebbe sempre `true`, perché ogni catena finisce lì.
+
+D: Quanto vale `prodotto_multipli_in_intervalloR(8, 7, 4)`, il prodotto dei multipli di 4 tra 8 e 7?
+N: 1
+= L'intervallo è vuoto: il caso base restituisce l'elemento neutro del prodotto.
+
+D: Che cosa stampa `stampa_rev_strR("Rio")`?
++ `oiR`
+- `Rio`
+- `oi`
+- `Rio oiR`
+- niente
+= La `printf` è dopo la chiamata ricorsiva, quindi i caratteri escono dall'ultimo al primo. La più insidiosa è `Rio`, che è l'uscita di `stampa_strR`, con la `printf` prima della chiamata.
+
+D: In `str_ugualiR`, che cosa deve restituire il caso base, quando la prima stringa è arrivata al terminatore?
++ `*pStrB == '\0'`: vero solo se è finita anche la seconda
+- `true`: sono arrivato in fondo senza trovare differenze
+- `false`: le stringhe hanno lunghezze diverse
+- `*pStrA == '\0'`
+- il risultato della chiamata su `pStrA + 1` e `pStrB + 1`
+= Arrivare in fondo a una stringa non basta: l'altra può continuare. La più insidiosa è «`true`: sono arrivato in fondo senza trovare differenze»: con quella `"mela"` e `"melagrana"` risulterebbero uguali.
+
+D: `copia_maggiori_di` viene chiamata con `a = {5, 30, 25, 40}`, `val = 20` e `*p_bLen` uguale a 2. Quanto vale `*p_bLen` al ritorno?
+N: 2
+= Gli elementi maggiori o uguali a 20 sono tre, ma la capacità di `b` è 2: copia 30 e 25 e si ferma.
+
+D: Nella lettura ricorsiva di un array, che cosa succede se la `scanf("%d", &a[i])` viene messa dopo la chiamata ricorsiva?
++ i numeri vengono memorizzati in ordine rovesciato: il primo letto finisce nell'ultima casella
+- il programma non legge niente
+- l'array viene letto normalmente, ma più lentamente
+- il compilatore segnala un errore
+- viene letto solo l'ultimo elemento
+= L'epilogo viene eseguito risalendo, quindi la prima `scanf` eseguita è quella con l'indice più grande. La più insidiosa è «l'array viene letto normalmente, ma più lentamente»: le chiamate sono le stesse, ma l'ordine delle letture rispetto agli indici è capovolto.
+
+D: `mcd_euclideExtR(24, 6, &x, &y)`: quanto vale `y` al ritorno?
+N: 1
+= Il resto è 0, quindi la chiamata sotto è il caso base con `x1 = 1`, `y1 = 0`. Risalendo: `x = 0` e `y = 1 - 4 * 0 = 1`. Infatti $24 \cdot 0 + 6 \cdot 1 = 6$.
+
+D: (Pre-esame 2023/24.) Nella funzione che tiene un carattere solo se non ricompare nel resto della stringa, che cosa diventa `"banana"`?
++ `"bna"`
+- `"ban"`
+- `"b"`
+- `"bn"`
+- `"anana"`
+= Si tengono la `b`, che compare una volta, e le ultime occorrenze di `n` e di `a`. La più insidiosa è `"ban"`: sarebbe il risultato tenendo la prima occorrenza di ogni carattere, cioè guardando indietro invece che avanti.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: tutti pari
+Dal file `arrayR.c`: scrivi `bool tutti_pari(const size_t aLen, const int a[])` con la sua funzione ricorsiva. Che cosa deve restituire sull'array vuoto?
+::: soluzione
+`true`: un «per ogni» sul vuoto.
+```c
+bool tutti_pariR(const size_t aLen, const int a[], const size_t i) {
+    if (i == aLen) {
+        return true;
+    }
+    return a[i] % 2 == 0 && tutti_pariR(aLen, a, i + 1);
+}
+
+bool tutti_pari(const size_t aLen, const int a[]) {
+    return tutti_pariR(aLen, a, 0);
+}
+```
+Provata sugli array del file: 0 per `{0, 1, …, 8}`, 1 per `{16, 8, 24, 22, 6}`.
+:::
+
+::: esercizio base Riscaldamento: raddoppiare
+Dal file `arrayR.c`: scrivi `void raddoppia_elem(const size_t aLen, int a[])`, che raddoppia tutti gli elementi con una funzione ricorsiva.
+::: soluzione
+```c
+void raddoppia_elemR(const size_t aLen, int a[], const size_t i) {
+    if (i < aLen) {
+        a[i] = 2 * a[i];
+        raddoppia_elemR(aLen, a, i + 1);
+    }
+}
+
+void raddoppia_elem(const size_t aLen, int a[]) {
+    raddoppia_elemR(aLen, a, 0);
+}
+```
+Provata: `{16, 8, 24, 22, 6}` diventa `{32, 16, 48, 44, 12}`, come si aspetta il file. Qui prologo o epilogo è lo stesso: ogni elemento viene toccato una volta, e l'ordine non conta.
+:::
+
+::: esercizio medio Esiste un multiplo
+Dal file `base_arrayR.c`: scrivi `bool esiste_multiplo(const size_t aLen, const int a[], const int val)`, che dice se nell'array c'è un multiplo di `val`. Che cosa fai se `val` è 0?
+::: soluzione
+Con `val` uguale a 0 il resto `a[i] % 0` non si può calcolare. Ho scelto di rispondere `false`: il test `val != 0` sta a sinistra di `&&`, e il cortocircuito evita la divisione.
+```c
+bool esiste_multiploR(const size_t aLen, const int a[], const int val, const size_t i) {
+    if (i == aLen) {
+        return false;
+    }
+    return (val != 0 && a[i] % val == 0) || esiste_multiploR(aLen, a, val, i + 1);
+}
+
+bool esiste_multiplo(const size_t aLen, const int a[], const int val) {
+    return esiste_multiploR(aLen, a, val, 0);
+}
+```
+Provata su `{16, 8, 24, 22, 6}`: `true` per 11, perché c'è il 22; `false` per 7; `false` sull'array vuoto.
+:::
+
+::: esercizio medio Capovolgere un array
+Dal file `arrayR.c`: scrivi `void capovolgi_array(const size_t aLen, int a[])` con una funzione ricorsiva. Suggerimento: un intervallo `[left, right)` che si stringe dai due lati.
+::: soluzione
+```c
+void capovolgi_arrayR(int a[], const size_t left, const size_t right) {
+    if (right - left >= 2) {
+        int tmp = a[left];
+        a[left] = a[right - 1];
+        a[right - 1] = tmp;
+        capovolgi_arrayR(a, left + 1, right - 1);
+    }
+}
+
+void capovolgi_array(const size_t aLen, int a[]) {
+    capovolgi_arrayR(a, 0, aLen);
+}
+```
+È la ricorsione mista della 10B. Con zero o un elemento nell'intervallo non c'è niente da scambiare. Provata: `{0, 1, …, 8}` diventa `{8, 7, …, 0}`.
+:::
+
+::: esercizio esame Copiare i multipli, crescente
+«Scrivere una funzione `e2` che riceve un array (`aLen`, `a`), un secondo array (`*p_bLen`, `b`) e un intero `k` diverso da 0. `e2` è un involucro e chiama la funzione ricorsiva `e2R`, crescente e senza cicli, che copia in `b` gli elementi di `a` multipli di `k`, nello stesso ordine. Al più `*p_bLen` elementi vengono scritti; alla fine `*p_bLen` contiene il numero di elementi scritti.»
+::: soluzione
+È `copia_maggiori_di` con un altro test. Qui la capacità viene salvata in un parametro, e `*p_bLen` fa da contatore: è l'altra forma possibile, quella della domanda del pre-esame svolta nella 10B.
+```c
+void copiaMultipliR(size_t aLen, const int a[], size_t *p_bLen, size_t cap, int b[], int k, size_t i) {
+    if (i < aLen && *p_bLen < cap) {
+        if (a[i] % k == 0) {
+            b[*p_bLen] = a[i];
+            *p_bLen = *p_bLen + 1;
+        }
+        copiaMultipliR(aLen, a, p_bLen, cap, b, k, i + 1);
+    }
+}
+
+void copiaMultipli(size_t aLen, const int a[], size_t *p_bLen, int b[], int k) {
+    size_t cap = *p_bLen;
+    *p_bLen = 0;
+    copiaMultipliR(aLen, a, p_bLen, cap, b, k, 0);
+}
+```
+Si chiamano `copiaMultipli` e `copiaMultipliR` per non confonderle con quelle della sezione «Verso l'esame»: all'esame sarebbero `e2` e `e2R`. Provata: con `a = {6, 7, -9, 0, 4, 12}` e `k = 3`, con capacità 10 scrive `{6, -9, 0, 12}` e lascia 4; con capacità 2 scrive `{6, -9}` e lascia 2.
+:::
+
+::: esercizio difficile Capovolgere una stringa sul posto (extra)
+Dal file `stringheR.c`, l'esercizio extra: scrivi `void capovolgi_str(char* pStr)` con la funzione `char* capovolgi_strR(const char* pStr, char* pStrInizio)`. Il suggerimento del file: il caso base restituisce `pStrInizio`; il passo salva il carattere corrente, chiama la ricorsione, scrive il carattere salvato nel puntatore ricevuto e restituisce quel puntatore più uno. Perché il carattere va salvato **prima** della chiamata?
+::: soluzione
+```c
+char* capovolgi_strR(const char* pStr, char* pStrInizio) {
+    if (*pStr == '\0') {
+        return pStrInizio;              // caso base: si comincia a scrivere dall'inizio
+    }
+    char ch = *pStr;                    // salvato prima: la risalita lo sovrascrive
+    char* pDest = capovolgi_strR(pStr + 1, pStrInizio);
+    *pDest = ch;
+    return pDest + 1;
+}
+
+void capovolgi_str(char* pStr) {
+    capovolgi_strR(pStr, pStr);
+}
+```
+Scendendo, ogni chiamata mette da parte il suo carattere in una variabile locale: lo stack diventa la copia della stringa. Risalendo, l'ultima chiamata scrive per prima, all'inizio della stringa, e ogni chiamata passa a quella sopra il posto successivo. Il carattere va salvato prima perché le chiamate più profonde scrivono proprio nelle caselle iniziali: quando la prima chiamata riprende, la sua casella contiene già un altro carattere. Il terminatore non si sposta. Provata: `"ciao"` diventa `"oaic"`, la stringa vuota resta vuota.
+:::
+
+## Domande di ripasso
+
+::: domanda Che differenza c'è tra ricorsione crescente e decrescente?
+Nella decrescente l'indice parte dal massimo e scende, con il caso base a 0. Nella crescente parte da 0, o dall'inizio della stringa, e sale, con il caso base alla fine. All'esame si chiamano co-variante e contro-variante.
+:::
+
+::: domanda Perché la ricorsione su stringhe non ha bisogno dell'involucro?
+Perché il puntatore fa da indice e il terminatore dice dove finisce: non servono né la lunghezza né un parametro in più. L'involucro torna a servire quando i puntatori sono due.
+:::
+
+::: domanda Come si copia o si filtra con una funzione ricorsiva?
+Con due indici, o due puntatori: uno legge e avanza sempre, l'altro scrive e avanza solo quando un elemento viene tenuto. Nel caso base si aggiorna la dimensione, o si scrive il terminatore.
+:::
+
+::: domanda Come si scrivono due quantificatori annidati senza cicli?
+Con due funzioni ricorsive: quella del quantificatore esterno usa come test locale una chiamata all'altra. Per il sottoinsieme: un «per ogni» con `&&` che chiama un «esiste» con `||`.
+:::
+
+::: domanda Che cosa calcola Euclide esteso, e in quale momento della ricorsione?
+Il massimo comun divisore di `a` e `b` e due coefficienti con `a·x + b·y` uguale a quel valore. Il massimo comun divisore nasce nel caso base; i coefficienti vengono calcolati risalendo, nell'epilogo.
+:::
+
+## Glossario
+
+```glossario
+Ricorsione decrescente (co-variante) | Ricorsione in cui l'indice parte dal valore massimo e scende fino al caso base, di solito 0.
+Ricorsione crescente (contro-variante) | Ricorsione in cui l'indice parte da 0 e sale fino al caso base, la fine della sequenza.
+Ricorsione aritmetica | Ricorsione su numeri, che ricalca una definizione matematica scritta in termini di sé stessa.
+Parametri invarianti | Parametri che passano uguali da una chiamata ricorsiva all'altra.
+Prefisso | Una stringa è prefisso di un'altra se l'altra comincia con tutti i suoi caratteri, nello stesso ordine.
+Delezione | In genetica, la perdita di un tratto di una sequenza di DNA.
+Algoritmo di Euclide | Metodo per il massimo comun divisore basato su MCD(a, b) = MCD(b, a mod b).
+Euclide esteso | Versione che calcola anche due coefficienti x e y con a·x + b·y = MCD(a, b).
+Identità di Bézout | L'uguaglianza a·x + b·y = MCD(a, b), che ha sempre soluzioni intere.
+```
+
+## Checklist
+
+```checklist
+- So scrivere «per ogni» ed «esiste» ricorsivi, crescenti e decrescenti.
+- So scegliere il caso base come sequenza vuota, con il valore neutro.
+- So scrivere una funzione ricorsiva su una stringa con *pStr e pStr + 1.
+- So confrontare due stringhe ricorsivamente con il caso base giusto.
+- So togliere caratteri da una stringa sul posto con due puntatori.
+- So scrivere indice e involucro per una funzione ricorsiva su un array.
+- So copiare in un secondo array rispettando la capacità, senza cicli.
+- So leggere un array da tastiera con una funzione ricorsiva.
+- So scrivere due quantificatori annidati con due funzioni ricorsive.
+- So eseguire a mano Euclide esteso e controllare l'identità.
+```
+
+## Fonti
+
+- Slide «Ricorsione (parte 1)» (Lezione nº 9 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: 24 pagine; slide aggiuntive «Algoritmo di Euclide esteso»: 11 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre, con gli esercizi CodeRunner Lab09-Es1 Delezione basi, Lab09-Es2 Sottoinsieme ricorsivo, Lab09-Es3 Slalom sciistico.
+- File `aritmeticaR.c`, `base_stringheR.c`, `stringheR.c`, `base_arrayR.c`, `arrayR.c` e testi di «Delezione basi», «Sottoinsieme ricorsivo» e «Slalom sciistico» del laboratorio 2025/26, dalla raccolta degli studenti e dai file di uno studente.
+- Tutte le soluzioni sono mie. Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; dove il file 2025/26 ha un `main` di collaudo, le funzioni lo superano. Lo slalom è stato confrontato con la ricerca esaustiva su circa 185 000 casi.
+- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo sulle stringhe del pre-esame 2023/24.
 
 
 ---

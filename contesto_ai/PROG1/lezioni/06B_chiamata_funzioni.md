@@ -59,42 +59,33 @@ Il modello è quello della [02B](02B_assegnamento_memory_model.html), con qualch
 Siccome FP non si muove, ogni dato del frame ha una posizione fissa rispetto a lui, un **offset** (una distanza in byte): i parametri stanno sopra, a offset positivi, le variabili locali sotto, a offset negativi.
 
 ```grafico
-titolo: Lo stack durante una chiamata, nel modello delle slide. In alto gli indirizzi più alti. Sopra la linea di FP stanno le cose preparate dal chiamante (posto per il risultato, parametri, indirizzo di ritorno) e l'FP salvato; sotto, le variabili locali della funzione chiamata, fino a SP. Il codice sta in basso, lontano
-x: 0 12.4
-y: 0 7.6
+titolo: Lo stack durante una chiamata, nel modello delle slide. In alto gli indirizzi più alti. Sopra la linea di FP stanno le cose preparate dal chiamante (posto per il risultato, parametri, indirizzo di ritorno) e l'FP salvato, a offset positivi; sotto, fino a SP, le variabili locali della funzione chiamata, a offset negativi. Il codice sta in basso, lontano
+x: 0 10
+y: 0 9.3
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 3.20 6.65 6.80 6.65 6.80 7.20 3.20 7.20 | blu | pieno
-testo: 5.00 6.93 | blu | "variabili locali del chiamante"
-poligono: 3.20 6.10 6.80 6.10 6.80 6.65 3.20 6.65 | verde | pieno
-testo: 5.00 6.38 | verde | "posto per il risultato"
-poligono: 3.20 5.55 6.80 5.55 6.80 6.10 3.20 6.10 | rosa | pieno
-testo: 5.00 5.83 | rosa | "parametri"
-poligono: 3.20 5.00 6.80 5.00 6.80 5.55 3.20 5.55 | ambra | pieno
-testo: 5.00 5.28 | ambra | "indirizzo di ritorno"
-poligono: 3.20 4.45 6.80 4.45 6.80 5.00 3.20 5.00 | accento | pieno
-testo: 5.00 4.73 | accento | "FP salvato"
-poligono: 3.20 3.90 6.80 3.90 6.80 4.45 3.20 4.45 | blu | pieno
-testo: 5.00 4.18 | blu | "variabili locali"
-poligono: 3.20 3.35 6.80 3.35 6.80 3.90 3.20 3.90 | blu | pieno
-testo: 5.00 3.63 | blu | "del chiamato"
-poligono: 3.20 1.30 6.80 1.30 6.80 3.35 3.20 3.35 | grigio
-testo: 5.00 2.33 | grigio | "libero"
-poligono: 3.20 0.40 6.80 0.40 6.80 1.20 3.20 1.20 | ambra
-testo: 5.00 0.80 | ambra | "codice"
-freccia: 1.4 4.45 3.15 4.45 | accento
-testo: 0.9 4.45 | accento | "FP"
-freccia: 1.4 3.35 3.15 3.35 | blu
-testo: 0.9 3.35 | blu | "SP"
-segmento: 7.05 7.20 7.05 6.65 | blu
-testo: 7.25 6.93 | blu | e | "frame del chiamante"
-segmento: 7.05 6.65 7.05 4.45 | rosa
-testo: 7.25 5.80 | rosa | e | "preparato nella chiamata"
-testo: 7.25 5.30 | grigio | e | "offset positivi: FP+4, FP+8, …"
-segmento: 7.05 4.45 7.05 3.35 | blu
-testo: 7.25 4.15 | blu | e | "frame del chiamato"
-testo: 7.25 3.65 | grigio | e | "offset negativi: FP−4, FP−8"
+poligono: 2.2 8.2 9.6 8.2 9.6 9.0 2.2 9.0 | blu | pieno
+testo: 5.9 8.60 | blu | "variabili locali del chiamante"
+poligono: 2.2 7.4 9.6 7.4 9.6 8.2 2.2 8.2 | verde | pieno
+testo: 5.9 7.80 | verde | "posto per il risultato"
+poligono: 2.2 6.0 9.6 6.0 9.6 7.4 2.2 7.4 | rosa | pieno
+testo: 5.9 7.02 | rosa | "parametri"
+testo: 5.9 6.38 | rosa | "in FP+8, FP+12"
+poligono: 2.2 5.2 9.6 5.2 9.6 6.0 2.2 6.0 | ambra | pieno
+testo: 5.9 5.60 | ambra | "indirizzo di ritorno"
+poligono: 2.2 4.4 9.6 4.4 9.6 5.2 2.2 5.2 | accento | pieno
+testo: 5.9 4.80 | accento | "FP salvato"
+poligono: 2.2 3.0 9.6 3.0 9.6 4.4 2.2 4.4 | blu | pieno
+testo: 5.9 4.02 | blu | "variabili locali del chiamato"
+testo: 5.9 3.38 | blu | "in FP−4, FP−8"
+poligono: 2.2 1.4 9.6 1.4 9.6 3.0 2.2 3.0 | grigio
+testo: 5.9 2.20 | grigio | "libero"
+poligono: 2.2 0.3 9.6 0.3 9.6 1.1 2.2 1.1 | ambra
+testo: 5.9 0.70 | ambra | "codice"
+freccia: 0.95 4.4 2.15 4.4 | accento
+testo: 0.5 4.4 | accento | "FP"
+freccia: 0.95 3.0 2.15 3.0 | blu
+testo: 0.5 3.0 | blu | "SP"
 ```
 
 > [!DEF] Stack frame (slide 5–6)
@@ -132,48 +123,47 @@ int main(void) {
 Stampa `Risultato: 13`. `main` chiama `sumSquares`, che chiama `square` due volte, prima con 2 e poi con 3. Lo stack passa per sette stati:
 
 ```grafico
-titolo: Lo stack di `main → sumSquares → square`, istante per istante, da sinistra a destra. Ogni chiamata aggiunge un frame in fondo, ogni ritorno lo toglie. Il frame più in basso è quello attivo; gli altri sono sospesi e aspettano
-x: 0 12.4
-y: 0 4.6
+titolo: Lo stack di `main → sumSquares → square`, istante per istante: prima la riga in alto, da sinistra a destra, poi quella in basso. Ogni chiamata aggiunge un frame in fondo, ogni ritorno lo toglie. Il frame più in basso è quello attivo; gli altri sono sospesi e aspettano
+x: 0 10
+y: 1.5 9.8
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 0.20 3.20 1.75 3.20 1.75 4.00 0.20 4.00 | blu | pieno
-testo: 0.98 3.60 | blu | "main"
-testo: 0.98 4.3 | grigio | "1"
-poligono: 1.95 3.20 3.50 3.20 3.50 4.00 1.95 4.00 | blu
-testo: 2.73 3.60 | blu | "main"
-poligono: 1.95 2.40 3.50 2.40 3.50 3.20 1.95 3.20 | viola | pieno
-testo: 2.73 2.80 | viola | "sumSq"
-testo: 2.73 4.3 | grigio | "2"
-poligono: 3.70 3.20 5.25 3.20 5.25 4.00 3.70 4.00 | blu
-testo: 4.48 3.60 | blu | "main"
-poligono: 3.70 2.40 5.25 2.40 5.25 3.20 3.70 3.20 | viola
-testo: 4.48 2.80 | viola | "sumSq"
-poligono: 3.70 1.60 5.25 1.60 5.25 2.40 3.70 2.40 | ambra | pieno
-testo: 4.48 2.00 | ambra | "square(2)"
-testo: 4.48 4.3 | grigio | "3"
-poligono: 5.45 3.20 7.00 3.20 7.00 4.00 5.45 4.00 | blu
-testo: 6.23 3.60 | blu | "main"
-poligono: 5.45 2.40 7.00 2.40 7.00 3.20 5.45 3.20 | viola | pieno
-testo: 6.23 2.80 | viola | "sumSq"
-testo: 6.23 4.3 | grigio | "4"
-poligono: 7.20 3.20 8.75 3.20 8.75 4.00 7.20 4.00 | blu
-testo: 7.98 3.60 | blu | "main"
-poligono: 7.20 2.40 8.75 2.40 8.75 3.20 7.20 3.20 | viola
-testo: 7.98 2.80 | viola | "sumSq"
-poligono: 7.20 1.60 8.75 1.60 8.75 2.40 7.20 2.40 | ambra | pieno
-testo: 7.98 2.00 | ambra | "square(3)"
-testo: 7.98 4.3 | grigio | "5"
-poligono: 8.95 3.20 10.50 3.20 10.50 4.00 8.95 4.00 | blu
-testo: 9.72 3.60 | blu | "main"
-poligono: 8.95 2.40 10.50 2.40 10.50 3.20 8.95 3.20 | viola | pieno
-testo: 9.72 2.80 | viola | "sumSq"
-testo: 9.72 4.3 | grigio | "6"
-poligono: 10.70 3.20 12.25 3.20 12.25 4.00 10.70 4.00 | blu | pieno
-testo: 11.47 3.60 | blu | "main"
-testo: 11.47 4.3 | grigio | "7"
-testo: 6.2 0.35 | grigio | "pieno = frame attivo · vuoto = sospeso"
+testo: 1.25 9.35 | grigio | "1"
+poligono: 0.15 8.2 2.35 8.2 2.35 8.95 0.15 8.95 | blu | pieno
+testo: 1.25 8.57 | blu | "main"
+testo: 3.75 9.35 | grigio | "2"
+poligono: 2.65 8.2 4.85 8.2 4.85 8.95 2.65 8.95 | blu
+testo: 3.75 8.57 | blu | "main"
+poligono: 2.65 7.45 4.85 7.45 4.85 8.2 2.65 8.2 | viola | pieno
+testo: 3.75 7.82 | viola | "sumSq"
+testo: 6.25 9.35 | grigio | "3"
+poligono: 5.15 8.2 7.3500000000000005 8.2 7.3500000000000005 8.95 5.15 8.95 | blu
+testo: 6.25 8.57 | blu | "main"
+poligono: 5.15 7.45 7.3500000000000005 7.45 7.3500000000000005 8.2 5.15 8.2 | viola
+testo: 6.25 7.82 | viola | "sumSq"
+poligono: 5.15 6.7 7.3500000000000005 6.7 7.3500000000000005 7.45 5.15 7.45 | ambra | pieno
+testo: 6.25 7.08 | ambra | "square(2)"
+testo: 8.75 9.35 | grigio | "4"
+poligono: 7.65 8.2 9.850000000000001 8.2 9.850000000000001 8.95 7.65 8.95 | blu
+testo: 8.75 8.57 | blu | "main"
+poligono: 7.65 7.45 9.850000000000001 7.45 9.850000000000001 8.2 7.65 8.2 | viola | pieno
+testo: 8.75 7.82 | viola | "sumSq"
+testo: 1.25 5.65 | grigio | "5"
+poligono: 0.15 4.5 2.35 4.5 2.35 5.25 0.15 5.25 | blu
+testo: 1.25 4.88 | blu | "main"
+poligono: 0.15 3.75 2.35 3.75 2.35 4.5 0.15 4.5 | viola
+testo: 1.25 4.12 | viola | "sumSq"
+poligono: 0.15 3.0 2.35 3.0 2.35 3.75 0.15 3.75 | ambra | pieno
+testo: 1.25 3.38 | ambra | "square(3)"
+testo: 3.75 5.65 | grigio | "6"
+poligono: 2.65 4.5 4.85 4.5 4.85 5.25 2.65 5.25 | blu
+testo: 3.75 4.88 | blu | "main"
+poligono: 2.65 3.75 4.85 3.75 4.85 4.5 2.65 4.5 | viola | pieno
+testo: 3.75 4.12 | viola | "sumSq"
+testo: 6.25 5.65 | grigio | "7"
+poligono: 5.15 4.5 7.3500000000000005 4.5 7.3500000000000005 5.25 5.15 5.25 | blu | pieno
+testo: 6.25 4.88 | blu | "main"
+testo: 5 2.1 | grigio | "pieno = frame attivo · vuoto = sospeso"
 ```
 
 In ogni istante c'è **una sola funzione attiva**, quella con il frame in fondo alla pila, e una fila di funzioni **sospese**, che aspettano che la chiamata sotto di loro finisca. Al passo 3, per esempio, `square(2)` è attiva, mentre `sumSquares` e `main` sono sospese a metà di un'istruzione.
@@ -200,43 +190,39 @@ int main(void) {
 Stampa `Risultato: 33`, cioè $9 + 24$. Con l'esecuzione ferma alla riga di `risultato`, lo stack è questo:
 
 ```grafico
-titolo: Lo stack della slide 12, con l'esecuzione ferma alla riga 6 di `sommaProdotto(2, 3, 4)`. In alto il frame di `main` con il posto per `r`, poi le copie dei parametri, i dati di controllo, e sotto FP le variabili locali di `sommaProdotto`. `x, y, z` e `a, b, c` hanno gli stessi valori ma sono celle diverse
-x: 0 12.4
-y: 0 7.2
+titolo: Lo stack della slide 12, con l'esecuzione ferma alla riga 6 di `sommaProdotto(2, 3, 4)`. In alto il frame di `main` con il posto per `r`, poi le copie dei parametri, i dati di controllo, e sotto FP le variabili locali di `sommaProdotto`, fino a SP. `x, y, z` e `a, b, c` hanno gli stessi valori ma sono celle diverse
+x: 0 10
+y: 0.2 9.75
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 3.00 6.30 6.60 6.30 6.60 6.80 3.00 6.80 | blu | pieno
-testo: 4.80 6.55 | blu | "int x = 2"
-poligono: 3.00 5.80 6.60 5.80 6.60 6.30 3.00 6.30 | blu | pieno
-testo: 4.80 6.05 | blu | "int y = 3"
-poligono: 3.00 5.30 6.60 5.30 6.60 5.80 3.00 5.80 | blu | pieno
-testo: 4.80 5.55 | blu | "int z = 4"
-poligono: 3.00 4.80 6.60 4.80 6.60 5.30 3.00 5.30 | verde | pieno
-testo: 4.80 5.05 | verde | "int r = ?"
-poligono: 3.00 4.30 6.60 4.30 6.60 4.80 3.00 4.80 | rosa | pieno
-testo: 4.80 4.55 | rosa | "int a = 2"
-poligono: 3.00 3.80 6.60 3.80 6.60 4.30 3.00 4.30 | rosa | pieno
-testo: 4.80 4.05 | rosa | "int b = 3"
-poligono: 3.00 3.30 6.60 3.30 6.60 3.80 3.00 3.80 | rosa | pieno
-testo: 4.80 3.55 | rosa | "int c = 4"
-poligono: 3.00 2.80 6.60 2.80 6.60 3.30 3.00 3.30 | grigio | pieno
-testo: 4.80 3.05 | grigio | "dati di controllo"
-poligono: 3.00 2.30 6.60 2.30 6.60 2.80 3.00 2.80 | blu | pieno
-testo: 4.80 2.55 | blu | "int somma = 9"
-poligono: 3.00 1.80 6.60 1.80 6.60 2.30 3.00 2.30 | blu | pieno
-testo: 4.80 2.05 | blu | "int prodotto = 24"
-poligono: 3.00 1.30 6.60 1.30 6.60 1.80 3.00 1.80 | blu | pieno
-testo: 4.80 1.55 | blu | "int risultato = 33"
-freccia: 1.4 2.80 2.95 2.80 | accento
-testo: 0.9 2.80 | accento | "FP"
-freccia: 1.4 1.30 2.95 1.30 | blu
-testo: 0.9 1.30 | blu | "SP"
-segmento: 6.85 6.80 6.85 2.80 | blu
-testo: 7.05 4.80 | blu | e | "frame di main (fino a FP)"
-segmento: 6.85 2.80 6.85 1.30 | ambra
-testo: 7.05 2.05 | ambra | e | "frame di sommaProdotto"
-testo: 7.05 5.05 | verde | e | "qui finirà il 33"
+testo: 6 9.36 | blu | "frame di main"
+poligono: 2.4 8.28 9.6 8.28 9.6 9.0 2.4 9.0 | blu | pieno
+testo: 6 8.64 | blu | "int x = 2"
+poligono: 2.4 7.56 9.6 7.56 9.6 8.28 2.4 8.28 | blu | pieno
+testo: 6 7.92 | blu | "int y = 3"
+poligono: 2.4 6.84 9.6 6.84 9.6 7.56 2.4 7.56 | blu | pieno
+testo: 6 7.20 | blu | "int z = 4"
+poligono: 2.4 6.12 9.6 6.12 9.6 6.84 2.4 6.84 | verde | pieno
+testo: 6 6.48 | verde | "int r = ? ← qui finirà il 33"
+poligono: 2.4 5.4 9.6 5.4 9.6 6.12 2.4 6.12 | rosa | pieno
+testo: 6 5.76 | rosa | "int a = 2 (copia di x)"
+poligono: 2.4 4.68 9.6 4.68 9.6 5.4 2.4 5.4 | rosa | pieno
+testo: 6 5.04 | rosa | "int b = 3 (copia di y)"
+poligono: 2.4 3.96 9.6 3.96 9.6 4.68 2.4 4.68 | rosa | pieno
+testo: 6 4.32 | rosa | "int c = 4 (copia di z)"
+poligono: 2.4 3.24 9.6 3.24 9.6 3.96 2.4 3.96 | grigio | pieno
+testo: 6 3.60 | grigio | "dati di controllo"
+poligono: 2.4 2.52 9.6 2.52 9.6 3.24 2.4 3.24 | ambra | pieno
+testo: 6 2.88 | ambra | "int somma = 9"
+poligono: 2.4 1.8 9.6 1.8 9.6 2.52 2.4 2.52 | ambra | pieno
+testo: 6 2.16 | ambra | "int prodotto = 24"
+poligono: 2.4 1.08 9.6 1.08 9.6 1.8 2.4 1.8 | ambra | pieno
+testo: 6 1.44 | ambra | "int risultato = 33"
+freccia: 1.0 3.24 2.35 3.24 | accento
+testo: 0.5 3.24 | accento | "FP"
+freccia: 1.0 1.08 2.35 1.08 | blu
+testo: 0.5 1.08 | blu | "SP"
+testo: 6 0.62 | ambra | "frame di sommaProdotto"
 ```
 
 - `a`, `b`, `c` sono **copie** di `x`, `y`, `z`: celle diverse con gli stessi valori.
@@ -288,34 +274,29 @@ Il ritorno disfa la chiamata in ordine inverso.
 6. Lo stato è come prima della chiamata, e il chiamante legge il valore di ritorno.
 
 ```grafico
-titolo: Chiamata e ritorno come due sequenze speculari. A sinistra quello che succede scendendo nella funzione, a destra quello che succede risalendo, dal basso verso l'alto. Ogni passo del ritorno disfa un passo della chiamata
-x: 0 12.4
-y: 0 6
+titolo: Chiamata e ritorno come due sequenze speculari. In ogni riquadro la riga con ↓ è un passo della chiamata e quella con ↑ è il passo del ritorno che lo disfa. La chiamata si legge scendendo, il ritorno risalendo dal basso
+x: 0 10
+y: 0.2 9.2
 assi: no
 griglia: no
-proporzioni: libere
-testo: 3.1 5.6 | rosa | "chiamata"
-testo: 9.3 5.6 | verde | "ritorno"
-poligono: 0.3 4.4 5.9 4.4 5.9 5.1 0.3 5.1 | rosa | pieno
-testo: 3.1 4.75 | rosa | "posto per il risultato, parametri"
-poligono: 0.3 3.4 5.9 3.4 5.9 4.1 0.3 4.1 | ambra | pieno
-testo: 3.1 3.75 | ambra | "indirizzo di ritorno, salto"
-poligono: 0.3 2.4 5.9 2.4 5.9 3.1 0.3 3.1 | accento | pieno
-testo: 3.1 2.75 | accento | "salva FP, poi FP = SP"
-poligono: 0.3 1.4 5.9 1.4 5.9 2.1 0.3 2.1 | blu | pieno
-testo: 3.1 1.75 | blu | "riserva le variabili locali"
-poligono: 6.5 4.4 12.1 4.4 12.1 5.1 6.5 5.1 | rosa | pieno
-testo: 9.3 4.75 | rosa | "toglie i parametri, legge il risultato"
-poligono: 6.5 3.4 12.1 3.4 12.1 4.1 6.5 4.1 | ambra | pieno
-testo: 9.3 3.75 | ambra | "ripristina il PC"
-poligono: 6.5 2.4 12.1 2.4 12.1 3.1 6.5 3.1 | accento | pieno
-testo: 9.3 2.75 | accento | "ripristina FP"
-poligono: 6.5 1.4 12.1 1.4 12.1 2.1 6.5 2.1 | blu | pieno
-testo: 9.3 1.75 | blu | "scrive il risultato, SP = FP"
-freccia: 3.1 1.3 3.1 0.6 | grigio
-freccia: 3.1 0.6 9.3 0.6 | grigio
-freccia: 9.3 0.6 9.3 1.3 | grigio
-testo: 6.2 0.3 | grigio | "corpo della funzione"
+testo: 2.1 8.78 | rosa | "chiamata ↓"
+testo: 8.0 8.78 | verde | "↑ ritorno"
+poligono: 0.9 6.9 9.1 6.9 9.1 8.4 0.9 8.4 | rosa | pieno
+testo: 5 7.98 | rosa | "↓ posto per il risultato, parametri"
+testo: 5 7.32 | rosa | "↑ toglie i parametri, legge il risultato"
+poligono: 0.9 5.15 9.1 5.15 9.1 6.65 0.9 6.65 | ambra | pieno
+testo: 5 6.23 | ambra | "↓ indirizzo di ritorno, salto"
+testo: 5 5.57 | ambra | "↑ ripristina il PC"
+poligono: 0.9 3.4 9.1 3.4 9.1 4.9 0.9 4.9 | accento | pieno
+testo: 5 4.48 | accento | "↓ salva FP, poi FP = SP"
+testo: 5 3.82 | accento | "↑ ripristina FP"
+poligono: 0.9 1.65 9.1 1.65 9.1 3.15 0.9 3.15 | blu | pieno
+testo: 5 2.73 | blu | "↓ riserva le variabili locali"
+testo: 5 2.07 | blu | "↑ scrive il risultato, SP = FP"
+freccia: 0.45 8.4 0.45 1.1 | grigio
+segmento: 0.45 1.1 9.55 1.1 | grigio
+freccia: 9.55 1.1 9.55 8.4 | grigio
+testo: 5 0.62 | grigio | "corpo della funzione"
 ```
 
 La slide 29 riassume: la chiamata rende espliciti il contesto della funzione, l'indirizzo di ritorno, i dati locali e il ripristino del chiamante. Nelle CPU vere i dettagli cambiano (in x86 il risultato di solito passa in un registro, non sullo stack), ma la logica è la stessa.
@@ -416,30 +397,31 @@ Stampa `x = 20, y = 10`.
 
 ```grafico
 titolo: Lo scambio della slide 47: nel frame di `swap` i parametri `pA` e `pB` contengono gli indirizzi di `x` e `y`, che stanno nel frame di `main`. Con `*pA` e `*pB` la funzione legge e scrive proprio quelle celle
-x: 0 12.4
-y: 0 5.4
+x: 0 10
+y: 0.1 6.4
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 3.20 4.45 6.60 4.45 6.60 5.00 3.20 5.00 | blu | pieno
-testo: 4.90 4.73 | blu | "int x = 10"
-poligono: 3.20 3.90 6.60 3.90 6.60 4.45 3.20 4.45 | blu | pieno
-testo: 4.90 4.18 | blu | "int y = 20"
-poligono: 3.20 3.35 6.60 3.35 6.60 3.90 3.20 3.90 | rosa | pieno
-testo: 4.90 3.63 | rosa | "int* pA = &x"
-poligono: 3.20 2.80 6.60 2.80 6.60 3.35 3.20 3.35 | rosa | pieno
-testo: 4.90 3.08 | rosa | "int* pB = &y"
-poligono: 3.20 2.25 6.60 2.25 6.60 2.80 3.20 2.80 | grigio | pieno
-testo: 4.90 2.53 | grigio | "dati di controllo"
-poligono: 3.20 1.70 6.60 1.70 6.60 2.25 3.20 2.25 | ambra | pieno
-testo: 4.90 1.98 | ambra | "int tmp = 10"
-freccia: 6.65 3.63 7.90 3.93 | rosa
-freccia: 7.90 3.93 6.70 4.73 | rosa
-freccia: 6.65 3.08 8.80 3.48 | viola
-freccia: 8.80 3.48 6.70 4.18 | viola
-testo: 9.00 3.45 | grigio | e | "*pA è x, *pB è y"
-testo: 1.6 4.45 | blu | "main"
-testo: 1.6 2.25 | ambra | "swap"
+poligono: 2.3 5.3 6.9 5.3 6.9 6.1 2.3 6.1 | blu | pieno
+testo: 4.6 5.70 | blu | "int x = 10"
+poligono: 2.3 4.5 6.9 4.5 6.9 5.3 2.3 5.3 | blu | pieno
+testo: 4.6 4.90 | blu | "int y = 20"
+poligono: 2.3 3.7 6.9 3.7 6.9 4.5 2.3 4.5 | rosa | pieno
+testo: 4.6 4.10 | rosa | "int* pA = &x"
+poligono: 2.3 2.9 6.9 2.9 6.9 3.7 2.3 3.7 | viola | pieno
+testo: 4.6 3.30 | viola | "int* pB = &y"
+poligono: 2.3 2.1 6.9 2.1 6.9 2.9 2.3 2.9 | grigio | pieno
+testo: 4.6 2.50 | grigio | "dati di controllo"
+poligono: 2.3 1.3 6.9 1.3 6.9 2.1 2.3 2.1 | ambra | pieno
+testo: 4.6 1.70 | ambra | "int tmp = 10"
+segmento: 6.95 4.1 7.9 4.1 | rosa
+segmento: 7.9 4.1 7.9 5.7 | rosa
+freccia: 7.9 5.7 7.0 5.7 | rosa
+segmento: 6.95 3.3 8.9 3.3 | viola
+segmento: 8.9 3.3 8.9 4.9 | viola
+freccia: 8.9 4.9 7.0 4.9 | viola
+testo: 1.15 5.3 | blu | "main"
+testo: 1.15 2.9 | ambra | "swap"
+testo: 5 0.62 | grigio | "*pA è la cella di x, *pB quella di y"
 ```
 
 Il passaggio è ancora per valore: quello che viene copiato è l'**indirizzo**. Ma con l'indirizzo in mano, `swap` legge e scrive direttamente nelle celle di `x` e `y`.

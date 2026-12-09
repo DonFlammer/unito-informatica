@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10B · Ricorsione su array</title>
+<meta name="lezione" content="10B">
+<meta name="data" content="2026-12-02">
+<meta name="description" content="Appunti della lezione 10B di Programmazione I (canale B): l'array come testa e coda, la somma ricorsiva con indice e involucro, lo schema a indice crescente, stampa nei due versi, conteggio, minimo e massimo con l'elemento neutro, «per ogni» ed «esiste» ricorsivi, ricerca del primo indice, lunghezza di una stringa, intervalli semiaperti [left, right) e la palindroma con i salti, con tutti i programmi provati, quiz ed esercizi.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/lezioni/10B_ricorsione_array.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#l-array-come-testa-e-coda"><span class="n">§1</span><span>L&#39;array come testa e coda</span></a></li>
+<li><a href="#la-somma-ricorsiva"><span class="n">§2</span><span>La somma ricorsiva</span></a></li>
+<li><a href="#lo-schema-con-l-indice-crescente"><span class="n">§3</span><span>Lo schema con l&#39;indice crescente</span></a></li>
+<li><a href="#stampare-nei-due-versi"><span class="n">§4</span><span>Stampare nei due versi</span></a></li>
+<li><a href="#contare-gli-elementi-che-contano"><span class="n">§5</span><span>Contare gli elementi che contano</span></a></li>
+<li><a href="#minimo-e-massimo"><span class="n">§6</span><span>Minimo e massimo</span></a></li>
+<li><a href="#per-ogni-ed-esiste"><span class="n">§7</span><span>«Per ogni» ed «esiste»</span></a></li>
+<li><a href="#trovare-il-primo-indice"><span class="n">§8</span><span>Trovare il primo indice</span></a></li>
+<li><a href="#la-lunghezza-di-una-stringa"><span class="n">§9</span><span>La lunghezza di una stringa</span></a></li>
+<li><a href="#intervalli-semiaperti-generali"><span class="n">§10</span><span>Intervalli semiaperti generali</span></a></li>
+<li><a href="#la-palindroma-con-i-salti"><span class="n">§11</span><span>La palindroma con i salti</span></a></li>
+<li><a href="#i-simboli-di-questa-lezione"><span class="n">§12</span><span>I simboli di questa lezione</span></a></li>
+<li><a href="#esame"><span class="n">§13</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#quiz"><span class="n">§14</span><span>Quiz</span></a></li>
+<li><a href="#esercizi"><span class="n">§15</span><span>Esercizi</span></a></li>
+<li><a href="#domande"><span class="n">§16</span><span>Domande di ripasso</span></a></li>
+<li><a href="#glossario"><span class="n">§17</span><span>Glossario</span></a></li>
+<li><a href="#checklist"><span class="n">§18</span><span>Checklist</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Lezioni vicine">
+  <a class="vicina prec" href="10A_ricorsione.html" rel="prev" title="10A · Ricorsione"><span class="dir">← Lezione precedente</span><span class="vt">10A · Ricorsione</span></a>
+  <a class="vicina succ" href="11A_ricerca_binaria.html" rel="next" title="11A · Ricerca binaria"><span class="dir">Lezione successiva →</span><span class="vt">11A · Ricerca binaria</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Lezione 10B</nav>
+      <p class="eyebrow">Programmazione I · Teoria · Canale B · Lezione 10B</p>
+      <h1>Ricorsione su array</h1>
+      <p class="lede">Un array è un elemento seguito da un array più corto: è già una struttura ricorsiva. Tutti gli schemi della 07A, somma, conteggio, massimo, «per ogni», «esiste», ricerca, si riscrivono senza cicli, con un indice che avanza a ogni chiamata. È la forma dell&#39;esercizio ricorsivo dell&#39;esame.</p>
+      <dl class="meta"><div><dt>Slide</dt><dd>10B_ricorsione_array («Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array») · 55 pagine</dd></div><div><dt>Lezione</dt><dd>mercoledì 02/12 (registrazioni della settimana anche il 01 e il 04/12)</dd></div><div><dt>Corso</dt><dd>Prof. Elvio Amparore · A.A. 2026/27</dd></div><div><dt>Tempo di studio</dt><dd>100 minuti, con gcc a portata di mano</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-idea"><i></i>L'idea e il metodo, passo per passo</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:610px">
+<h2 id="tldr-title">La lezione in 7 punti</h2>
+<ul>
+<li>Un array non vuoto è una <strong>testa</strong>, il primo elemento, seguita da una <strong>coda</strong>, che è un array più corto. L&#39;array vuoto è il caso base.</li>
+<li>In C la coda non si costruisce: si passa lo stesso array con un <strong>indice</strong> <code>i</code> che dice da dove comincia la parte ancora da guardare. Caso base <code>i == aLen</code>, passo su <code>a[i]</code>, chiamata con <code>i + 1</code>.</li>
+<li>Una <strong>funzione involucro</strong> fa partire la ricorsione con <code>i = 0</code>.</li>
+<li>Lavoro nel <strong>prologo</strong>: gli elementi vengono trattati da sinistra a destra. Nell&#39;<strong>epilogo</strong>: da destra a sinistra.</li>
+<li>Il valore del caso base è l&#39;<strong>elemento neutro</strong> della combinazione: 0 per somma e conteggio, <code>INT_MAX</code> per il minimo, <code>INT_MIN</code> per il massimo, <code>true</code> per «per ogni», <code>false</code> per «esiste».</li>
+<li>Per la ricerca il caso base restituisce il valore sentinella <code>aLen</code>.</li>
+<li>Lo schema più generale lavora su un <strong>intervallo semiaperto</strong> <code>[left, right)</code>, che si restringe da sinistra, da destra o da tutti e due i lati. Caso base: intervallo vuoto.</li>
+</ul>
+</section>
+
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> Sul Moodle del corso queste slide sono nella settimana del 30 novembre, tra la <a href="10A_ricorsione.html">10A</a> e la <a href="11A_ricerca_binaria.html">11A</a>, con tre registrazioni: martedì 01/12, mercoledì 02/12 e venerdì 04/12. Quale gruppo di slide sia stato fatto in quale giorno il Moodle non lo dice: ho messo una lezione per giorno, nell&#39;ordine dei file. Servono la ricorsione della <a href="10A_ricorsione.html">10A</a> (caso base, passo induttivo, prologo ed epilogo, involucro), gli array come parametri della <a href="06B_chiamata_funzioni.html">06B</a> e gli schemi della <a href="07A_algoritmi_su_array.html">07A</a>.</p>
+<p><strong>Canali A e C.</strong> Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L&#39;esame è unico.</p>
+<p><strong>I nomi dell&#39;esame.</strong> Negli esercizi d&#39;esame la ricorsione con l&#39;indice che cresce si chiama <strong>contro-variante</strong>, quella con l&#39;indice che decresce <strong>co-variante</strong>. Queste slide dicono «indice crescente» e «decrescente». Il tipo chiesto dal testo va rispettato: una soluzione giusta del tipo sbagliato non vale.</p>
+<p><strong>Un avviso sulle slide.</strong> Nelle slide 29–41 la condizione <code>Cond</code> è usata senza essere definita: negli appunti è una funzione scritta sopra ogni esempio. Tutti i programmi li ho compilati con gcc 16.1, con <code>-Wall -Werror</code>, ed eseguiti.</p>
+</div>
+
+
+<section id="l-array-come-testa-e-coda" aria-labelledby="h-l-array-come-testa-e-coda" style="--h:1510px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-l-array-come-testa-e-coda">L&#39;array come testa e coda</h2><span class="slides">slide 2–6</span></div>
+<p>Nella <a href="10A_ricorsione.html">10A</a> la ricorsione lavorava su un numero, che diventava più piccolo a ogni chiamata. Si può fare lo stesso con un array, perché un array si descrive in termini di sé stesso: togliendo il primo elemento resta un array più corto.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Definizione ricorsiva di array (slide 3 e 6)</span></p><p>Un array è l&#39;array vuoto, oppure un elemento di <strong>testa</strong> (<em>head</em>) seguito da una <strong>coda</strong> (<em>tail</em>), che è a sua volta un array. In simboli: <code>array = [] | [x|xs]</code>, dove <code>[x|xs]</code> vuol dire «l&#39;elemento <code>x</code> seguito dalla coda <code>xs</code>».</p>
+</div>
+<p><strong>Come si legge.</strong> <code>[3, 7, 4]</code> è <code>[3|[7, 4]]</code>: testa 3, coda <code>[7, 4]</code>. A sua volta <code>[7, 4]</code> è <code>[7|[4]]</code>, e <code>[4]</code> è <code>[4|[]]</code>: testa 4, coda vuota. Testa e coda esistono solo per un array non vuoto. Quando una struttura è definita così, la ricorsione che la segue si chiama <strong>ricorsione strutturale</strong>.</p>
+<figure class="grafico" id="grafico-1"><div class="g-quadro" style="aspect-ratio:560/297"><svg viewBox="0 0 560 297" role="img" aria-label="L'array `[3, 7, 4]` visto in modo ricorsivo: una testa, in ambra, e una coda, in blu, che è un array più corto. Si ripete finché la coda è vuota" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-1-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-1-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-1-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-1-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-1-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-1-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-1-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-1-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-ambra g-pieno" d="M56 89.66L134.4 89.66L134.4 39.23L56 39.23Z"/><path class="g-poligono g-blu g-pieno" d="M134.4 89.66L212.8 89.66L212.8 39.23L134.4 39.23Z"/><path class="g-poligono g-blu g-pieno" d="M212.8 89.66L291.2 89.66L291.2 39.23L212.8 39.23Z"/><path class="g-poligono g-ambra g-pieno" d="M134.4 168.11L212.8 168.11L212.8 117.68L134.4 117.68Z"/><path class="g-poligono g-blu g-pieno" d="M212.8 168.11L291.2 168.11L291.2 117.68L212.8 117.68Z"/><path class="g-poligono g-ambra g-pieno" d="M212.8 246.57L291.2 246.57L291.2 196.13L212.8 196.13Z"/></svg><span class="g-et g-c g-testo g-ambra" style="left:17.00%;top:21.70%">3</span><span class="g-et g-c g-testo g-blu" style="left:31.00%;top:21.70%">7</span><span class="g-et g-c g-testo g-blu" style="left:45.00%;top:21.70%">4</span><span class="g-et g-e g-testo g-grigio" style="left:55.00%;top:21.70%">testa 3, coda [7, 4]</span><span class="g-et g-c g-testo g-ambra" style="left:31.00%;top:48.11%">7</span><span class="g-et g-c g-testo g-blu" style="left:45.00%;top:48.11%">4</span><span class="g-et g-e g-testo g-grigio" style="left:55.00%;top:48.11%">testa 7, coda [4]</span><span class="g-et g-c g-testo g-ambra" style="left:45.00%;top:74.53%">4</span><span class="g-et g-e g-testo g-grigio" style="left:55.00%;top:74.53%">testa 4, coda vuota</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:93.40%">coda vuota: caso base</span></div><figcaption>L&#39;array <code>[3, 7, 4]</code> visto in modo ricorsivo: una testa, in ambra, e una coda, in blu, che è un array più corto. Si ripete finché la coda è vuota</figcaption></figure>
+<p>Un&#39;operazione su un array si descrive allora in due righe:</p>
+<ul>
+<li><strong>caso base</strong>: l&#39;array vuoto, per cui il risultato è noto subito. La somma di un array vuoto è 0; la stampa di un array vuoto non stampa niente;</li>
+<li><strong>passo induttivo</strong>, su un array non vuoto: la porzione minima è la testa, il resto del problema è la coda, affidata alla chiamata ricorsiva. La combinazione unisce il risultato della coda con l&#39;informazione della testa.</li>
+</ul>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Scrivi <code>[5, 9, -2]</code> nella forma testa e coda, fino alla coda vuota.</span></summary><div class="ans"><p><code>[5|[9, -2]]</code>, poi <code>[9|[-2]]</code>, poi <code>[-2|[]]</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Array = vuoto, oppure testa seguita da una coda che è un array.</li>
+<li>Caso base: array vuoto. Passo: lavoro sulla testa, ricorsione sulla coda.</li>
+</ul>
+</div>
+</section>
+
+<section id="la-somma-ricorsiva" aria-labelledby="h-la-somma-ricorsiva" style="--h:1600px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-la-somma-ricorsiva">La somma ricorsiva</h2><span class="slides">slide 7–9</span></div>
+<p>Con testa e coda la somma si definisce in due righe:</p>
+<ul>
+<li><code>sommaR([]) = 0</code></li>
+<li><code>sommaR([x|xs]) = x + sommaR(xs)</code></li>
+</ul>
+<p>Su <code>[3, 7, 4]</code>: <span class="katex" role="math" aria-label="3 + \text{sommaR}([7, 4]) = 3 + (7 + \text{sommaR}([4])) = 3 + (7 + (4 + 0)) = 14"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">sommaR</span></span><span class="mopen">([</span><span class="mord">7</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">4</span><span class="mclose">])</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">sommaR</span></span><span class="mopen">([</span><span class="mord">4</span><span class="mclose">]))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">7</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">14</span></span></span></span>.</p>
+<p>In C un array non si può «accorciare» togliendo la testa. Si passa sempre lo stesso array, con in più un <strong>indice di ricorsione</strong> <code>i</code>: la coda ancora da sommare è la parte dall&#39;indice <code>i</code> in poi.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">int</span> sommaR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="cm">// Caso base: coda array vuota</span>
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> 0;
+    }
+    <span class="cm">// Passo ricorsivo: testa + sommaR(coda)</span>
+    <span class="kw">return</span> a[i] + sommaR(aLen, a, i + 1);
+}
+
+<span class="kw">int</span> somma(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> sommaR(aLen, a, 0);
+}</code></pre>
+<ul>
+<li><strong>Parametri</strong>: l&#39;array, come sempre con lunghezza e dati, e l&#39;indice <code>i</code>. <code>aLen</code> e <code>a</code> sono parametri di contesto: passano uguali a ogni chiamata.</li>
+<li><strong>Caso base</strong>: <code>i == aLen</code>. Dall&#39;indice <code>aLen</code> in poi non ci sono elementi: la coda è vuota.</li>
+<li><strong>Passo</strong>: la testa è <code>a[i]</code>, la coda comincia a <code>i + 1</code>.</li>
+<li><strong>Involucro</strong>: <code>somma</code> fa partire la ricorsione da <code>i = 0</code>. Chi usa la funzione non vede l&#39;indice.</li>
+</ul>
+<figure class="grafico" id="grafico-2"><div class="g-quadro" style="aspect-ratio:560/504"><svg viewBox="0 0 560 504" role="img" aria-label="La catena di `sommaR` su `[3, 7, 4]`. Scendendo l'indice avanza e la coda si accorcia; il caso base, con `i == aLen`, restituisce 0, e risalendo ogni chiamata aggiunge la sua testa" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-2-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-2-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-2-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-2-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-2-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-2-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-2-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-2-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu g-pieno" d="M50.4 128.8L509.6 128.8L509.6 44.8L50.4 44.8Z"/><path class="g-poligono g-viola g-pieno" d="M50.4 226.8L509.6 226.8L509.6 142.8L50.4 142.8Z"/><path class="g-poligono g-ambra g-pieno" d="M50.4 324.8L509.6 324.8L509.6 240.8L50.4 240.8Z"/><path class="g-poligono g-verde g-pieno" d="M50.4 422.8L509.6 422.8L509.6 338.8L50.4 338.8Z"/><path class="g-linea g-grigio" d="M25.2 44.8L25.2 422.8" marker-end="url(#g-freccia-2-grigio)"/><path class="g-linea g-grigio" d="M534.8 422.8L534.8 44.8" marker-end="url(#g-freccia-2-grigio)"/></svg><span class="g-et g-c g-testo g-rosa" style="left:23.00%;top:4.67%">espansione ↓</span><span class="g-et g-c g-testo g-verde" style="left:78.00%;top:4.67%">↑ contrazione</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:13.56%">↓ i = 0: 3 + sommaR(…, 1)</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:20.89%">↑ ritorna 3 + 11 = 14</span><span class="g-et g-c g-testo g-viola" style="left:50.00%;top:33.00%">↓ i = 1: 7 + sommaR(…, 2)</span><span class="g-et g-c g-testo g-viola" style="left:50.00%;top:40.33%">↑ ritorna 7 + 4 = 11</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:52.44%">↓ i = 2: 4 + sommaR(…, 3)</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:59.78%">↑ ritorna 4 + 0 = 4</span><span class="g-et g-c g-testo g-verde" style="left:50.00%;top:71.89%">i = 3 = aLen: caso base</span><span class="g-et g-c g-testo g-verde" style="left:50.00%;top:79.22%">↑ ritorna 0</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:92.22%">risultato finale: 14</span></div><figcaption>La catena di <code>sommaR</code> su <code>[3, 7, 4]</code>. Scendendo l&#39;indice avanza e la coda si accorcia; il caso base, con <code>i == aLen</code>, restituisce 0, e risalendo ogni chiamata aggiunge la sua testa</figcaption></figure>
+<p>Come per ogni array passato a una funzione, nello stack non c&#39;è nessuna copia: ogni frame di <code>sommaR</code> contiene l&#39;indirizzo dello stesso array, <code>aLen</code> e il suo valore di <code>i</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa restituisce <code>somma(0, a)</code>? Quante chiamate di <code>sommaR</code> vengono fatte?</span></summary><div class="ans"><p>0, con una sola chiamata: <code>sommaR(0, a, 0)</code> è subito nel caso base, perché <code>i == aLen</code>. L&#39;array non viene mai letto.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>La coda non si costruisce: è la parte dell&#39;array da <code>i</code> in poi.</li>
+<li>Caso base <code>i == aLen</code>, passo su <code>a[i]</code>, chiamata con <code>i + 1</code>.</li>
+<li>L&#39;involucro fa partire <code>i</code> da 0.</li>
+</ul>
+</div>
+</section>
+
+<section id="lo-schema-con-l-indice-crescente" aria-labelledby="h-lo-schema-con-l-indice-crescente" style="--h:1090px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-lo-schema-con-l-indice-crescente">Lo schema con l&#39;indice crescente</h2><span class="slides">slide 10–11</span></div>
+<p>Tutte le funzioni di questa lezione hanno la stessa forma. Qui è riempita con un esempio che la usa tutta: una funzione che stampa ogni elemento scendendo e risalendo, e conta quanti ne ha visti.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">size_t</span> visitaR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> 0;                               <span class="cm">// valore base</span>
+    }
+    <span class="cm">// PROLOGO: opera seguendo la catena delle chiamate in espansione</span>
+    printf(<span class="str">&quot;giu %d &quot;</span>, a[i]);
+    <span class="cm">// Riduzione e combinazione</span>
+    <span class="kw">size_t</span> retVal = 1 + visitaR(aLen, a, i + 1);
+    <span class="cm">// EPILOGO: opera seguendo la catena dei ritorni in contrazione</span>
+    printf(<span class="str">&quot;su %d &quot;</span>, a[i]);
+    <span class="kw">return</span> retVal;
+}
+<span class="cm">// Involucro</span>
+<span class="kw">size_t</span> visita(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> visitaR(aLen, a, 0);
+}</code></pre>
+<p>Su <code>[3, 7, 4]</code> stampa <code>giu 3 giu 7 giu 4 su 4 su 7 su 3</code> e restituisce 3.</p>
+<p>La ricorsione è definita sull&#39;intervallo semiaperto <code>[i, aLen)</code>: sono gli indici ancora da guardare. A ogni chiamata l&#39;intervallo perde il suo primo indice, e quando è vuoto, cioè <code>i == aLen</code>, c&#39;è il caso base. Durante tutta la ricorsione vale <span class="katex" role="math" aria-label="0 \le i \le aLen"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7955em;vertical-align:-0.136em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">a</span><span class="mord mathnormal">L</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span></span></span></span>.</p>
+<p>Siccome <code>i</code> cresce, il <strong>prologo</strong> incontra gli elementi da sinistra a destra, <code>a[0]</code>, <code>a[1]</code>, …, e l&#39;<strong>epilogo</strong> da destra a sinistra. È il contrario della <a href="10A_ricorsione.html">10A</a>, dove il parametro decresceva.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In <code>visitaR</code>, con un array di 5 elementi, quanti frame della funzione ci sono nello stack quando viene eseguito il caso base?</span></summary><div class="ans"><p>Sei: uno per ogni valore di <code>i</code> da 0 a 5. Quello con <code>i == 5</code> è il caso base.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Intervallo ancora da guardare: <code>[i, aLen)</code>. Vuoto quando <code>i == aLen</code>.</li>
+<li>Indice crescente: prologo da sinistra a destra, epilogo da destra a sinistra.</li>
+</ul>
+</div>
+</section>
+
+<section id="stampare-nei-due-versi" aria-labelledby="h-stampare-nei-due-versi" style="--h:1020px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-stampare-nei-due-versi">Stampare nei due versi</h2><span class="slides">slide 12–17</span></div>
+<p>Stampare un array dal primo all&#39;ultimo elemento e dall&#39;ultimo al primo sono lo stesso codice, con la <code>printf</code> spostata.</p>
+<ul>
+<li><code>stampaArrayC([x|xs])</code>: stampa <code>x</code>, poi stampa la coda.</li>
+<li><code>stampaArrayD([x|xs])</code>: stampa la coda, poi stampa <code>x</code>.</li>
+</ul>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">void</span> stampaArrayC_rec(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span>; <span class="cm">// base</span>
+    <span class="cm">// PROLOGO: stampa a[i]</span>
+    printf(<span class="str">&quot;%d &quot;</span>, a[i]);
+    stampaArrayC_rec(aLen, a, i + 1); <span class="cm">// riduzione</span>
+}
+<span class="cm">// involucro (wrapper)</span>
+<span class="kw">void</span> stampaArrayC(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    stampaArrayC_rec(aLen, a, 0);
+}
+
+<span class="kw">void</span> stampaArrayD_rec(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span>; <span class="cm">// base</span>
+    stampaArrayD_rec(aLen, a, i + 1); <span class="cm">// riduzione</span>
+    <span class="cm">// EPILOGO: stampa a[i]</span>
+    printf(<span class="str">&quot;%d &quot;</span>, a[i]);
+}
+<span class="cm">// involucro (wrapper)</span>
+<span class="kw">void</span> stampaArrayD(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    stampaArrayD_rec(aLen, a, 0);
+}</code></pre>
+<p>Su <code>[3, 7, 4]</code> la prima stampa <code>3 7 4</code>, la seconda <code>4 7 3</code>. Caso base e riduzione sono identici: in <code>stampaArrayD</code> le tre chiamate scendono senza stampare niente, e le stampe avvengono al ritorno, con <code>i</code> che vale 2, poi 1, poi 0.</p>
+<p>In una funzione <code>void</code> il caso base è un <code>return;</code> senza valore: l&#39;array vuoto non ha niente da stampare.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa stampa <code>stampaArrayD</code> su <code>[1, 2, 3, 4]</code>? In che momento viene stampato l&#39;1?</span></summary><div class="ans"><p><code>4 3 2 1</code>. L&#39;1 viene stampato per ultimo, nell&#39;epilogo della prima chiamata, quando tutte le altre sono già tornate.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>printf</code> prima della chiamata: ordine dell&#39;array. Dopo la chiamata: ordine rovesciato.</li>
+</ul>
+</div>
+</section>
+
+<section id="contare-gli-elementi-che-contano" aria-labelledby="h-contare-gli-elementi-che-contano" style="--h:800px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-contare-gli-elementi-che-contano">Contare gli elementi che contano</h2><span class="slides">slide 18–21</span></div>
+<p>Contare quanti elementi soddisfano una condizione è una somma, dove ogni elemento vale 1 se soddisfa la condizione e 0 se no. Con «non negativo» come condizione:</p>
+<ul>
+<li><code>countNonNegR([]) = 0</code></li>
+<li><code>countNonNegR([x|xs]) = 1 + countNonNegR(xs)</code> se <code>x</code> è non negativo</li>
+<li><code>countNonNegR([x|xs]) = countNonNegR(xs)</code> altrimenti</li>
+</ul>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">size_t</span> countNonNegR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> 0;  <span class="cm">// caso base: sequenza finita</span>
+    <span class="kw">return</span> (a[i] &gt;= 0 ? 1 : 0) + countNonNegR(aLen, a, i + 1);
+}
+<span class="cm">// involucro: inizializza ricorsione con i=0</span>
+<span class="kw">size_t</span> countNonNeg(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> countNonNegR(aLen, a, 0);
+}</code></pre>
+<p>Su <code>[3, -1, 5]</code> restituisce 2. Il tipo di ritorno è <code>size_t</code>, perché è un conteggio. L&#39;operatore <code>? :</code> trasforma la condizione nel numero da sommare; le due righe della definizione diventano una sola.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Come cambia la funzione per contare gli elementi pari?</span></summary><div class="ans"><p>Cambia solo la condizione: <code>(a[i] % 2 == 0 ? 1 : 0) + …</code>. Caso base, riduzione e combinazione restano gli stessi.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Conteggio: caso base 0, e nel passo 1 oppure 0 più il conteggio della coda.</li>
+</ul>
+</div>
+</section>
+
+<section id="minimo-e-massimo" aria-labelledby="h-minimo-e-massimo" style="--h:1760px">
+<div class="sec-head"><span class="sec-num">§6</span><h2 id="h-minimo-e-massimo">Minimo e massimo</h2><span class="slides">slide 22–25</span></div>
+<p>Il minimo di un array è il più piccolo tra la testa e il minimo della coda. Il problema è il caso base: qual è il minimo di un array vuoto?</p>
+<p>Serve un valore che, confrontato con qualunque elemento, perda sempre: l&#39;<strong>elemento neutro</strong> del minimo. Per gli interi è il più grande <code>int</code> che esiste, <code>INT_MAX</code>; per il massimo è il più piccolo, <code>INT_MIN</code>. Stanno in <code>&lt;limits.h&gt;</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#include</span> &lt;limits.h&gt;   <span class="cm">// INT_MAX / INT_MIN</span>
+
+<span class="kw">int</span> minArrayR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> INT_MAX; <span class="cm">// elemento neutro minimo</span>
+    <span class="kw">int</span> tailMin = minArrayR(aLen, a, i + 1);  <span class="cm">// riduzione</span>
+    <span class="kw">return</span> (a[i] &lt; tailMin) ? a[i] : tailMin; <span class="cm">// combinazione</span>
+}
+<span class="cm">// involucro: inizializza ricorsione con i=0</span>
+<span class="kw">int</span> minArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> minArrayR(aLen, a, 0);
+}
+
+<span class="kw">int</span> maxArrayR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> INT_MIN; <span class="cm">// elemento neutro massimo</span>
+    <span class="kw">int</span> tailMax = maxArrayR(aLen, a, i + 1);  <span class="cm">// riduzione</span>
+    <span class="kw">return</span> (a[i] &gt; tailMax) ? a[i] : tailMax; <span class="cm">// combinazione</span>
+}
+<span class="cm">// involucro: inizializza ricorsione con i=0</span>
+<span class="kw">int</span> maxArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> maxArrayR(aLen, a, 0);
+}</code></pre>
+<p>Su <code>{5, 9, -2, 6, 1, 4}</code> il minimo è −2 e il massimo 9. Il risultato della chiamata ricorsiva viene salvato in una variabile locale, <code>tailMin</code>, perché serve due volte: nel confronto e come possibile risultato. Scrivendo la chiamata due volte la funzione smetterebbe di essere lineare.</p>
+<p>È la stessa idea dello 0 per la somma: il valore del caso base è quello che non cambia il risultato della combinazione.</p>
+<div class="table-wrap"><table><thead><tr><th>Combinazione</th><th>Elemento neutro</th></tr></thead><tbody><tr><td>somma, conteggio</td><td>0</td></tr>
+<tr><td>prodotto</td><td>1</td></tr>
+<tr><td>minimo</td><td><code>INT_MAX</code></td></tr>
+<tr><td>massimo</td><td><code>INT_MIN</code></td></tr>
+<tr><td>«per ogni», <code>&amp;&amp;</code></td><td><code>true</code></td></tr>
+<tr><td>«esiste», <code>\|\|</code></td><td><code>false</code></td></tr></tbody></table></div>
+<div class="box trap"><p class="box-label"><span>Trappola · Il minimo di un array vuoto</span></p><p><code>minArray(0, a)</code> restituisce 2147483647, cioè <code>INT_MAX</code>: non è un elemento dell&#39;array, è il segnale che l&#39;array era vuoto. Chi chiama la funzione deve saperlo, oppure l&#39;involucro deve trattare a parte l&#39;array vuoto. Lo stesso valore esce anche da un array che contiene davvero <code>INT_MAX</code>: i due casi non si distinguono.</p>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Perché scrivere <code>return (a[i] &lt; minArrayR(aLen, a, i + 1)) ? a[i] : minArrayR(aLen, a, i + 1);</code> è una cattiva idea?</span></summary><div class="ans"><p>Perché la chiamata ricorsiva può venire fatta due volte per ogni elemento. Ogni chiamata ne genera due, e il numero totale raddoppia a ogni livello, come per Fibonacci.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Caso base = elemento neutro: <code>INT_MAX</code> per il minimo, <code>INT_MIN</code> per il massimo.</li>
+<li>Il risultato della chiamata va salvato in una variabile, non ricalcolato.</li>
+</ul>
+</div>
+</section>
+
+<section id="per-ogni-ed-esiste" aria-labelledby="h-per-ogni-ed-esiste" style="--h:1730px">
+<div class="sec-head"><span class="sec-num">§7</span><h2 id="h-per-ogni-ed-esiste">«Per ogni» ed «esiste»</h2><span class="slides">slide 26–39</span></div>
+<p>Sono i due test d&#39;ipotesi della <a href="07A_algoritmi_su_array.html">07A</a>, senza sentinella e senza ciclo.</p>
+<p>«Tutti gli elementi soddisfano <code>Cond</code>» è vero quando lo soddisfa la testa <strong>e</strong> lo soddisfano tutti gli elementi della coda. Sull&#39;array vuoto è vero, per vacuità: non ci sono controesempi.</p>
+<ul>
+<li><code>allR([]) = true</code></li>
+<li><code>allR([x|xs]) = Cond(x) ∧ allR(xs)</code></li>
+</ul>
+<p>«Esiste un elemento che soddisfa <code>Cond</code>» è vero quando lo soddisfa la testa <strong>oppure</strong> ne esiste uno nella coda. Sull&#39;array vuoto è falso: non ci sono testimoni.</p>
+<ul>
+<li><code>anyR([]) = false</code></li>
+<li><code>anyR([x|xs]) = Cond(x) ∨ anyR(xs)</code></li>
+</ul>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+
+<span class="kw">bool</span> Cond(<span class="kw">const</span> <span class="kw">int</span> x) {
+    <span class="kw">return</span> x &gt;= 0;
+}
+
+<span class="kw">bool</span> allR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="cm">// Caso base: nessuna evidenza contro H0 → true</span>
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> <span class="kw">true</span>;
+    <span class="cm">// Passo induttivo con cortocircuitazione:</span>
+    <span class="cm">// Cond deve valere per l'elemento corrente</span>
+    <span class="cm">// e ricorsivamente per tutta la coda</span>
+    <span class="kw">return</span> Cond(a[i]) &amp;&amp; allR(aLen, a, i + 1);
+}
+<span class="cm">// involucro</span>
+<span class="kw">bool</span> all(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> allR(aLen, a, 0);
+}
+
+<span class="kw">bool</span> anyR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="cm">// Caso base: nessun testimone contro H0 → false</span>
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="cm">// Passo induttivo con cortocircuitazione:</span>
+    <span class="cm">// Cond deve valere per l'elemento corrente</span>
+    <span class="cm">// oppure ricorsivamente per almeno un elemento della coda</span>
+    <span class="kw">return</span> Cond(a[i]) || anyR(aLen, a, i + 1);
+}
+<span class="cm">// involucro</span>
+<span class="kw">bool</span> any(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> anyR(aLen, a, 0);
+}</code></pre>
+<p>Con <code>Cond(x)</code> uguale a «<code>x</code> è non negativo»:</p>
+<ul>
+<li><code>all</code> su <code>[3, 0, 5]</code>: tre test veri, si arriva al caso base, <code>true</code> risale per tutta la catena;</li>
+<li><code>all</code> su <code>[3, -1, 5]</code>: con <code>i = 1</code> il test è falso, <code>&amp;&amp;</code> non fa partire la chiamata sulla coda, e <code>false</code> risale. Il 5 non viene mai guardato;</li>
+<li><code>any</code> su <code>[-3, -5, 8, -7]</code>: con <code>i = 2</code> il test è vero, <code>||</code> si ferma, <code>true</code> risale;</li>
+<li><code>any</code> su <code>[-3, -5, -7]</code>: tre test falsi, caso base, <code>false</code>.</li>
+</ul>
+<p>Le slide scrivono anche una versione con due <code>if</code>, che fa le stesse cose:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> allR_if(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="cm">// Caso base: nessuna evidenza contro H0 → true</span>
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> <span class="kw">true</span>;
+    <span class="cm">// Porzione minima: se trovo controesempio, rifiuto H0</span>
+    <span class="kw">if</span> (!Cond(a[i]))
+        <span class="kw">return</span> <span class="kw">false</span>;
+    <span class="cm">// Altrimenti continuo la ricerca di controesempi a H0</span>
+    <span class="kw">return</span> allR_if(aLen, a, i + 1);
+}</code></pre>
+<p>Nella versione con <code>&amp;&amp;</code> il cortocircuito fa il lavoro del secondo <code>if</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span><code>all</code> e <code>any</code> vengono chiamate su un array vuoto. Che cosa restituiscono? E qual è la relazione tra <code>all</code> con <code>Cond</code> e <code>any</code> con la condizione negata?</span></summary><div class="ans"><p><code>all</code> dà <code>true</code>, <code>any</code> dà <code>false</code>. «Tutti soddisfano <code>Cond</code>» è la negazione di «esiste uno che non la soddisfa»: sono le due ipotesi <span class="katex" role="math" aria-label="H_0"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> e <span class="katex" role="math" aria-label="H_1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0813em;">H</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0813em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> dello stesso test.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>allR</code>: caso base <code>true</code>, passo <code>Cond(a[i]) &amp;&amp; allR(…, i + 1)</code>.</li>
+<li><code>anyR</code>: caso base <code>false</code>, passo <code>Cond(a[i]) || anyR(…, i + 1)</code>.</li>
+<li>Il cortocircuito ferma la discesa al primo elemento che decide.</li>
+</ul>
+</div>
+</section>
+
+<section id="trovare-il-primo-indice" aria-labelledby="h-trovare-il-primo-indice" style="--h:940px">
+<div class="sec-head"><span class="sec-num">§8</span><h2 id="h-trovare-il-primo-indice">Trovare il primo indice</h2><span class="slides">slide 40–43</span></div>
+<p>Sapere che un elemento esiste spesso non basta: serve sapere <strong>dove</strong>. La funzione restituisce l&#39;indice del primo elemento che soddisfa <code>Cond</code>, oppure il valore sentinella <code>aLen</code> se non ce n&#39;è nessuno, come la ricerca lineare della 07A.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+
+<span class="kw">bool</span> pari(<span class="kw">const</span> <span class="kw">int</span> x) {
+    <span class="kw">return</span> x % 2 == 0;
+}
+
+<span class="kw">size_t</span> findFirstR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> aLen; <span class="cm">// base: ritorna valore sentinella</span>
+    <span class="kw">if</span> (pari(a[i]))
+        <span class="kw">return</span> i; <span class="cm">// short-circuit: trovato!</span>
+    <span class="kw">else</span>
+        <span class="kw">return</span> findFirstR(aLen, a, i + 1);
+}
+<span class="cm">// involucro</span>
+<span class="kw">size_t</span> findFirst(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> findFirstR(aLen, a, 0);
+}</code></pre>
+<p>Su <code>[3, 5, 8, 7]</code> restituisce 2: alla terza chiamata la condizione è vera e l&#39;indice 2 risale senza essere toccato. Su <code>[3, 5, 7]</code> si arriva al caso base e risale 3, cioè <code>aLen</code>, che non è un indice valido.</p>
+<p>Qui non c&#39;è combinazione: il risultato della chiamata sulla coda viene restituito così com&#39;è. Tutto il lavoro è nel prologo, ed è per questo che l&#39;indice trovato è il <strong>primo</strong>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Sia <code>k</code> il risultato di <code>findFirst</code>. Che cosa si sa degli elementi con indice minore di <code>k</code>?</span></summary><div class="ans"><p>Che nessuno soddisfa la condizione: la funzione è passata da tutti loro, e ha proseguito. Vale anche quando <code>k == aLen</code>: nessun elemento dell&#39;array la soddisfa.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Ricerca: caso base con la sentinella <code>aLen</code>, <code>return i</code> appena la condizione è vera.</li>
+<li>Nessuna combinazione: il risultato risale invariato.</li>
+</ul>
+</div>
+</section>
+
+<section id="la-lunghezza-di-una-stringa" aria-labelledby="h-la-lunghezza-di-una-stringa" style="--h:640px">
+<div class="sec-head"><span class="sec-num">§9</span><h2 id="h-la-lunghezza-di-una-stringa">La lunghezza di una stringa</h2><span class="slides">slide 44–45</span></div>
+<p>Una stringa non ha una lunghezza da passare: finisce con <code>'\0'</code>. Il caso base è allora il terminatore, e la coda è la stringa che comincia dal carattere dopo, cioè il puntatore <code>s + 1</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">size_t</span> strlenR(<span class="kw">const</span> <span class="kw">char</span>* s) {
+    <span class="cm">// Caso base: terminatore NUL, quindi lunghezza 0</span>
+    <span class="kw">if</span> (*s == <span class="str">'\0'</span>)
+        <span class="kw">return</span> 0;
+    <span class="cm">// Passo induttivo: 1 (carattere corrente) + lunghezza del suffisso</span>
+    <span class="kw">return</span> 1 + strlenR(s + 1);
+}</code></pre>
+<p><code>strlenR(&quot;Ciao&quot;)</code> vale <span class="katex" role="math" aria-label="1 + (1 + (1 + (1 + 0))) = 4"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mclose">)))</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>. Niente indice e niente involucro: il puntatore <code>s</code> fa da indice, la testa è <code>*s</code> e la coda è <code>s + 1</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa restituisce <code>strlenR(&quot;&quot;)</code>? E quante chiamate servono per una stringa di 10 caratteri?</span></summary><div class="ans"><p>0: il primo carattere è già il terminatore. Per 10 caratteri servono 11 chiamate, una per carattere più il caso base.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Stringhe: caso base <code>*s == '\0'</code>, testa <code>*s</code>, coda <code>s + 1</code>.</li>
+</ul>
+</div>
+</section>
+
+<section id="intervalli-semiaperti-generali" aria-labelledby="h-intervalli-semiaperti-generali" style="--h:1830px">
+<div class="sec-head"><span class="sec-num">§10</span><h2 id="h-intervalli-semiaperti-generali">Intervalli semiaperti generali</h2><span class="slides">slide 46–49</span></div>
+<p>Finora l&#39;intervallo degli indici validi si accorciava sempre dallo stesso lato, quello sinistro. Lo schema generale ha due indici, e l&#39;intervallo <code>[left, right)</code> può restringersi da tutte e due le parti.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Ricorsione su un intervallo semiaperto (slide 47)</span></p><p>Con <span class="katex" role="math" aria-label="0 \le left \le right \le len"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7804em;vertical-align:-0.136em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal" style="margin-right:0.1076em;">f</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mord mathnormal">h</span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0197em;">l</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span></span></span></span>:</p>
+<ul>
+<li><strong>caso base</strong>: <code>left &gt;= right</code>, intervallo vuoto;</li>
+<li><strong>passo induttivo</strong>: si usa <code>a[left]</code> e si ricorre su <code>[left+1, right)</code>, oppure si usa <code>a[right-1]</code> e si ricorre su <code>[left, right-1)</code>;</li>
+<li><strong>involucro</strong>: fa partire <code>left</code> da 0 e <code>right</code> da <code>len</code>.</li>
+</ul>
+</div>
+<p><strong>Come si legge.</strong> L&#39;intervallo contiene gli indici ancora da guardare; <code>right - left</code> è quanti sono, e a ogni chiamata diminuisce: per questo la ricorsione termina. L&#39;ultimo elemento dell&#39;intervallo è <code>a[right-1]</code>, non <code>a[right]</code>, perché <code>right</code> è escluso.</p>
+<figure class="grafico" id="grafico-3"><div class="g-quadro" style="aspect-ratio:560/403"><svg viewBox="0 0 560 403" role="img" aria-label="Tre modi di restringere l'intervallo `[left, right)`, in blu gli indici ancora da guardare. Crescente: si usa `a[left]` e avanza `left`. Decrescente: si usa `a[right-1]` e arretra `right`. Mista: si muovono tutti e due" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-3-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-3-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-3-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-3-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-3-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-3-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-3-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-3-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-ambra g-pieno" d="M33.6 95.15L112 95.15L112 50.38L33.6 50.38Z"/><path class="g-poligono g-blu g-pieno" d="M112 95.15L190.4 95.15L190.4 50.38L112 50.38Z"/><path class="g-poligono g-blu g-pieno" d="M190.4 95.15L268.8 95.15L268.8 50.38L190.4 50.38Z"/><path class="g-poligono g-blu g-pieno" d="M268.8 95.15L347.2 95.15L347.2 50.38L268.8 50.38Z"/><path class="g-poligono g-blu g-pieno" d="M347.2 95.15L425.6 95.15L425.6 50.38L347.2 50.38Z"/><path class="g-poligono g-blu g-pieno" d="M33.6 229.49L112 229.49L112 184.71L33.6 184.71Z"/><path class="g-poligono g-blu g-pieno" d="M112 229.49L190.4 229.49L190.4 184.71L112 184.71Z"/><path class="g-poligono g-blu g-pieno" d="M190.4 229.49L268.8 229.49L268.8 184.71L190.4 184.71Z"/><path class="g-poligono g-blu g-pieno" d="M268.8 229.49L347.2 229.49L347.2 184.71L268.8 184.71Z"/><path class="g-poligono g-ambra g-pieno" d="M347.2 229.49L425.6 229.49L425.6 184.71L347.2 184.71Z"/><path class="g-poligono g-ambra g-pieno" d="M33.6 363.82L112 363.82L112 319.04L33.6 319.04Z"/><path class="g-poligono g-blu g-pieno" d="M112 363.82L190.4 363.82L190.4 319.04L112 319.04Z"/><path class="g-poligono g-blu g-pieno" d="M190.4 363.82L268.8 363.82L268.8 319.04L190.4 319.04Z"/><path class="g-poligono g-blu g-pieno" d="M268.8 363.82L347.2 363.82L347.2 319.04L268.8 319.04Z"/><path class="g-poligono g-ambra g-pieno" d="M347.2 363.82L425.6 363.82L425.6 319.04L347.2 319.04Z"/></svg><span class="g-et g-e g-testo g-grigio" style="left:3.00%;top:6.25%">crescente: [left+1, right)</span><span class="g-et g-c g-testo g-ambra" style="left:13.00%;top:18.05%">usato</span><span class="g-et g-e g-testo g-grigio" style="left:3.00%;top:39.58%">decrescente: [left, right-1)</span><span class="g-et g-c g-testo g-ambra" style="left:69.00%;top:51.39%">usato</span><span class="g-et g-e g-testo g-grigio" style="left:3.00%;top:72.92%">mista: [left+1, right-1)</span><span class="g-et g-c g-testo g-ambra" style="left:13.00%;top:84.72%">usato</span><span class="g-et g-c g-testo g-ambra" style="left:69.00%;top:84.72%">usato</span></div><figcaption>Tre modi di restringere l&#39;intervallo <code>[left, right)</code>, in blu gli indici ancora da guardare. Crescente: si usa <code>a[left]</code> e avanza <code>left</code>. Decrescente: si usa <code>a[right-1]</code> e arretra <code>right</code>. Mista: si muovono tutti e due</figcaption></figure>
+<p>Lo schema di prima è il caso particolare con <code>left</code> che cresce e <code>right</code> fermo a <code>aLen</code>. Il caso con <code>left</code> fermo a 0 e <code>right</code> che decresce è la ricorsione a indice decrescente, quella che all&#39;esame si chiama co-variante: si lavora su <code>a[right-1]</code> e il caso base è <code>right == 0</code>. La somma, scritta così:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="cm">// Ricorsione a indice decrescente: somma degli elementi in [0, n)</span>
+<span class="kw">int</span> sommaDecR(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> n) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span> 0;                       <span class="cm">// intervallo vuoto</span>
+    }
+    <span class="kw">return</span> sommaDecR(a, n - 1) + a[n - 1];
+}
+
+<span class="kw">int</span> sommaDec(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> sommaDecR(a, aLen);
+}</code></pre>
+<p>Dà 14 su <code>[3, 7, 4]</code>, come <code>sommaR</code>. Qui la lunghezza stessa fa da indice: l&#39;involucro passa <code>aLen</code>, e a ogni chiamata il problema è «gli stessi dati, con un elemento in meno in fondo».</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In <code>sommaDecR</code> l&#39;elemento usato è <code>a[n - 1]</code>. Perché non <code>a[n]</code>?</span></summary><div class="ans"><p>Perché l&#39;intervallo è <code>[0, n)</code>, con <code>n</code> escluso: l&#39;ultimo indice valido è <code>n - 1</code>. Alla prima chiamata <code>n</code> vale <code>aLen</code>, e <code>a[aLen]</code> sarebbe fuori dall&#39;array.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>[left, right)</code>: caso base <code>left &gt;= right</code>, lunghezza <code>right - left</code>.</li>
+<li>Da sinistra: uso <code>a[left]</code>, poi <code>[left+1, right)</code>. Da destra: uso <code>a[right-1]</code>, poi <code>[left, right-1)</code>.</li>
+<li>Indice crescente = contro-variante, decrescente = co-variante.</li>
+</ul>
+</div>
+</section>
+
+<section id="la-palindroma-con-i-salti" aria-labelledby="h-la-palindroma-con-i-salti" style="--h:2370px">
+<div class="sec-head"><span class="sec-num">§11</span><h2 id="h-la-palindroma-con-i-salti">La palindroma con i salti</h2><span class="slides">slide 50–54</span></div>
+<p>Il problema che usa tutte e due le estremità: dire se una frase è palindroma guardando solo lettere e cifre, senza distinguere maiuscole e minuscole. «Ai lati d&#39;Italia» lo è: tolti gli spazi e l&#39;apostrofo, si legge uguale nei due versi.</p>
+<p>Si confrontano il primo e l&#39;ultimo carattere dell&#39;intervallo, e si stringe da tutti e due i lati. Un carattere che non è alfanumerico viene saltato, stringendo solo dal suo lato.</p>
+<div class="table-wrap"><table><thead><tr><th>Situazione</th><th>Che cosa fa la funzione</th></tr></thead><tbody><tr><td><code>left &gt;= right</code></td><td>caso base: <code>true</code></td></tr>
+<tr><td><code>s[left]</code> non alfanumerico</td><td>salta: ricorsione su <code>[left+1, right)</code></td></tr>
+<tr><td><code>s[right-1]</code> non alfanumerico</td><td>salta: ricorsione su <code>[left, right-1)</code></td></tr>
+<tr><td>tutti e due alfanumerici e diversi</td><td><code>false</code></td></tr>
+<tr><td>tutti e due alfanumerici e uguali</td><td>ricorsione su <code>[left+1, right-1)</code></td></tr></tbody></table></div>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;   <span class="cm">// size_t</span>
+<span class="kw">#include</span> &lt;stdbool.h&gt;  <span class="cm">// bool</span>
+<span class="kw">#include</span> &lt;string.h&gt;   <span class="cm">// strlen</span>
+<span class="kw">#include</span> &lt;ctype.h&gt;    <span class="cm">// isalnum, tolower</span>
+<span class="cm">// Ricorsione su intervallo semiaperto [left, right)</span>
+<span class="kw">bool</span> palSkipR(<span class="kw">const</span> <span class="kw">char</span> s[], <span class="kw">size_t</span> left, <span class="kw">size_t</span> right) {
+    <span class="kw">if</span> (left &gt;= right)
+        <span class="kw">return</span> <span class="kw">true</span>; <span class="cm">// Caso base: intervallo vuoto</span>
+    <span class="cm">// Se carattere a sinistra non è alfanumerico, salta e ricorri</span>
+    <span class="kw">if</span> (!isalnum(s[left]))
+        <span class="kw">return</span> palSkipR(s, left + 1, right);
+    <span class="cm">// Se carattere a destra non è alfanumerico, salta e ricorri</span>
+    <span class="kw">if</span> (!isalnum(s[right - 1]))
+        <span class="kw">return</span> palSkipR(s, left, right - 1);
+    <span class="cm">// Entrambi alfanumerici: confronta (case-insensitive)</span>
+    <span class="kw">if</span> (tolower(s[left]) != tolower(s[right - 1]))
+        <span class="kw">return</span> <span class="kw">false</span>; <span class="cm">// short circuit se troviamo coppia diversa</span>
+    <span class="cm">// Riduci entrambi i lati e continua ricorsione</span>
+    <span class="kw">return</span> palSkipR(s, left + 1, right - 1);
+}
+<span class="kw">bool</span> is_palindrome_skip_nonalnum(<span class="kw">const</span> <span class="kw">char</span> s[]) { <span class="cm">// Involucro</span>
+    <span class="kw">return</span> palSkipR(s, 0, strlen(s));
+}</code></pre>
+<figure class="grafico" id="grafico-4"><div class="g-quadro" style="aspect-ratio:560/174"><svg viewBox="0 0 560 174" role="img" aria-label="«Ai lati d'Italia», 16 caratteri. In rosa i tre che non sono alfanumerici e vengono saltati: due spazi e l'apostrofo. Gli altri si confrontano a coppie dalle estremità verso il centro, senza distinguere maiuscole e minuscole; la `d`, da sola al centro, si confronta con sé stessa" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-4-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-4-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-4-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-4-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-4-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-4-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-4-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-4-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu g-pieno" d="M11.2 101.03L44.8 101.03L44.8 50.52L11.2 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M44.8 101.03L78.4 101.03L78.4 50.52L44.8 50.52Z"/><path class="g-poligono g-rosa g-pieno" d="M78.4 101.03L112 101.03L112 50.52L78.4 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M112 101.03L145.6 101.03L145.6 50.52L112 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M145.6 101.03L179.2 101.03L179.2 50.52L145.6 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M179.2 101.03L212.8 101.03L212.8 50.52L179.2 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M212.8 101.03L246.4 101.03L246.4 50.52L212.8 50.52Z"/><path class="g-poligono g-rosa g-pieno" d="M246.4 101.03L280 101.03L280 50.52L246.4 50.52Z"/><path class="g-poligono g-verde g-pieno" d="M280 101.03L313.6 101.03L313.6 50.52L280 50.52Z"/><path class="g-poligono g-rosa g-pieno" d="M313.6 101.03L347.2 101.03L347.2 50.52L313.6 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M347.2 101.03L380.8 101.03L380.8 50.52L347.2 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M380.8 101.03L414.4 101.03L414.4 50.52L380.8 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M414.4 101.03L448 101.03L448 50.52L414.4 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M448 101.03L481.6 101.03L481.6 50.52L448 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M481.6 101.03L515.2 101.03L515.2 50.52L481.6 50.52Z"/><path class="g-poligono g-blu g-pieno" d="M515.2 101.03L548.8 101.03L548.8 50.52L515.2 50.52Z"/></svg><span class="g-et g-c g-testo g-blu" style="left:5.00%;top:43.55%">A</span><span class="g-et g-c g-testo g-blu" style="left:11.00%;top:43.55%">i</span><span class="g-et g-c g-testo g-blu" style="left:23.00%;top:43.55%">l</span><span class="g-et g-c g-testo g-blu" style="left:29.00%;top:43.55%">a</span><span class="g-et g-c g-testo g-blu" style="left:35.00%;top:43.55%">t</span><span class="g-et g-c g-testo g-blu" style="left:41.00%;top:43.55%">i</span><span class="g-et g-c g-testo g-verde" style="left:53.00%;top:43.55%">d</span><span class="g-et g-c g-testo g-rosa" style="left:59.00%;top:43.55%">'</span><span class="g-et g-c g-testo g-blu" style="left:65.00%;top:43.55%">I</span><span class="g-et g-c g-testo g-blu" style="left:71.00%;top:43.55%">t</span><span class="g-et g-c g-testo g-blu" style="left:77.00%;top:43.55%">a</span><span class="g-et g-c g-testo g-blu" style="left:83.00%;top:43.55%">l</span><span class="g-et g-c g-testo g-blu" style="left:89.00%;top:43.55%">i</span><span class="g-et g-c g-testo g-blu" style="left:95.00%;top:43.55%">a</span><span class="g-et g-c g-testo g-grigio" style="left:5.00%;top:14.52%">0</span><span class="g-et g-c g-testo g-grigio" style="left:53.00%;top:14.52%">8</span><span class="g-et g-c g-testo g-grigio" style="left:95.00%;top:14.52%">15</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:82.26%">rosa: saltati · blu: confrontati a coppie</span></div><figcaption>«Ai lati d&#39;Italia», 16 caratteri. In rosa i tre che non sono alfanumerici e vengono saltati: due spazi e l&#39;apostrofo. Gli altri si confrontano a coppie dalle estremità verso il centro, senza distinguere maiuscole e minuscole; la <code>d</code>, da sola al centro, si confronta con sé stessa</figcaption></figure>
+<p>La catena, sull&#39;esempio: <code>[0, 16)</code> confronta <code>A</code> e <code>a</code>, uguali; <code>[1, 15)</code> confronta <code>i</code> e <code>i</code>; <code>[2, 14)</code> trova uno spazio a sinistra e lo salta; poi <code>l</code>, <code>a</code>, <code>t</code> e <code>i</code> con <code>I</code>; <code>[7, 10)</code> salta lo spazio a sinistra; <code>[8, 10)</code> salta l&#39;apostrofo a destra; <code>[8, 9)</code> confronta la <code>d</code> con sé stessa; <code>[9, 8)</code> è vuoto, e risale <code>true</code>.</p>
+<p>In tutto 11 chiamate per 16 caratteri. La funzione dà <code>true</code> anche per <code>&quot;Anna&quot;</code>, per la stringa vuota e per <code>&quot;!?&quot;</code>, che non ha caratteri da confrontare; dà <code>false</code> per <code>&quot;Ciao&quot;</code>.</p>
+<p>In ogni chiamata la funzione sceglie <strong>una sola</strong> delle tre riduzioni: la ricorsione resta lineare. E siccome a ogni chiamata l&#39;intervallo si accorcia di uno o di due, la ricorsione termina.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Con <code>&quot;a,b&quot;</code>, scrivi gli intervalli delle chiamate e il risultato.</span></summary><div class="ans"><p><code>[0, 3)</code>: <code>a</code> e <code>b</code> sono alfanumerici e diversi, quindi <code>false</code> subito, con una sola chiamata. La virgola non viene nemmeno guardata.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Due indici, tre riduzioni possibili: da sinistra, da destra, da tutti e due i lati.</li>
+<li>A ogni chiamata se ne sceglie una sola: la ricorsione resta lineare.</li>
+</ul>
+</div>
+</section>
+
+<section id="i-simboli-di-questa-lezione" aria-labelledby="h-i-simboli-di-questa-lezione" style="--h:670px">
+<div class="sec-head"><span class="sec-num">§12</span><h2 id="h-i-simboli-di-questa-lezione">I simboli di questa lezione</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Simbolo</th><th>Si legge</th><th>Vuol dire</th><th>Esempio</th></tr></thead><tbody><tr><td><code>[]</code></td><td>«array vuoto»</td><td>l&#39;array senza elementi: il caso base</td><td><code>sommaR([]) = 0</code></td></tr>
+<tr><td><code>[x\|xs]</code></td><td>«x seguito da xs»</td><td>testa <code>x</code> e coda <code>xs</code></td><td><code>[3\|[7, 4]]</code></td></tr>
+<tr><td><code>head</code>, <code>tail</code></td><td>«testa», «coda»</td><td>il primo elemento e l&#39;array di tutti gli altri</td><td><code>head([3, 7, 4]) = 3</code></td></tr>
+<tr><td><code>[i, aLen)</code></td><td>«da i ad aLen escluso»</td><td>gli indici ancora da guardare</td><td>caso base <code>i == aLen</code></td></tr>
+<tr><td><code>[left, right)</code></td><td>«da left a right escluso»</td><td>intervallo semiaperto che si restringe</td><td>caso base <code>left &gt;= right</code></td></tr>
+<tr><td><code>INT_MAX</code>, <code>INT_MIN</code></td><td>«int max», «int min»</td><td>il più grande e il più piccolo <code>int</code></td><td>elementi neutri di minimo e massimo</td></tr>
+<tr><td><code>fR</code>, <code>f</code></td><td>«effe erre», «effe»</td><td>la funzione ricorsiva e il suo involucro</td><td><code>sommaR</code> e <code>somma</code></td></tr></tbody></table></div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:2180px">
+<div class="sec-head"><span class="sec-num">§13</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<p>All&#39;esame l&#39;esercizio ricorsivo al PC è quasi sempre su un array: un involucro <code>e2</code> e una ricorsiva <code>e2R</code>, con il tipo di ricorsione scritto nel testo. Nelle funzioni ricorsive i cicli non sono ammessi; più <code>return</code> sì. Di questa lezione servono:</p>
+<ol>
+<li><strong>lo schema con l&#39;indice</strong>: caso base <code>i == aLen</code>, lavoro su <code>a[i]</code>, chiamata con <code>i + 1</code>, involucro con <code>i = 0</code>;</li>
+<li><strong>lo schema a indice decrescente</strong>: caso base <code>n == 0</code>, lavoro su <code>a[n-1]</code>, chiamata con <code>n - 1</code>;</li>
+<li><strong>il valore del caso base</strong> per ogni tipo di combinazione;</li>
+<li><strong>prologo o epilogo</strong> quando l&#39;ordine conta: stampe, copie in un altro array;</li>
+<li><strong>i parametri di contesto</strong>, compresi quelli puntatore, che passano uguali a tutte le chiamate;</li>
+<li><strong>gli intervalli semiaperti</strong>, senza confondere <code>right</code> con l&#39;ultimo indice.</li>
+</ol>
+<h3 id="una-domanda-vera-letta-insieme">Una domanda vera, letta insieme</h3>
+<p><em>Pre-esame 2023/24, esercizio ricorsivo.</em> «<code>e2</code> prende un array (<code>aLen</code>, <code>a</code>), un secondo array (<code>*p_bLen</code>, <code>b</code>) e un valore <code>val</code>; è un involucro che chiama la ricorsiva <code>e2R</code>. <code>e2R</code> considera ciascun elemento di <code>a</code>: se è strettamente maggiore di <code>val</code> copia in <code>b</code> la differenza con <code>val</code>. Al più <code>*p_bLen</code> elementi vengono scritti; alla fine <code>*p_bLen</code> contiene il numero di elementi effettivamente scritti.» Il tipo chiesto era la ricorsione contro-variante.</p>
+<p><strong>In pratica chiede</strong>: una selezione con dimensione e capacità, come nella <a href="07A_algoritmi_su_array.html">07A</a>, scritta senza ciclo. All&#39;ingresso <code>*p_bLen</code> è la capacità di <code>b</code>; all&#39;uscita è la sua dimensione.</p>
+<p><strong>Soluzione.</strong></p>
+<ol>
+<li>L&#39;involucro salva la capacità in una variabile, azzera <code>*p_bLen</code> e chiama <code>e2R</code> con <code>i = 0</code>.</li>
+<li><code>e2R</code> è contro-variante: indice crescente, caso base <code>i == aLen</code>.</li>
+<li>Il lavoro va nel <strong>prologo</strong>, prima della chiamata: così gli elementi finiscono in <code>b</code> nello stesso ordine in cui stanno in <code>a</code>.</li>
+<li>Si copia solo se l&#39;elemento passa il test <strong>e</strong> c&#39;è ancora posto.</li>
+<li><code>p_bLen</code>, <code>cap</code>, <code>b</code> e <code>val</code> sono parametri di contesto.</li>
+</ol>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">void</span> e2R(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> *p_bLen, <span class="kw">size_t</span> cap, <span class="kw">int</span> b[], <span class="kw">int</span> val, <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i &lt; aLen) {
+        <span class="kw">if</span> (a[i] &gt; val &amp;&amp; *p_bLen &lt; cap) {
+            b[*p_bLen] = a[i] - val;
+            *p_bLen = *p_bLen + 1;
+        }
+        e2R(aLen, a, p_bLen, cap, b, val, i + 1);
+    }
+}
+
+<span class="kw">void</span> e2(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> *p_bLen, <span class="kw">int</span> b[], <span class="kw">int</span> val) {
+    <span class="kw">size_t</span> cap = *p_bLen;      <span class="cm">// capacità di b in ingresso</span>
+    *p_bLen = 0;               <span class="cm">// caso iniziale: nessun elemento scritto</span>
+    e2R(aLen, a, p_bLen, cap, b, val, 0);
+}</code></pre>
+<p>Viene dalla <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a>. L&#39;ho riprovata: con <code>a = {5, 1, 9, 3, 7}</code>, <code>val = 3</code> e capacità 5 scrive <code>{2, 6, 4}</code> e lascia 3 in <code>*p_bLen</code>; con capacità 2 scrive <code>{2, 6}</code> e lascia 2; con l&#39;array vuoto lascia 0. Il caso base qui è il ramo che manca: quando <code>i == aLen</code> la funzione non fa niente.</p>
+<div class="box idea metodo"><p class="box-label"><span>Metodo · Una funzione ricorsiva su un array</span></p><ol>
+<li>Leggi nel testo il tipo di ricorsione: indice crescente, decrescente, oppure intervallo <code>[left, right)</code>.</li>
+<li>Scrivi il caso base: intervallo vuoto, con il valore neutro della combinazione.</li>
+<li>Scrivi la porzione minima: il test o il conto su <code>a[i]</code>, su <code>a[n-1]</code>, oppure sulle due estremità.</li>
+<li>Scrivi la chiamata sull&#39;intervallo più corto e l&#39;operazione che combina.</li>
+<li>Se l&#39;ordine conta, decidi tra prologo ed epilogo.</li>
+<li>Scrivi l&#39;involucro con gli indici iniziali, e prova a mano l&#39;array vuoto e uno di due elementi.</li>
+</ol>
+</div>
+<h3 id="errori-da-evitare">Errori da evitare</h3>
+<ul>
+<li>Usare un ciclo nella funzione ricorsiva.</li>
+<li>Dimenticare l&#39;involucro, o farlo partire con l&#39;indice sbagliato.</li>
+<li>Scrivere il caso base come <code>i == aLen - 1</code>: con <code>size_t</code> e l&#39;array vuoto, <code>aLen - 1</code> è un numero enorme.</li>
+<li>Usare <code>a[right]</code> in un intervallo <code>[left, right)</code>.</li>
+<li>Fare due volte la stessa chiamata ricorsiva invece di salvarne il risultato.</li>
+<li>Scrivere una ricorsione a indice crescente quando il testo chiede quella decrescente, o viceversa.</li>
+</ul>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:1790px">
+<div class="sec-head"><span class="sec-num">§14</span><h2 id="h-quiz">Quiz</h2><span class="slides">come all'esame</span></div>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="singola"><div class="q-testo">In <code>sommaR(aLen, a, i)</code>, che cosa rappresenta l&#39;indice <code>i</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-0" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il punto da cui comincia la parte dell&#39;array ancora da sommare</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">la somma calcolata fino a quel momento</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il numero di elementi già sommati più uno</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il numero di chiamate ancora da fare</span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;ultimo indice valido dell&#39;array</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La coda è l&#39;intervallo <code>[i, aLen)</code>. La più insidiosa è «il numero di elementi già sommati più uno»: gli elementi prima di <code>i</code> sono proprio <code>i</code>, ma in <code>sommaR</code> non sono stati ancora sommati da nessuno, perché le somme si fanno risalendo.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Quante chiamate di <code>sommaR</code> vengono fatte per sommare un array di 6 elementi, contando anche il caso base?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="7" data-toll="1e-9"><span class="q-giusto" hidden>7</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Una per ogni valore di <code>i</code> da 0 a 6.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Che cosa stampa <code>stampaArrayD</code> sull&#39;array <code>[2, 4, 6]</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>2 4 6 6 4 2</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>6 4 2</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>6 4</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">niente</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>2 4 6</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La <code>printf</code> è nell&#39;epilogo, quindi gli elementi escono dall&#39;ultimo al primo. La più insidiosa è <code>2 4 6</code>, che è l&#39;uscita di <code>stampaArrayC</code>, con la <code>printf</code> nel prologo.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Qual è il valore giusto per il caso base di una funzione ricorsiva che calcola il massimo di un array di <code>int</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>INT_MAX</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>a[0]</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">-1</span></label><label class="opz"><input type="radio" name="q1-3" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>INT_MIN</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">0</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Serve un valore che perda il confronto con qualunque elemento. La più insidiosa è 0: funziona finché l&#39;array ha almeno un elemento positivo, e sbaglia con un array di soli negativi.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo"><code>all</code> con la condizione «non negativo» viene chiamata su <code>[3, -1, 5]</code>. Quali elementi vengono letti?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">solo −1</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">nessuno</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">3, −1 e 5</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">solo 3</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">3 e −1</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Con <code>i = 1</code> la condizione è falsa e <code>&amp;&amp;</code> non fa partire la chiamata sulla coda. La più insidiosa è «3, −1 e 5»: sarebbe così senza il cortocircuito.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo"><code>findFirst</code> cerca il primo elemento pari in <code>[3, 5, 7]</code>. Che cosa restituisce?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="3" data-toll="1e-9"><span class="q-giusto" hidden>3</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Non ci sono elementi pari: risale il valore sentinella <code>aLen</code>, che per questo array è 3.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">In una ricorsione sull&#39;intervallo <code>[left, right)</code>, qual è l&#39;ultimo elemento dell&#39;intervallo e quando l&#39;intervallo è vuoto?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-6" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;ultimo è <code>a[right-1]</code>; è vuoto quando <code>left &gt;= right</code></span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;ultimo è <code>a[right]</code>; è vuoto quando <code>left == right</code></span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;ultimo è <code>a[right]</code>; è vuoto quando <code>left &gt; right</code></span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;ultimo è <code>a[left]</code>; è vuoto quando <code>right == 0</code></span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;ultimo è <code>a[right-1]</code>; è vuoto quando <code>left == right - 1</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>right</code> è escluso dall&#39;intervallo. La più insidiosa è «l&#39;ultimo è <code>a[right-1]</code>; è vuoto quando <code>left == right - 1</code>»: con <code>left == right - 1</code> l&#39;intervallo ha ancora un elemento.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Quante chiamate di <code>palSkipR</code> servono per la stringa <code>&quot;abba&quot;</code>, contando anche il caso base?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="3" data-toll="1e-9"><span class="q-giusto" hidden>3</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>[0, 4)</code> confronta le due <code>a</code>, <code>[1, 3)</code> le due <code>b</code>, <code>[2, 2)</code> è vuoto.</div></li></ol></div>
+</section>
+
+<section id="esercizi" aria-labelledby="h-esercizi" style="--h:1460px">
+<div class="sec-head"><span class="sec-num">§15</span><h2 id="h-esercizi">Esercizi</h2><span class="slides">con soluzioni</span></div>
+<article class="ex" id="esercizio-1"><h3>1 · Riscaldamento: il prodotto <span class="lvl">base</span></h3><p>Scrivi <code>int prodottoR(size_t aLen, const int a[], size_t i)</code> e il suo involucro <code>prodotto</code>, che moltiplica tutti gli elementi. Che cosa deve restituire sull&#39;array vuoto?</p>
+<details class="sol"><summary>Soluzione</summary><p>1, l&#39;elemento neutro del prodotto.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> prodottoR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> 1;
+    }
+    <span class="kw">return</span> a[i] * prodottoR(aLen, a, i + 1);
+}
+
+<span class="kw">int</span> prodotto(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> prodottoR(aLen, a, 0);
+}</code></pre>
+<p>Provata: 84 per <code>{3, 7, 4}</code>, 1 per l&#39;array vuoto.</p>
+</details></article>
+<article class="ex" id="esercizio-2"><h3>2 · Riscaldamento: contare le occorrenze <span class="lvl">base</span></h3><p>Scrivi <code>size_t contaR(size_t aLen, const int a[], int key, size_t i)</code> con l&#39;involucro <code>conta</code>, che dice quante volte <code>key</code> compare nell&#39;array. Quali parametri sono di contesto?</p>
+<details class="sol"><summary>Soluzione</summary><p><code>aLen</code>, <code>a</code> e <code>key</code> sono di contesto; <code>i</code> controlla la ricorsione.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">size_t</span> contaR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> key, <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> 0;
+    }
+    <span class="kw">return</span> (a[i] == key ? 1 : 0) + contaR(aLen, a, key, i + 1);
+}
+
+<span class="kw">size_t</span> conta(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> key) {
+    <span class="kw">return</span> contaR(aLen, a, key, 0);
+}</code></pre>
+<p>Provata: su <code>{4, 7, 4, 1, 4}</code> dà 3 per 4 e 0 per 9.</p>
+</details></article>
+<article class="ex" id="esercizio-3"><h3>3 · Ordinato, senza cicli <span class="lvl">medio</span></h3><p>Scrivi <code>bool ordinatoR(size_t aLen, const int a[], size_t i)</code> con l&#39;involucro <code>ordinato</code>, che dice se l&#39;array è ordinato in modo non decrescente. Ricorda dalla 07A che la proprietà riguarda le coppie <code>(a[i-1], a[i])</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>È un «per ogni» sulle coppie, con <code>i</code> in <code>[1, aLen)</code>. Il caso base è <code>i &gt;= aLen</code>, e non <code>i == aLen</code>: con l&#39;array vuoto l&#39;involucro parte da 1, che è già oltre <code>aLen</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> ordinatoR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i &gt;= aLen) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> a[i - 1] &lt;= a[i] &amp;&amp; ordinatoR(aLen, a, i + 1);
+}
+
+<span class="kw">bool</span> ordinato(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> ordinatoR(aLen, a, 1);
+}</code></pre>
+<p>Provata: <code>true</code> per <code>{2, 4, 4, 7}</code>, per un elemento solo e per l&#39;array vuoto; <code>false</code> per <code>{2, 5, 3, 7}</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-4"><h3>4 · Rovesciare sul posto <span class="lvl">medio</span></h3><p>Scrivi <code>void rovesciaR(int a[], size_t left, size_t right)</code> che rovescia gli elementi dell&#39;intervallo <code>[left, right)</code> scambiando le estremità, e l&#39;involucro <code>rovescia(size_t aLen, int a[])</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>Ricorsione mista: a ogni chiamata l&#39;intervallo perde un elemento per lato. Con zero o un elemento non c&#39;è niente da scambiare.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> rovesciaR(<span class="kw">int</span> a[], <span class="kw">size_t</span> left, <span class="kw">size_t</span> right) {
+    <span class="kw">if</span> (right - left &gt;= 2) {
+        <span class="kw">int</span> tmp = a[left];
+        a[left] = a[right - 1];
+        a[right - 1] = tmp;
+        rovesciaR(a, left + 1, right - 1);
+    }
+}
+
+<span class="kw">void</span> rovescia(<span class="kw">size_t</span> aLen, <span class="kw">int</span> a[]) {
+    rovesciaR(a, 0, aLen);
+}</code></pre>
+<p>La condizione è scritta con <code>right - left</code>, la lunghezza dell&#39;intervallo: vale perché l&#39;involucro garantisce <code>left &lt;= right</code>, e con passi di uno per lato i due indici non si scavalcano mai finché la lunghezza è almeno 2. Provata: <code>{1, 2, 3, 4, 5}</code> diventa <code>{5, 4, 3, 2, 1}</code>, <code>{1, 2}</code> diventa <code>{2, 1}</code>, l&#39;array vuoto resta vuoto.</p>
+</details></article>
+<article class="ex" id="esercizio-5"><h3>5 · Multipli di k, co-variante <span class="lvl">tipo esame</span></h3><p>«Scrivere una funzione <code>e2</code> che riceve un array di interi (<code>aLen</code>, <code>a</code>) e un intero <code>k</code> diverso da 0, e ritorna quanti elementi di <code>a</code> sono multipli di <code>k</code>. <code>e2</code> è un involucro e chiama la funzione ricorsiva <code>e2R</code>, che deve essere co-variante e non contiene cicli.»</p>
+<details class="sol"><summary>Soluzione</summary><p>Co-variante vuol dire indice decrescente: la lunghezza fa da indice, il caso base è <code>n == 0</code> e si lavora su <code>a[n-1]</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">size_t</span> multipliR(<span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> n, <span class="kw">int</span> k) {
+    <span class="kw">if</span> (n == 0) {
+        <span class="kw">return</span> 0;
+    }
+    <span class="kw">return</span> multipliR(a, n - 1, k) + (a[n - 1] % k == 0 ? 1 : 0);
+}
+
+<span class="kw">size_t</span> multipli(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> k) {
+    <span class="kw">return</span> multipliR(a, aLen, k);
+}</code></pre>
+<p>Qui le due funzioni si chiamano <code>multipli</code> e <code>multipliR</code> per non confonderle con quelle della sezione «Verso l&#39;esame»: all&#39;esame sarebbero <code>e2</code> e <code>e2R</code>. Provata: su <code>{6, 7, -9, 0, 4}</code> con <code>k = 3</code> dà 3, perché 6, −9 e 0 sono multipli di 3; sull&#39;array vuoto dà 0.</p>
+</details></article>
+<article class="ex" id="esercizio-6"><h3>6 · L&#39;ultimo indice <span class="lvl">difficile</span></h3><p>Scrivi <code>size_t findLastR(size_t aLen, const int a[], int key, size_t i)</code> a indice <strong>crescente</strong>, con l&#39;involucro <code>findLast</code>, che restituisce l&#39;indice dell&#39;ultima occorrenza di <code>key</code>, oppure <code>aLen</code> se non c&#39;è. Dove va fatto il confronto, nel prologo o nell&#39;epilogo?</p>
+<details class="sol"><summary>Soluzione</summary><p>Nell&#39;epilogo: prima si chiede alla coda se contiene <code>key</code>; solo se la coda risponde «no», cioè restituisce <code>aLen</code>, si guarda la testa.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">size_t</span> findLastR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> key, <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> aLen;
+    }
+    <span class="kw">size_t</span> dopo = findLastR(aLen, a, key, i + 1);
+    <span class="kw">if</span> (dopo == aLen &amp;&amp; a[i] == key) {
+        <span class="kw">return</span> i;
+    }
+    <span class="kw">return</span> dopo;
+}
+
+<span class="kw">size_t</span> findLast(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> key) {
+    <span class="kw">return</span> findLastR(aLen, a, key, 0);
+}</code></pre>
+<p>Qui non c&#39;è cortocircuito: la funzione scende sempre fino in fondo, perché l&#39;ultima occorrenza può essere ovunque. Provata: su <code>{4, 7, 4, 1}</code> dà 2 per 4, 3 per 1 e 4 per 9.</p>
+</details></article>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:570px">
+<div class="sec-head"><span class="sec-num">§16</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>In che senso un array è una struttura ricorsiva?</span></summary><div class="ans"><p>È l&#39;array vuoto, oppure una testa seguita da una coda che è a sua volta un array. Un&#39;operazione si definisce dicendo che cosa fa sul vuoto e come combina la testa con il risultato sulla coda.</p>
+</div></details>
+<details class="qa"><summary><span>Come si rappresenta la coda in C?</span></summary><div class="ans"><p>Con lo stesso array e un indice <code>i</code>: la coda è la parte da <code>i</code> in poi, cioè l&#39;intervallo <code>[i, aLen)</code>. Per le stringhe basta il puntatore <code>s + 1</code>.</p>
+</div></details>
+<details class="qa"><summary><span>Perché serve l&#39;involucro?</span></summary><div class="ans"><p>Perché la funzione ricorsiva ha un parametro in più, l&#39;indice, che chi la usa non deve conoscere. L&#39;involucro lo fa partire dal valore giusto.</p>
+</div></details>
+<details class="qa"><summary><span>Che cosa si intende per elemento neutro, e perché è il valore del caso base?</span></summary><div class="ans"><p>È il valore che non cambia il risultato della combinazione: 0 per la somma, 1 per il prodotto, <code>INT_MAX</code> per il minimo, <code>true</code> per <code>&amp;&amp;</code>. Il caso base rappresenta l&#39;array vuoto, che non deve contribuire al risultato.</p>
+</div></details>
+<details class="qa"><summary><span>Che differenza c&#39;è tra ricorsione a indice crescente e decrescente?</span></summary><div class="ans"><p>Crescente: caso base <code>i == aLen</code>, si lavora su <code>a[i]</code>, si chiama con <code>i + 1</code>. Decrescente: caso base <code>n == 0</code>, si lavora su <code>a[n-1]</code>, si chiama con <code>n - 1</code>. All&#39;esame si chiamano contro-variante e co-variante.</p>
+</div></details>
+<details class="qa"><summary><span>Come funziona la palindroma con i salti?</span></summary><div class="ans"><p>Lavora su un intervallo <code>[left, right)</code>. Salta da sinistra o da destra i caratteri non alfanumerici e confronta le due estremità senza distinguere maiuscole e minuscole. Se sono uguali stringe da tutti e due i lati, finché l&#39;intervallo è vuoto.</p>
+</div></details></div>
+</section>
+
+<section id="glossario" aria-labelledby="h-glossario" style="--h:660px">
+<div class="sec-head"><span class="sec-num">§17</span><h2 id="h-glossario">Glossario</h2><span class="slides">termini</span></div>
+<dl class="gloss">
+<div><dt>Ricorsione strutturale</dt><dd>Ricorsione che segue la definizione ricorsiva di una struttura dati, come testa e coda per un array.</dd></div>
+<div><dt>Testa (head)</dt><dd>Il primo elemento di un array non vuoto.</dd></div>
+<div><dt>Coda (tail)</dt><dd>L&#39;array di tutti gli elementi dopo la testa.</dd></div>
+<div><dt>Indice di ricorsione</dt><dd>Il parametro che dice dove comincia la parte dell&#39;array ancora da guardare.</dd></div>
+<div><dt>Elemento neutro</dt><dd>Il valore che non cambia il risultato di un&#39;operazione: è il valore del caso base.</dd></div>
+<div><dt>Intervallo semiaperto</dt><dd>L&#39;insieme degli indici da left compreso a right escluso, scritto [left, right).</dd></div>
+<div><dt>Ricorsione crescente (contro-variante)</dt><dd>Ricorsione in cui l&#39;indice parte da 0 e cresce fino ad aLen.</dd></div>
+<div><dt>Ricorsione decrescente (co-variante)</dt><dd>Ricorsione in cui l&#39;indice parte da aLen e decresce fino a 0, lavorando su a[n-1].</dd></div>
+<div><dt>Ricorsione mista</dt><dd>Ricorsione su [left, right) in cui l&#39;intervallo si restringe da tutti e due i lati.</dd></div>
+<div><dt>Valore sentinella</dt><dd>Valore fuori dall&#39;intervallo valido usato per dire «non trovato»: qui aLen.</dd></div>
+<div><dt>Palindroma</dt><dd>Sequenza che si legge uguale nei due versi.</dd></div>
+</dl>
+</section>
+
+<section id="checklist" aria-labelledby="h-checklist" style="--h:520px">
+<div class="sec-head"><span class="sec-num">§18</span><h2 id="h-checklist">Checklist</h2><span class="pill" id="check-progress">0 su 10</span></div>
+<p>Spunta quando sai fare la cosa senza guardare gli appunti. Le spunte restano salvate in questo browser.</p>
+<ul class="checklist" data-chiave="prog1-10B-checklist">
+<li><label><input type="checkbox" id="chk-1"><span>So scrivere un array nella forma testa e coda.</span></label></li>
+<li><label><input type="checkbox" id="chk-2"><span>So scrivere la somma ricorsiva con indice e involucro.</span></label></li>
+<li><label><input type="checkbox" id="chk-3"><span>So dire in che ordine vengono trattati gli elementi nel prologo e nell&#39;epilogo.</span></label></li>
+<li><label><input type="checkbox" id="chk-4"><span>So scrivere conteggio, minimo e massimo ricorsivi con il valore giusto nel caso base.</span></label></li>
+<li><label><input type="checkbox" id="chk-5"><span>So scrivere «per ogni» ed «esiste» ricorsivi su un array.</span></label></li>
+<li><label><input type="checkbox" id="chk-6"><span>So scrivere la ricerca del primo indice con il valore sentinella.</span></label></li>
+<li><label><input type="checkbox" id="chk-7"><span>So scrivere una funzione ricorsiva su una stringa usando il terminatore.</span></label></li>
+<li><label><input type="checkbox" id="chk-8"><span>So scrivere una ricorsione a indice decrescente.</span></label></li>
+<li><label><input type="checkbox" id="chk-9"><span>So lavorare con un intervallo semiaperto [left, right) senza sbagliare l&#39;ultimo indice.</span></label></li>
+<li><label><input type="checkbox" id="chk-10"><span>So seguire a mano la palindroma con i salti.</span></label></li>
+</ul>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Slide «Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array» (10B_ricorsione_array), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 55 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.</li>
+<li>Tutti i programmi sono stati compilati con gcc 16.1 (<code>-Wall -Werror</code>) ed eseguiti. <code>visitaR</code>, <code>sommaDecR</code> e le soluzioni degli esercizi sono miei.</li>
+<li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">Raccolta di esercizi d&#39;esame</a>: esercizio ricorsivo del pre-esame 2023/24 e nomi dei tipi di ricorsione.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

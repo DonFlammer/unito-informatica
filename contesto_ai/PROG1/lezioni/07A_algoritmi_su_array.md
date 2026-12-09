@@ -237,34 +237,33 @@ Questo è il motivo profondo per cui le sentinelle partono da quei valori: **il 
 
 ```grafico
 titolo: Le due sentinelle. In alto «esiste»: parte da false e diventa true al primo testimone (in verde). In basso «per ogni»: parte da true e diventa false al primo controesempio (in rosa). In tutti e due i casi il ciclo si ferma lì, e con l'array vuoto la sentinella resta com'era
-x: 0 12.4
-y: 0 5
+x: 0 10
+y: 0.6 7.9
 assi: no
 griglia: no
-proporzioni: libere
-testo: 1.3 4.1 | blu | "esiste pari?"
-poligono: 3.0 3.7 4.4 3.7 4.4 4.5 3.0 4.5 | grigio
-testo: 3.7 4.1 | grigio | "7"
-poligono: 4.4 3.7 5.8 3.7 5.8 4.5 4.4 4.5 | grigio
-testo: 5.1 4.1 | grigio | "3"
-poligono: 5.8 3.7 7.2 3.7 7.2 4.5 5.8 4.5 | verde | pieno
-testo: 6.5 4.1 | verde | "8"
-poligono: 7.2 3.7 8.6 3.7 8.6 4.5 7.2 4.5 | grigio | tratteggio
-testo: 7.9 4.1 | grigio | "5"
-testo: 10.5 4.1 | verde | "true, i = 2"
-testo: 1.3 3.1 | grigio | "false → false → true: stop"
-testo: 1.3 1.9 | blu | "tutti positivi?"
-poligono: 3.0 1.5 4.4 1.5 4.4 2.3 3.0 2.3 | grigio
-testo: 3.7 1.9 | grigio | "5"
-poligono: 4.4 1.5 5.8 1.5 5.8 2.3 4.4 2.3 | rosa | pieno
-testo: 5.1 1.9 | rosa | "-1"
-poligono: 5.8 1.5 7.2 1.5 7.2 2.3 5.8 2.3 | grigio | tratteggio
-testo: 6.5 1.9 | grigio | "4"
-poligono: 7.2 1.5 8.6 1.5 8.6 2.3 7.2 2.3 | grigio | tratteggio
-testo: 7.9 1.9 | grigio | "9"
-testo: 10.5 1.9 | rosa | "false, i = 1"
-testo: 1.3 0.9 | grigio | "true → false: stop"
-testo: 6.2 0.25 | grigio | "tratteggiate: caselle mai guardate"
+testo: 0.2 7.4 | blu | e | "esiste pari?"
+poligono: 0.4 5.9 1.7 5.9 1.7 6.9 0.4 6.9 | grigio
+testo: 1.05 6.4 | grigio | "7"
+poligono: 1.7 5.9 3 5.9 3 6.9 1.7 6.9 | grigio
+testo: 2.35 6.4 | grigio | "3"
+poligono: 3.0 5.9 4.3 5.9 4.3 6.9 3.0 6.9 | verde | pieno
+testo: 3.65 6.4 | verde | "8"
+poligono: 4.3 5.9 5.6 5.9 5.6 6.9 4.3 6.9 | grigio | tratteggio
+testo: 4.95 6.4 | grigio | "5"
+testo: 5.8 6.4 | verde | e | "true, i = 2"
+testo: 0.2 5.4 | grigio | e | "false → false → true: stop"
+testo: 0.2 4.2 | blu | e | "tutti positivi?"
+poligono: 0.4 2.7 1.7 2.7 1.7 3.7 0.4 3.7 | grigio
+testo: 1.05 3.2 | grigio | "5"
+poligono: 1.7 2.7 3 2.7 3 3.7 1.7 3.7 | rosa | pieno
+testo: 2.35 3.2 | rosa | "-1"
+poligono: 3.0 2.7 4.3 2.7 4.3 3.7 3.0 3.7 | grigio | tratteggio
+testo: 3.65 3.2 | grigio | "4"
+poligono: 4.3 2.7 5.6 2.7 5.6 3.7 4.3 3.7 | grigio | tratteggio
+testo: 4.95 3.2 | grigio | "9"
+testo: 5.8 3.2 | rosa | e | "false, i = 1"
+testo: 0.2 2.2 | grigio | e | "true → false: stop"
+testo: 5 1.15 | grigio | "tratteggiate: caselle mai guardate"
 ```
 
 ::: prova Un array è vuoto. Che cosa rispondono «tutti gli elementi sono pari» ed «esiste un elemento pari»?
@@ -344,35 +343,34 @@ L'esempio delle slide: `b = {18, 9, 30}`, e si copiano gli elementi maggiori o u
 
 ```grafico
 titolo: Selezione con il modello dimensione-capacità: da `b = {18, 9, 30}` si copiano in `a` gli elementi maggiori o uguali a 18. Due indici: `i` scorre `b`, `aLen` dice dove scrivere in `a`. Alla fine `aLen` vale 2: le celle `[0, 2)` sono valide, la cella 2 resta libera
-x: 0 12.4
-y: 0 4.4
+x: 0 10
+y: 0.1 5.6
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 1.60 2.90 3.00 2.90 3.00 3.70 1.60 3.70 | blu | pieno
-testo: 2.30 3.30 | blu | "18"
-testo: 2.30 3.95 | grigio | "b[0]"
-poligono: 1.60 0.60 3.00 0.60 3.00 1.40 1.60 1.40 | verde | pieno
-testo: 2.30 1.00 | verde | "18"
-testo: 2.30 0.3 | grigio | "a[0]"
-poligono: 3.00 2.90 4.40 2.90 4.40 3.70 3.00 3.70 | blu
-testo: 3.70 3.30 | blu | "9"
-testo: 3.70 3.95 | grigio | "b[1]"
-poligono: 3.00 0.60 4.40 0.60 4.40 1.40 3.00 1.40 | verde | pieno
-testo: 3.70 1.00 | verde | "30"
-testo: 3.70 0.3 | grigio | "a[1]"
-poligono: 4.40 2.90 5.80 2.90 5.80 3.70 4.40 3.70 | blu | pieno
-testo: 5.10 3.30 | blu | "30"
-testo: 5.10 3.95 | grigio | "b[2]"
-poligono: 4.40 0.60 5.80 0.60 5.80 1.40 4.40 1.40 | grigio
-testo: 5.10 1.00 | grigio | "?"
-testo: 5.10 0.3 | grigio | "a[2]"
-testo: 0.7 3.3 | blu | "b"
-testo: 0.7 1.0 | verde | "a"
-freccia: 2.30 2.85 2.30 1.45 | verde
-freccia: 5.10 2.85 3.70 1.45 | verde
-testo: 7.4 3.3 | grigio | e | "9 < 18: non passa il filtro"
-testo: 7.4 1.0 | grigio | e | "aLen = 2, aCap = 3"
+testo: 1.9 5.1 | grigio | "b[0]"
+testo: 3.3 5.1 | grigio | "b[1]"
+testo: 4.7 5.1 | grigio | "b[2]"
+poligono: 1.2 3.9 2.6 3.9 2.6 4.8 1.2 4.8 | blu | pieno
+testo: 1.9 4.35 | blu | "18"
+poligono: 2.6 3.9 4 3.9 4 4.8 2.6 4.8 | blu
+testo: 3.3 4.35 | blu | "9"
+poligono: 4.0 3.9 5.4 3.9 5.4 4.8 4.0 4.8 | blu | pieno
+testo: 4.7 4.35 | blu | "30"
+testo: 0.55 4.35 | blu | "b"
+testo: 5.5 4.35 | grigio | e | "9 < 18: non passa"
+freccia: 1.9 3.85 1.9 1.95 | verde
+freccia: 4.7 3.85 3.3 1.95 | verde
+poligono: 1.2 1.0 2.6 1.0 2.6 1.9 1.2 1.9 | verde | pieno
+testo: 1.9 1.45 | verde | "18"
+poligono: 2.6 1.0 4 1.0 4 1.9 2.6 1.9 | verde | pieno
+testo: 3.3 1.45 | verde | "30"
+poligono: 4.0 1.0 5.4 1.0 5.4 1.9 4.0 1.9 | grigio
+testo: 4.7 1.45 | grigio | "?"
+testo: 0.55 1.45 | verde | "a"
+testo: 5.5 1.45 | grigio | e | "aLen = 2, aCap = 3"
+testo: 1.9 0.55 | grigio | "a[0]"
+testo: 3.3 0.55 | grigio | "a[1]"
+testo: 4.7 0.55 | grigio | "a[2]"
 ```
 
 Gli elementi copiati **non hanno lo stesso indice** in `a` e in `b`: il 30 è `b[2]` ma diventa `a[1]`. Servono due indici: `i` scorre `b`, un secondo indice dice dove scrivere in `a`. Alla fine quel secondo indice è proprio il numero di elementi copiati.
@@ -451,44 +449,37 @@ Per le coppie si usa l'indice del secondo elemento: la coppia `i` è `(a[i-1], a
 
 ```grafico
 titolo: Indici degli elementi e indici delle coppie. Con 5 elementi le coppie adiacenti sono 4, e la coppia numero `i` è `(a[i-1], a[i])`: gli indici delle coppie vanno da 1 a `aLen - 1`, cioè l'intervallo `[1, aLen)`
-x: 0 12.4
-y: 0 3.6
+x: 0 10
+y: 0.2 4.0
 assi: no
 griglia: no
-proporzioni: libere
-poligono: 1.60 1.80 3.20 1.80 3.20 2.60 1.60 2.60 | blu | pieno
-testo: 2.40 2.20 | blu | "2"
-testo: 2.40 2.95 | grigio | "0"
-poligono: 3.20 1.80 4.80 1.80 4.80 2.60 3.20 2.60 | blu | pieno
-testo: 4.00 2.20 | blu | "4"
-testo: 4.00 2.95 | grigio | "1"
-poligono: 4.80 1.80 6.40 1.80 6.40 2.60 4.80 2.60 | blu | pieno
-testo: 5.60 2.20 | blu | "4"
-testo: 5.60 2.95 | grigio | "2"
-poligono: 6.40 1.80 8.00 1.80 8.00 2.60 6.40 2.60 | blu | pieno
-testo: 7.20 2.20 | blu | "6"
-testo: 7.20 2.95 | grigio | "3"
-poligono: 8.00 1.80 9.60 1.80 9.60 2.60 8.00 2.60 | blu | pieno
-testo: 8.80 2.20 | blu | "9"
-testo: 8.80 2.95 | grigio | "4"
-segmento: 2.40 1.6 2.40 1.3 | ambra
-segmento: 4.00 1.6 4.00 1.3 | ambra
-segmento: 2.40 1.3 4.00 1.3 | ambra
-testo: 3.20 0.9 | ambra | "1"
-segmento: 4.00 1.6 4.00 1.3 | ambra
-segmento: 5.60 1.6 5.60 1.3 | ambra
-segmento: 4.00 1.3 5.60 1.3 | ambra
-testo: 4.80 0.9 | ambra | "2"
-segmento: 5.60 1.6 5.60 1.3 | ambra
-segmento: 7.20 1.6 7.20 1.3 | ambra
-segmento: 5.60 1.3 7.20 1.3 | ambra
-testo: 6.40 0.9 | ambra | "3"
-segmento: 7.20 1.6 7.20 1.3 | ambra
-segmento: 8.80 1.6 8.80 1.3 | ambra
-segmento: 7.20 1.3 8.80 1.3 | ambra
-testo: 8.00 0.9 | ambra | "4"
-testo: 0.6 2.95 | grigio | "elementi"
-testo: 0.6 0.9 | ambra | "coppie"
+testo: 1.1 3.4 | grigio | "elementi"
+testo: 1.1 1.0 | ambra | "coppie"
+poligono: 2.3 2.0 3.8 2.0 3.8 2.9 2.3 2.9 | blu | pieno
+testo: 3.05 2.45 | blu | "2"
+testo: 3.05 3.4 | grigio | "0"
+segmento: 3.05 1.8 3.05 1.5 | ambra
+poligono: 3.8 2.0 5.3 2.0 5.3 2.9 3.8 2.9 | blu | pieno
+testo: 4.55 2.45 | blu | "4"
+testo: 4.55 3.4 | grigio | "1"
+segmento: 4.55 1.8 4.55 1.5 | ambra
+poligono: 5.3 2.0 6.8 2.0 6.8 2.9 5.3 2.9 | blu | pieno
+testo: 6.05 2.45 | blu | "4"
+testo: 6.05 3.4 | grigio | "2"
+segmento: 6.05 1.8 6.05 1.5 | ambra
+poligono: 6.8 2.0 8.3 2.0 8.3 2.9 6.8 2.9 | blu | pieno
+testo: 7.55 2.45 | blu | "6"
+testo: 7.55 3.4 | grigio | "3"
+segmento: 7.55 1.8 7.55 1.5 | ambra
+poligono: 8.3 2.0 9.8 2.0 9.8 2.9 8.3 2.9 | blu | pieno
+testo: 9.05 2.45 | blu | "9"
+testo: 9.05 3.4 | grigio | "4"
+segmento: 9.05 1.8 9.05 1.5 | ambra
+segmento: 3.05 1.5 9.05 1.5 | ambra
+testo: 3.8 1.0 | ambra | "1"
+testo: 5.3 1.0 | ambra | "2"
+testo: 6.8 1.0 | ambra | "3"
+testo: 8.3 1.0 | ambra | "4"
 ```
 
 Con $N \ge 1$ elementi le coppie sono $N - 1$; con 0 o 1 elemento non ce ne sono. Ordinato diventa una proprietà «per ogni»:
@@ -539,7 +530,7 @@ L'esempio della slide 69, con `{6, 2, -8, 10, 4}`:
 ```grafico
 titolo: Il bubble sort della slide 69 su `{6, 2, -8, 10, 4}`, una riga per fase. In ogni fase si confrontano le coppie adiacenti da sinistra a destra e si scambiano quelle in ordine sbagliato. Alla fine di ogni fase il più grande dei rimasti è arrivato in fondo (in verde). Nella terza fase non c'è nessuno scambio: l'array è ordinato
 x: 0 12.4
-y: 0 4.4
+y: -0.75 4.4
 assi: no
 griglia: no
 proporzioni: libere
@@ -586,7 +577,8 @@ poligono: 8.90 0.40 10.00 0.40 10.00 1.10 8.90 1.10 | verde | pieno
 testo: 9.45 0.75 | verde | "6"
 poligono: 10.00 0.40 11.10 0.40 11.10 1.10 10.00 1.10 | verde | pieno
 testo: 10.55 0.75 | verde | "10"
-testo: 5.3 0.75 | grigio | o | "fase 3: nessuno scambio"
+testo: 5.3 0.75 | grigio | o | "dopo la fase 3"
+testo: 8.35 -0.22 | grigio | "fase 3: nessuno scambio"
 ```
 
 1. **Fase 1**: 6 e 2 si scambiano, poi 6 e −8, poi 6 e 10 restano, poi 10 e 4 si scambiano: `{2, -8, 6, 4, 10}`. Il 10, il più grande, è «salito» in fondo come una bolla.

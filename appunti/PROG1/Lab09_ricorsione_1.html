@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab09 · Laboratorio 09: ricorsione (parte 1)</title>
+<meta name="lezione" content="Lab09">
+<meta name="data" content="2026-12-07">
+<meta name="description" content="Appunti del nono laboratorio di Programmazione I (canale B, Lab09): ricorsione crescente e decrescente, «per ogni» ed «esiste» ricorsivi, ricorsione aritmetica, ricorsione su stringhe con i puntatori, la delezione di basi, ricorsione su array con indice e involucro, il sottoinsieme ricorsivo, l'algoritmo di Euclide esteso e lo slalom sciistico, con tutti i programmi provati.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/lezioni/Lab09_ricorsione_1.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#due-direzioni-due-quantificatori"><span class="n">§1</span><span>Due direzioni, due quantificatori</span></a></li>
+<li><a href="#ricorsione-aritmetica-es1"><span class="n">§2</span><span>Ricorsione aritmetica: Es1</span></a></li>
+<li><a href="#ricorsione-su-stringhe-es2-ed-es3"><span class="n">§3</span><span>Ricorsione su stringhe: Es2 ed Es3</span></a></li>
+<li><a href="#delezione-di-basi-lab09-es1"><span class="n">§4</span><span>Delezione di basi: Lab09-Es1</span></a></li>
+<li><a href="#ricorsione-su-array-es5-ed-es6"><span class="n">§5</span><span>Ricorsione su array: Es5 ed Es6</span></a></li>
+<li><a href="#sottoinsieme-ricorsivo-lab09-es2"><span class="n">§6</span><span>Sottoinsieme ricorsivo: Lab09-Es2</span></a></li>
+<li><a href="#euclide-esteso"><span class="n">§7</span><span>Euclide esteso</span></a></li>
+<li><a href="#slalom-sciistico-lab09-es3"><span class="n">§8</span><span>Slalom sciistico: Lab09-Es3</span></a></li>
+<li><a href="#i-simboli-di-questa-lezione"><span class="n">§9</span><span>I simboli di questa lezione</span></a></li>
+<li><a href="#esame"><span class="n">§10</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#quiz"><span class="n">§11</span><span>Quiz</span></a></li>
+<li><a href="#esercizi"><span class="n">§12</span><span>Esercizi</span></a></li>
+<li><a href="#domande"><span class="n">§13</span><span>Domande di ripasso</span></a></li>
+<li><a href="#glossario"><span class="n">§14</span><span>Glossario</span></a></li>
+<li><a href="#checklist"><span class="n">§15</span><span>Checklist</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Lezioni vicine">
+  <a class="vicina prec" href="11A_ricerca_binaria.html" rel="prev" title="11A · Ricerca binaria"><span class="dir">← Lezione precedente</span><span class="vt">11A · Ricerca binaria</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Lezione Lab09</nav>
+      <p class="eyebrow">Canale B · Laboratorio 09 · Programmazione I</p>
+      <h1>Laboratorio 09: ricorsione (parte 1)</h1>
+      <p class="lede">Il nono laboratorio è una palestra di funzioni ricorsive: una ventina, su numeri, stringhe e array. Sono tutte lo stesso schema con tre scelte da fare, il caso base, la direzione e il posto del lavoro. In fondo c&#39;è l&#39;esercizio che esce dallo schema: Euclide esteso.</p>
+      <dl class="meta"><div><dt>Slide</dt><dd>Lab09 «Ricorsione (parte 1)», laboratorio canale B · 24 pagine, più 11 pagine extra su Euclide esteso · tre esercizi su CodeRunner</dd></div><div><dt>Laboratorio</dt><dd>Elisa Marengo (turno B2, lun 07/12) e Valerio Basile (turno B1) · 14–17 · laboratorio Turing</dd></div><div><dt>Tempo di studio</dt><dd>3 ore, davanti a un computer</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-idea"><i></i>L'idea e il metodo, passo per passo</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:610px">
+<h2 id="tldr-title">La lezione in 7 punti</h2>
+<ul>
+<li>Una ricorsione è <strong>decrescente</strong> se l&#39;indice parte dal valore massimo e scende fino a 0, <strong>crescente</strong> se parte da 0, o dall&#39;inizio della stringa, e sale fino alla fine.</li>
+<li>«Per ogni» ricorsivo: caso base <code>true</code>, passo <code>Cond &amp;&amp; chiamata</code>. «Esiste»: caso base <code>false</code>, passo <code>Cond || chiamata</code>. Il cortocircuito ferma la catena.</li>
+<li><strong>Ricorsione aritmetica</strong>: sui numeri, di solito decrescente, con il caso base a 0 o all&#39;intervallo vuoto.</li>
+<li><strong>Su stringhe</strong>: il puntatore fa da indice. Caso base <code>*pStr == '\0'</code>, si lavora su <code>*pStr</code>, si ricorre su <code>pStr + 1</code>. Non serve l&#39;involucro.</li>
+<li><strong>Su array</strong>: indice <code>i</code>, caso base <code>i == aLen</code>, involucro che parte da 0. Per scrivere in un secondo array, o sul posto, serve un secondo indice.</li>
+<li>Nelle funzioni ricorsive <strong>niente cicli</strong>: anche leggere un array da tastiera si fa con una chiamata ricorsiva.</li>
+<li><strong>Euclide esteso</strong> calcola il massimo comun divisore e, risalendo, due coefficienti <code>x</code> e <code>y</code> con <code>a·x + b·y = MCD(a, b)</code>.</li>
+</ul>
+</section>
+
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È il nono laboratorio, al laboratorio Turing, dalle 14 alle 17: turno <strong>B2</strong> lunedì 07/12 con <strong>Elisa Marengo</strong> (sul Moodle del corso c&#39;è la registrazione di quel giorno). Il turno <strong>B1</strong> con <strong>Valerio Basile</strong> è di martedì, e martedì 08/12 era festa: dal calendario il suo laboratorio successivo è martedì 15/12. Serve la teoria della <a href="10A_ricorsione.html">10A</a> (caso base, passo induttivo, prologo ed epilogo, involucro) e della <a href="10B_ricorsione_array.html">10B</a> (ricorsione su array e su stringhe).</p>
+<p><strong>Canali A e C.</strong> Le slide 2026/27 dei canali A e C non le ho viste. Negli anni scorsi i laboratori erano gli stessi nei tre canali.</p>
+<p><strong>I nomi.</strong> Le slide del laboratorio dicono ricorsione «crescente» e «decrescente»; negli esercizi d&#39;esame si trovano «contro-variante» e «co-variante». Crescente è contro-variante, decrescente è co-variante.</p>
+<p><strong>Il materiale che ho e quello che non ho.</strong> Ho le slide del laboratorio e le slide aggiuntive su Euclide esteso. Non ho il «codice iniziale09» (<code>aritmeticaR.c</code>, <code>base_stringheR.c</code>, <code>stringheR.c</code>, <code>base_arrayR.c</code>, <code>arrayR.c</code>) né i testi dei tre esercizi CodeRunner del 2026/27. Ho usato i file e i testi del laboratorio <strong>2025/26</strong>, che hanno gli stessi nomi: le specifiche delle funzioni sono quelle scritte nei loro commenti, e dove il file ha un <code>main</code> di collaudo le mie funzioni lo superano. Quest&#39;anno qualche funzione può essere cambiata.</p>
+<p><strong>Un avviso sulle slide aggiuntive.</strong> Slide 7: «Viceversa, se g divide d, allora il problema non ammette soluzioni intere». Manca un «non»: è quando <code>g</code> <strong>non</strong> divide <code>d</code> che non ci sono soluzioni.</p>
+<p>Tutte le soluzioni sono mie. Tutti i programmi li ho compilati con <code>gcc -Wall -Werror</code> (gcc 16.1, Windows 11 a 64 bit) ed eseguiti.</p>
+</div>
+
+
+<section id="due-direzioni-due-quantificatori" aria-labelledby="h-due-direzioni-due-quantificatori" style="--h:1530px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-due-direzioni-due-quantificatori">Due direzioni, due quantificatori</h2><span class="slides">slide 2–6</span></div>
+<p>Le prime slide ripassano i due elementi di ogni funzione ricorsiva, il caso base e il passo induttivo con riduzione e combinazione, e poi mettono in una pagina i quattro schemi che servono per metà degli esercizi.</p>
+<p>La domanda può essere «tutti i numeri della sequenza soddisfano <code>Cond</code>?» oppure «ne esiste almeno uno?». E la sequenza si può percorrere scendendo verso 0 o salendo verso il massimo.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Decrescente</th><th>Crescente</th></tr></thead><tbody><tr><td>caso base</td><td><code>n == 0</code></td><td><code>n == nmax</code></td></tr>
+<tr><td>chiamata ricorsiva</td><td>su <code>n - 1</code></td><td>su <code>n + 1</code></td></tr>
+<tr><td>«per ogni»</td><td>base <code>true</code>; passo <code>Cond(n) &amp;&amp; fnR(n - 1)</code></td><td>base <code>true</code>; passo <code>Cond(n) &amp;&amp; fnR(n + 1)</code></td></tr>
+<tr><td>«esiste»</td><td>base <code>false</code>; passo <code>Cond(n) \|\| fnR(n - 1)</code></td><td>base <code>false</code>; passo <code>Cond(n) \|\| fnR(n + 1)</code></td></tr>
+<tr><td>prima chiamata</td><td>con <code>nmax</code></td><td>con 0</td></tr></tbody></table></div>
+<p>In tutti e quattro il test locale sta <strong>a sinistra</strong> dell&#39;operatore logico. Così il cortocircuito fa quello che deve: con <code>&amp;&amp;</code>, se il test è falso la chiamata ricorsiva non parte; con <code>||</code>, non parte se il test è vero.</p>
+<p>Un esempio per colonna: «nessun numero da 2 a <code>n</code> divide 97», decrescente, e «esiste un numero tra <code>n</code> e <code>nmax</code> escluso con il quadrato uguale a 144», crescente.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+
+<span class="cm">// decrescente: per ogni numero in [1, n], il numero non divide 97</span>
+<span class="kw">bool</span> nessun_divisoreR(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt;= 1) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> (97 % n != 0) &amp;&amp; nessun_divisoreR(n - 1);
+}
+
+<span class="cm">// crescente: esiste un numero in [n, nmax) il cui quadrato e' 144</span>
+<span class="kw">bool</span> esiste_radiceR(<span class="kw">int</span> n, <span class="kw">int</span> nmax) {
+    <span class="kw">if</span> (n == nmax) {
+        <span class="kw">return</span> <span class="kw">false</span>;
+    }
+    <span class="kw">return</span> (n * n == 144) || esiste_radiceR(n + 1, nmax);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    printf(<span class="str">&quot;%d %d %d\n&quot;</span>, nessun_divisoreR(96), esiste_radiceR(0, 20), esiste_radiceR(0, 10));
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Stampa <code>1 1 0</code>: nessun numero da 2 a 96 divide 97, che è primo; 12 al quadrato fa 144; tra 0 e 9 non c&#39;è nessuna radice di 144.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In <code>esiste_radiceR(0, 20)</code>, quante chiamate vengono fatte in tutto?</span></summary><div class="ans"><p>Tredici: per <code>n</code> da 0 a 12. Con <code>n = 12</code> il test è vero, e <code>||</code> non fa partire la chiamata con 13.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Decrescente: da <code>nmax</code> a 0. Crescente: da 0 a <code>nmax</code>.</li>
+<li>«Per ogni»: base <code>true</code>, <code>&amp;&amp;</code>. «Esiste»: base <code>false</code>, <code>||</code>.</li>
+<li>Il test locale a sinistra, la chiamata ricorsiva a destra.</li>
+</ul>
+</div>
+</section>
+
+<section id="ricorsione-aritmetica-es1" aria-labelledby="h-ricorsione-aritmetica-es1" style="--h:1710px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-ricorsione-aritmetica-es1">Ricorsione aritmetica: Es1</h2><span class="slides">slide 8–11</span></div>
+<p>Si parla di ricorsione aritmetica quando la funzione lavora su numeri, e ricalca una definizione matematica scritta in termini di sé stessa. Di solito è decrescente: si parte da <code>n</code>, ogni chiamata lo riduce, il caso base è 0 o un intervallo vuoto.</p>
+<p>Il file <code>aritmeticaR.c</code> chiede quattro funzioni. La prima ha già le formule nel commento:</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// ritorna il massimo comun divisore (MCD) tra a e b usando</span>
+<span class="cm">// l'algoritmo di Euclide per l'MCD:</span>
+<span class="cm">//   MCD(a, 0) = a</span>
+<span class="cm">//   MCD(a, b) = MCD(b, a mod b)</span>
+<span class="kw">int</span> mcd_euclideR(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="cm">// Caso base: MCD(a, 0) = a</span>
+    <span class="kw">if</span> (b == 0) {
+        <span class="kw">return</span> a;
+    }
+    <span class="cm">// Passo induttivo: MCD(a, b) = MCD(b, a mod b)</span>
+    <span class="kw">return</span> mcd_euclideR(b, a % b);
+}</code></pre>
+<p>Le altre tre sono un accumulo, un prodotto e un «esiste», tutti su un intervallo di numeri che si accorcia da destra.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// somma tutti gli interi dispari tra 0 ed n (incluso)</span>
+<span class="kw">int</span> somma_dispariR(<span class="kw">int</span> n) {
+    <span class="kw">if</span> (n &lt;= 0) {
+        <span class="kw">return</span> 0;                               <span class="cm">// intervallo vuoto</span>
+    }
+    <span class="kw">return</span> (n % 2 != 0 ? n : 0) + somma_dispariR(n - 1);
+}
+
+<span class="cm">// prodotto dei multipli di k tra n_min ed n (inclusi); 1 se non ce ne sono</span>
+<span class="kw">int</span> prodotto_multipli_in_intervalloR(<span class="kw">int</span> n_min, <span class="kw">int</span> n, <span class="kw">int</span> k) {
+    <span class="kw">if</span> (n &lt; n_min) {
+        <span class="kw">return</span> 1;                               <span class="cm">// intervallo vuoto</span>
+    }
+    <span class="kw">return</span> (n % k == 0 ? n : 1) * prodotto_multipli_in_intervalloR(n_min, n - 1, k);
+}
+
+<span class="cm">// true se esiste un numero tra n_min ed n (inclusi) che divide k</span>
+<span class="kw">bool</span> esiste_divisore_in_intervalloR(<span class="kw">int</span> n_min, <span class="kw">int</span> n, <span class="kw">int</span> k) {
+    <span class="kw">if</span> (n &lt; n_min) {
+        <span class="kw">return</span> <span class="kw">false</span>;                           <span class="cm">// intervallo vuoto: nessun testimone</span>
+    }
+    <span class="kw">return</span> (n != 0 &amp;&amp; k % n == 0) || esiste_divisore_in_intervalloR(n_min, n - 1, k);
+}</code></pre>
+<p>Tre cose da notare:</p>
+<ul>
+<li>il <strong>caso base è l&#39;intervallo vuoto</strong>, <code>n &lt; n_min</code>, non l&#39;intervallo di un numero solo. Il valore è quello neutro: 0 per la somma, 1 per il prodotto, <code>false</code> per l&#39;«esiste». Il <code>main</code> del file prova apposta un intervallo vuoto, da 8 a 7, e si aspetta 1 e <code>false</code>;</li>
+<li><code>n_min</code> e <code>k</code> sono <strong>parametri invarianti</strong>: passano uguali da una chiamata all&#39;altra. Le slide li chiamano <code>arginv</code>;</li>
+<li>un elemento che non conta contribuisce con il valore neutro: <code>n</code> oppure 0 nella somma, <code>n</code> oppure 1 nel prodotto.</li>
+</ul>
+<p>Con queste quattro funzioni i 24 controlli del <code>main</code> 2025/26 danno tutti <code>Ok</code>. Qualche valore: <code>MCD(2172, 3288)</code> è 12; la somma dei dispari fino a 15 è 64; il prodotto dei multipli di 10 tra 7 e 31 è 6000, cioè <span class="katex" role="math" aria-label="10 \cdot 20 \cdot 30"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span></span></span></span>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa restituisce <code>prodotto_multipli_in_intervalloR(12, 15, 1)</code>? E perché il caso base non può essere <code>n == n_min</code>?</span></summary><div class="ans"><p>32760, cioè <span class="katex" role="math" aria-label="12 \cdot 13 \cdot 14 \cdot 15"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">13</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">14</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">15</span></span></span></span>: con <code>k = 1</code> tutti i numeri sono multipli. Con <code>n == n_min</code> come caso base, una chiamata con l&#39;intervallo già vuoto, come da 8 a 7, non lo incontrerebbe mai: <code>n</code> continuerebbe a scendere.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Caso base: l&#39;intervallo vuoto, con il valore neutro.</li>
+<li>I parametri che non cambiano si passano uguali a ogni chiamata.</li>
+<li>Chi non conta contribuisce con il valore neutro.</li>
+</ul>
+</div>
+</section>
+
+<section id="ricorsione-su-stringhe-es2-ed-es3" aria-labelledby="h-ricorsione-su-stringhe-es2-ed-es3" style="--h:3360px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-ricorsione-su-stringhe-es2-ed-es3">Ricorsione su stringhe: Es2 ed Es3</h2><span class="slides">slide 13–17</span></div>
+<p>Una stringa si percorre con l&#39;aritmetica dei puntatori, e si presta alla ricorsione crescente: il puntatore fa da indice, e il terminatore fa da caso base.</p>
+<ul>
+<li><strong>Caso base</strong>: <code>*pStr == '\0'</code>.</li>
+<li><strong>Passo induttivo</strong>: si legge <code>*pStr</code>, si ricorre su <code>pStr + 1</code>.</li>
+<li><strong>Involucro</strong>: non serve. La prima chiamata riceve il puntatore all&#39;inizio della stringa.</li>
+</ul>
+<figure class="grafico" id="grafico-1"><div class="g-quadro" style="aspect-ratio:560/297"><svg viewBox="0 0 560 297" role="img" aria-label="La stringa «ciao» durante la ricorsione. Ogni chiamata riceve il puntatore a un carattere, in ambra, e passa alla successiva il puntatore al carattere dopo. La quinta chiamata trova il terminatore: è il caso base" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-1-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-1-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-1-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-1-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-1-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-1-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-1-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-1-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-ambra g-pieno" d="M56 123.28L145.6 123.28L145.6 67.25L56 67.25Z"/><path class="g-poligono g-blu g-pieno" d="M145.6 123.28L235.2 123.28L235.2 67.25L145.6 67.25Z"/><path class="g-poligono g-blu g-pieno" d="M235.2 123.28L324.8 123.28L324.8 67.25L235.2 67.25Z"/><path class="g-poligono g-blu g-pieno" d="M324.8 123.28L414.4 123.28L414.4 67.25L324.8 67.25Z"/><path class="g-poligono g-verde g-pieno" d="M414.4 123.28L504 123.28L504 67.25L414.4 67.25Z"/><path class="g-linea g-accento" d="M100.8 179.32L100.8 128.89" marker-end="url(#g-freccia-1-accento)"/><path class="g-linea g-grigio" d="M190.4 179.32L190.4 128.89" marker-end="url(#g-freccia-1-grigio)"/><path class="g-linea g-grigio" d="M190.4 224.15L190.4 179.32"/><path class="g-linea g-verde" d="M459.2 179.32L459.2 128.89" marker-end="url(#g-freccia-1-verde)"/></svg><span class="g-et g-c g-testo g-ambra" style="left:18.00%;top:32.07%">c</span><span class="g-et g-c g-testo g-blu" style="left:34.00%;top:32.07%">i</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:32.07%">a</span><span class="g-et g-c g-testo g-blu" style="left:66.00%;top:32.07%">o</span><span class="g-et g-c g-testo g-verde" style="left:82.00%;top:32.07%">\0</span><span class="g-et g-c g-testo g-accento" style="left:18.00%;top:67.93%">pStr</span><span class="g-et g-c g-testo g-grigio" style="left:36.00%;top:81.13%">pStr + 1</span><span class="g-et g-c g-testo g-verde" style="left:80.00%;top:67.93%">caso base</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:10.38%">testa: *pStr · coda: pStr + 1</span></div><figcaption>La stringa «ciao» durante la ricorsione. Ogni chiamata riceve il puntatore a un carattere, in ambra, e passa alla successiva il puntatore al carattere dopo. La quinta chiamata trova il terminatore: è il caso base</figcaption></figure>
+<p>Il file <code>base_stringheR.c</code> chiede di stampare una stringa, stamparla rovesciata e confrontarne due.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// stampa la stringa, un carattere alla volta</span>
+<span class="kw">void</span> stampa_strR(<span class="kw">const</span> <span class="kw">char</span>* pStr) {
+    <span class="kw">if</span> (*pStr != <span class="str">'\0'</span>) {
+        printf(<span class="str">&quot;%c&quot;</span>, *pStr);            <span class="cm">// prologo: prima stampo...</span>
+        stampa_strR(pStr + 1);          <span class="cm">// ...poi il resto</span>
+    }
+}
+
+<span class="cm">// stampa la stringa in ordine rovesciato</span>
+<span class="kw">void</span> stampa_rev_strR(<span class="kw">const</span> <span class="kw">char</span>* pStr) {
+    <span class="kw">if</span> (*pStr != <span class="str">'\0'</span>) {
+        stampa_rev_strR(pStr + 1);      <span class="cm">// prima il resto...</span>
+        printf(<span class="str">&quot;%c&quot;</span>, *pStr);            <span class="cm">// ...epilogo: poi stampo</span>
+    }
+}
+
+<span class="cm">// true se le due stringhe sono uguali e della stessa lunghezza</span>
+<span class="kw">bool</span> str_ugualiR(<span class="kw">const</span> <span class="kw">char</span>* pStrA, <span class="kw">const</span> <span class="kw">char</span>* pStrB) {
+    <span class="kw">if</span> (*pStrA == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> *pStrB == <span class="str">'\0'</span>;          <span class="cm">// caso base: la prima e' finita</span>
+    }
+    <span class="kw">return</span> *pStrA == *pStrB &amp;&amp; str_ugualiR(pStrA + 1, pStrB + 1);
+}</code></pre>
+<p>Le due stampe sono la stessa funzione con la <code>printf</code> spostata: nel prologo l&#39;ordine è quello della stringa, nell&#39;epilogo è rovesciato. <code>stampa_strR(&quot;Bora Bora&quot;)</code> stampa <code>Bora Bora</code>, l&#39;altra <code>aroB aroB</code>.</p>
+<p>Nel confronto, la domanda della slide 16 è «qual è il caso base?». Le due stringhe avanzano insieme, e il caso base è la fine della <strong>prima</strong>: a quel punto sono uguali solo se è finita anche la seconda. Restituire <code>true</code> senza guardarla farebbe risultare uguali <code>&quot;mela&quot;</code> e <code>&quot;melagrana&quot;</code>. Il caso opposto, la seconda che finisce prima, non ha bisogno di un caso base suo: con <code>&quot;melagrana&quot;</code> e <code>&quot;mela&quot;</code>, alla quinta chiamata si confrontano la <code>g</code> e il terminatore, sono diversi, e <code>&amp;&amp;</code> ferma la catena prima di leggere oltre.</p>
+<p>Il file <code>stringheR.c</code> aggiunge funzioni che contano, verificano e modificano.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// true se il carattere ch esiste nella stringa</span>
+<span class="kw">bool</span> trova_carattereR(<span class="kw">const</span> <span class="kw">char</span>* pStr, <span class="kw">char</span> ch) {
+    <span class="kw">if</span> (*pStr == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> <span class="kw">false</span>;
+    }
+    <span class="kw">return</span> *pStr == ch || trova_carattereR(pStr + 1, ch);
+}
+
+<span class="cm">// numero di occorrenze del carattere ch nella stringa</span>
+<span class="kw">int</span> conta_caratteriR(<span class="kw">const</span> <span class="kw">char</span>* pStr, <span class="kw">char</span> ch) {
+    <span class="kw">if</span> (*pStr == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> 0;
+    }
+    <span class="kw">return</span> (*pStr == ch ? 1 : 0) + conta_caratteriR(pStr + 1, ch);
+}
+
+<span class="cm">// true se tutti i caratteri della stringa sono lettere maiuscole</span>
+<span class="kw">bool</span> tutte_maiuscoleR(<span class="kw">const</span> <span class="kw">char</span>* pStr) {
+    <span class="kw">if</span> (*pStr == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> isupper((<span class="kw">unsigned</span> <span class="kw">char</span>)*pStr) &amp;&amp; tutte_maiuscoleR(pStr + 1);
+}
+
+<span class="cm">// maiuscole -&gt; '$', minuscole -&gt; '*', tutto il resto -&gt; '-'</span>
+<span class="kw">void</span> converti_caratteriR(<span class="kw">char</span>* pStr) {
+    <span class="kw">if</span> (*pStr != <span class="str">'\0'</span>) {
+        <span class="kw">if</span> (isupper((<span class="kw">unsigned</span> <span class="kw">char</span>)*pStr)) {
+            *pStr = <span class="str">'$'</span>;
+        } <span class="kw">else</span> <span class="kw">if</span> (islower((<span class="kw">unsigned</span> <span class="kw">char</span>)*pStr)) {
+            *pStr = <span class="str">'*'</span>;
+        } <span class="kw">else</span> {
+            *pStr = <span class="str">'-'</span>;
+        }
+        converti_caratteriR(pStr + 1);
+    }
+}</code></pre>
+<p><code>converti_caratteriR</code> modifica la stringa, e per questo il suo parametro è <code>char*</code> senza <code>const</code>. Su <code>&quot;Ciao, Mondo 42!&quot;</code> produce <code>$***--$****----</code>. Le funzioni di <code>&lt;ctype.h&gt;</code> vogliono un valore da <code>unsigned char</code>: è il motivo della conversione.</p>
+<p>L&#39;ultima richiede due puntatori, uno che legge e uno che scrive, come <code>elimina_vocali</code> del <a href="Lab07_operazioni_su_array.html">Lab07</a>. Qui l&#39;involucro serve, per farli partire dallo stesso punto.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// pSrc legge, pDest scrive: copia solo i caratteri diversi da ch</span>
+<span class="kw">void</span> filtra_carattereR(<span class="kw">const</span> <span class="kw">char</span>* pSrc, <span class="kw">char</span>* pDest, <span class="kw">char</span> ch) {
+    <span class="kw">if</span> (*pSrc == <span class="str">'\0'</span>) {
+        *pDest = <span class="str">'\0'</span>;                              <span class="cm">// chiude la stringa accorciata</span>
+    } <span class="kw">else</span> <span class="kw">if</span> (*pSrc == ch) {
+        filtra_carattereR(pSrc + 1, pDest, ch);     <span class="cm">// lo salto: avanza solo chi legge</span>
+    } <span class="kw">else</span> {
+        *pDest = *pSrc;
+        filtra_carattereR(pSrc + 1, pDest + 1, ch); <span class="cm">// lo tengo: avanzano tutti e due</span>
+    }
+}
+
+<span class="cm">// involucro: all'inizio lettura e scrittura partono dallo stesso punto</span>
+<span class="kw">void</span> filtra_carattere(<span class="kw">char</span>* pStr, <span class="kw">char</span> ch) {
+    filtra_carattereR(pStr, pStr, ch);
+}</code></pre>
+<p>Togliendo la <code>m</code> da <code>&quot;programmazione&quot;</code> resta <code>&quot;prograazione&quot;</code>; togliendo la <code>a</code> da <code>&quot;aaa&quot;</code> resta la stringa vuota. Il caso base qui <strong>fa</strong> qualcosa: scrive il terminatore nel punto in cui è arrivata la scrittura. Senza, in fondo alla stringa resterebbero i caratteri vecchi.</p>
+<p>Nel passo ci sono due chiamate ricorsive scritte, ma in ogni esecuzione ne parte una sola: la ricorsione resta lineare.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa restituisce <code>str_ugualiR(&quot;mela&quot;, &quot;melagrana&quot;)</code>? A quale coppia di caratteri si ferma?</span></summary><div class="ans"><p><code>false</code>. I primi quattro caratteri coincidono; alla quinta chiamata la prima stringa è sul terminatore e la seconda sulla <code>g</code>. È il caso base, e la seconda stringa non è finita.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Stringhe: caso base <code>*pStr == '\0'</code>, lavoro su <code>*pStr</code>, chiamata su <code>pStr + 1</code>.</li>
+<li>Due stringhe insieme: quando finisce la prima, deve essere finita anche la seconda.</li>
+<li>Per togliere caratteri sul posto: due puntatori, e il terminatore scritto nel caso base.</li>
+</ul>
+</div>
+</section>
+
+<section id="delezione-di-basi-lab09-es1" aria-labelledby="h-delezione-di-basi-lab09-es1" style="--h:1770px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-delezione-di-basi-lab09-es1">Delezione di basi: Lab09-Es1</h2><span class="slides">slide 18</span></div>
+<p>In genetica una delezione è la perdita di un tratto di una sequenza di DNA. Nell&#39;esempio delle slide, da <code>ATTACGGTCATAGGCGATGGAC</code> sparisce <code>GTCAT</code>, e resta <code>ATTACG–AGGCGATGGAC</code>.</p>
+<p>Il testo del 2025/26: il programma legge due stringhe di al più 100 caratteri, <code>seq</code> e <code>del_seq</code>, e stampa <code>seq</code> mettendo un carattere <code>-</code> al posto di ogni occorrenza di <code>del_seq</code>. Con <code>TACGCACGAT</code> e <code>ACG</code> stampa <code>T-C-AT</code>. Tutte le funzioni devono essere ricorsive: niente <code>for</code>, <code>while</code>, <code>do</code>.</p>
+<p>Il suggerimento del testo è di scrivere due funzioni: una che dice se una stringa è <strong>prefisso</strong> di un&#39;altra, e una che a ogni passo chiede alla prima «da qui comincia la sequenza da togliere?».</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+
+<span class="kw">#define</span> MAX_STR 101
+
+<span class="cm">// true se pPre e' un prefisso di pStr</span>
+<span class="kw">bool</span> prefixR(<span class="kw">const</span> <span class="kw">char</span>* pStr, <span class="kw">const</span> <span class="kw">char</span>* pPre) {
+    <span class="kw">if</span> (*pPre == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> <span class="kw">true</span>;                    <span class="cm">// prefisso finito: tutti i caratteri coincidevano</span>
+    }
+    <span class="kw">if</span> (*pStr == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> <span class="kw">false</span>;                   <span class="cm">// la stringa e' finita prima del prefisso</span>
+    }
+    <span class="kw">return</span> *pStr == *pPre &amp;&amp; prefixR(pStr + 1, pPre + 1);
+}
+
+<span class="cm">// puntatore al carattere n posizioni dopo pStr</span>
+<span class="kw">const</span> <span class="kw">char</span>* avanzaR(<span class="kw">const</span> <span class="kw">char</span>* pStr, <span class="kw">const</span> <span class="kw">char</span>* pConta) {
+    <span class="kw">if</span> (*pConta == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> pStr;
+    }
+    <span class="kw">return</span> avanzaR(pStr + 1, pConta + 1);
+}
+
+<span class="cm">// stampa pSeq, con '-' al posto di ogni occorrenza di pDel</span>
+<span class="kw">void</span> stampa_filtro_substrR(<span class="kw">const</span> <span class="kw">char</span>* pSeq, <span class="kw">const</span> <span class="kw">char</span>* pDel) {
+    <span class="kw">if</span> (*pSeq != <span class="str">'\0'</span>) {
+        <span class="kw">if</span> (prefixR(pSeq, pDel)) {
+            printf(<span class="str">&quot;-&quot;</span>);
+            stampa_filtro_substrR(avanzaR(pSeq, pDel), pDel);  <span class="cm">// salta tutta l'occorrenza</span>
+        } <span class="kw">else</span> {
+            printf(<span class="str">&quot;%c&quot;</span>, *pSeq);
+            stampa_filtro_substrR(pSeq + 1, pDel);
+        }
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">char</span> seq[MAX_STR];
+    <span class="kw">char</span> del_seq[MAX_STR];
+    <span class="kw">if</span> (2 == scanf(<span class="str">&quot;%100s %100s&quot;</span>, seq, del_seq)) {
+        stampa_filtro_substrR(seq, del_seq);
+        printf(<span class="str">&quot;\n&quot;</span>);
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>In <code>prefixR</code> l&#39;ordine dei due casi base conta: prima «il prefisso è finito», poi «la stringa è finita». Se finiscono insieme, il prefisso coincide con tutta la stringa, e la risposta giusta è <code>true</code>.</p>
+<p>Dopo un&#39;occorrenza bisogna saltare tanti caratteri quanti ne ha <code>del_seq</code>. Senza cicli non si può nemmeno chiamare una funzione che conta con un ciclo: <code>avanzaR</code> avanza i due puntatori insieme finché quello su <code>del_seq</code> arriva al terminatore, e restituisce l&#39;altro. Nel commento <code>n</code> è la lunghezza di <code>pConta</code>.</p>
+<p>Provato: <code>TACGCACGAT</code> con <code>ACG</code> dà <code>T-C-AT</code>; la sequenza delle slide con <code>GTCAT</code> dà <code>ATTACG-AGGCGATGGAC</code>; <code>AAAA</code> con <code>AA</code> dà <code>--</code>; <code>AAA</code> con <code>AA</code> dà <code>-A</code>, perché la ricerca riparte dopo l&#39;occorrenza tolta; <code>ACGT</code> con <code>TTT</code> resta <code>ACGT</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Con <code>seq = &quot;GATTACA&quot;</code> e <code>del_seq = &quot;TA&quot;</code>, che cosa stampa il programma?</span></summary><div class="ans"><p><code>GAT-CA</code>. La prima <code>T</code>, all&#39;indice 2, è seguita da un&#39;altra <code>T</code>, non da <code>A</code>: viene stampata. L&#39;occorrenza <code>TA</code> comincia all&#39;indice 3.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Un problema ricorsivo dentro un altro: una funzione ricorsiva ne chiama un&#39;altra.</li>
+<li>Prefisso: prima il caso «prefisso finito», poi «stringa finita».</li>
+<li>Senza cicli, anche «avanza di <code>n</code> posti» è una ricorsione.</li>
+</ul>
+</div>
+</section>
+
+<section id="ricorsione-su-array-es5-ed-es6" aria-labelledby="h-ricorsione-su-array-es5-ed-es6" style="--h:3140px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-ricorsione-su-array-es5-ed-es6">Ricorsione su array: Es5 ed Es6</h2><span class="slides">slide 19–22</span></div>
+<p>Per gli array lo schema è quello della <a href="10B_ricorsione_array.html">10B</a>: un indice <code>i</code> sull&#39;intervallo semiaperto <code>[0, len)</code>, caso base quando l&#39;intervallo è finito, involucro che parte da 0.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="cm">// Modello di ricorsione crescente su array, riempito con la somma</span>
+<span class="kw">int</span> fnR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> i)
+{
+    <span class="kw">if</span> (i == aLen)
+        <span class="kw">return</span> 0;                               <span class="cm">// caso base: valore base</span>
+    <span class="kw">else</span>
+        <span class="kw">return</span> a[i] + fnR(aLen, a, i + 1);      <span class="cm">// E(a[i], fnR(aLen, a, i+1))</span>
+}
+<span class="kw">int</span> fn(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {      <span class="cm">// involucro</span>
+    <span class="kw">return</span> fnR(aLen, a, 0);
+}</code></pre>
+<p>I file <code>base_arrayR.c</code> e <code>arrayR.c</code> chiedono una decina di funzioni. Quelle che seguono lo schema senza sorprese, stampa, stampa rovesciata, tutti pari, somma dei dispari, raddoppio, sono negli esercizi in fondo o nella 10B. Qui ci sono le quattro che chiedono un&#39;idea in più.</p>
+<p><strong>Due array insieme.</strong> Il confronto delle lunghezze si fa una volta sola, nell&#39;involucro; la ricorsiva lavora sapendo che sono uguali.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// true se i due array sono uguali e della stessa lunghezza</span>
+<span class="kw">bool</span> array_ugualiR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[],
+                   <span class="kw">const</span> <span class="kw">size_t</span> bLen, <span class="kw">const</span> <span class="kw">int</span> b[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> a[i] == b[i] &amp;&amp; array_ugualiR(aLen, a, bLen, b, i + 1);
+}
+
+<span class="kw">bool</span> array_uguali(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[],
+                  <span class="kw">const</span> <span class="kw">size_t</span> bLen, <span class="kw">const</span> <span class="kw">int</span> b[]) {
+    <span class="kw">return</span> aLen == bLen &amp;&amp; array_ugualiR(aLen, a, bLen, b, 0);
+}</code></pre>
+<p><strong>Una posizione come risultato.</strong> Per l&#39;indice del massimo il lavoro va nell&#39;epilogo: prima si chiede alla coda qual è il suo massimo, poi lo si confronta con <code>a[i]</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// indice dell'elemento piu' grande in [i, aLen); aLen se l'intervallo e' vuoto</span>
+<span class="kw">size_t</span> indice_elem_massimoR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> aLen;                            <span class="cm">// sentinella: nessun elemento</span>
+    }
+    <span class="kw">size_t</span> iCoda = indice_elem_massimoR(aLen, a, i + 1);
+    <span class="kw">if</span> (iCoda == aLen || a[i] &gt;= a[iCoda]) {
+        <span class="kw">return</span> i;
+    }
+    <span class="kw">return</span> iCoda;
+}
+
+<span class="cm">// se l'array e' vuoto ritorna -1 (convertito in size_t), come chiede il file</span>
+<span class="kw">size_t</span> indice_elem_massimo(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">size_t</span> iMax = indice_elem_massimoR(aLen, a, 0);
+    <span class="kw">return</span> (iMax == aLen) ? (<span class="kw">size_t</span>)-1 : iMax;
+}</code></pre>
+<p>Il risultato della chiamata sulla coda viene salvato in una variabile, perché serve più volte. Il confronto <code>&gt;=</code> fa vincere, a parità di valore, l&#39;elemento più a sinistra. Sulle profondità medie dei mari del file il massimo è all&#39;indice 8, l&#39;Oceano Pacifico con 4028 metri.</p>
+<p>Il file chiede −1 per l&#39;array vuoto, ma il tipo di ritorno è <code>size_t</code>, che non ha numeri negativi: <code>(size_t)-1</code> è il più grande valore del tipo. Il <code>main</code> lo stampa convertendolo in <code>int</code>, e allora si rivede il −1.</p>
+<p><strong>Scrivere in un secondo array.</strong> Servono due indici, come suggerisce il commento del file: <code>i</code> scorre <code>a</code>, <code>j</code> conta gli elementi già copiati in <code>b</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// i scorre a[], j conta gli elementi gia' copiati in b[]</span>
+<span class="kw">void</span> copia_maggiori_diR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[],
+                        <span class="kw">size_t</span>* p_bLen, <span class="kw">int</span> b[], <span class="kw">const</span> <span class="kw">int</span> val,
+                        <span class="kw">const</span> <span class="kw">size_t</span> i, <span class="kw">const</span> <span class="kw">size_t</span> j) {
+    <span class="kw">if</span> (i == aLen || j == *p_bLen) {
+        *p_bLen = j;                            <span class="cm">// dimensione effettiva di b[]</span>
+    } <span class="kw">else</span> <span class="kw">if</span> (a[i] &gt;= val) {
+        b[j] = a[i];
+        copia_maggiori_diR(aLen, a, p_bLen, b, val, i + 1, j + 1);
+    } <span class="kw">else</span> {
+        copia_maggiori_diR(aLen, a, p_bLen, b, val, i + 1, j);
+    }
+}
+
+<span class="kw">void</span> copia_maggiori_di(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[],
+                       <span class="kw">size_t</span>* p_bLen, <span class="kw">int</span> b[], <span class="kw">const</span> <span class="kw">int</span> val) {
+    copia_maggiori_diR(aLen, a, p_bLen, b, val, 0, 0);
+}</code></pre>
+<p>All&#39;ingresso <code>*p_bLen</code> è la capacità di <code>b</code>; all&#39;uscita è il numero di elementi copiati. I casi base sono due, uniti da <code>||</code>: è finito <code>a</code>, oppure <code>b</code> è pieno. È solo nel caso base che <code>*p_bLen</code> viene riscritto: fino a quel momento continua a contenere la capacità, e il test <code>j == *p_bLen</code> la può leggere.</p>
+<p>Con <code>a = {32, 16, 48, 44, 12}</code> e <code>val = 20</code>: con capacità 2 copia <code>{32, 48}</code>, con capacità 10 copia <code>{32, 48, 44}</code>.</p>
+<p><strong>Filtrare sul posto.</strong> Lo stesso schema, con <code>a</code> che fa sia da sorgente sia da destinazione: <code>i</code> legge, <code>j</code> scrive, e <code>j</code> non supera mai <code>i</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// i legge, j scrive: tiene gli elementi in [min, max]</span>
+<span class="kw">void</span> filtro_intervalloR(<span class="kw">size_t</span>* p_aLen, <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">int</span> min, <span class="kw">const</span> <span class="kw">int</span> max,
+                        <span class="kw">const</span> <span class="kw">size_t</span> i, <span class="kw">const</span> <span class="kw">size_t</span> j) {
+    <span class="kw">if</span> (i == *p_aLen) {
+        *p_aLen = j;
+    } <span class="kw">else</span> <span class="kw">if</span> (a[i] &gt;= min &amp;&amp; a[i] &lt;= max) {
+        a[j] = a[i];
+        filtro_intervalloR(p_aLen, a, min, max, i + 1, j + 1);
+    } <span class="kw">else</span> {
+        filtro_intervalloR(p_aLen, a, min, max, i + 1, j);
+    }
+}
+
+<span class="kw">void</span> filtro_intervallo(<span class="kw">size_t</span>* p_aLen, <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">int</span> min, <span class="kw">const</span> <span class="kw">int</span> max) {
+    filtro_intervalloR(p_aLen, a, min, max, 0, 0);
+}</code></pre>
+<p>Sull&#39;array di 13 elementi del file, <code>{61, 39, 10, 70, 3, 88, 35, 49, 71, 89, 90, 6, 73}</code>, con l&#39;intervallo da 35 a 71 restano i sei elementi <code>{61, 39, 70, 35, 49, 71}</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In <code>copia_maggiori_diR</code>, perché <code>*p_bLen = j</code> sta nel caso base e non nell&#39;involucro, dopo la chiamata?</span></summary><div class="ans"><p>Perché solo la chiamata che arriva al caso base conosce il valore finale di <code>j</code>: è un suo parametro, e non risale. L&#39;involucro dovrebbe farselo restituire, cambiando il tipo di ritorno della funzione ricorsiva.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Un controllo da fare una volta sola va nell&#39;involucro.</li>
+<li>Scrivere altrove, o sul posto: un indice che legge e uno che scrive.</li>
+<li>Il parametro puntatore viene aggiornato nel caso base, quando si conosce il totale.</li>
+</ul>
+</div>
+</section>
+
+<section id="sottoinsieme-ricorsivo-lab09-es2" aria-labelledby="h-sottoinsieme-ricorsivo-lab09-es2" style="--h:1950px">
+<div class="sec-head"><span class="sec-num">§6</span><h2 id="h-sottoinsieme-ricorsivo-lab09-es2">Sottoinsieme ricorsivo: Lab09-Es2</h2><span class="slides">slide 23</span></div>
+<p>Il programma legge due array e dice se ogni elemento del primo compare nel secondo, e viceversa. Nel file 2025/26 il <code>main</code> è già scritto: legge <code>aLen</code> e i suoi elementi, poi <code>bLen</code> e i suoi, stampa le due somme e poi i due risultati di <code>sottoinsieme</code>. Le funzioni da scrivere sono quattro, tutte ricorsive, <strong>compresa la lettura</strong>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="cm">// legge gli elementi di indice [i, aLen)</span>
+<span class="kw">void</span> leggi_arrayR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i &lt; aLen) {
+        scanf(<span class="str">&quot;%d&quot;</span>, &amp;a[i]);                 <span class="cm">// prologo: prima leggo a[i]...</span>
+        leggi_arrayR(aLen, a, i + 1);       <span class="cm">// ...poi gli elementi dopo</span>
+    }
+}
+
+<span class="kw">void</span> leggi_array(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">int</span> a[]) {
+    leggi_arrayR(aLen, a, 0);
+}
+
+<span class="kw">int</span> somma_arrayR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> 0;
+    }
+    <span class="kw">return</span> a[i] + somma_arrayR(aLen, a, i + 1);
+}
+
+<span class="kw">int</span> somma_array(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> somma_arrayR(aLen, a, 0);
+}
+
+<span class="cm">// esiste j in [j, aLen) con a[j] == val</span>
+<span class="kw">bool</span> esiste_val_in_arrayR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">int</span> val, <span class="kw">const</span> <span class="kw">size_t</span> j) {
+    <span class="kw">if</span> (j == aLen) {
+        <span class="kw">return</span> <span class="kw">false</span>;
+    }
+    <span class="kw">return</span> a[j] == val || esiste_val_in_arrayR(aLen, a, val, j + 1);
+}
+
+<span class="kw">bool</span> esiste_val_in_array(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">int</span> val) {
+    <span class="kw">return</span> esiste_val_in_arrayR(aLen, a, val, 0);
+}
+
+<span class="cm">// per ogni i in [i, aLen): a[i] compare in b[]</span>
+<span class="kw">bool</span> sottoinsiemeR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[],
+                   <span class="kw">const</span> <span class="kw">size_t</span> bLen, <span class="kw">const</span> <span class="kw">int</span> b[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> esiste_val_in_array(bLen, b, a[i])
+        &amp;&amp; sottoinsiemeR(aLen, a, bLen, b, i + 1);
+}
+
+<span class="kw">bool</span> sottoinsieme(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[],
+                  <span class="kw">const</span> <span class="kw">size_t</span> bLen, <span class="kw">const</span> <span class="kw">int</span> b[]) {
+    <span class="kw">return</span> sottoinsiemeR(aLen, a, bLen, b, 0);
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">size_t</span> aLen, bLen;
+
+    scanf(<span class="str">&quot;%zu&quot;</span>, &amp;aLen);
+    <span class="kw">int</span> a[aLen];
+    leggi_array(aLen, a);
+
+    scanf(<span class="str">&quot;%zu&quot;</span>, &amp;bLen);
+    <span class="kw">int</span> b[bLen];
+    leggi_array(bLen, b);
+
+    printf(<span class="str">&quot;%d %d\n&quot;</span>, somma_array(aLen, a), somma_array(bLen, b));
+
+    printf(<span class="str">&quot;%d %d\n&quot;</span>,
+           sottoinsieme(aLen, a, bLen, b),
+           sottoinsieme(bLen, b, aLen, a));
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>«<code>a</code> è un sottoinsieme di <code>b</code>» è la frase «<strong>per ogni</strong> elemento di <code>a</code> <strong>esiste</strong> un elemento di <code>b</code> uguale». Con i cicli sarebbero due cicli annidati e due sentinelle. Con la ricorsione sono <strong>due funzioni ricorsive</strong>, una per quantificatore: <code>sottoinsiemeR</code> fa il «per ogni» con <code>&amp;&amp;</code>, e come test locale chiama <code>esiste_val_in_array</code>, che fa l&#39;«esiste» con <code>||</code>.</p>
+<p>Nella lettura la <code>scanf</code> deve stare nel <strong>prologo</strong>: gli elementi arrivano dall&#39;ingresso nell&#39;ordine degli indici. Mettendola dopo la chiamata ricorsiva, il primo numero letto finirebbe nell&#39;ultima casella.</p>
+<p>Provato: con <code>3  4 9 4</code> e <code>5  1 4 7 9 2</code> stampa <code>17 23</code> e poi <code>1 0</code>. Il primo array è contenuto nel secondo, anche se il 4 è ripetuto; il secondo non è contenuto nel primo. Con <code>2  1 2</code> e <code>2  2 1</code> stampa <code>3 3</code> e <code>1 1</code>: l&#39;ordine non conta.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa risponde <code>sottoinsieme</code> quando il primo array è vuoto? E quando è vuoto il secondo, ma non il primo?</span></summary><div class="ans"><p>Con il primo vuoto <code>true</code>: il «per ogni» è subito nel caso base. Con il secondo vuoto e il primo no, <code>false</code>: il primo elemento di <code>a</code> non si trova, perché l&#39;«esiste» sul vuoto è falso.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Due quantificatori annidati: due funzioni ricorsive, una chiama l&#39;altra.</li>
+<li>Anche la lettura è ricorsiva, con la <code>scanf</code> nel prologo.</li>
+</ul>
+</div>
+</section>
+
+<section id="euclide-esteso" aria-labelledby="h-euclide-esteso" style="--h:2590px">
+<div class="sec-head"><span class="sec-num">§7</span><h2 id="h-euclide-esteso">Euclide esteso</h2><span class="slides">slide extra 1–5</span></div>
+<p>L&#39;algoritmo di Euclide trova il massimo comun divisore con due righe: <span class="katex" role="math" aria-label="MCD(a, 0) = a"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> e <span class="katex" role="math" aria-label="MCD(a, b) = MCD(b, a \bmod b)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span>. È la funzione <code>mcd_euclideR</code> di prima: il risultato del caso base risale invariato, senza combinazione.</p>
+<p>La versione <strong>estesa</strong> calcola anche due interi <code>x</code> e <code>y</code> per cui</p>
+<div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="a \cdot x + b \cdot y = MCD(a, b)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></span></div>
+<p>È l&#39;identità di Bézout, la stessa della lezione <a href="../MDAG/D15_algoritmo_euclide_bezout.html">D15</a> di Matematica Discreta, dove i coefficienti si trovano «risalendo» le divisioni a mano. La ricorsione fa la stessa risalita nell&#39;epilogo.</p>
+<p><strong>Caso base</strong>, <code>b == 0</code>. Il massimo comun divisore è <code>a</code>, e l&#39;identità <span class="katex" role="math" aria-label="a \cdot x + 0 \cdot y = a"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">a</span></span></span></span> vale con <code>x = 1</code> e <code>y = 0</code>.</p>
+<p><strong>Passo induttivo.</strong> Sia <code>r</code> il resto di <code>a</code> diviso <code>b</code>, e <code>q</code> il quoziente: <span class="katex" role="math" aria-label="r = a - q \cdot b"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span>. La chiamata ricorsiva su <code>(b, r)</code> restituisce due coefficienti, chiamiamoli <code>x1</code> e <code>y1</code>, con</p>
+<div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="b \cdot x_1 + r \cdot y_1 = MCD(b, r)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal">b</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mclose">)</span></span></span></span></span></div>
+<p>Sostituendo <code>r</code> e raccogliendo <code>a</code> e <code>b</code>:</p>
+<div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="b \cdot x_1 + (a - q \cdot b) \cdot y_1 = a \cdot y_1 + b \cdot (x_1 - q \cdot y_1)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6389em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">q</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span></span></div>
+<p>Il coefficiente di <code>a</code> è <code>y1</code>, quello di <code>b</code> è <code>x1 - q * y1</code>. Sono i due valori da restituire.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">int</span> mcd_euclideExtR(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span>* pX, <span class="kw">int</span>* pY) {
+    <span class="cm">// Caso base: b==0</span>
+    <span class="kw">if</span> (b == 0) {
+        *pX = 1;
+        *pY = 0;
+        <span class="kw">return</span> a;
+    }
+    <span class="cm">// Passo induttivo:</span>
+    <span class="kw">int</span> x1, y1;
+    <span class="kw">int</span> mcd = mcd_euclideExtR(b, a % b, &amp;x1, &amp;y1);
+    *pX = y1;
+    *pY = x1 - (a / b) * y1;
+    <span class="kw">return</span> mcd;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">int</span> x, y;
+    <span class="kw">int</span> g = mcd_euclideExtR(84, 30, &amp;x, &amp;y);
+    printf(<span class="str">&quot;MCD = %d, x = %d, y = %d, controllo: %d\n&quot;</span>, g, x, y, 84 * x + 30 * y);
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Stampa <code>MCD = 6, x = -1, y = 3, controllo: 6</code>: infatti <span class="katex" role="math" aria-label="84 \cdot (-1) + 30 \cdot 3 = 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">84</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>.</p>
+<figure class="grafico" id="grafico-2"><div class="g-quadro" style="aspect-ratio:560/504"><svg viewBox="0 0 560 504" role="img" aria-label="Euclide esteso su 84 e 30. Scendendo si fanno le divisioni, come nell'algoritmo normale. Il caso base fissa `x = 1`, `y = 0`; risalendo, ogni chiamata calcola i suoi coefficienti da quelli ricevuti: il nuovo `x` è il vecchio `y`, il nuovo `y` è il vecchio `x` meno il quoziente per il vecchio `y`" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-2-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-2-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-2-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-2-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-2-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-2-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-2-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-2-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu g-pieno" d="M50.4 128.8L509.6 128.8L509.6 44.8L50.4 44.8Z"/><path class="g-poligono g-viola g-pieno" d="M50.4 226.8L509.6 226.8L509.6 142.8L50.4 142.8Z"/><path class="g-poligono g-ambra g-pieno" d="M50.4 324.8L509.6 324.8L509.6 240.8L50.4 240.8Z"/><path class="g-poligono g-verde g-pieno" d="M50.4 422.8L509.6 422.8L509.6 338.8L50.4 338.8Z"/><path class="g-linea g-grigio" d="M25.2 44.8L25.2 422.8" marker-end="url(#g-freccia-2-grigio)"/><path class="g-linea g-grigio" d="M534.8 422.8L534.8 44.8" marker-end="url(#g-freccia-2-grigio)"/></svg><span class="g-et g-c g-testo g-rosa" style="left:23.00%;top:4.67%">divisioni ↓</span><span class="g-et g-c g-testo g-verde" style="left:76.00%;top:4.67%">↑ coefficienti</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:13.56%">↓ (84, 30): q = 2, resto 24</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:20.89%">↑ x = -1, y = 1 - 2·(-1) = 3</span><span class="g-et g-c g-testo g-viola" style="left:50.00%;top:33.00%">↓ (30, 24): q = 1, resto 6</span><span class="g-et g-c g-testo g-viola" style="left:50.00%;top:40.33%">↑ x = 1, y = 0 - 1·1 = -1</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:52.44%">↓ (24, 6): q = 4, resto 0</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:59.78%">↑ x = 0, y = 1 - 4·0 = 1</span><span class="g-et g-c g-testo g-verde" style="left:50.00%;top:71.89%">(6, 0): caso base, MCD = 6</span><span class="g-et g-c g-testo g-verde" style="left:50.00%;top:79.22%">↑ x = 1, y = 0</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:92.22%">84·(-1) + 30·3 = 6</span></div><figcaption>Euclide esteso su 84 e 30. Scendendo si fanno le divisioni, come nell&#39;algoritmo normale. Il caso base fissa <code>x = 1</code>, <code>y = 0</code>; risalendo, ogni chiamata calcola i suoi coefficienti da quelli ricevuti: il nuovo <code>x</code> è il vecchio <code>y</code>, il nuovo <code>y</code> è il vecchio <code>x</code> meno il quoziente per il vecchio <code>y</code></figcaption></figure>
+<p>A ogni livello l&#39;identità si può controllare: <span class="katex" role="math" aria-label="24 \cdot 0 + 6 \cdot 1 = 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>, poi <span class="katex" role="math" aria-label="30 \cdot 1 + 24 \cdot (-1) = 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>, poi <span class="katex" role="math" aria-label="84 \cdot (-1) + 30 \cdot 3 = 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">84</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>.</p>
+<p>Come è fatta la funzione:</p>
+<ul>
+<li>restituisce <strong>tre</strong> risultati: il massimo comun divisore con <code>return</code>, i due coefficienti con due parametri puntatore;</li>
+<li><code>x1</code> e <code>y1</code> sono variabili <strong>locali</strong> della chiamata: ogni frame ha le sue, e la chiamata sotto le riempie attraverso i loro indirizzi;</li>
+<li>il lavoro è tutto nell&#39;<strong>epilogo</strong>: i coefficienti si possono calcolare solo dopo che la chiamata ricorsiva è tornata;</li>
+<li><code>a / b</code> è il quoziente intero, <code>a % b</code> il resto.</li>
+</ul>
+<div class="box trap"><p class="box-label"><span>Trappola · Con i numeri negativi il risultato può essere negativo</span></p><p>In C il resto ha il segno del dividendo, e la funzione può restituire un «massimo comun divisore» negativo: <code>mcd_euclideExtR(9, -7, &amp;x, &amp;y)</code> dà −1, con <code>x = 3</code> e <code>y = 4</code>. L&#39;identità vale lo stesso, <span class="katex" role="math" aria-label="9 \cdot 3 + (-7) \cdot 4 = -1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">9</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">7</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>, ed è l&#39;unica cosa che serve nell&#39;esercizio dello slalom. Chi vuole il massimo comun divisore come numero positivo deve cambiare il segno a tutti e tre i risultati.</p>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Esegui a mano Euclide esteso su 17 e 5. Quali sono il massimo comun divisore e i coefficienti?</span></summary><div class="ans"><p>Divisioni: (17, 5) con quoziente 3 e resto 2; (5, 2) con quoziente 2 e resto 1; (2, 1) con quoziente 2 e resto 0; (1, 0). Risalita: (1, 0); poi <code>x = 0</code>, <code>y = 1</code>; poi <code>x = 1</code>, <code>y = -2</code>; poi <code>x = -2</code>, <code>y = 7</code>. Controllo: <span class="katex" role="math" aria-label="17 \cdot (-2) + 5 \cdot 7 = 1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">17</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">2</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Caso base <code>b == 0</code>: <code>x = 1</code>, <code>y = 0</code>.</li>
+<li>Passo: <code>x = y1</code>, <code>y = x1 - (a / b) * y1</code>.</li>
+<li>I coefficienti si calcolano risalendo, nell&#39;epilogo.</li>
+</ul>
+</div>
+</section>
+
+<section id="slalom-sciistico-lab09-es3" aria-labelledby="h-slalom-sciistico-lab09-es3" style="--h:2710px">
+<div class="sec-head"><span class="sec-num">§8</span><h2 id="h-slalom-sciistico-lab09-es3">Slalom sciistico: Lab09-Es3</h2><span class="slides">slide 24</span></div>
+<p>Uno sciatore percorre una discesa lunga <code>c</code>. Per ogni unità di discesa sceglie se andare a destra, spostandosi di <code>a</code> metri in orizzontale, o a sinistra, spostandosi di <code>b</code> metri. Parte dalla posizione orizzontale 0 e deve arrivare in una posizione <code>d</code> compresa tra <code>d1</code> e <code>d2</code>, i limiti delle porte del traguardo.</p>
+<p>Con <code>x</code> discese a destra e <code>y</code> a sinistra, le condizioni sono tre:</p>
+<ul>
+<li><strong>A.</strong> <span class="katex" role="math" aria-label="a \cdot x + b \cdot y = d"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></li>
+<li><strong>B.</strong> <span class="katex" role="math" aria-label="x + y = c"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span></li>
+<li><strong>C.</strong> <span class="katex" role="math" aria-label="x \ge 0"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, <span class="katex" role="math" aria-label="y \ge 0"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span>, e <code>d</code> nell&#39;intervallo <code>[d1, d2)</code></li>
+</ul>
+<p>Il programma legge <code>a</code>, <code>b</code>, <code>c</code>, <code>d1</code> e <code>d2</code> e stampa una riga <code>d=… x=… y=…</code> per ogni posizione finale valida, in ordine crescente di <code>d</code>. È il testo del 2025/26; l&#39;esempio: con <code>a = 9</code>, <code>b = -7</code> e <code>c = 12</code>, la coppia <code>x = 9</code>, <code>y = 3</code> porta a 60, che sta in <code>[58, 83)</code>.</p>
+<p>Le slide aggiuntive risolvono il problema per un <code>d</code> fissato in quattro mosse.</p>
+<ol>
+<li><strong>Una soluzione di A.</strong> Euclide esteso dà <code>g</code> e una coppia <code>(xBase, yBase)</code> con <span class="katex" role="math" aria-label="a \cdot xBase + b \cdot yBase = g"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">a</span><span class="mord mathnormal">se</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">a</span><span class="mord mathnormal">se</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span>. Se <code>g</code> non divide <code>d</code>, la A non ha soluzioni intere. Altrimenti, moltiplicando tutto per <span class="katex" role="math" aria-label="d / g"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">d</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span>, viene la soluzione <span class="katex" role="math" aria-label="x_0 = (d / g) \cdot xBase"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">x</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">a</span><span class="mord mathnormal">se</span></span></span></span>, <span class="katex" role="math" aria-label="y_0 = (d / g) \cdot yBase"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">d</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mord mathnormal" style="margin-right:0.0502em;">B</span><span class="mord mathnormal">a</span><span class="mord mathnormal">se</span></span></span></span>.</li>
+<li><strong>Tutte le soluzioni di A.</strong> Posto <span class="katex" role="math" aria-label="\delta_x = b / g"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span> e <span class="katex" role="math" aria-label="\delta_y = a / g"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span>, le soluzioni sono <span class="katex" role="math" aria-label="x = x_0 + k \cdot \delta_x"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> e <span class="katex" role="math" aria-label="y = y_0 - k \cdot \delta_y"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>, per ogni intero <code>k</code>. Aggiungendo a <code>x</code> un multiplo di <code>b</code> e togliendo a <code>y</code> lo stesso multiplo di <code>a</code>, la somma <span class="katex" role="math" aria-label="a \cdot x + b \cdot y"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span></span></span></span> non cambia.</li>
+<li><strong>Quella che rispetta B.</strong> Sostituendo in <span class="katex" role="math" aria-label="x + y = c"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> si ricava <span class="katex" role="math" aria-label="k = (c - x_0 - y_0) / (\delta_x - \delta_y)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord">/</span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0361em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>. Se la divisione non è esatta, non c&#39;è soluzione intera.</li>
+<li><strong>Il controllo di C.</strong> La coppia trovata è unica: se <code>x</code> o <code>y</code> è negativo, per quel <code>d</code> non c&#39;è soluzione.</li>
+</ol>
+<p>Nell&#39;esempio: <code>g = -1</code>, <code>xBase = 3</code>, <code>yBase = 4</code>. Per <code>d = 60</code>: <span class="katex" role="math" aria-label="x_0 = -180"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5806em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">180</span></span></span></span>, <span class="katex" role="math" aria-label="y_0 = -240"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">240</span></span></span></span>, <span class="katex" role="math" aria-label="\delta_x = 7"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>, <span class="katex" role="math" aria-label="\delta_y = -9"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">9</span></span></span></span>. Poi <span class="katex" role="math" aria-label="k = (12 + 180 + 240) / 16 = 27"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.0315em;">k</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">180</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">240</span><span class="mclose">)</span><span class="mord">/16</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">27</span></span></span></span>, e quindi <span class="katex" role="math" aria-label="x = -180 + 27 \cdot 7 = 9"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">180</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">27</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">9</span></span></span></span> e <span class="katex" role="math" aria-label="y = -240 + 27 \cdot 9 = 3"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">240</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">27</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">9</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span>.</p>
+<p>Resta da provare tutti i <code>d</code> da <code>d1</code> a <code>d2</code> escluso: senza cicli, con una ricorsione crescente su <code>d</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="cm">// MCD di a e b, con i coefficienti di Bezout: a * (*pX) + b * (*pY) == MCD</span>
+<span class="kw">int</span> mcd_euclideExtR(<span class="kw">int</span> a, <span class="kw">int</span> b, <span class="kw">int</span>* pX, <span class="kw">int</span>* pY) {
+    <span class="cm">// Caso base: b==0</span>
+    <span class="kw">if</span> (b == 0) {
+        *pX = 1;
+        *pY = 0;
+        <span class="kw">return</span> a;
+    }
+    <span class="cm">// Passo induttivo:</span>
+    <span class="kw">int</span> x1, y1;
+    <span class="kw">int</span> mcd = mcd_euclideExtR(b, a % b, &amp;x1, &amp;y1);
+    *pX = y1;
+    *pY = x1 - (a / b) * y1;
+    <span class="kw">return</span> mcd;
+}
+
+<span class="cm">// prova tutte le posizioni finali d in [d, d2), in ordine crescente</span>
+<span class="kw">void</span> slalomR(<span class="kw">const</span> <span class="kw">int</span> a, <span class="kw">const</span> <span class="kw">int</span> b, <span class="kw">const</span> <span class="kw">int</span> c, <span class="kw">const</span> <span class="kw">int</span> d, <span class="kw">const</span> <span class="kw">int</span> d2,
+             <span class="kw">const</span> <span class="kw">int</span> g, <span class="kw">const</span> <span class="kw">int</span> xBase, <span class="kw">const</span> <span class="kw">int</span> yBase) {
+    <span class="kw">if</span> (d &lt; d2) {
+        <span class="kw">if</span> (d % g == 0) {                       <span class="cm">// [A.] ha soluzioni intere</span>
+            <span class="kw">int</span> x0 = (d / g) * xBase;
+            <span class="kw">int</span> y0 = (d / g) * yBase;
+            <span class="kw">int</span> dx = b / g;
+            <span class="kw">int</span> dy = a / g;
+            <span class="kw">if</span> ((c - x0 - y0) % (dx - dy) == 0) {   <span class="cm">// k intero: vale anche [B.]</span>
+                <span class="kw">int</span> k = (c - x0 - y0) / (dx - dy);
+                <span class="kw">int</span> x = x0 + k * dx;
+                <span class="kw">int</span> y = y0 - k * dy;
+                <span class="kw">if</span> (x &gt;= 0 &amp;&amp; y &gt;= 0) {         <span class="cm">// [C.]</span>
+                    printf(<span class="str">&quot;d=%d x=%d y=%d\n&quot;</span>, d, x, y);
+                }
+            }
+        }
+        slalomR(a, b, c, d + 1, d2, g, xBase, yBase);
+    }
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">int</span> a, b, c, d1, d2;
+    <span class="kw">if</span> (5 == scanf(<span class="str">&quot;%d %d %d %d %d&quot;</span>, &amp;a, &amp;b, &amp;c, &amp;d1, &amp;d2) &amp;&amp; a != b) {
+        <span class="kw">int</span> xBase, yBase;
+        <span class="kw">int</span> g = mcd_euclideExtR(a, b, &amp;xBase, &amp;yBase);
+        slalomR(a, b, c, d1, d2, g, xBase, yBase);
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Con l&#39;ingresso <code>9 -7 12 58 83</code> stampa</p>
+<pre class="code" data-lingua="text"><code>d=60 x=9 y=3
+d=76 x=10 y=2</code></pre>
+<p>e con <code>3 5 4 12 21</code> le cinque righe da <code>d=12 x=4 y=0</code> a <code>d=20 x=0 y=4</code>.</p>
+<p>Euclide esteso viene chiamato una volta sola, nel <code>main</code>: <code>g</code>, <code>xBase</code> e <code>yBase</code> non dipendono da <code>d</code>, e passano come parametri invarianti. La stampa è nel prologo, quindi le righe escono in ordine crescente di <code>d</code>.</p>
+<p>Il programma esclude il caso <code>a == b</code>: lì <span class="katex" role="math" aria-label="\delta_x - \delta_y"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span> vale 0 e la formula per <code>k</code> non si può usare. Con <code>a</code> uguale a <code>b</code> la direzione non conta, e l&#39;unica posizione raggiungibile è <span class="katex" role="math" aria-label="a \cdot c"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>.</p>
+<div class="box neutro"><p class="box-label"><span>Nota · Un controllo indipendente</span></p><p>Dalla B si ricava <span class="katex" role="math" aria-label="y = c - x"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">c</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span>; sostituendo nella A si ottiene <span class="katex" role="math" aria-label="(a - b) \cdot x = d - b \cdot c"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>, cioè una sola divisione. È un altro modo di arrivare alla stessa coppia, senza Euclide, ed è quello che ho usato per controllare il programma: su circa 185 000 casi a caso la soluzione trovata con Euclide esteso, o la sua assenza, coincide con quella trovata provando tutti gli <code>x</code> da 0 a <code>c</code>. L&#39;esercizio però chiede di passare da Euclide esteso.</p>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Con <code>a = 4</code>, <code>b = 6</code> e <code>c = 3</code>, quali posizioni finali sono raggiungibili? Che cosa stampa il programma con <code>d1 = 0</code> e <code>d2 = 30</code>?</span></summary><div class="ans"><p>Con 3 discese a destra 12; con 2 e 1, 14; con 1 e 2, 16; con 0 e 3, 18. Il programma stampa <code>d=12 x=3 y=0</code>, <code>d=14 x=2 y=1</code>, <code>d=16 x=1 y=2</code>, <code>d=18 x=0 y=3</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Euclide esteso dà una soluzione; le altre si ottengono spostandosi di <span class="katex" role="math" aria-label="\delta_x"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> e <span class="katex" role="math" aria-label="\delta_y"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span>.</li>
+<li>Il vincolo sulla somma fissa <code>k</code>; i vincoli di segno si controllano alla fine.</li>
+<li>Il ciclo sui valori di <code>d</code> è una ricorsione crescente, con la stampa nel prologo.</li>
+</ul>
+</div>
+</section>
+
+<section id="i-simboli-di-questa-lezione" aria-labelledby="h-i-simboli-di-questa-lezione" style="--h:750px">
+<div class="sec-head"><span class="sec-num">§9</span><h2 id="h-i-simboli-di-questa-lezione">I simboli di questa lezione</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Simbolo</th><th>Si legge</th><th>Vuol dire</th><th>Esempio</th></tr></thead><tbody><tr><td><code>fnR</code>, <code>fn</code></td><td>«effe enne erre», «effe enne»</td><td>la funzione ricorsiva e il suo involucro</td><td><code>somma_arrayR</code>, <code>somma_array</code></td></tr>
+<tr><td><code>nmax</code></td><td>«enne max»</td><td>il valore da cui parte, o a cui arriva, l&#39;indice</td><td><code>fnR(nmax)</code></td></tr>
+<tr><td><code>arginv</code></td><td>«argomenti invarianti»</td><td>i parametri che passano uguali a ogni chiamata</td><td><code>n_min</code>, <code>k</code></td></tr>
+<tr><td><code>E(n, …)</code></td><td>«e di enne»</td><td>l&#39;operazione che combina il valore locale con il risultato della chiamata</td><td><code>+</code>, <code>*</code>, <code>&amp;&amp;</code>, <code>\|\|</code></td></tr>
+<tr><td><code>*pStr</code>, <code>pStr + 1</code></td><td>«il valore puntato», «pStr più uno»</td><td>la testa e la coda di una stringa</td><td><code>*pStr == '\0'</code></td></tr>
+<tr><td><span class="katex" role="math" aria-label="MCD(a, b)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">b</span><span class="mclose">)</span></span></span></span></td><td>«emme ci di di a e b»</td><td>il massimo comun divisore</td><td><span class="katex" role="math" aria-label="MCD(84, 30) = 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">M</span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mord mathnormal" style="margin-right:0.0278em;">D</span><span class="mopen">(</span><span class="mord">84</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">30</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span></td></tr>
+<tr><td><span class="katex" role="math" aria-label="a \bmod b"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">a</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span></td><td>«a modulo b»</td><td>il resto della divisione di <code>a</code> per <code>b</code>: in C <code>a % b</code></td><td><span class="katex" role="math" aria-label="84 \bmod 30 = 24"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">84</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">30</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span></span></span></span></td></tr>
+<tr><td><span class="katex" role="math" aria-label="\delta_x"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>, <span class="katex" role="math" aria-label="\delta_y"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9805em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0379em;">δ</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0379em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.0359em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span></td><td>«delta x», «delta y»</td><td>i passi con cui si passa da una soluzione all&#39;altra</td><td><span class="katex" role="math" aria-label="b / g"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">b</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span> e <span class="katex" role="math" aria-label="a / g"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">a</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span></span></span></span></td></tr></tbody></table></div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:2160px">
+<div class="sec-head"><span class="sec-num">§10</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<p>Questo laboratorio è l&#39;allenamento diretto per il secondo esercizio al PC dell&#39;esame: un involucro <code>e2</code> e una funzione ricorsiva <code>e2R</code>, senza cicli, con il tipo di ricorsione scritto nel testo. Negli appelli che ho compaiono array e stringhe, spesso con una modifica sul posto. Di questo laboratorio servono:</p>
+<ol>
+<li><strong>i quattro schemi</strong> della prima tabella, e il valore del caso base per ognuno;</li>
+<li><strong>la ricorsione su stringhe</strong> con <code>*pStr</code> e <code>pStr + 1</code>;</li>
+<li><strong>i due indici</strong>, o i due puntatori, per copiare e filtrare;</li>
+<li><strong>l&#39;aggiornamento del parametro puntatore</strong> nel caso base;</li>
+<li><strong>una funzione ricorsiva che ne chiama un&#39;altra</strong>, quando i quantificatori sono due.</li>
+</ol>
+<h3 id="una-domanda-vera-letta-insieme">Una domanda vera, letta insieme</h3>
+<p><em>Pre-esame 2023/24, esercizio ricorsivo.</em> «<code>e2R</code> modifica in-place la stringa: un carattere <code>c</code> viene mantenuto solo se non esistono altre occorrenze di <code>c</code> nel resto della stringa; la stringa va terminata con <code>'\0'</code>.» Esempio: <code>&quot;banana&quot;</code> diventa <code>&quot;bna&quot;</code>.</p>
+<p><strong>In pratica chiede</strong>: <code>filtra_carattere</code> di questo laboratorio, dove però il criterio per tenere un carattere è a sua volta una ricerca: «esiste, più avanti, un carattere uguale?». «Nel resto della stringa» vuol dire <strong>dopo</strong> il carattere.</p>
+<p><strong>Soluzione.</strong></p>
+<ol>
+<li>Una funzione ausiliaria <code>esisteR(s, c)</code>: è <code>trova_carattereR</code>. Anche lei ricorsiva: nelle ricorsive i cicli sono vietati.</li>
+<li><code>e2R</code> ha due puntatori: <code>r</code> legge, <code>w</code> scrive.</li>
+<li>Caso base: la lettura è sul terminatore. Si chiude la stringa scrivendo <code>'\0'</code> in <code>*w</code>.</li>
+<li>Se il carattere letto ricompare più avanti, si scarta: avanza solo <code>r</code>.</li>
+<li>Altrimenti si copia, e avanzano tutti e due.</li>
+<li>L&#39;involucro fa partire <code>w</code> e <code>r</code> dallo stesso punto.</li>
+</ol>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdbool.h&gt;
+
+<span class="kw">bool</span> esisteR(<span class="kw">const</span> <span class="kw">char</span> *s, <span class="kw">char</span> c) {
+    <span class="kw">if</span> (*s == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> <span class="kw">false</span>;
+    }
+    <span class="kw">if</span> (*s == c) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> esisteR(s + 1, c);
+}
+<span class="kw">void</span> e2R(<span class="kw">char</span> *w, <span class="kw">const</span> <span class="kw">char</span> *r) {           <span class="cm">// w: dove scrivo, r: dove leggo (w &lt;= r)</span>
+    <span class="kw">if</span> (*r == <span class="str">'\0'</span>) {
+        *w = <span class="str">'\0'</span>;
+    } <span class="kw">else</span> <span class="kw">if</span> (esisteR(r + 1, *r)) {
+        e2R(w, r + 1);                        <span class="cm">// c ricompare dopo: lo scarto</span>
+    } <span class="kw">else</span> {
+        *w = *r;                              <span class="cm">// nessuna occorrenza successiva: lo tengo</span>
+        e2R(w + 1, r + 1);
+    }
+}
+<span class="kw">void</span> e2(<span class="kw">char</span> *s) {
+    e2R(s, s);
+}</code></pre>
+<p>Viene dalla <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a>. L&#39;ho riprovata: <code>&quot;banana&quot;</code> diventa <code>&quot;bna&quot;</code>, <code>&quot;abc&quot;</code> resta <code>&quot;abc&quot;</code>, <code>&quot;aaaa&quot;</code> diventa <code>&quot;a&quot;</code>, la stringa vuota resta vuota.</p>
+<p>La ricerca parte da <code>r + 1</code>, non da <code>r</code>: partendo da <code>r</code> ogni carattere troverebbe sé stesso, e la stringa diventerebbe vuota. E la scrittura non rovina la lettura, perché <code>w</code> non supera mai <code>r</code>: quello che viene sovrascritto è già stato letto.</p>
+<div class="box idea metodo"><p class="box-label"><span>Metodo · Dall&#39;enunciato alla funzione ricorsiva</span></p><ol>
+<li>Che cosa si percorre: numeri, una stringa, un array? Scegli l&#39;indice: <code>n</code>, un puntatore, <code>i</code>.</li>
+<li>In che verso: leggi nel testo se la ricorsione è crescente o decrescente.</li>
+<li>Caso base: sequenza vuota, con il valore neutro. Se c&#39;è un parametro puntatore da aggiornare, di solito è qui.</li>
+<li>Lavoro locale, sul solo elemento corrente.</li>
+<li>Prologo o epilogo: l&#39;ordine conta per stampe, letture e copie.</li>
+<li>Serve un secondo indice? Sì, se si scrive in un posto diverso da quello in cui si legge.</li>
+<li>Involucro con i valori iniziali; controlli da fare una volta sola.</li>
+</ol>
+</div>
+<h3 id="errori-da-evitare">Errori da evitare</h3>
+<ul>
+<li>Scrivere un ciclo «piccolo» dentro una funzione ricorsiva, per contare o per saltare caratteri.</li>
+<li>Usare come caso base l&#39;intervallo di un elemento invece di quello vuoto.</li>
+<li>Dimenticare il terminatore dopo aver accorciato una stringa.</li>
+<li>Mettere la <code>scanf</code> o la copia nell&#39;epilogo quando l&#39;ordine deve essere quello degli indici.</li>
+<li>Aggiornare <code>*p_bLen</code> a ogni chiamata, perdendo la capacità che serve al test.</li>
+<li>Cercare «un&#39;altra occorrenza» partendo dal carattere stesso invece che da quello dopo.</li>
+</ul>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:2150px">
+<div class="sec-head"><span class="sec-num">§11</span><h2 id="h-quiz">Quiz</h2><span class="slides">come all'esame</span></div>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="singola"><div class="q-testo">Una funzione ricorsiva decrescente risponde a «esiste un numero tra 1 e <code>n</code> che soddisfa <code>Cond</code>». Quali sono il caso base e il passo?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-0" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">caso base <code>false</code>; passo <code>Cond(n) || fnR(n - 1)</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">caso base <code>true</code>; passo <code>Cond(n) &amp;&amp; fnR(n - 1)</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">caso base <code>false</code>; passo <code>Cond(n) || fnR(n + 1)</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">caso base <code>true</code>; passo <code>Cond(n) || fnR(n - 1)</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">caso base <code>false</code>; passo <code>Cond(n) &amp;&amp; fnR(n - 1)</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Sull&#39;intervallo vuoto non c&#39;è nessun testimone, e basta che il test valga per <code>n</code> oppure per uno dei precedenti. La più insidiosa è «caso base <code>true</code>; passo <code>Cond(n) || fnR(n - 1)</code>»: con il caso base a <code>true</code> la funzione risponderebbe sempre <code>true</code>, perché ogni catena finisce lì.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Quanto vale <code>prodotto_multipli_in_intervalloR(8, 7, 4)</code>, il prodotto dei multipli di 4 tra 8 e 7?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="1" data-toll="1e-9"><span class="q-giusto" hidden>1</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>L&#39;intervallo è vuoto: il caso base restituisce l&#39;elemento neutro del prodotto.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Che cosa stampa <code>stampa_rev_strR(&quot;Rio&quot;)</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>oiR</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>oi</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">niente</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>Rio oiR</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>Rio</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La <code>printf</code> è dopo la chiamata ricorsiva, quindi i caratteri escono dall&#39;ultimo al primo. La più insidiosa è <code>Rio</code>, che è l&#39;uscita di <code>stampa_strR</code>, con la <code>printf</code> prima della chiamata.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">In <code>str_ugualiR</code>, che cosa deve restituire il caso base, quando la prima stringa è arrivata al terminatore?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-3" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>*pStrB == '\0'</code>: vero solo se è finita anche la seconda</span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>true</code>: sono arrivato in fondo senza trovare differenze</span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>false</code>: le stringhe hanno lunghezze diverse</span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il risultato della chiamata su <code>pStrA + 1</code> e <code>pStrB + 1</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>*pStrA == '\0'</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Arrivare in fondo a una stringa non basta: l&#39;altra può continuare. La più insidiosa è «<code>true</code>: sono arrivato in fondo senza trovare differenze»: con quella <code>&quot;mela&quot;</code> e <code>&quot;melagrana&quot;</code> risulterebbero uguali.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo"><code>copia_maggiori_di</code> viene chiamata con <code>a = {5, 30, 25, 40}</code>, <code>val = 20</code> e <code>*p_bLen</code> uguale a 2. Quanto vale <code>*p_bLen</code> al ritorno?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="2" data-toll="1e-9"><span class="q-giusto" hidden>2</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Gli elementi maggiori o uguali a 20 sono tre, ma la capacità di <code>b</code> è 2: copia 30 e 25 e si ferma.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Nella lettura ricorsiva di un array, che cosa succede se la <code>scanf(&quot;%d&quot;, &amp;a[i])</code> viene messa dopo la chiamata ricorsiva?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-5" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">i numeri vengono memorizzati in ordine rovesciato: il primo letto finisce nell&#39;ultima casella</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il compilatore segnala un errore</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">viene letto solo l&#39;ultimo elemento</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il programma non legge niente</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">l&#39;array viene letto normalmente, ma più lentamente</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>L&#39;epilogo viene eseguito risalendo, quindi la prima <code>scanf</code> eseguita è quella con l&#39;indice più grande. La più insidiosa è «l&#39;array viene letto normalmente, ma più lentamente»: le chiamate sono le stesse, ma l&#39;ordine delle letture rispetto agli indici è capovolto.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo"><code>mcd_euclideExtR(24, 6, &amp;x, &amp;y)</code>: quanto vale <code>y</code> al ritorno?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="1" data-toll="1e-9"><span class="q-giusto" hidden>1</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Il resto è 0, quindi la chiamata sotto è il caso base con <code>x1 = 1</code>, <code>y1 = 0</code>. Risalendo: <code>x = 0</code> e <code>y = 1 - 4 * 0 = 1</code>. Infatti <span class="katex" role="math" aria-label="24 \cdot 0 + 6 \cdot 1 = 6"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">24</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">6</span></span></span></span>.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">(Pre-esame 2023/24.) Nella funzione che tiene un carattere solo se non ricompare nel resto della stringa, che cosa diventa <code>&quot;banana&quot;</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;b&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;anana&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;bna&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;ban&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;bn&quot;</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Si tengono la <code>b</code>, che compare una volta, e le ultime occorrenze di <code>n</code> e di <code>a</code>. La più insidiosa è <code>&quot;ban&quot;</code>: sarebbe il risultato tenendo la prima occorrenza di ogni carattere, cioè guardando indietro invece che avanti.</div></li></ol></div>
+</section>
+
+<section id="esercizi" aria-labelledby="h-esercizi" style="--h:1570px">
+<div class="sec-head"><span class="sec-num">§12</span><h2 id="h-esercizi">Esercizi</h2><span class="slides">con soluzioni</span></div>
+<article class="ex" id="esercizio-1"><h3>1 · Riscaldamento: tutti pari <span class="lvl">base</span></h3><p>Dal file <code>arrayR.c</code>: scrivi <code>bool tutti_pari(const size_t aLen, const int a[])</code> con la sua funzione ricorsiva. Che cosa deve restituire sull&#39;array vuoto?</p>
+<details class="sol"><summary>Soluzione</summary><p><code>true</code>: un «per ogni» sul vuoto.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> tutti_pariR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+    <span class="kw">return</span> a[i] % 2 == 0 &amp;&amp; tutti_pariR(aLen, a, i + 1);
+}
+
+<span class="kw">bool</span> tutti_pari(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> tutti_pariR(aLen, a, 0);
+}</code></pre>
+<p>Provata sugli array del file: 0 per <code>{0, 1, …, 8}</code>, 1 per <code>{16, 8, 24, 22, 6}</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-2"><h3>2 · Riscaldamento: raddoppiare <span class="lvl">base</span></h3><p>Dal file <code>arrayR.c</code>: scrivi <code>void raddoppia_elem(const size_t aLen, int a[])</code>, che raddoppia tutti gli elementi con una funzione ricorsiva.</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="kw">void</span> raddoppia_elemR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i &lt; aLen) {
+        a[i] = 2 * a[i];
+        raddoppia_elemR(aLen, a, i + 1);
+    }
+}
+
+<span class="kw">void</span> raddoppia_elem(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">int</span> a[]) {
+    raddoppia_elemR(aLen, a, 0);
+}</code></pre>
+<p>Provata: <code>{16, 8, 24, 22, 6}</code> diventa <code>{32, 16, 48, 44, 12}</code>, come si aspetta il file. Qui prologo o epilogo è lo stesso: ogni elemento viene toccato una volta, e l&#39;ordine non conta.</p>
+</details></article>
+<article class="ex" id="esercizio-3"><h3>3 · Esiste un multiplo <span class="lvl">medio</span></h3><p>Dal file <code>base_arrayR.c</code>: scrivi <code>bool esiste_multiplo(const size_t aLen, const int a[], const int val)</code>, che dice se nell&#39;array c&#39;è un multiplo di <code>val</code>. Che cosa fai se <code>val</code> è 0?</p>
+<details class="sol"><summary>Soluzione</summary><p>Con <code>val</code> uguale a 0 il resto <code>a[i] % 0</code> non si può calcolare. Ho scelto di rispondere <code>false</code>: il test <code>val != 0</code> sta a sinistra di <code>&amp;&amp;</code>, e il cortocircuito evita la divisione.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> esiste_multiploR(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">int</span> val, <span class="kw">const</span> <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i == aLen) {
+        <span class="kw">return</span> <span class="kw">false</span>;
+    }
+    <span class="kw">return</span> (val != 0 &amp;&amp; a[i] % val == 0) || esiste_multiploR(aLen, a, val, i + 1);
+}
+
+<span class="kw">bool</span> esiste_multiplo(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">int</span> val) {
+    <span class="kw">return</span> esiste_multiploR(aLen, a, val, 0);
+}</code></pre>
+<p>Provata su <code>{16, 8, 24, 22, 6}</code>: <code>true</code> per 11, perché c&#39;è il 22; <code>false</code> per 7; <code>false</code> sull&#39;array vuoto.</p>
+</details></article>
+<article class="ex" id="esercizio-4"><h3>4 · Capovolgere un array <span class="lvl">medio</span></h3><p>Dal file <code>arrayR.c</code>: scrivi <code>void capovolgi_array(const size_t aLen, int a[])</code> con una funzione ricorsiva. Suggerimento: un intervallo <code>[left, right)</code> che si stringe dai due lati.</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="kw">void</span> capovolgi_arrayR(<span class="kw">int</span> a[], <span class="kw">const</span> <span class="kw">size_t</span> left, <span class="kw">const</span> <span class="kw">size_t</span> right) {
+    <span class="kw">if</span> (right - left &gt;= 2) {
+        <span class="kw">int</span> tmp = a[left];
+        a[left] = a[right - 1];
+        a[right - 1] = tmp;
+        capovolgi_arrayR(a, left + 1, right - 1);
+    }
+}
+
+<span class="kw">void</span> capovolgi_array(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">int</span> a[]) {
+    capovolgi_arrayR(a, 0, aLen);
+}</code></pre>
+<p>È la ricorsione mista della 10B. Con zero o un elemento nell&#39;intervallo non c&#39;è niente da scambiare. Provata: <code>{0, 1, …, 8}</code> diventa <code>{8, 7, …, 0}</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-5"><h3>5 · Copiare i multipli, crescente <span class="lvl">tipo esame</span></h3><p>«Scrivere una funzione <code>e2</code> che riceve un array (<code>aLen</code>, <code>a</code>), un secondo array (<code>*p_bLen</code>, <code>b</code>) e un intero <code>k</code> diverso da 0. <code>e2</code> è un involucro e chiama la funzione ricorsiva <code>e2R</code>, crescente e senza cicli, che copia in <code>b</code> gli elementi di <code>a</code> multipli di <code>k</code>, nello stesso ordine. Al più <code>*p_bLen</code> elementi vengono scritti; alla fine <code>*p_bLen</code> contiene il numero di elementi scritti.»</p>
+<details class="sol"><summary>Soluzione</summary><p>È <code>copia_maggiori_di</code> con un altro test. Qui la capacità viene salvata in un parametro, e <code>*p_bLen</code> fa da contatore: è l&#39;altra forma possibile, quella della domanda del pre-esame svolta nella 10B.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> copiaMultipliR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> *p_bLen, <span class="kw">size_t</span> cap, <span class="kw">int</span> b[], <span class="kw">int</span> k, <span class="kw">size_t</span> i) {
+    <span class="kw">if</span> (i &lt; aLen &amp;&amp; *p_bLen &lt; cap) {
+        <span class="kw">if</span> (a[i] % k == 0) {
+            b[*p_bLen] = a[i];
+            *p_bLen = *p_bLen + 1;
+        }
+        copiaMultipliR(aLen, a, p_bLen, cap, b, k, i + 1);
+    }
+}
+
+<span class="kw">void</span> copiaMultipli(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> *p_bLen, <span class="kw">int</span> b[], <span class="kw">int</span> k) {
+    <span class="kw">size_t</span> cap = *p_bLen;
+    *p_bLen = 0;
+    copiaMultipliR(aLen, a, p_bLen, cap, b, k, 0);
+}</code></pre>
+<p>Si chiamano <code>copiaMultipli</code> e <code>copiaMultipliR</code> per non confonderle con quelle della sezione «Verso l&#39;esame»: all&#39;esame sarebbero <code>e2</code> e <code>e2R</code>. Provata: con <code>a = {6, 7, -9, 0, 4, 12}</code> e <code>k = 3</code>, con capacità 10 scrive <code>{6, -9, 0, 12}</code> e lascia 4; con capacità 2 scrive <code>{6, -9}</code> e lascia 2.</p>
+</details></article>
+<article class="ex" id="esercizio-6"><h3>6 · Capovolgere una stringa sul posto (extra) <span class="lvl">difficile</span></h3><p>Dal file <code>stringheR.c</code>, l&#39;esercizio extra: scrivi <code>void capovolgi_str(char* pStr)</code> con la funzione <code>char* capovolgi_strR(const char* pStr, char* pStrInizio)</code>. Il suggerimento del file: il caso base restituisce <code>pStrInizio</code>; il passo salva il carattere corrente, chiama la ricorsione, scrive il carattere salvato nel puntatore ricevuto e restituisce quel puntatore più uno. Perché il carattere va salvato <strong>prima</strong> della chiamata?</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="kw">char</span>* capovolgi_strR(<span class="kw">const</span> <span class="kw">char</span>* pStr, <span class="kw">char</span>* pStrInizio) {
+    <span class="kw">if</span> (*pStr == <span class="str">'\0'</span>) {
+        <span class="kw">return</span> pStrInizio;              <span class="cm">// caso base: si comincia a scrivere dall'inizio</span>
+    }
+    <span class="kw">char</span> ch = *pStr;                    <span class="cm">// salvato prima: la risalita lo sovrascrive</span>
+    <span class="kw">char</span>* pDest = capovolgi_strR(pStr + 1, pStrInizio);
+    *pDest = ch;
+    <span class="kw">return</span> pDest + 1;
+}
+
+<span class="kw">void</span> capovolgi_str(<span class="kw">char</span>* pStr) {
+    capovolgi_strR(pStr, pStr);
+}</code></pre>
+<p>Scendendo, ogni chiamata mette da parte il suo carattere in una variabile locale: lo stack diventa la copia della stringa. Risalendo, l&#39;ultima chiamata scrive per prima, all&#39;inizio della stringa, e ogni chiamata passa a quella sopra il posto successivo. Il carattere va salvato prima perché le chiamate più profonde scrivono proprio nelle caselle iniziali: quando la prima chiamata riprende, la sua casella contiene già un altro carattere. Il terminatore non si sposta. Provata: <code>&quot;ciao&quot;</code> diventa <code>&quot;oaic&quot;</code>, la stringa vuota resta vuota.</p>
+</details></article>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:540px">
+<div class="sec-head"><span class="sec-num">§13</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>Che differenza c&#39;è tra ricorsione crescente e decrescente?</span></summary><div class="ans"><p>Nella decrescente l&#39;indice parte dal massimo e scende, con il caso base a 0. Nella crescente parte da 0, o dall&#39;inizio della stringa, e sale, con il caso base alla fine. All&#39;esame si chiamano co-variante e contro-variante.</p>
+</div></details>
+<details class="qa"><summary><span>Perché la ricorsione su stringhe non ha bisogno dell&#39;involucro?</span></summary><div class="ans"><p>Perché il puntatore fa da indice e il terminatore dice dove finisce: non servono né la lunghezza né un parametro in più. L&#39;involucro torna a servire quando i puntatori sono due.</p>
+</div></details>
+<details class="qa"><summary><span>Come si copia o si filtra con una funzione ricorsiva?</span></summary><div class="ans"><p>Con due indici, o due puntatori: uno legge e avanza sempre, l&#39;altro scrive e avanza solo quando un elemento viene tenuto. Nel caso base si aggiorna la dimensione, o si scrive il terminatore.</p>
+</div></details>
+<details class="qa"><summary><span>Come si scrivono due quantificatori annidati senza cicli?</span></summary><div class="ans"><p>Con due funzioni ricorsive: quella del quantificatore esterno usa come test locale una chiamata all&#39;altra. Per il sottoinsieme: un «per ogni» con <code>&amp;&amp;</code> che chiama un «esiste» con <code>||</code>.</p>
+</div></details>
+<details class="qa"><summary><span>Che cosa calcola Euclide esteso, e in quale momento della ricorsione?</span></summary><div class="ans"><p>Il massimo comun divisore di <code>a</code> e <code>b</code> e due coefficienti con <code>a·x + b·y</code> uguale a quel valore. Il massimo comun divisore nasce nel caso base; i coefficienti vengono calcolati risalendo, nell&#39;epilogo.</p>
+</div></details></div>
+</section>
+
+<section id="glossario" aria-labelledby="h-glossario" style="--h:620px">
+<div class="sec-head"><span class="sec-num">§14</span><h2 id="h-glossario">Glossario</h2><span class="slides">termini</span></div>
+<dl class="gloss">
+<div><dt>Ricorsione decrescente (co-variante)</dt><dd>Ricorsione in cui l&#39;indice parte dal valore massimo e scende fino al caso base, di solito 0.</dd></div>
+<div><dt>Ricorsione crescente (contro-variante)</dt><dd>Ricorsione in cui l&#39;indice parte da 0 e sale fino al caso base, la fine della sequenza.</dd></div>
+<div><dt>Ricorsione aritmetica</dt><dd>Ricorsione su numeri, che ricalca una definizione matematica scritta in termini di sé stessa.</dd></div>
+<div><dt>Parametri invarianti</dt><dd>Parametri che passano uguali da una chiamata ricorsiva all&#39;altra.</dd></div>
+<div><dt>Prefisso</dt><dd>Una stringa è prefisso di un&#39;altra se l&#39;altra comincia con tutti i suoi caratteri, nello stesso ordine.</dd></div>
+<div><dt>Delezione</dt><dd>In genetica, la perdita di un tratto di una sequenza di DNA.</dd></div>
+<div><dt>Algoritmo di Euclide</dt><dd>Metodo per il massimo comun divisore basato su MCD(a, b) = MCD(b, a mod b).</dd></div>
+<div><dt>Euclide esteso</dt><dd>Versione che calcola anche due coefficienti x e y con a·x + b·y = MCD(a, b).</dd></div>
+<div><dt>Identità di Bézout</dt><dd>L&#39;uguaglianza a·x + b·y = MCD(a, b), che ha sempre soluzioni intere.</dd></div>
+</dl>
+</section>
+
+<section id="checklist" aria-labelledby="h-checklist" style="--h:540px">
+<div class="sec-head"><span class="sec-num">§15</span><h2 id="h-checklist">Checklist</h2><span class="pill" id="check-progress">0 su 10</span></div>
+<p>Spunta quando sai fare la cosa senza guardare gli appunti. Le spunte restano salvate in questo browser.</p>
+<ul class="checklist" data-chiave="prog1-Lab09-checklist">
+<li><label><input type="checkbox" id="chk-1"><span>So scrivere «per ogni» ed «esiste» ricorsivi, crescenti e decrescenti.</span></label></li>
+<li><label><input type="checkbox" id="chk-2"><span>So scegliere il caso base come sequenza vuota, con il valore neutro.</span></label></li>
+<li><label><input type="checkbox" id="chk-3"><span>So scrivere una funzione ricorsiva su una stringa con *pStr e pStr + 1.</span></label></li>
+<li><label><input type="checkbox" id="chk-4"><span>So confrontare due stringhe ricorsivamente con il caso base giusto.</span></label></li>
+<li><label><input type="checkbox" id="chk-5"><span>So togliere caratteri da una stringa sul posto con due puntatori.</span></label></li>
+<li><label><input type="checkbox" id="chk-6"><span>So scrivere indice e involucro per una funzione ricorsiva su un array.</span></label></li>
+<li><label><input type="checkbox" id="chk-7"><span>So copiare in un secondo array rispettando la capacità, senza cicli.</span></label></li>
+<li><label><input type="checkbox" id="chk-8"><span>So leggere un array da tastiera con una funzione ricorsiva.</span></label></li>
+<li><label><input type="checkbox" id="chk-9"><span>So scrivere due quantificatori annidati con due funzioni ricorsive.</span></label></li>
+<li><label><input type="checkbox" id="chk-10"><span>So eseguire a mano Euclide esteso e controllare l&#39;identità.</span></label></li>
+</ul>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Slide «Ricorsione (parte 1)» (Lezione nº 9 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: 24 pagine; slide aggiuntive «Algoritmo di Euclide esteso»: 11 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre, con gli esercizi CodeRunner Lab09-Es1 Delezione basi, Lab09-Es2 Sottoinsieme ricorsivo, Lab09-Es3 Slalom sciistico.</li>
+<li>File <code>aritmeticaR.c</code>, <code>base_stringheR.c</code>, <code>stringheR.c</code>, <code>base_arrayR.c</code>, <code>arrayR.c</code> e testi di «Delezione basi», «Sottoinsieme ricorsivo» e «Slalom sciistico» del laboratorio 2025/26, dalla raccolta degli studenti e dai file di uno studente.</li>
+<li>Tutte le soluzioni sono mie. Tutti i programmi sono stati compilati con gcc 16.1 (<code>-Wall -Werror</code>) ed eseguiti; dove il file 2025/26 ha un <code>main</code> di collaudo, le funzioni lo superano. Lo slalom è stato confrontato con la ricerca esaustiva su circa 185 000 casi.</li>
+<li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">Raccolta di esercizi d&#39;esame</a>: esercizio ricorsivo sulle stringhe del pre-esame 2023/24.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

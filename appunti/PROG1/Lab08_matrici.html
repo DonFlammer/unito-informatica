@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab08 · Laboratorio 08: matrici</title>
+<meta name="lezione" content="Lab08">
+<meta name="data" content="2026-11-30">
+<meta name="description" content="Appunti dell'ottavo laboratorio di Programmazione I (canale B, Lab08): matrici rettangolari con dimensione nota in compilazione e in esecuzione, le righe come array, le funzioni di rettangolari.c, il controllo di un sudoku con le sotto-matrici, righe e colonne di numeri pari e non negativi, le statistiche sugli iris, la ricerca di una sottomatrice e i collegamenti ferroviari con un cambio, con tutti i programmi provati.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/lezioni/Lab08_matrici.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#la-matrice-rettangolare-due-sintassi"><span class="n">§1</span><span>La matrice rettangolare, due sintassi</span></a></li>
+<li><a href="#una-riga-e-un-array"><span class="n">§2</span><span>Una riga è un array</span></a></li>
+<li><a href="#es1-le-funzioni-di-rettangolari-c"><span class="n">§3</span><span>Es1: le funzioni di rettangolari.c</span></a></li>
+<li><a href="#sudoku-lab08-es1"><span class="n">§4</span><span>Sudoku: Lab08-Es1</span></a></li>
+<li><a href="#righe-e-colonne-pari-lab08-es2"><span class="n">§5</span><span>Righe e colonne pari: Lab08-Es2</span></a></li>
+<li><a href="#iris-statistiche-riga-per-riga"><span class="n">§6</span><span>Iris: statistiche riga per riga</span></a></li>
+<li><a href="#ricerca-di-sottomatrice-lab08-es3"><span class="n">§7</span><span>Ricerca di sottomatrice: Lab08-Es3</span></a></li>
+<li><a href="#cambio-treni-lab08-es4"><span class="n">§8</span><span>Cambio treni: Lab08-Es4</span></a></li>
+<li><a href="#i-simboli-di-questa-lezione"><span class="n">§9</span><span>I simboli di questa lezione</span></a></li>
+<li><a href="#esame"><span class="n">§10</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#quiz"><span class="n">§11</span><span>Quiz</span></a></li>
+<li><a href="#esercizi"><span class="n">§12</span><span>Esercizi</span></a></li>
+<li><a href="#domande"><span class="n">§13</span><span>Domande di ripasso</span></a></li>
+<li><a href="#glossario"><span class="n">§14</span><span>Glossario</span></a></li>
+<li><a href="#checklist"><span class="n">§15</span><span>Checklist</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Lezioni vicine">
+  <a class="vicina prec" href="09A_matrici.html" rel="prev" title="09A · Matrici"><span class="dir">← Lezione precedente</span><span class="vt">09A · Matrici</span></a>
+  <a class="vicina succ" href="10A_ricorsione.html" rel="next" title="10A · Ricorsione"><span class="dir">Lezione successiva →</span><span class="vt">10A · Ricorsione</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Lezione Lab08</nav>
+      <p class="eyebrow">Canale B · Laboratorio 08 · Programmazione I</p>
+      <h1>Laboratorio 08: matrici</h1>
+      <p class="lede">L&#39;ottavo laboratorio è tutto sulle matrici della 09A. Gli esercizi cambiano vestito, sudoku, fiori, treni, ma sotto ci sono sempre due cicli annidati e una o due sentinelle: il lavoro vero è capire quale «per ogni» e quale «esiste» si stanno scrivendo.</p>
+      <dl class="meta"><div><dt>Slide</dt><dd>Lab08 «Matrici», laboratorio canale B · 11 pagine, quattro esercizi su CodeRunner</dd></div><div><dt>Laboratorio</dt><dd>Elisa Marengo (turno B2, lun 30/11) e Valerio Basile (turno B1) · 14–17 · laboratorio Turing</dd></div><div><dt>Tempo di studio</dt><dd>3 ore, davanti a un computer</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-idea"><i></i>L'idea e il metodo, passo per passo</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:630px">
+<h2 id="tldr-title">La lezione in 7 punti</h2>
+<ul>
+<li>Una <strong>matrice rettangolare</strong> ha tutte le righe della stessa lunghezza. Gli indici di riga vanno da 0 a <code>ROWS</code> escluso, quelli di colonna da 0 a <code>COLS</code> escluso.</li>
+<li>Con le dimensioni fissate da <code>#define</code> il prototipo è <code>void fn(int m[ROWS][COLS])</code>. Con le dimensioni decise durante l&#39;esecuzione vanno passate <strong>prima</strong> della matrice: <code>void fn(size_t rows, size_t cols, int m[rows][cols])</code>.</li>
+<li><code>mat[i]</code> è l&#39;<strong>array della riga</strong> <code>i</code>: si passa a qualunque funzione che lavora su un array.</li>
+<li>Per una colonna non c&#39;è la stessa scorciatoia: si scorre con un ciclo su <code>r</code>, tenendo fermo <code>c</code>.</li>
+<li>Una <strong>sotto-matrice</strong> si visita con un angolo di partenza <code>(r0, c0)</code> e due indici che partono da 0: l&#39;elemento è <code>mat[r0 + i][c0 + j]</code>.</li>
+<li>Quasi ogni esercizio è una frase con «per ogni» ed «esiste»: una sentinella per quantificatore, quella interna dichiarata dentro il ciclo esterno.</li>
+<li>Una matrice quadrata di 0 e 1 può descrivere dei <strong>collegamenti</strong>: <code>mat[i][j] == 1</code> vuol dire che da <code>i</code> si arriva a <code>j</code>.</li>
+</ul>
+</section>
+
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È l&#39;ottavo laboratorio, al laboratorio Turing, dalle 14 alle 17: turno <strong>B2</strong> lunedì 30/11 con <strong>Elisa Marengo</strong> (sul Moodle del corso c&#39;è la registrazione di quel giorno). Il turno <strong>B1</strong> con <strong>Valerio Basile</strong> dovrebbe averlo fatto martedì 01/12. Serve tutta la <a href="09A_matrici.html">09A</a>, e della <a href="07A_algoritmi_su_array.html">07A</a> i test con «per ogni» ed «esiste».</p>
+<p><strong>Canali A e C.</strong> Le slide 2026/27 dei canali A e C non le ho viste. Negli anni scorsi i laboratori erano gli stessi nei tre canali.</p>
+<p><strong>Il materiale che ho e quello che non ho.</strong> Ho le slide, che per questo laboratorio sono solo undici e rimandano quasi tutto a Moodle. Non ho il «codice iniziale08» né i testi dei quattro esercizi CodeRunner del 2026/27. Che cosa ho usato al loro posto:</p>
+<ul>
+<li><code>rettangolari.c</code> e <code>iris.c</code>: i file del laboratorio <strong>2025/26</strong>, con le specifiche scritte nei commenti. Per gli iris i dati di quest&#39;anno sono diversi: l&#39;uscita attesa della slide 9 coincide con la mia solo in parte, e lo dico nella sezione;</li>
+<li><strong>Sudoku</strong> (Lab08-Es1) e <strong>Ricerca di sottomatrice</strong> (Lab08-Es3): sono esercizi nuovi, di cui conosco il titolo e una riga di descrizione. Ho scritto io una specifica ragionevole: il formato di ingresso e di uscita del testo vero può essere diverso;</li>
+<li><strong>Righe e colonne pari e nonnegative</strong> (Lab08-Es2): il testo del 2025/26, che ha lo stesso titolo;</li>
+<li><strong>Cambio treni</strong> (Lab08-Es4): nel 2025/26 usava una matrice irregolare; la slide 11 di quest&#39;anno parla di una matrice quadrata con <code>mat[i][j] == 1</code>. Ho tenuto le tre risposte del testo vecchio e la matrice nuova.</li>
+</ul>
+<p>Tutte le soluzioni sono mie. Tutti i programmi li ho compilati con <code>gcc -Wall -Werror</code> (gcc 16.1, Windows 11 a 64 bit) ed eseguiti sugli esempi riportati.</p>
+</div>
+
+
+<section id="la-matrice-rettangolare-due-sintassi" aria-labelledby="h-la-matrice-rettangolare-due-sintassi" style="--h:2240px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-la-matrice-rettangolare-due-sintassi">La matrice rettangolare, due sintassi</h2><span class="slides">slide 2–4</span></div>
+<p>Una matrice rettangolare è una tabella in cui tutte le righe hanno lo stesso numero di elementi, e quindi tutte le colonne hanno lo stesso numero di righe. La dimensione si scrive <code>ROWS × COLS</code>, righe prima delle colonne.</p>
+<figure class="grafico" id="grafico-1"><div class="g-quadro" style="aspect-ratio:560/370"><svg viewBox="0 0 560 370" role="img" aria-label="Una matrice con 4 righe e 5 colonne. Gli indici di riga vanno da 0 a 3, quelli di colonna da 0 a 4. In ambra l'elemento `mat[2][3]`: riga 2, colonna 3" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-1-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-1-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-1-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-1-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-1-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-1-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-1-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-1-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu" d="M124.6 134.55L502.6 134.55L502.6 84.09L124.6 84.09Z"/><path class="g-poligono g-blu" d="M124.6 185L502.6 185L502.6 134.55L124.6 134.55Z"/><path class="g-poligono g-blu" d="M124.6 235.45L502.6 235.45L502.6 185L124.6 185Z"/><path class="g-poligono g-blu" d="M124.6 285.91L502.6 285.91L502.6 235.45L124.6 235.45Z"/><path class="g-linea g-blu" d="M200.2 285.91L200.2 84.09"/><path class="g-linea g-blu" d="M275.8 285.91L275.8 84.09"/><path class="g-linea g-blu" d="M351.4 285.91L351.4 84.09"/><path class="g-linea g-blu" d="M427 285.91L427 84.09"/><path class="g-poligono g-ambra g-pieno" d="M351.4 235.45L427 235.45L427 185L351.4 185Z"/></svg><span class="g-et g-c g-testo g-grigio" style="left:56.00%;top:6.82%">colonne: j da 0 a COLS escluso</span><span class="g-et g-c g-testo g-grigio" style="left:29.00%;top:17.42%">0</span><span class="g-et g-c g-testo g-grigio" style="left:42.50%;top:17.42%">1</span><span class="g-et g-c g-testo g-grigio" style="left:56.00%;top:17.42%">2</span><span class="g-et g-c g-testo g-grigio" style="left:69.50%;top:17.42%">3</span><span class="g-et g-c g-testo g-grigio" style="left:83.00%;top:17.42%">4</span><span class="g-et g-c g-testo g-grigio" style="left:16.00%;top:29.55%">0</span><span class="g-et g-c g-testo g-grigio" style="left:16.00%;top:43.18%">1</span><span class="g-et g-c g-testo g-grigio" style="left:16.00%;top:56.82%">2</span><span class="g-et g-c g-testo g-grigio" style="left:16.00%;top:70.45%">3</span><span class="g-et g-c g-testo g-blu" style="left:29.00%;top:29.55%">4</span><span class="g-et g-c g-testo g-blu" style="left:42.50%;top:29.55%">3</span><span class="g-et g-c g-testo g-blu" style="left:56.00%;top:29.55%">2</span><span class="g-et g-c g-testo g-blu" style="left:69.50%;top:29.55%">-1</span><span class="g-et g-c g-testo g-blu" style="left:83.00%;top:29.55%">-3</span><span class="g-et g-c g-testo g-blu" style="left:29.00%;top:43.18%">3</span><span class="g-et g-c g-testo g-blu" style="left:42.50%;top:43.18%">2</span><span class="g-et g-c g-testo g-blu" style="left:56.00%;top:43.18%">0</span><span class="g-et g-c g-testo g-blu" style="left:69.50%;top:43.18%">-2</span><span class="g-et g-c g-testo g-blu" style="left:83.00%;top:43.18%">7</span><span class="g-et g-c g-testo g-blu" style="left:29.00%;top:56.82%">2</span><span class="g-et g-c g-testo g-blu" style="left:42.50%;top:56.82%">12</span><span class="g-et g-c g-testo g-blu" style="left:56.00%;top:56.82%">6</span><span class="g-et g-c g-testo g-ambra" style="left:69.50%;top:56.82%">8</span><span class="g-et g-c g-testo g-blu" style="left:83.00%;top:56.82%">-4</span><span class="g-et g-c g-testo g-blu" style="left:29.00%;top:70.45%">1</span><span class="g-et g-c g-testo g-blu" style="left:42.50%;top:70.45%">-3</span><span class="g-et g-c g-testo g-blu" style="left:56.00%;top:70.45%">2</span><span class="g-et g-c g-testo g-blu" style="left:69.50%;top:70.45%">2</span><span class="g-et g-c g-testo g-blu" style="left:83.00%;top:70.45%">-4</span><span class="g-et g-c g-testo g-grigio" style="left:7.00%;top:50.00%">i</span><span class="g-et g-c g-testo g-grigio" style="left:56.00%;top:90.15%">righe: i da 0 a ROWS escluso</span></div><figcaption>Una matrice con 4 righe e 5 colonne. Gli indici di riga vanno da 0 a 3, quelli di colonna da 0 a 4. In ambra l&#39;elemento <code>mat[2][3]</code>: riga 2, colonna 3</figcaption></figure>
+<p>In C ci sono due modi di fissare le dimensioni, e cambiano il prototipo delle funzioni.</p>
+<p><strong>Dimensione nota in compilazione.</strong> Le dimensioni sono costanti, di solito con <code>#define</code>. La funzione le conosce già, e riceve solo la matrice.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#define</span> ROWS  4
+<span class="kw">#define</span> COLS  5
+
+<span class="cm">// Prototipo</span>
+<span class="kw">void</span> azzera(<span class="kw">int</span> m[ROWS][COLS]);
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">int</span> mat[ROWS][COLS];
+    azzera(mat);                    <span class="cm">// Chiamata</span>
+    printf(<span class="str">&quot;%d\n&quot;</span>, mat[3][4]);
+    <span class="kw">return</span> 0;
+}
+
+<span class="kw">void</span> azzera(<span class="kw">int</span> m[ROWS][COLS]) {
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; ROWS; i++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; COLS; j++) {
+            m[i][j] = 0;
+        }
+    }
+}</code></pre>
+<p><strong>Dimensione nota in esecuzione</strong> (dal C99). Le dimensioni sono variabili: possono essere lette da tastiera. La funzione le riceve come parametri, e devono venire <strong>prima</strong> della matrice, perché il tipo <code>int m[rows][cols]</code> le usa.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="cm">// Prototipo</span>
+<span class="kw">void</span> azzeraVar(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> m[rows][cols]);
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">size_t</span> rows = 4, cols = 5;
+    <span class="kw">int</span> mat[rows][cols];
+    azzeraVar(rows, cols, mat);     <span class="cm">// Chiamata</span>
+    printf(<span class="str">&quot;%d\n&quot;</span>, mat[3][4]);
+    <span class="kw">return</span> 0;
+}
+
+<span class="kw">void</span> azzeraVar(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> m[rows][cols]) {
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; rows; i++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; cols; j++) {
+            m[i][j] = 0;
+        }
+    }
+}</code></pre>
+<p>Tutti e due stampano <code>0</code>. In tutti e due i casi alla funzione arriva l&#39;indirizzo della matrice, non una copia: quello che la funzione scrive resta.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Compilazione</th><th>Esecuzione</th></tr></thead><tbody><tr><td>definizione</td><td><code>int mat[ROWS][COLS];</code></td><td><code>int mat[rows][cols];</code></td></tr>
+<tr><td>prototipo</td><td><code>void fn(int m[ROWS][COLS]);</code></td><td><code>void fn(size_t rows, size_t cols, int m[rows][cols]);</code></td></tr>
+<tr><td>chiamata</td><td><code>fn(mat);</code></td><td><code>fn(rows, cols, mat);</code></td></tr>
+<tr><td>inizializzazione con <code>{ … }</code></td><td>sì</td><td>no: va riempita con un ciclo</td></tr>
+<tr><td>esercizi che la usano</td><td><code>rettangolari.c</code>, <code>iris.c</code>, sudoku</td><td>quelli che leggono le dimensioni dall&#39;ingresso</td></tr></tbody></table></div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Un programma legge due numeri <code>r</code> e <code>c</code> e poi <code>r * c</code> interi. Quale delle due sintassi serve, e qual è il prototipo di una funzione che legge i dati?</span></summary><div class="ans"><p>Quella con la dimensione nota in esecuzione. Prototipo: <code>void leggi_matrice(const size_t rows, const size_t cols, int mat[rows][cols]);</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>mat[i][j]</code>: riga <code>i</code> in <code>[0, ROWS)</code>, colonna <code>j</code> in <code>[0, COLS)</code>.</li>
+<li>Dimensioni variabili: nel prototipo vengono prima della matrice.</li>
+<li>Alla funzione arriva l&#39;indirizzo: le modifiche restano.</li>
+</ul>
+</div>
+</section>
+
+<section id="una-riga-e-un-array" aria-labelledby="h-una-riga-e-un-array" style="--h:1030px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-una-riga-e-un-array">Una riga è un array</h2><span class="slides">slide 5</span></div>
+<p>Una matrice in C è un array di righe, e ogni riga è un array. L&#39;espressione <code>mat[i]</code>, con un solo indice, è l&#39;array della riga <code>i</code>: ha <code>COLS</code> elementi, e si può passare a qualunque funzione scritta per gli array.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">int</span> somma_array(<span class="kw">const</span> <span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">int</span> somma = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; aLen; i++) {
+        somma += a[i];
+    }
+    <span class="kw">return</span> somma;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">size_t</span> rows = 3, cols = 4;
+    <span class="kw">int</span> mat[rows][cols];
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; rows; i++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; cols; j++) {
+            mat[i][j] = (<span class="kw">int</span>)(i * 10 + j);
+        }
+    }
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; rows; i++) {
+        printf(<span class="str">&quot;riga %zu: somma %d\n&quot;</span>, i, somma_array(cols, mat[i]));
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Stampa le somme 6, 46 e 86. La funzione <code>somma_array</code> non sa niente di matrici: riceve la lunghezza <code>cols</code> e l&#39;indirizzo del primo elemento della riga.</p>
+<p>Funziona perché la matrice è memorizzata per righe: gli elementi di una riga sono vicini in memoria, uno dopo l&#39;altro, come in un array. Per le colonne non è così: gli elementi di una colonna distano <code>cols</code> posti l&#39;uno dall&#39;altro, e non formano un array da passare. Una colonna si scorre con un ciclo su <code>r</code> e l&#39;indice <code>c</code> fermo, oppure si copia prima in un array d&#39;appoggio.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa cambia nella chiamata per sommare la sola riga 2? E si può scrivere <code>somma_array(rows, mat[1])</code>?</span></summary><div class="ans"><p>Per la riga 2: <code>somma_array(cols, mat[2])</code>. La seconda chiamata si compila, ma passa la lunghezza sbagliata: una riga ha <code>cols</code> elementi, non <code>rows</code>. Con <code>rows</code> minore di <code>cols</code> somma solo una parte della riga; con <code>rows</code> maggiore sconfina nella riga dopo.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>mat[i]</code> è l&#39;array della riga <code>i</code>, lungo <code>cols</code>.</li>
+<li>Le colonne non sono array: ciclo su <code>r</code> con <code>c</code> fermo.</li>
+</ul>
+</div>
+</section>
+
+<section id="es1-le-funzioni-di-rettangolari-c" aria-labelledby="h-es1-le-funzioni-di-rettangolari-c" style="--h:2620px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-es1-le-funzioni-di-rettangolari-c">Es1: le funzioni di rettangolari.c</h2><span class="slides">slide 6</span></div>
+<p>Il primo esercizio è un file con un <code>main</code> già scritto, che fa da collaudo, e sei funzioni da completare su matrici 5 × 8 con le dimensioni fissate da <code>#define</code>. Le specifiche qui sotto sono quelle del file 2025/26.</p>
+<p><strong><code>matrici_uguali</code>.</strong> «Per ogni posizione, i due elementi sono uguali»: un «per ogni» su due indici, con una sola sentinella che ferma tutti e due i cicli.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> matrici_uguali(<span class="kw">const</span> <span class="kw">int</span> matA[ROWS][COLS],
+                    <span class="kw">const</span> <span class="kw">int</span> matB[ROWS][COLS])
+{
+    <span class="kw">bool</span> uguali = <span class="kw">true</span>;   <span class="cm">// ipotesi: tutte le coppie di elementi sono uguali</span>
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; ROWS &amp;&amp; uguali; r++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; COLS &amp;&amp; uguali; c++) {
+            <span class="kw">if</span> (matA[r][c] != matB[r][c]) {
+                uguali = <span class="kw">false</span>;
+            }
+        }
+    }
+    <span class="kw">return</span> uguali;
+}</code></pre>
+<p><strong><code>init_alternate</code>.</strong> Riempie le righe di indice pari copiando l&#39;array <code>pPari</code> e quelle di indice dispari copiando <code>pDispari</code>. Invece di scrivere due volte il ciclo interno, si sceglie prima da quale array copiare.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> init_alternate(<span class="kw">int</span> mat[ROWS][COLS],
+                    <span class="kw">const</span> <span class="kw">int</span>* pPari, <span class="kw">const</span> <span class="kw">int</span>* pDispari)
+{
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; ROWS; r++) {
+        <span class="kw">const</span> <span class="kw">int</span>* pSorgente = (r % 2 == 0) ? pPari : pDispari;
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; COLS; c++) {
+            mat[r][c] = pSorgente[c];
+        }
+    }
+}</code></pre>
+<p><strong><code>imposta_riga</code> e <code>imposta_colonna</code>.</strong> Scrivono <code>val</code> in tutta una riga o in tutta una colonna; se l&#39;indice non è valido non fanno niente. Il <code>main</code> le prova apposta con indici sbagliati: 5, 500, 8 e 25.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> imposta_riga(<span class="kw">int</span> mat[ROWS][COLS], <span class="kw">const</span> <span class="kw">size_t</span> r, <span class="kw">const</span> <span class="kw">int</span> val)
+{
+    <span class="kw">if</span> (r &lt; ROWS) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; COLS; c++) {
+            mat[r][c] = val;
+        }
+    }
+}
+
+<span class="kw">void</span> imposta_colonna(<span class="kw">int</span> mat[ROWS][COLS], <span class="kw">const</span> <span class="kw">size_t</span> c, <span class="kw">const</span> <span class="kw">int</span> val)
+{
+    <span class="kw">if</span> (c &lt; COLS) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; ROWS; r++) {
+            mat[r][c] = val;
+        }
+    }
+}</code></pre>
+<p>Il controllo è solo <code>r &lt; ROWS</code>: un <code>size_t</code> non è mai negativo, e scrivere anche <code>r &gt;= 0</code> non aggiunge niente. Le due funzioni sono lo stesso ciclo con i ruoli scambiati: in una gira <code>c</code> e sta fermo <code>r</code>, nell&#39;altra il contrario.</p>
+<p><strong><code>elem_div_riga</code> e <code>elem_div_mat</code>.</strong> Una riga ha un <strong>elemento divisivo</strong> in posizione <code>j</code> se tutti gli elementi della riga sono divisibili per quello di posto <code>j</code>. Una matrice è <strong>divisiva</strong> se ogni riga ha almeno una posizione divisiva.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> elem_div_riga(<span class="kw">const</span> <span class="kw">int</span> pRiga[COLS], <span class="kw">const</span> <span class="kw">size_t</span> j)
+{
+    <span class="kw">bool</span> divisivo = (j &lt; COLS &amp;&amp; pRiga[j] != 0);
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; COLS &amp;&amp; divisivo; c++) {
+        <span class="kw">if</span> (pRiga[c] % pRiga[j] != 0) {
+            divisivo = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">return</span> divisivo;
+}
+
+<span class="kw">bool</span> elem_div_mat(<span class="kw">const</span> <span class="kw">int</span> mat[ROWS][COLS])
+{
+    <span class="kw">bool</span> tutte = <span class="kw">true</span>;                      <span class="cm">// per ogni riga...</span>
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; ROWS &amp;&amp; tutte; r++) {
+        <span class="kw">bool</span> esiste = <span class="kw">false</span>;                <span class="cm">// ...esiste una posizione divisiva</span>
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; COLS &amp;&amp; !esiste; j++) {
+            <span class="kw">if</span> (elem_div_riga(mat[r], j)) {
+                esiste = <span class="kw">true</span>;
+            }
+        }
+        <span class="kw">if</span> (!esiste) {
+            tutte = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">return</span> tutte;
+}</code></pre>
+<p>Qui ci sono tre quantificatori uno dentro l&#39;altro: «<strong>per ogni</strong> riga <strong>esiste</strong> una posizione <code>j</code> per cui <strong>per ogni</strong> elemento della riga…». Il più interno è chiuso dentro <code>elem_div_riga</code>, che riceve la riga come array con <code>mat[r]</code>. Gli altri due sono le due sentinelle di <code>elem_div_mat</code>: quella esterna parte da <code>true</code>, quella interna da <code>false</code> ed è dichiarata dentro il ciclo esterno, così riparte da capo a ogni riga.</p>
+<p>Il valore iniziale <code>pRiga[j] != 0</code> evita una divisione per zero: se l&#39;elemento di posto <code>j</code> è 0, il resto <code>pRiga[c] % 0</code> farebbe terminare il programma con un errore. Il file 2025/26 non dice che cosa fare in quel caso; ho scelto di rispondere <code>false</code>.</p>
+<p>Con queste sei funzioni il <code>main</code> del file stampa cinque volte <code>Ok.</code>. La matrice a righe alternate è quella attesa, e così quella con le righe e le colonne impostate. Non sono divisive né la matrice che alterna le righe <code>3 5 7 11 13 17 19 23</code> e <code>4 8 12 … 32</code>, né quella con tutte le righe uguali alla prima. Quella con tutte le righe <code>4 8 12 … 32</code> lo è.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>La riga <code>{4, 8, 12, 16, 20, 24, 28, 32}</code> ha un elemento divisivo? In quale posizione? E la riga <code>{6, 4, 12, 8, 2, 10, 14, 16}</code>?</span></summary><div class="ans"><p>La prima sì, in posizione 0: tutti sono multipli di 4. La seconda sì, in posizione 4: tutti sono multipli di 2.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Un «per ogni» su tutta la matrice: una sentinella sola nelle due condizioni.</li>
+<li>«Per ogni riga esiste…»: due sentinelle, quella interna dichiarata dentro il ciclo esterno.</li>
+<li>Indici <code>size_t</code>: basta controllare <code>r &lt; ROWS</code>.</li>
+</ul>
+</div>
+</section>
+
+<section id="sudoku-lab08-es1" aria-labelledby="h-sudoku-lab08-es1" style="--h:2860px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-sudoku-lab08-es1">Sudoku: Lab08-Es1</h2><span class="slides">slide 7</span></div>
+<p>Un sudoku risolto è una griglia 9 × 9 in cui ogni riga, ogni colonna e ognuno dei nove riquadri 3 × 3 contiene tutte le cifre da 1 a 9, ognuna una volta. Il testo dell&#39;esercizio non ce l&#39;ho; la versione che ho risolto: il programma legge 81 interi, riga per riga, e stampa <code>VALIDO</code> se la griglia rispetta le tre regole, <code>NON VALIDO</code> altrimenti.</p>
+<p>I controlli sono 27, nove per tipo, e sono tutti lo stesso controllo: «questi nove valori sono le cifre da 1 a 9, senza ripetizioni». Conviene scriverlo una volta sola, su un array, e poi dargli da controllare una riga, una colonna o un riquadro.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">#define</span> N 9
+<span class="kw">#define</span> LATO 3
+
+<span class="cm">// true se i 9 valori contengono ogni cifra da 1 a 9 una volta sola</span>
+<span class="kw">bool</span> nove_cifre_diverse(<span class="kw">const</span> <span class="kw">int</span> valori[N]) {
+    <span class="kw">bool</span> vista[N + 1] = { <span class="kw">false</span> };          <span class="cm">// vista[d]: la cifra d e' gia' comparsa</span>
+    <span class="kw">bool</span> valido = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; N &amp;&amp; valido; i++) {
+        <span class="kw">int</span> d = valori[i];
+        <span class="kw">if</span> (d &lt; 1 || d &gt; N || vista[d]) {
+            valido = <span class="kw">false</span>;
+        } <span class="kw">else</span> {
+            vista[d] = <span class="kw">true</span>;
+        }
+    }
+    <span class="kw">return</span> valido;
+}
+
+<span class="kw">bool</span> righe_valide(<span class="kw">const</span> <span class="kw">int</span> g[N][N]) {
+    <span class="kw">bool</span> valido = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; N &amp;&amp; valido; r++) {
+        valido = nove_cifre_diverse(g[r]);  <span class="cm">// una riga e' un array</span>
+    }
+    <span class="kw">return</span> valido;
+}
+
+<span class="kw">bool</span> colonne_valide(<span class="kw">const</span> <span class="kw">int</span> g[N][N]) {
+    <span class="kw">bool</span> valido = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; N &amp;&amp; valido; c++) {
+        <span class="kw">int</span> colonna[N];
+        <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; N; r++) {
+            colonna[r] = g[r][c];
+        }
+        valido = nove_cifre_diverse(colonna);
+    }
+    <span class="kw">return</span> valido;
+}
+
+<span class="kw">bool</span> riquadri_validi(<span class="kw">const</span> <span class="kw">int</span> g[N][N]) {
+    <span class="kw">bool</span> valido = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> q = 0; q &lt; N &amp;&amp; valido; q++) {
+        <span class="kw">size_t</span> r0 = (q / LATO) * LATO;      <span class="cm">// riga dell'angolo in alto a sinistra</span>
+        <span class="kw">size_t</span> c0 = (q % LATO) * LATO;      <span class="cm">// colonna dello stesso angolo</span>
+        <span class="kw">int</span> riquadro[N];
+        <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; N; i++) {
+            riquadro[i] = g[r0 + i / LATO][c0 + i % LATO];
+        }
+        valido = nove_cifre_diverse(riquadro);
+    }
+    <span class="kw">return</span> valido;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">int</span> g[N][N];
+    <span class="kw">bool</span> letto = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; N &amp;&amp; letto; r++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; N &amp;&amp; letto; c++) {
+            letto = (1 == scanf(<span class="str">&quot;%d&quot;</span>, &amp;g[r][c]));
+        }
+    }
+    <span class="kw">if</span> (letto &amp;&amp; righe_valide(g) &amp;&amp; colonne_valide(g) &amp;&amp; riquadri_validi(g)) {
+        puts(<span class="str">&quot;VALIDO&quot;</span>);
+    } <span class="kw">else</span> {
+        puts(<span class="str">&quot;NON VALIDO&quot;</span>);
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Tre modi diversi di consegnare nove valori alla stessa funzione:</p>
+<ul>
+<li>una <strong>riga</strong> è già un array: <code>g[r]</code>;</li>
+<li>una <strong>colonna</strong> va copiata in un array d&#39;appoggio, con <code>r</code> che gira e <code>c</code> fermo;</li>
+<li>un <strong>riquadro</strong> è una sotto-matrice 3 × 3. Si trova il suo angolo in alto a sinistra <code>(r0, c0)</code> e si visitano le nove caselle.</li>
+</ul>
+<figure class="grafico" id="grafico-2"><div class="g-quadro" style="aspect-ratio:560/515"><svg viewBox="0 0 560 515" role="img" aria-label="I nove riquadri del sudoku, numerati con `q` da 0 a 8, e sotto ogni numero l'angolo in alto a sinistra `(r0, c0)`. La riga dell'angolo è `(q / 3) * 3`, la colonna `(q % 3) * 3`: la divisione intera dice in quale fascia orizzontale sta il riquadro, il resto in quale fascia verticale" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-2-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-2-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-2-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-2-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-2-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-2-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-2-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-2-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu" d="M44.8 179.13L201.6 179.13L201.6 22.39L44.8 22.39Z"/><path class="g-poligono g-blu" d="M201.6 179.13L358.4 179.13L358.4 22.39L201.6 22.39Z"/><path class="g-poligono g-blu" d="M358.4 179.13L515.2 179.13L515.2 22.39L358.4 22.39Z"/><path class="g-poligono g-blu" d="M44.8 335.87L201.6 335.87L201.6 179.13L44.8 179.13Z"/><path class="g-poligono g-ambra g-pieno" d="M201.6 335.87L358.4 335.87L358.4 179.13L201.6 179.13Z"/><path class="g-poligono g-blu" d="M358.4 335.87L515.2 335.87L515.2 179.13L358.4 179.13Z"/><path class="g-poligono g-blu" d="M44.8 492.61L201.6 492.61L201.6 335.87L44.8 335.87Z"/><path class="g-poligono g-blu" d="M201.6 492.61L358.4 492.61L358.4 335.87L201.6 335.87Z"/><path class="g-poligono g-blu" d="M358.4 492.61L515.2 492.61L515.2 335.87L358.4 335.87Z"/></svg><span class="g-et g-c g-testo g-blu" style="left:22.00%;top:15.76%">q = 0</span><span class="g-et g-c g-testo g-grigio" style="left:22.00%;top:23.37%">(0, 0)</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:15.76%">q = 1</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:23.37%">(0, 3)</span><span class="g-et g-c g-testo g-blu" style="left:78.00%;top:15.76%">q = 2</span><span class="g-et g-c g-testo g-grigio" style="left:78.00%;top:23.37%">(0, 6)</span><span class="g-et g-c g-testo g-blu" style="left:22.00%;top:46.20%">q = 3</span><span class="g-et g-c g-testo g-grigio" style="left:22.00%;top:53.80%">(3, 0)</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:46.20%">q = 4</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:53.80%">(3, 3)</span><span class="g-et g-c g-testo g-blu" style="left:78.00%;top:46.20%">q = 5</span><span class="g-et g-c g-testo g-grigio" style="left:78.00%;top:53.80%">(3, 6)</span><span class="g-et g-c g-testo g-blu" style="left:22.00%;top:76.63%">q = 6</span><span class="g-et g-c g-testo g-grigio" style="left:22.00%;top:84.24%">(6, 0)</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:76.63%">q = 7</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:84.24%">(6, 3)</span><span class="g-et g-c g-testo g-blu" style="left:78.00%;top:76.63%">q = 8</span><span class="g-et g-c g-testo g-grigio" style="left:78.00%;top:84.24%">(6, 6)</span></div><figcaption>I nove riquadri del sudoku, numerati con <code>q</code> da 0 a 8, e sotto ogni numero l&#39;angolo in alto a sinistra <code>(r0, c0)</code>. La riga dell&#39;angolo è <code>(q / 3) * 3</code>, la colonna <code>(q % 3) * 3</code>: la divisione intera dice in quale fascia orizzontale sta il riquadro, il resto in quale fascia verticale</figcaption></figure>
+<p>Dentro il riquadro la stessa coppia di operazioni trasforma il contatore <code>i</code>, da 0 a 8, nei due scostamenti: <code>i / 3</code> è la riga dentro il riquadro, <code>i % 3</code> la colonna. È la formula <code>i * COLS + j</code> della 09A letta al contrario.</p>
+<p>L&#39;array <code>vista</code> ha 10 caselle e non 9, per poter usare la cifra stessa come indice: <code>vista[d]</code> con <code>d</code> da 1 a 9; la casella 0 resta inutilizzata. Il controllo <code>d &lt; 1 || d &gt; N</code> viene <strong>prima</strong> di <code>vista[d]</code> nella stessa condizione: con una cifra fuori intervallo il cortocircuito evita di leggere fuori dall&#39;array.</p>
+<p>L&#39;ho provato con quattro griglie: una soluzione corretta dà <code>VALIDO</code>; la stessa con due caselle scambiate in una riga dà <code>NON VALIDO</code>, perché le righe vanno ancora bene ma due colonne no; un quadrato in cui ogni riga è la precedente spostata di un posto ha righe e colonne giuste e riquadri sbagliati; una griglia con uno 0 viene rifiutata.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Per il riquadro <code>q = 5</code>, quali sono <code>r0</code> e <code>c0</code>? E quale casella della griglia viene letta con <code>i = 7</code>?</span></summary><div class="ans"><p><code>r0 = (5 / 3) * 3 = 3</code> e <code>c0 = (5 % 3) * 3 = 6</code>. Con <code>i = 7</code>: riga <code>3 + 7 / 3 = 5</code>, colonna <code>6 + 7 % 3 = 7</code>, cioè <code>g[5][7]</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Lo stesso controllo su righe, colonne e riquadri: una funzione su un array di nove valori.</li>
+<li>Sotto-matrice: angolo <code>(r0, c0)</code> più gli scostamenti <code>i</code> e <code>j</code>.</li>
+<li><code>q / 3</code> e <code>q % 3</code> trasformano un numero da 0 a 8 in una coppia riga-colonna.</li>
+</ul>
+</div>
+</section>
+
+<section id="righe-e-colonne-pari-lab08-es2" aria-labelledby="h-righe-e-colonne-pari-lab08-es2" style="--h:2090px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-righe-e-colonne-pari-lab08-es2">Righe e colonne pari: Lab08-Es2</h2><span class="slides">slide 8</span></div>
+<p>Il programma legge una matrice rettangolare e stampa tutte le coppie di indici <code>r c</code> per cui tutti i numeri della riga <code>r</code> <strong>e</strong> tutti quelli della colonna <code>c</code> sono pari e non negativi. L&#39;ingresso: le dimensioni <code>rows</code> e <code>cols</code>, poi <code>rows * cols</code> interi. L&#39;uscita: una coppia per riga. È il testo del 2025/26.</p>
+<p>La proprietà chiesta è fatta di due «per ogni» indipendenti, uno sulla riga e uno sulla colonna. Scritti come due funzioni, il <code>main</code> diventa la lettura della frase.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">void</span> leggi_matrice(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> mat[rows][cols]) {
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; rows; r++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols; c++) {
+            scanf(<span class="str">&quot;%d&quot;</span>, &amp;mat[r][c]);
+        }
+    }
+}
+
+<span class="kw">bool</span> pari_non_negativo(<span class="kw">const</span> <span class="kw">int</span> x) {
+    <span class="kw">return</span> x &gt;= 0 &amp;&amp; x % 2 == 0;
+}
+
+<span class="cm">// per ogni c in [0, cols): mat[r][c] e' pari e non negativo</span>
+<span class="kw">bool</span> riga_ok(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> mat[rows][cols], <span class="kw">const</span> <span class="kw">size_t</span> r) {
+    <span class="kw">bool</span> ok = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols &amp;&amp; ok; c++) {
+        ok = pari_non_negativo(mat[r][c]);
+    }
+    <span class="kw">return</span> ok;
+}
+
+<span class="cm">// per ogni r in [0, rows): mat[r][c] e' pari e non negativo</span>
+<span class="kw">bool</span> colonna_ok(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> mat[rows][cols], <span class="kw">const</span> <span class="kw">size_t</span> c) {
+    <span class="kw">bool</span> ok = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; rows &amp;&amp; ok; r++) {
+        ok = pari_non_negativo(mat[r][c]);
+    }
+    <span class="kw">return</span> ok;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">size_t</span> rows, cols;
+    scanf(<span class="str">&quot;%zu %zu&quot;</span>, &amp;rows, &amp;cols);
+    <span class="kw">int</span> mat[rows][cols];
+    leggi_matrice(rows, cols, mat);
+
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; rows; r++) {
+        <span class="kw">if</span> (riga_ok(rows, cols, mat, r)) {
+            <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols; c++) {
+                <span class="kw">if</span> (colonna_ok(rows, cols, mat, c)) {
+                    printf(<span class="str">&quot;%zu %zu\n&quot;</span>, r, c);
+                }
+            }
+        }
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<figure class="grafico" id="grafico-3"><div class="g-quadro" style="aspect-ratio:560/314"><svg viewBox="0 0 560 314" role="img" aria-label="Una matrice 3 × 4. La riga 0 ha solo numeri pari e non negativi, e così le colonne 1 e 3, in verde. Le coppie stampate sono gli incroci tra una riga buona e una colonna buona: `0 1` e `0 3`" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-3-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-3-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-3-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-3-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-3-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-3-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-3-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-3-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-verde g-pieno" d="M134.4 106.54L492.8 106.54L492.8 56.07L134.4 56.07Z"/><path class="g-poligono g-verde g-pieno" d="M224 207.46L313.6 207.46L313.6 56.07L224 56.07Z"/><path class="g-poligono g-verde g-pieno" d="M403.2 207.46L492.8 207.46L492.8 56.07L403.2 56.07Z"/><path class="g-poligono g-grigio" d="M134.4 207.46L492.8 207.46L492.8 56.07L134.4 56.07Z"/><path class="g-linea g-grigio" d="M134.4 157L492.8 157"/><path class="g-linea g-grigio" d="M134.4 106.54L492.8 106.54"/><path class="g-linea g-grigio" d="M224 207.46L224 56.07"/><path class="g-linea g-grigio" d="M313.6 207.46L313.6 56.07"/><path class="g-linea g-grigio" d="M403.2 207.46L403.2 56.07"/></svg><span class="g-et g-c g-testo g-grigio" style="left:32.00%;top:9.82%">0</span><span class="g-et g-c g-testo g-verde" style="left:48.00%;top:9.82%">1</span><span class="g-et g-c g-testo g-grigio" style="left:64.00%;top:9.82%">2</span><span class="g-et g-c g-testo g-verde" style="left:80.00%;top:9.82%">3</span><span class="g-et g-c g-testo g-verde" style="left:17.00%;top:25.89%">0</span><span class="g-et g-c g-testo g-grigio" style="left:17.00%;top:41.96%">1</span><span class="g-et g-c g-testo g-grigio" style="left:17.00%;top:58.04%">2</span><span class="g-et g-c g-testo g-verde" style="left:32.00%;top:25.89%">2</span><span class="g-et g-c g-testo g-verde" style="left:48.00%;top:25.89%">4</span><span class="g-et g-c g-testo g-verde" style="left:64.00%;top:25.89%">0</span><span class="g-et g-c g-testo g-verde" style="left:80.00%;top:25.89%">6</span><span class="g-et g-c g-testo g-grigio" style="left:32.00%;top:41.96%">1</span><span class="g-et g-c g-testo g-verde" style="left:48.00%;top:41.96%">8</span><span class="g-et g-c g-testo g-grigio" style="left:64.00%;top:41.96%">3</span><span class="g-et g-c g-testo g-verde" style="left:80.00%;top:41.96%">2</span><span class="g-et g-c g-testo g-grigio" style="left:32.00%;top:58.04%">4</span><span class="g-et g-c g-testo g-verde" style="left:48.00%;top:58.04%">0</span><span class="g-et g-c g-testo g-grigio" style="left:64.00%;top:58.04%">5</span><span class="g-et g-c g-testo g-verde" style="left:80.00%;top:58.04%">8</span><span class="g-et g-c g-testo g-grigio" style="left:56.00%;top:82.14%">stampa: 0 1 e 0 3</span></div><figcaption>Una matrice 3 × 4. La riga 0 ha solo numeri pari e non negativi, e così le colonne 1 e 3, in verde. Le coppie stampate sono gli incroci tra una riga buona e una colonna buona: <code>0 1</code> e <code>0 3</code></figcaption></figure>
+<p>Con l&#39;ingresso della figura, <code>3 4</code> seguito da <code>2 4 0 6</code>, <code>1 8 3 2</code>, <code>4 0 5 8</code>, il programma stampa <code>0 1</code> e <code>0 3</code>. Con <code>2 2</code> e la matrice <code>1 2</code>, <code>3 4</code> non stampa niente.</p>
+<p>Due dettagli:</p>
+<ul>
+<li>lo 0 è pari e non negativo: conta come buono;</li>
+<li>in C il resto di un numero negativo dispari è negativo, <code>-3 % 2</code> vale −1. Il test <code>x % 2 == 0</code> per «pari» funziona con qualunque segno; quello sbagliato sarebbe <code>x % 2 == 1</code> per «dispari».</li>
+</ul>
+<p>Questa versione ricontrolla ogni colonna per ogni riga buona. Va bene per le dimensioni di un esercizio. Per non ripetere i controlli, si calcola una volta un array <code>bool colonnaBuona[cols]</code> e poi lo si consulta.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Una matrice ha 2 righe buone e 3 colonne buone. Quante coppie stampa il programma?</span></summary><div class="ans"><p>Sei: ogni riga buona con ogni colonna buona.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Due proprietà indipendenti: due funzioni, ognuna con la sua sentinella.</li>
+<li><code>x % 2 == 0</code> riconosce i pari con qualunque segno.</li>
+</ul>
+</div>
+</section>
+
+<section id="iris-statistiche-riga-per-riga" aria-labelledby="h-iris-statistiche-riga-per-riga" style="--h:2200px">
+<div class="sec-head"><span class="sec-num">§6</span><h2 id="h-iris-statistiche-riga-per-riga">Iris: statistiche riga per riga</h2><span class="slides">slide 9</span></div>
+<p>Il file <code>iris.c</code> contiene le lunghezze dei petali di tre specie di iris, dai dati di Fisher del 1936: una riga della matrice per specie, un elemento per fiore misurato. Le specie non hanno lo stesso numero di campioni, quindi la matrice ha 40 colonne di capacità, e un secondo array, <code>rags</code>, dice quanti elementi di ogni riga sono in uso. È il modello dimensione-capacità del <a href="Lab07_operazioni_su_array.html">Lab07</a>, con una dimensione per riga.</p>
+<p>Le funzioni da scrivere sono tre: la media di una riga, il minimo e il massimo di una riga restituiti con due puntatori, e un filtro sul posto che tiene solo i valori strettamente compresi tra il minimo e il massimo, aggiornando <code>rags[r]</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// calcola e ritorna la media dei valori alla riga r della matrice</span>
+<span class="kw">float</span> media_riga(<span class="kw">const</span> <span class="kw">float</span> mat[ROWS][COLS],
+                 <span class="kw">const</span> <span class="kw">size_t</span> rags[ROWS],
+                 <span class="kw">const</span> <span class="kw">size_t</span> r)
+{
+    <span class="kw">float</span> somma = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; rags[r]; c++) {
+        somma += mat[r][c];
+    }
+    <span class="kw">float</span> media = 0;
+    <span class="kw">if</span> (rags[r] &gt; 0) {
+        media = somma / (<span class="kw">float</span>)rags[r];
+    }
+    <span class="kw">return</span> media;
+}
+
+<span class="cm">// trova il minimo ed il massimo dei valori alla riga r</span>
+<span class="cm">// della matrice. I valori trovati sono scritti in *pMin e *pMax</span>
+<span class="kw">void</span> minmax_riga(<span class="kw">const</span> <span class="kw">float</span> mat[ROWS][COLS],
+                 <span class="kw">const</span> <span class="kw">size_t</span> rags[ROWS],
+                 <span class="kw">const</span> <span class="kw">size_t</span> r, <span class="kw">float</span> *pMin, <span class="kw">float</span>* pMax)
+{
+    *pMin = mat[r][0];
+    *pMax = mat[r][0];
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 1; c &lt; rags[r]; c++) {
+        <span class="kw">if</span> (mat[r][c] &lt; *pMin) {
+            *pMin = mat[r][c];
+        }
+        <span class="kw">if</span> (mat[r][c] &gt; *pMax) {
+            *pMax = mat[r][c];
+        }
+    }
+}
+
+<span class="cm">// filtra la riga r mantenendo solo gli elementi strettamente</span>
+<span class="cm">// maggiori di min e minori di max, e aggiorna rags[r]</span>
+<span class="kw">void</span> filtra_riga_minmax(<span class="kw">float</span> mat[ROWS][COLS],
+                        <span class="kw">size_t</span> rags[ROWS],
+                        <span class="kw">const</span> <span class="kw">size_t</span> r,
+                        <span class="kw">float</span> min, <span class="kw">float</span> max)
+{
+    <span class="kw">size_t</span> scritti = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; rags[r]; c++) {
+        <span class="kw">if</span> (mat[r][c] &gt; min &amp;&amp; mat[r][c] &lt; max) {
+            mat[r][scritti] = mat[r][c];
+            scritti++;
+        }
+    }
+    rags[r] = scritti;
+}</code></pre>
+<p>Tre cose da guardare:</p>
+<ul>
+<li>i cicli vanno fino a <code>rags[r]</code>, non fino a <code>COLS</code>: le caselle oltre la dimensione della riga non contengono misure;</li>
+<li><code>media_riga</code> controlla la divisione per zero: dopo il filtro una riga potrebbe restare vuota;</li>
+<li><code>filtra_riga_minmax</code> è la riduzione sul posto del Lab07: un indice legge, l&#39;altro scrive, e alla fine la dimensione diventa il numero di elementi scritti.</li>
+</ul>
+<p>Con i dati del file 2025/26 (23, 18 e 31 campioni) il programma stampa:</p>
+<pre class="code" data-lingua="text"><code>Specie            Campioni Media  Estremi
+Iris Setosa          23    1.43   (min: 1.00 max: 1.70)
+Iris Versicolor      18    4.26   (min: 3.30 max: 4.90)
+Iris Virginica       31    5.62   (min: 4.50 max: 6.90)
+
+Dopo eliminazione valori estremi:
+Specie            Campioni Media
+Iris Setosa          19    1.41
+Iris Versicolor      16    4.28
+Iris Virginica       29    5.61</code></pre>
+<p>L&#39;uscita attesa della slide 9 di quest&#39;anno ha gli stessi minimi e massimi e la stessa riga per Iris Versicolor, ma per le altre due specie dà numeri diversi: 15 campioni con media 1,40 per la Setosa e 25 con media 5,68 per la Virginica dopo il filtro. Il file di quest&#39;anno ha quindi dati in parte diversi: i numeri da ottenere sono quelli della slide, il codice è lo stesso.</p>
+<p>Il filtro toglie <strong>tutti</strong> i valori uguali al minimo o al massimo, non uno solo: nella Setosa il valore 1,7 compare tre volte, e spariscono tutte e tre le misure.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Perché in <code>minmax_riga</code> il ciclo può partire da <code>c = 1</code>? Che cosa succede se la riga è vuota?</span></summary><div class="ans"><p>Perché minimo e massimo partono già dal valore di <code>mat[r][0]</code>. Con la riga vuota quel valore non è una misura: la funzione dà per scontato che la riga abbia almeno un elemento, ed è una precondizione da scrivere nel commento.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Una riga con meno elementi della capacità: i cicli arrivano fino alla sua dimensione.</li>
+<li>Due risultati da una funzione: due parametri puntatore.</li>
+<li>Filtro sul posto: un indice legge, uno scrive, poi si aggiorna la dimensione.</li>
+</ul>
+</div>
+</section>
+
+<section id="ricerca-di-sottomatrice-lab08-es3" aria-labelledby="h-ricerca-di-sottomatrice-lab08-es3" style="--h:2750px">
+<div class="sec-head"><span class="sec-num">§7</span><h2 id="h-ricerca-di-sottomatrice-lab08-es3">Ricerca di sottomatrice: Lab08-Es3</h2><span class="slides">slide 10</span></div>
+<p>Il programma riceve due matrici e dice se la seconda è una <strong>sottomatrice</strong> della prima, cioè se compare da qualche parte dentro la prima come blocco rettangolare di caselle vicine. Il testo non ce l&#39;ho; nella mia versione l&#39;ingresso sono le dimensioni e i dati della prima matrice, poi dimensioni e dati della seconda, e l&#39;uscita è <code>SI</code> oppure <code>NO</code>.</p>
+<p>La frase da tradurre: «<strong>esiste</strong> una posizione <code>(r0, c0)</code> in cui, <strong>per ogni</strong> casella <code>(i, j)</code> della seconda matrice, l&#39;elemento <code>a[r0 + i][c0 + j]</code> è uguale a <code>b[i][j]</code>». Un «esiste» fuori e un «per ogni» dentro: quattro cicli in tutto, due per quantificatore.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">void</span> leggi_matrice(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> mat[rows][cols]) {
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; rows; r++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols; c++) {
+            scanf(<span class="str">&quot;%d&quot;</span>, &amp;mat[r][c]);
+        }
+    }
+}
+
+<span class="cm">// true se b coincide con il blocco di a che ha l'angolo in alto a sinistra in (r0, c0).</span>
+<span class="cm">// Precondizione: il blocco sta dentro a.</span>
+<span class="kw">bool</span> blocco_uguale(<span class="kw">const</span> <span class="kw">size_t</span> ra, <span class="kw">const</span> <span class="kw">size_t</span> ca, <span class="kw">int</span> a[ra][ca],
+                   <span class="kw">const</span> <span class="kw">size_t</span> rb, <span class="kw">const</span> <span class="kw">size_t</span> cb, <span class="kw">int</span> b[rb][cb],
+                   <span class="kw">const</span> <span class="kw">size_t</span> r0, <span class="kw">const</span> <span class="kw">size_t</span> c0) {
+    <span class="kw">bool</span> uguale = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; rb &amp;&amp; uguale; i++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; cb &amp;&amp; uguale; j++) {
+            <span class="kw">if</span> (a[r0 + i][c0 + j] != b[i][j]) {
+                uguale = <span class="kw">false</span>;
+            }
+        }
+    }
+    <span class="kw">return</span> uguale;
+}
+
+<span class="cm">// esiste una posizione (r0, c0) in cui b compare dentro a</span>
+<span class="kw">bool</span> sottomatrice(<span class="kw">const</span> <span class="kw">size_t</span> ra, <span class="kw">const</span> <span class="kw">size_t</span> ca, <span class="kw">int</span> a[ra][ca],
+                  <span class="kw">const</span> <span class="kw">size_t</span> rb, <span class="kw">const</span> <span class="kw">size_t</span> cb, <span class="kw">int</span> b[rb][cb]) {
+    <span class="kw">bool</span> trovata = <span class="kw">false</span>;
+    <span class="kw">if</span> (rb &lt;= ra &amp;&amp; cb &lt;= ca) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> r0 = 0; r0 + rb &lt;= ra &amp;&amp; !trovata; r0++) {
+            <span class="kw">for</span> (<span class="kw">size_t</span> c0 = 0; c0 + cb &lt;= ca &amp;&amp; !trovata; c0++) {
+                trovata = blocco_uguale(ra, ca, a, rb, cb, b, r0, c0);
+            }
+        }
+    }
+    <span class="kw">return</span> trovata;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">size_t</span> ra, ca;
+    scanf(<span class="str">&quot;%zu %zu&quot;</span>, &amp;ra, &amp;ca);
+    <span class="kw">int</span> a[ra][ca];
+    leggi_matrice(ra, ca, a);
+    <span class="kw">size_t</span> rb, cb;
+    scanf(<span class="str">&quot;%zu %zu&quot;</span>, &amp;rb, &amp;cb);
+    <span class="kw">int</span> b[rb][cb];
+    leggi_matrice(rb, cb, b);
+
+    puts(sottomatrice(ra, ca, a, rb, cb, b) ? <span class="str">&quot;SI&quot;</span> : <span class="str">&quot;NO&quot;</span>);
+    <span class="kw">return</span> 0;
+}</code></pre>
+<figure class="grafico" id="grafico-4"><div class="g-quadro" style="aspect-ratio:560/297"><svg viewBox="0 0 560 297" role="img" aria-label="La matrice `b`, 2 × 2, cercata dentro `a`, 3 × 4. Il blocco in ambra è quello con l'angolo in `(1, 1)`: lì i quattro elementi coincidono. Le posizioni da provare sono solo quelle in cui il blocco sta tutto dentro: `r0` in `[0, 2)` e `c0` in `[0, 3)`, sei in tutto" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-4-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-4-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-4-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-4-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-4-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-4-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-4-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-4-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu" d="M28 235.36L296.8 235.36L296.8 50.43L28 50.43Z"/><path class="g-linea g-blu" d="M28 173.72L296.8 173.72"/><path class="g-linea g-blu" d="M28 112.08L296.8 112.08"/><path class="g-linea g-blu" d="M95.2 235.36L95.2 50.43"/><path class="g-linea g-blu" d="M162.4 235.36L162.4 50.43"/><path class="g-linea g-blu" d="M229.6 235.36L229.6 50.43"/><path class="g-poligono g-ambra g-pieno" d="M95.2 235.36L229.6 235.36L229.6 112.08L95.2 112.08Z"/><path class="g-poligono g-ambra g-pieno" d="M380.8 173.72L515.2 173.72L515.2 50.43L380.8 50.43Z"/><path class="g-linea g-ambra" d="M380.8 112.08L515.2 112.08"/><path class="g-linea g-ambra" d="M448 173.72L448 50.43"/></svg><span class="g-et g-c g-testo g-grigio" style="left:29.00%;top:8.49%">a</span><span class="g-et g-c g-testo g-blu" style="left:11.00%;top:27.36%">1</span><span class="g-et g-c g-testo g-blu" style="left:23.00%;top:27.36%">2</span><span class="g-et g-c g-testo g-blu" style="left:35.00%;top:27.36%">3</span><span class="g-et g-c g-testo g-blu" style="left:47.00%;top:27.36%">4</span><span class="g-et g-c g-testo g-blu" style="left:11.00%;top:48.11%">5</span><span class="g-et g-c g-testo g-ambra" style="left:23.00%;top:48.11%">6</span><span class="g-et g-c g-testo g-ambra" style="left:35.00%;top:48.11%">7</span><span class="g-et g-c g-testo g-blu" style="left:47.00%;top:48.11%">8</span><span class="g-et g-c g-testo g-blu" style="left:11.00%;top:68.87%">9</span><span class="g-et g-c g-testo g-ambra" style="left:23.00%;top:68.87%">10</span><span class="g-et g-c g-testo g-ambra" style="left:35.00%;top:68.87%">11</span><span class="g-et g-c g-testo g-blu" style="left:47.00%;top:68.87%">12</span><span class="g-et g-c g-testo g-grigio" style="left:80.00%;top:8.49%">b</span><span class="g-et g-c g-testo g-ambra" style="left:74.00%;top:27.36%">6</span><span class="g-et g-c g-testo g-ambra" style="left:86.00%;top:27.36%">7</span><span class="g-et g-c g-testo g-ambra" style="left:74.00%;top:48.11%">10</span><span class="g-et g-c g-testo g-ambra" style="left:86.00%;top:48.11%">11</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:91.51%">trovata con r0 = 1, c0 = 1</span></div><figcaption>La matrice <code>b</code>, 2 × 2, cercata dentro <code>a</code>, 3 × 4. Il blocco in ambra è quello con l&#39;angolo in <code>(1, 1)</code>: lì i quattro elementi coincidono. Le posizioni da provare sono solo quelle in cui il blocco sta tutto dentro: <code>r0</code> in <code>[0, 2)</code> e <code>c0</code> in <code>[0, 3)</code>, sei in tutto</figcaption></figure>
+<p>Il punto delicato sono i limiti dei due cicli esterni. Il blocco con l&#39;angolo in <code>(r0, c0)</code> occupa le righe da <code>r0</code> a <code>r0 + rb</code> escluso: sta dentro <code>a</code> solo se <code>r0 + rb &lt;= ra</code>. Lo stesso per le colonne. La condizione è scritta come somma, <code>r0 + rb &lt;= ra</code>, e non come <code>r0 &lt;= ra - rb</code>: con <code>size_t</code>, se <code>rb</code> fosse più grande di <code>ra</code>, la sottrazione darebbe un numero enorme.</p>
+<div class="box trap"><p class="box-label"><span>Trappola · Il blocco che esce dal bordo</span></p><p>Con <code>a</code> di 2 righe e 3 colonne, <code>1 2 3</code> e <code>4 5 6</code>, e <code>b</code> uguale a <code>3 4</code> sopra <code>6 7</code>, la risposta è <code>NO</code>. Senza il controllo sulle colonne il programma proverebbe anche <code>c0 = 2</code>, e leggerebbe <code>a[0][3]</code>. Quell&#39;elemento non esiste, ma in memoria, dopo la fine della riga 0, c&#39;è l&#39;inizio della riga 1: il programma troverebbe proprio un 4, e crederebbe di aver trovato mezza sottomatrice. Nessun errore dal compilatore, nessun crash: solo una risposta che dipende da come è disposta la memoria.</p>
+</div>
+<p>L&#39;ho provato con sei coppie di matrici: il blocco della figura (<code>SI</code>), lo stesso con l&#39;ultimo elemento cambiato (<code>NO</code>), una <code>b</code> con più righe di <code>a</code> (<code>NO</code>), una riga sola <code>11 12</code> nell&#39;angolo in basso a destra (<code>SI</code>), due matrici identiche (<code>SI</code>) e il caso della trappola (<code>NO</code>).</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Con <code>a</code> di 4 righe e 6 colonne e <code>b</code> di 2 righe e 3 colonne, quante posizioni <code>(r0, c0)</code> vengono provate al massimo?</span></summary><div class="ans"><p>Dodici: <code>r0</code> può valere 0, 1 o 2, e <code>c0</code> può valere 0, 1, 2 o 3.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>«Esiste una posizione per cui per ogni casella…»: sentinella esterna <code>false</code>, interna <code>true</code>.</li>
+<li>Il blocco deve stare dentro: <code>r0 + rb &lt;= ra</code> e <code>c0 + cb &lt;= ca</code>.</li>
+<li>Fuori dal bordo di una riga non c&#39;è un errore: c&#39;è la riga dopo.</li>
+</ul>
+</div>
+</section>
+
+<section id="cambio-treni-lab08-es4" aria-labelledby="h-cambio-treni-lab08-es4" style="--h:2380px">
+<div class="sec-head"><span class="sec-num">§8</span><h2 id="h-cambio-treni-lab08-es4">Cambio treni: Lab08-Es4</h2><span class="slides">slide 11</span></div>
+<p>Una matrice quadrata descrive i collegamenti ferroviari tra <code>n</code> città: la città <code>i</code> è collegata alla città <code>j</code> se <code>mat[i][j] == 1</code>. Per ogni coppia di città chiesta, il programma dice se si va dall&#39;una all&#39;altra con un treno diretto, con un cambio, oppure no.</p>
+<p>Le risposte, dal testo 2025/26: <code>DIRETTO</code> se c&#39;è il collegamento; <code>1 CAMBIO</code> se non c&#39;è, ma esiste una città intermedia collegata a tutte e due; <code>NO</code> altrimenti. L&#39;esempio delle slide: la città 0 raggiunge la 1 con un treno diretto; la 2 raggiunge la 4 con un cambio; la 0 non raggiunge la 3 in nessuno dei due modi.</p>
+<figure class="grafico" id="grafico-5"><div class="g-quadro" style="aspect-ratio:560/325"><svg viewBox="0 0 560 325" role="img" aria-label="Cinque città e i loro collegamenti, come nell'esempio delle slide. Da 0 a 1 c'è un treno diretto. Da 2 a 4 no, ma tutte e due sono collegate alla città 1: un cambio. Da 0 a 3 non basta un cambio: l'unica vicina di 3 è la 4, che non è collegata a 0" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-5-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-5-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-5-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-5-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-5-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-5-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-5-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-5-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-linea g-grigio" d="M89.6 78.45L257.6 78.45"/><path class="g-linea g-grigio" d="M89.6 78.45L168 224.14"/><path class="g-linea g-grigio" d="M257.6 78.45L168 224.14"/><path class="g-linea g-grigio" d="M257.6 78.45L414.4 156.9"/><path class="g-linea g-grigio" d="M414.4 156.9L481.6 268.97"/><circle class="g-punto g-blu" cx="89.6" cy="78.45" r="4.5"/><circle class="g-punto g-ambra" cx="257.6" cy="78.45" r="4.5"/><circle class="g-punto g-blu" cx="168" cy="224.14" r="4.5"/><circle class="g-punto g-blu" cx="414.4" cy="156.9" r="4.5"/><circle class="g-punto g-blu" cx="481.6" cy="268.97" r="4.5"/></svg><span class="g-et g-c g-testo g-blu" style="left:16.00%;top:12.93%">città 0</span><span class="g-et g-c g-testo g-ambra" style="left:46.00%;top:12.93%">città 1</span><span class="g-et g-c g-testo g-blu" style="left:30.00%;top:80.17%">città 2</span><span class="g-et g-c g-testo g-blu" style="left:79.00%;top:37.07%">città 4</span><span class="g-et g-c g-testo g-blu" style="left:83.00%;top:93.10%">città 3</span></div><figcaption>Cinque città e i loro collegamenti, come nell&#39;esempio delle slide. Da 0 a 1 c&#39;è un treno diretto. Da 2 a 4 no, ma tutte e due sono collegate alla città 1: un cambio. Da 0 a 3 non basta un cambio: l&#39;unica vicina di 3 è la 4, che non è collegata a 0</figcaption></figure>
+<p>La matrice della figura, con la città di partenza sulle righe:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td><strong>0</strong></td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td><strong>1</strong></td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+<tr><td><strong>2</strong></td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td><strong>3</strong></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td><strong>4</strong></td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table></div>
+<p>È <strong>simmetrica</strong>: se da <code>i</code> si va a <code>j</code>, si va anche da <code>j</code> a <code>i</code>, e <code>mat[i][j]</code> è uguale a <code>mat[j][i]</code>.</p>
+<p>«Con un cambio» è un «esiste»: esiste una città <code>middle</code> con <code>mat[from][middle] == 1</code> e <code>mat[middle][to] == 1</code>. Si scorre la riga di <code>from</code> e, insieme, la colonna di <code>to</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">void</span> leggi_matrice(<span class="kw">const</span> <span class="kw">size_t</span> n, <span class="kw">int</span> mat[n][n]) {
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; n; r++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; n; c++) {
+            scanf(<span class="str">&quot;%d&quot;</span>, &amp;mat[r][c]);
+        }
+    }
+}
+
+<span class="cm">// esiste una citta' middle collegata sia a from sia a to</span>
+<span class="kw">bool</span> un_cambio(<span class="kw">const</span> <span class="kw">size_t</span> n, <span class="kw">int</span> mat[n][n], <span class="kw">const</span> <span class="kw">size_t</span> from, <span class="kw">const</span> <span class="kw">size_t</span> to) {
+    <span class="kw">bool</span> esiste = <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> middle = 0; middle &lt; n &amp;&amp; !esiste; middle++) {
+        <span class="kw">if</span> (mat[from][middle] == 1 &amp;&amp; mat[middle][to] == 1) {
+            esiste = <span class="kw">true</span>;
+        }
+    }
+    <span class="kw">return</span> esiste;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">size_t</span> n;
+    scanf(<span class="str">&quot;%zu&quot;</span>, &amp;n);
+    <span class="kw">int</span> mat[n][n];
+    leggi_matrice(n, mat);
+
+    <span class="kw">size_t</span> q;
+    scanf(<span class="str">&quot;%zu&quot;</span>, &amp;q);
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; q; i++) {
+        <span class="kw">size_t</span> from, to;
+        scanf(<span class="str">&quot;%zu %zu&quot;</span>, &amp;from, &amp;to);
+        <span class="kw">if</span> (from &gt;= n || to &gt;= n) {
+            puts(<span class="str">&quot;NO&quot;</span>);
+        } <span class="kw">else</span> <span class="kw">if</span> (mat[from][to] == 1) {
+            puts(<span class="str">&quot;DIRETTO&quot;</span>);
+        } <span class="kw">else</span> <span class="kw">if</span> (un_cambio(n, mat, from, to)) {
+            puts(<span class="str">&quot;1 CAMBIO&quot;</span>);
+        } <span class="kw">else</span> {
+            puts(<span class="str">&quot;NO&quot;</span>);
+        }
+    }
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Il formato d&#39;ingresso che ho usato: <code>n</code>, poi le <code>n * n</code> caselle della matrice, poi il numero <code>q</code> di richieste e le <code>q</code> coppie <code>from to</code>. Con la matrice qui sopra e le richieste <code>0 1</code>, <code>2 4</code>, <code>0 3</code> e <code>3 1</code> il programma stampa <code>DIRETTO</code>, <code>1 CAMBIO</code>, <code>NO</code> e <code>1 CAMBIO</code>: da 3 a 1 si cambia a 4.</p>
+<p>L&#39;ordine dei tre rami conta: prima il collegamento diretto, e solo se manca si cerca il cambio. Da 0 a 2 c&#39;è il treno diretto, ma anche il percorso con cambio a 1: la risposta giusta è <code>DIRETTO</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Con la stessa matrice, che cosa risponde il programma alle richieste <code>1 3</code> e <code>2 3</code>?</span></summary><div class="ans"><p><code>1 3</code>: non c&#39;è il diretto, ma 1 e 3 sono tutte e due collegate a 4, quindi <code>1 CAMBIO</code>. <code>2 3</code>: le vicine di 2 sono 0 e 1, e nessuna delle due è collegata a 3, quindi <code>NO</code>. Servirebbero due cambi.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>mat[i][j] == 1</code>: da <code>i</code> si arriva a <code>j</code>. La riga <code>i</code> elenca le città raggiungibili da <code>i</code>.</li>
+<li>Un cambio: esiste <code>middle</code> con <code>mat[from][middle]</code> e <code>mat[middle][to]</code> uguali a 1.</li>
+<li>Prima il caso diretto, poi quello con il cambio.</li>
+</ul>
+</div>
+</section>
+
+<section id="i-simboli-di-questa-lezione" aria-labelledby="h-i-simboli-di-questa-lezione" style="--h:590px">
+<div class="sec-head"><span class="sec-num">§9</span><h2 id="h-i-simboli-di-questa-lezione">I simboli di questa lezione</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Simbolo</th><th>Si legge</th><th>Vuol dire</th><th>Esempio</th></tr></thead><tbody><tr><td><code>ROWS × COLS</code></td><td>«righe per colonne»</td><td>la dimensione di una matrice</td><td>4 × 5</td></tr>
+<tr><td><code>mat[i][j]</code></td><td>«mat di i, j»</td><td>l&#39;elemento della riga <code>i</code> e della colonna <code>j</code></td><td><code>mat[2][3]</code></td></tr>
+<tr><td><code>mat[i]</code></td><td>«mat di i»</td><td>l&#39;array della riga <code>i</code></td><td><code>somma_array(cols, mat[i])</code></td></tr>
+<tr><td><code>(r0, c0)</code></td><td>«erre zero, ci zero»</td><td>l&#39;angolo in alto a sinistra di una sotto-matrice</td><td><code>a[r0 + i][c0 + j]</code></td></tr>
+<tr><td><code>q / 3</code>, <code>q % 3</code></td><td>«q diviso 3», «q modulo 3»</td><td>la fascia orizzontale e quella verticale del riquadro <code>q</code></td><td>per <code>q = 5</code>: 1 e 2</td></tr>
+<tr><td><code>rags[r]</code></td><td>«rags di erre»</td><td>quanti elementi della riga <code>r</code> sono in uso</td><td>23, 18, 31</td></tr></tbody></table></div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:1950px">
+<div class="sec-head"><span class="sec-num">§10</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<p>All&#39;esame il primo esercizio al PC è una funzione <strong>iterativa</strong> <code>e1</code>, e spesso lavora su una matrice: negli appelli che ho, la domanda tipica è una proprietà con due quantificatori, come «esiste una riga in cui tutti gli elementi…». Le regole: una sola <code>return</code>, niente <code>break</code>, sentinelle nelle condizioni dei cicli, <code>-Wall -Werror</code>. Di questo laboratorio servono:</p>
+<ol>
+<li><strong>il prototipo</strong> con le dimensioni prima della matrice;</li>
+<li><strong>due sentinelle</strong> per due quantificatori, con quella interna dichiarata dentro il ciclo esterno;</li>
+<li><strong>righe e colonne</strong>: saper scambiare i ruoli dei due indici;</li>
+<li><strong>le sotto-matrici</strong>, con il controllo che il blocco stia dentro;</li>
+<li><strong>i casi limite</strong>: zero righe, zero colonne, indici non validi.</li>
+</ol>
+<h3 id="una-domanda-sul-modello-letta-insieme">Una domanda sul modello, letta insieme</h3>
+<p>La domanda vera degli appelli su questo schema, «esiste una riga non decrescente», è svolta nella <a href="09A_matrici.html">09A</a>. Questa ha la stessa forma, sulle colonne, e con un conteggio al posto dell&#39;«esiste».</p>
+<p>«Scrivere una funzione <code>e1</code> che riceve una matrice di interi (<code>rows</code>, <code>cols</code>, <code>m</code>) e ritorna il numero di colonne i cui elementi sono tutti pari e non negativi. Se la matrice non ha righe, ogni colonna va contata.»</p>
+<p><strong>In pratica chiede</strong>: per ogni colonna, un «per ogni» sui suoi elementi; e un contatore delle colonne che lo superano.</p>
+<p><strong>Soluzione.</strong></p>
+<ol>
+<li>Il ciclo esterno gira sulle <strong>colonne</strong>: <code>c</code> fuori, <code>r</code> dentro.</li>
+<li>Per ogni colonna una sentinella <code>tutti</code>, che parte da <code>true</code> ed è dichiarata dentro il ciclo esterno.</li>
+<li>Il ciclo interno si ferma al primo elemento che non va bene.</li>
+<li>Dopo il ciclo interno, se la sentinella è ancora <code>true</code>, il contatore aumenta.</li>
+<li>Con zero righe il ciclo interno non parte e la sentinella resta <code>true</code>: ogni colonna viene contata, come chiede il testo.</li>
+</ol>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stddef.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+
+<span class="kw">size_t</span> e1(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> m[rows][cols]) {
+    <span class="kw">size_t</span> quante = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols; c++) {
+        <span class="kw">bool</span> tutti = <span class="kw">true</span>;      <span class="cm">// ipotesi: tutta la colonna c e' pari e non negativa</span>
+        <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; rows &amp;&amp; tutti; r++) {
+            <span class="kw">if</span> (m[r][c] &lt; 0 || m[r][c] % 2 != 0) {
+                tutti = <span class="kw">false</span>;
+            }
+        }
+        <span class="kw">if</span> (tutti) {
+            quante++;
+        }
+    }
+    <span class="kw">return</span> quante;
+}</code></pre>
+<p>Provata: sulla matrice 3 × 4 della figura di «Righe e colonne pari» dà 2; su una matrice 2 × 2 di numeri dispari dà 0.</p>
+<div class="box idea metodo"><p class="box-label"><span>Metodo · Una proprietà su righe o colonne</span></p><ol>
+<li>Riscrivi la richiesta con «per ogni» ed «esiste», e decidi chi sta fuori e chi dentro.</li>
+<li>Il quantificatore esterno decide il ciclo esterno: righe o colonne.</li>
+<li>Una sentinella per quantificatore: <code>true</code> per «per ogni», <code>false</code> per «esiste».</li>
+<li>La sentinella interna si dichiara dentro il ciclo esterno.</li>
+<li>Ogni sentinella entra nella condizione del suo ciclo.</li>
+<li>Prova a mano con zero righe e con zero colonne.</li>
+</ol>
+</div>
+<h3 id="errori-da-evitare">Errori da evitare</h3>
+<ul>
+<li>Mettere le dimensioni dopo la matrice nel prototipo: <code>rows</code> e <code>cols</code> non sono ancora dichiarate.</li>
+<li>Dichiarare la sentinella interna fuori dal ciclo esterno: dopo la prima riga non riparte più.</li>
+<li>Scambiare gli indici quando si scorre una colonna: <code>m[c][r]</code> al posto di <code>m[r][c]</code>.</li>
+<li>Passare una riga con la lunghezza sbagliata: <code>rows</code> al posto di <code>cols</code>.</li>
+<li>Lasciare che una sotto-matrice esca dal bordo destro: si legge l&#39;inizio della riga dopo.</li>
+<li>Inizializzare con <code>{ … }</code> una matrice a dimensioni variabili: non si compila.</li>
+</ul>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:2400px">
+<div class="sec-head"><span class="sec-num">§11</span><h2 id="h-quiz">Quiz</h2><span class="slides">come all'esame</span></div>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="numerica"><div class="q-testo">Quanti elementi ha la matrice <code>int mat[4][5];</code>?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="20" data-toll="1e-9"><span class="q-giusto" hidden>20</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Quattro righe di cinque elementi ciascuna.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Quale prototipo va bene per una funzione che riceve una matrice con le dimensioni decise durante l&#39;esecuzione?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(int m[][], const size_t rows, const size_t cols);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(const size_t rows, const size_t cols, int m);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(const size_t rows, const size_t cols, int* m[]);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(int m[rows][cols], const size_t rows, const size_t cols);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(const size_t rows, const size_t cols, int m[rows][cols]);</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Le dimensioni devono essere dichiarate prima del parametro che le usa. La più insidiosa è <code>void fn(int m[rows][cols], const size_t rows, const size_t cols);</code>: ha gli stessi parametri, ma quando il compilatore legge <code>m[rows][cols]</code> i nomi <code>rows</code> e <code>cols</code> non esistono ancora.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo"><code>int mat[3][4];</code> e una funzione <code>int somma_array(const size_t aLen, const int a[]);</code>. Quale chiamata somma la riga 1?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>somma_array(4, mat[1][0])</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>somma_array(4, mat)</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>somma_array(12, mat[1])</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>somma_array(4, mat[1])</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>somma_array(3, mat[1])</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>mat[1]</code> è l&#39;array della riga 1, che ha 4 elementi. La più insidiosa è <code>somma_array(3, mat[1])</code>: passa il numero di righe al posto della lunghezza della riga, e somma solo i primi tre elementi.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Nel controllo del sudoku, per il riquadro <code>q = 7</code>, quanto vale <code>r0 = (q / 3) * 3</code>?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="6" data-toll="1e-9"><span class="q-giusto" hidden>6</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>7 / 3</code> vale 2 nella divisione intera, e <code>2 * 3</code> fa 6: il riquadro sta nella fascia più in basso.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Nella funzione <code>elem_div_mat</code>, «per ogni riga esiste una posizione divisiva», dove va dichiarata la sentinella dell&#39;«esiste» e con quale valore?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-4" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">dentro il ciclo sulle righe, con valore <code>false</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">non serve: basta la sentinella del «per ogni»</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">prima del ciclo sulle righe, con valore <code>true</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">prima del ciclo sulle righe, con valore <code>false</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">dentro il ciclo sulle righe, con valore <code>true</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Un «esiste» parte da <code>false</code>, e deve ripartire da capo a ogni riga. La più insidiosa è «prima del ciclo sulle righe, con valore <code>false</code>»: dopo la prima riga che ha una posizione divisiva resterebbe <code>true</code> per tutte le righe successive.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Si cerca una matrice <code>b</code> di 2 righe e 2 colonne dentro una matrice <code>a</code> di 3 righe e 5 colonne. Quante posizioni <code>(r0, c0)</code> vanno provate al massimo?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="8" data-toll="1e-9"><span class="q-giusto" hidden>8</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>r0</code> può valere 0 o 1, <code>c0</code> può valere 0, 1, 2 o 3: due per quattro.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Nella ricerca di una sottomatrice, che cosa succede se il ciclo su <code>c0</code> arriva fino a <code>ca</code> escluso, senza controllare che il blocco stia dentro?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il programma termina sempre con un errore durante l&#39;esecuzione</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il compilatore segnala un errore con <code>-Wall -Werror</code></span></label><label class="opz"><input type="radio" name="q1-6" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il programma legge elementi oltre la fine della riga, che in memoria sono l&#39;inizio della riga dopo, e può rispondere <code>SI</code> a torto</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">il programma risponde sempre <code>NO</code></span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">non succede niente: gli indici oltre il bordo valgono 0</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La matrice è memorizzata per righe, senza spazi tra una riga e l&#39;altra. La più insidiosa è «il programma termina sempre con un errore durante l&#39;esecuzione»: finché si resta dentro la memoria della matrice non c&#39;è nessun errore, ed è per questo che lo sbaglio non si vede.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Nell&#39;esercizio dei treni, da 0 a 2 c&#39;è un collegamento diretto, e anche un percorso con cambio a 1. Che cosa deve stampare il programma?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>1 CAMBIO</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">dipende dall&#39;ordine in cui sono scritte le città nella matrice</span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">tutte e due le righe, <code>DIRETTO</code> e <code>1 CAMBIO</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>NO</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>DIRETTO</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>1 CAMBIO</code> vale solo quando il collegamento diretto non c&#39;è: per questo il ramo del diretto viene controllato per primo. La più insidiosa è <code>1 CAMBIO</code>: il percorso con il cambio esiste davvero, ma il testo lo vuole solo come seconda scelta.</div></li></ol></div>
+</section>
+
+<section id="esercizi" aria-labelledby="h-esercizi" style="--h:1610px">
+<div class="sec-head"><span class="sec-num">§12</span><h2 id="h-esercizi">Esercizi</h2><span class="slides">con soluzioni</span></div>
+<article class="ex" id="esercizio-1"><h3>1 · Riscaldamento: la riga con la somma più grande <span class="lvl">base</span></h3><p>Scrivi <code>size_t riga_massima(const size_t rows, const size_t cols, int mat[rows][cols])</code> che restituisce l&#39;indice della riga con la somma più grande, usando <code>somma_array</code> sulle righe. Se più righe hanno la stessa somma, la prima. Precondizione: almeno una riga.</p>
+<details class="sol"><summary>Soluzione</summary><p>Ricerca del massimo con la posizione, dove il «valore» di una riga è la sua somma.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">size_t</span> riga_massima(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> mat[rows][cols]) {
+    <span class="kw">size_t</span> migliore = 0;
+    <span class="kw">int</span> sommaMigliore = somma_array(cols, mat[0]);
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 1; r &lt; rows; r++) {
+        <span class="kw">int</span> somma = somma_array(cols, mat[r]);
+        <span class="kw">if</span> (somma &gt; sommaMigliore) {
+            sommaMigliore = somma;
+            migliore = r;
+        }
+    }
+    <span class="kw">return</span> migliore;
+}</code></pre>
+<p>Il confronto è con <code>&gt;</code> stretto: a parità di somma resta la prima riga trovata. Provata sulla matrice <code>{1, 2, 3}</code>, <code>{9, 0, 1}</code>, <code>{4, 4, 2}</code>: le somme sono 6, 10 e 10, risultato 1.</p>
+</details></article>
+<article class="ex" id="esercizio-2"><h3>2 · Riscaldamento: matrice simmetrica <span class="lvl">base</span></h3><p>Scrivi <code>bool simmetrica(const size_t n, int mat[n][n])</code> che dice se una matrice quadrata è simmetrica, cioè se <code>mat[i][j] == mat[j][i]</code> per ogni coppia di indici. Basta guardare metà matrice: quale?</p>
+<details class="sol"><summary>Soluzione</summary><p>Basta la parte sopra la diagonale, <code>j &gt; i</code>: ogni coppia di caselle specchiate viene confrontata una volta sola.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> simmetrica(<span class="kw">const</span> <span class="kw">size_t</span> n, <span class="kw">int</span> mat[n][n]) {
+    <span class="kw">bool</span> sim = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; n &amp;&amp; sim; i++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = i + 1; j &lt; n &amp;&amp; sim; j++) {
+            <span class="kw">if</span> (mat[i][j] != mat[j][i]) {
+                sim = <span class="kw">false</span>;
+            }
+        }
+    }
+    <span class="kw">return</span> sim;
+}</code></pre>
+<p>Provata: <code>true</code> per la matrice dei treni, <code>false</code> cambiando una sola casella fuori dalla diagonale.</p>
+</details></article>
+<article class="ex" id="esercizio-3"><h3>3 · La colonna con la somma più grande <span class="lvl">medio</span></h3><p>Scrivi <code>size_t colonna_massima(const size_t rows, const size_t cols, int mat[rows][cols])</code>, come <code>riga_massima</code> ma sulle colonne. Qui <code>somma_array</code> non si può usare direttamente: perché?</p>
+<details class="sol"><summary>Soluzione</summary><p>Perché una colonna non è un array: i suoi elementi non sono vicini in memoria. La somma si fa con un ciclo su <code>r</code>.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">size_t</span> colonna_massima(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> mat[rows][cols]) {
+    <span class="kw">size_t</span> migliore = 0;
+    <span class="kw">int</span> sommaMigliore = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols; c++) {
+        <span class="kw">int</span> somma = 0;
+        <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; rows; r++) {
+            somma += mat[r][c];
+        }
+        <span class="kw">if</span> (c == 0 || somma &gt; sommaMigliore) {
+            sommaMigliore = somma;
+            migliore = c;
+        }
+    }
+    <span class="kw">return</span> migliore;
+}</code></pre>
+<p>Il test <code>c == 0</code> fa partire il massimo dalla prima colonna senza dover scrivere due volte il ciclo sulla colonna. Provata sulla stessa matrice dell&#39;esercizio prima: le somme delle colonne sono 14, 6 e 6, risultato 0.</p>
+</details></article>
+<article class="ex" id="esercizio-4"><h3>4 · Il tris <span class="lvl">medio</span></h3><p>Dal laboratorio 2025/26: il programma legge una griglia 3 × 3 di caratteri <code>X</code>, <code>O</code> e <code>-</code> e stampa <code>X</code> se vince il giocatore X, <code>O</code> se vince O, <code>-</code> se non vince nessuno. Vince chi occupa una riga, una colonna o una delle due diagonali. Al massimo un giocatore vince. Suggerimento del testo: leggere con <code>scanf(&quot; %c&quot;, …)</code>, con lo spazio prima di <code>%c</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>Le otto linee del tris si descrivono tutte con una casella di partenza e una direzione: una sola funzione le controlla tutte.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdbool.h&gt;
+<span class="kw">#include</span> &lt;stddef.h&gt;
+
+<span class="kw">#define</span> LATO 3
+
+<span class="cm">// true se il giocatore occupa tutta la linea che parte da (r0, c0)</span>
+<span class="cm">// e avanza di (dr, dc) a ogni passo</span>
+<span class="kw">bool</span> linea(<span class="kw">char</span> g[LATO][LATO], <span class="kw">const</span> <span class="kw">char</span> giocatore,
+           <span class="kw">const</span> <span class="kw">size_t</span> r0, <span class="kw">const</span> <span class="kw">size_t</span> c0, <span class="kw">const</span> <span class="kw">int</span> dr, <span class="kw">const</span> <span class="kw">int</span> dc) {
+    <span class="kw">bool</span> tutta = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> k = 0; k &lt; LATO &amp;&amp; tutta; k++) {
+        <span class="kw">if</span> (g[(<span class="kw">int</span>)r0 + k * dr][(<span class="kw">int</span>)c0 + k * dc] != giocatore) {
+            tutta = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">return</span> tutta;
+}
+
+<span class="kw">bool</span> vince(<span class="kw">char</span> g[LATO][LATO], <span class="kw">const</span> <span class="kw">char</span> giocatore) {
+    <span class="kw">bool</span> vinto = linea(g, giocatore, 0, 0, 1, 1)              <span class="cm">// diagonale principale</span>
+              || linea(g, giocatore, 0, LATO - 1, 1, -1);     <span class="cm">// l'altra diagonale</span>
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; LATO &amp;&amp; !vinto; i++) {
+        vinto = linea(g, giocatore, i, 0, 0, 1)               <span class="cm">// riga i</span>
+             || linea(g, giocatore, 0, i, 1, 0);              <span class="cm">// colonna i</span>
+    }
+    <span class="kw">return</span> vinto;
+}
+
+<span class="kw">int</span> main(<span class="kw">void</span>) {
+    <span class="kw">char</span> g[LATO][LATO];
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; LATO; r++) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; LATO; c++) {
+            scanf(<span class="str">&quot; %c&quot;</span>, &amp;g[r][c]);
+        }
+    }
+    <span class="kw">char</span> esito = <span class="str">'-'</span>;
+    <span class="kw">if</span> (vince(g, <span class="str">'X'</span>)) {
+        esito = <span class="str">'X'</span>;
+    } <span class="kw">else</span> <span class="kw">if</span> (vince(g, <span class="str">'O'</span>)) {
+        esito = <span class="str">'O'</span>;
+    }
+    printf(<span class="str">&quot;%c\n&quot;</span>, esito);
+    <span class="kw">return</span> 0;
+}</code></pre>
+<p>Lo spazio in <code>&quot; %c&quot;</code> fa saltare spazi e a capo prima di leggere il carattere; senza, <code>%c</code> leggerebbe anche quelli. Provato: la diagonale principale di X dà <code>X</code>, la riga centrale di O dà <code>O</code>, una griglia piena senza linee dà <code>-</code>, l&#39;altra diagonale di O dà <code>O</code>, la prima colonna di O dà <code>O</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-5"><h3>5 · Esiste una colonna crescente <span class="lvl">tipo esame</span></h3><p>«Scrivere una funzione <code>e1</code> che riceve una matrice di interi (<code>rows</code>, <code>cols</code>, <code>m</code>) e ritorna <code>true</code> se esiste una colonna i cui elementi sono in ordine strettamente crescente dall&#39;alto verso il basso. Una colonna con meno di due elementi è crescente.» Regole d&#39;esame: una sola <code>return</code>, niente <code>break</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>«Esiste una colonna per cui per ogni coppia di elementi vicini…». Le coppie sono <code>(m[r-1][c], m[r][c])</code> con <code>r</code> da 1.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> colonna_crescente(<span class="kw">const</span> <span class="kw">size_t</span> rows, <span class="kw">const</span> <span class="kw">size_t</span> cols, <span class="kw">int</span> m[rows][cols]) {
+    <span class="kw">bool</span> esiste = <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> c = 0; c &lt; cols &amp;&amp; !esiste; c++) {
+        <span class="kw">bool</span> crescente = <span class="kw">true</span>;
+        <span class="kw">for</span> (<span class="kw">size_t</span> r = 1; r &lt; rows &amp;&amp; crescente; r++) {
+            <span class="kw">if</span> (m[r - 1][c] &gt;= m[r][c]) {
+                crescente = <span class="kw">false</span>;
+            }
+        }
+        <span class="kw">if</span> (crescente) {
+            esiste = <span class="kw">true</span>;
+        }
+    }
+    <span class="kw">return</span> esiste;
+}</code></pre>
+<p>Qui si chiama <code>colonna_crescente</code> per non confonderla con la <code>e1</code> della sezione «Verso l&#39;esame». Con zero colonne dà <code>false</code>: non c&#39;è nessuna colonna. Con una riga sola e almeno una colonna dà <code>true</code>. Provata sulla matrice <code>{1, 2, 3}</code>, <code>{9, 0, 1}</code>, <code>{4, 4, 2}</code>: nessuna colonna è crescente, <code>false</code>; sulla matrice <code>{1, 5}</code>, <code>{2, 4}</code>, <code>{3, 3}</code>: la colonna 0 lo è, <code>true</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-6"><h3>6 · Quante volte compare <span class="lvl">difficile</span></h3><p>Modifica la ricerca di sottomatrice: scrivi <code>size_t conta_blocchi(…)</code> con gli stessi parametri di <code>sottomatrice</code>, che restituisce in quante posizioni <code>b</code> compare dentro <code>a</code>, contando anche le posizioni che si sovrappongono.</p>
+<details class="sol"><summary>Soluzione</summary><p>L&#39;«esiste» diventa un conteggio: sparisce la sentinella esterna, e i due cicli esterni girano fino in fondo.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">size_t</span> conta_blocchi(<span class="kw">const</span> <span class="kw">size_t</span> ra, <span class="kw">const</span> <span class="kw">size_t</span> ca, <span class="kw">int</span> a[ra][ca],
+                     <span class="kw">const</span> <span class="kw">size_t</span> rb, <span class="kw">const</span> <span class="kw">size_t</span> cb, <span class="kw">int</span> b[rb][cb]) {
+    <span class="kw">size_t</span> quante = 0;
+    <span class="kw">if</span> (rb &lt;= ra &amp;&amp; cb &lt;= ca) {
+        <span class="kw">for</span> (<span class="kw">size_t</span> r0 = 0; r0 + rb &lt;= ra; r0++) {
+            <span class="kw">for</span> (<span class="kw">size_t</span> c0 = 0; c0 + cb &lt;= ca; c0++) {
+                <span class="kw">if</span> (blocco_uguale(ra, ca, a, rb, cb, b, r0, c0)) {
+                    quante++;
+                }
+            }
+        }
+    }
+    <span class="kw">return</span> quante;
+}</code></pre>
+<p>Provata: in una matrice 3 × 3 di soli zeri, un blocco 2 × 2 di zeri compare 4 volte; il blocco della figura compare 1 volta nella sua matrice.</p>
+</details></article>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:550px">
+<div class="sec-head"><span class="sec-num">§13</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>Che differenza c&#39;è tra una matrice con dimensione nota in compilazione e una con dimensione nota in esecuzione?</span></summary><div class="ans"><p>Nella prima le dimensioni sono costanti, e la funzione riceve solo la matrice. Nella seconda sono variabili: la funzione le riceve come parametri, prima della matrice, e la matrice non si può inizializzare con le graffe.</p>
+</div></details>
+<details class="qa"><summary><span>Perché una riga si può passare a una funzione su array e una colonna no?</span></summary><div class="ans"><p>Perché la matrice è memorizzata per righe: gli elementi di una riga sono uno dopo l&#39;altro in memoria, quelli di una colonna distano <code>cols</code> posti.</p>
+</div></details>
+<details class="qa"><summary><span>Come si visita una sotto-matrice?</span></summary><div class="ans"><p>Con l&#39;angolo in alto a sinistra <code>(r0, c0)</code> e due indici <code>i</code> e <code>j</code> che partono da 0: l&#39;elemento è <code>mat[r0 + i][c0 + j]</code>. Prima va controllato che il blocco stia dentro la matrice.</p>
+</div></details>
+<details class="qa"><summary><span>Come si traduce «per ogni riga esiste un elemento…» in codice?</span></summary><div class="ans"><p>Con due sentinelle: quella esterna parte da <code>true</code>; quella interna parte da <code>false</code> ed è dichiarata dentro il ciclo sulle righe. Dopo il ciclo interno, se quella interna è rimasta <code>false</code>, quella esterna diventa <code>false</code>.</p>
+</div></details>
+<details class="qa"><summary><span>Come si rappresentano dei collegamenti con una matrice?</span></summary><div class="ans"><p>Con una matrice quadrata di 0 e 1: <code>mat[i][j] == 1</code> vuol dire che da <code>i</code> si arriva a <code>j</code>. Se i collegamenti valgono nei due versi, la matrice è simmetrica.</p>
+</div></details></div>
+</section>
+
+<section id="glossario" aria-labelledby="h-glossario" style="--h:570px">
+<div class="sec-head"><span class="sec-num">§14</span><h2 id="h-glossario">Glossario</h2><span class="slides">termini</span></div>
+<dl class="gloss">
+<div><dt>Matrice rettangolare</dt><dd>Matrice in cui tutte le righe hanno la stessa lunghezza.</dd></div>
+<div><dt>Dimensione nota in compilazione</dt><dd>Dimensioni fissate da costanti, di solito con #define.</dd></div>
+<div><dt>Dimensione nota in esecuzione</dt><dd>Dimensioni contenute in variabili, decise mentre il programma gira (dal C99).</dd></div>
+<div><dt>Array della riga</dt><dd>L&#39;espressione mat[i]: la riga i vista come array di cols elementi.</dd></div>
+<div><dt>Sotto-matrice</dt><dd>Blocco rettangolare di caselle vicine dentro una matrice, individuato dall&#39;angolo in alto a sinistra e dalle sue dimensioni.</dd></div>
+<div><dt>Riquadro</dt><dd>Nel sudoku, una delle nove sotto-matrici 3 × 3.</dd></div>
+<div><dt>Elemento divisivo</dt><dd>Elemento di una riga che divide tutti gli elementi della riga.</dd></div>
+<div><dt>Matrice simmetrica</dt><dd>Matrice quadrata con mat[i][j] uguale a mat[j][i] per ogni coppia di indici.</dd></div>
+<div><dt>Matrice dei collegamenti</dt><dd>Matrice quadrata di 0 e 1 in cui mat[i][j] == 1 indica un collegamento da i a j.</dd></div>
+</dl>
+</section>
+
+<section id="checklist" aria-labelledby="h-checklist" style="--h:550px">
+<div class="sec-head"><span class="sec-num">§15</span><h2 id="h-checklist">Checklist</h2><span class="pill" id="check-progress">0 su 10</span></div>
+<p>Spunta quando sai fare la cosa senza guardare gli appunti. Le spunte restano salvate in questo browser.</p>
+<ul class="checklist" data-chiave="prog1-Lab08-checklist">
+<li><label><input type="checkbox" id="chk-1"><span>So scrivere definizione, prototipo e chiamata per una matrice con dimensioni costanti e con dimensioni variabili.</span></label></li>
+<li><label><input type="checkbox" id="chk-2"><span>So passare una riga a una funzione che lavora su un array.</span></label></li>
+<li><label><input type="checkbox" id="chk-3"><span>So scorrere una colonna tenendo fermo l&#39;indice di colonna.</span></label></li>
+<li><label><input type="checkbox" id="chk-4"><span>So scrivere un «per ogni» su tutta la matrice con una sola sentinella.</span></label></li>
+<li><label><input type="checkbox" id="chk-5"><span>So scrivere «per ogni riga esiste…» con due sentinelle.</span></label></li>
+<li><label><input type="checkbox" id="chk-6"><span>So trovare l&#39;angolo di un riquadro del sudoku con divisione e resto.</span></label></li>
+<li><label><input type="checkbox" id="chk-7"><span>So visitare una sotto-matrice e controllare che stia dentro i bordi.</span></label></li>
+<li><label><input type="checkbox" id="chk-8"><span>So restituire due risultati con due parametri puntatore.</span></label></li>
+<li><label><input type="checkbox" id="chk-9"><span>So filtrare una riga sul posto aggiornando la sua dimensione.</span></label></li>
+<li><label><input type="checkbox" id="chk-10"><span>So leggere una matrice di collegamenti e cercare un percorso con un cambio.</span></label></li>
+</ul>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Slide «Matrici» (Lezione nº 8 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: 11 pagine. Sul Moodle del corso sono nella settimana del 30 novembre, con gli esercizi CodeRunner Lab08-Es1 Sudoku, Lab08-Es2 Righe e colonne pari e nonnegative, Lab08-Es3 Ricerca di sottomatrice, Lab08-Es4 Cambio treni.</li>
+<li>File <code>rettangolari.c</code> e <code>iris.c</code> e testi del tris e di «Righe e colonne» del laboratorio 2025/26, dalla raccolta degli studenti; testo di «Cambio treni» 2025/26 dalla soluzione di uno studente. I dati degli iris vengono da R. A. Fisher, «The use of multiple measurements in taxonomic problems», 1936.</li>
+<li>Tutte le soluzioni sono mie. Tutti i programmi sono stati compilati con gcc 16.1 (<code>-Wall -Werror</code>) ed eseguiti sugli esempi riportati.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

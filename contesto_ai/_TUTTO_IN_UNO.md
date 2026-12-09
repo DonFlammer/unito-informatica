@@ -54582,6 +54582,282 @@ D: Sul modello degli esercizi del §11.3. Qual è il duale di $x + x'y = x + y$?
 
 ---
 
+<!-- FILE: contesto_ai/FDA/riassunti/settimana_10.md -->
+> File: `contesto_ai/FDA/riassunti/settimana_10.md`
+
+```yaml
+corso: FDA
+lezione: S10
+tipo: riassunto
+titolo: "Settimana 10: forme normali, NAND e NOR, sommatori e ALU"
+data: 2026-12-04
+docenti: Stefano Berardi
+sopratitolo: Riassunto settimanale · Fondamenti dell'Informatica · Canale B · 30/11 – 04/12/2026
+descrizione: >-
+  Riassunto della settimana 10 di Fondamenti dell'Informatica (canale B): mintermini e forma normale disgiuntiva,
+  maxtermini, insiemi completi di porte, NAND e NOR, semisommatore e sommatore completo, catena dei riporti,
+  multiplexer, unità logico-aritmetica con sottrazione, NOR, confronto e overflow.
+lede: >-
+  Le tre lezioni della settimana in poche pagine: come si passa da una tabella di verità a una formula, perché basta
+  un solo tipo di porta, e come con le porte si costruisce il circuito che fa somme, sottrazioni e confronti.
+materiale: libro
+simboli_logici: si
+scheda:
+  Lezioni: "[26](26_forme_normali_porte_complete.html) lun 30/11, §11.4–11.5 · [27](27_sommatori_alu.html) gio 03/12, §11.5 e ALU · [28](28_alu_sottrazione_confronto.html) ven 04/12, ALU"
+  Tempo di ripasso: 40 minuti
+fonte: >-
+  Gli appunti delle lezioni 26, 27 e 28 di Fondamenti dell'Informatica; simulazione d'esame 2 del 2023/24, domande
+  3 e 8, dalla copia svolta a mano di uno studente
+appunti_html: appunti/FDA/riassunto_settimana_10.html
+genera_html: true
+```
+
+## In breve
+
+- Un **mintermine** è un AND di tutte le variabili, con o senza barra: vale 1 in una riga sola della tabella. L'OR dei mintermini delle righe a 1 è la **forma normale disgiuntiva**.
+- Un **maxtermine** è un OR di tutte le variabili e vale 0 in una riga sola. L'AND dei maxtermini delle righe a 0 è la **forma normale congiuntiva**.
+- AND, OR e NOT insieme bastano per ogni circuito: sono un insieme **funzionalmente completo**. AND e OR da sole no. La **NAND** da sola sì, e anche la **NOR**.
+- Il **semisommatore** somma due bit: somma con XOR, riporto con AND. Il **sommatore completo** somma anche il riporto in ingresso.
+- Per sommare numeri di più bit si mettono in fila i sommatori completi: è la **catena dei riporti**.
+- L'**ALU** calcola insieme AND, OR e somma, e un multiplexer sceglie il risultato.
+- Invertendo un ingresso e mettendo a 1 il primo riporto, la stessa ALU fa la **sottrazione**; con la sottrazione fa il **confronto**; con due ingressi invertiti fa la **NOR**.
+- L'**overflow** si riconosce dai due riporti dell'ultima posizione: se sono diversi, il risultato con segno è sbagliato.
+
+> [!NOTA] Le lezioni della settimana
+> Lunedì 30/11 la lezione 26, giovedì 03/12 la 27, venerdì 04/12 la 28: per il docente sono la 27, la 28 e la 29. Per l'unità logico-aritmetica ho usato i lucidi del vecchio corso di Architetture che sono sul Moodle del canale A, non quelli usati in aula.
+
+## 26 · Forme normali e porte complete (lun 30/11)
+
+**Dalla tabella alla formula.** Presa una tabella di verità, per ogni riga in cui l'uscita vale 1 si scrive un AND di tutte le variabili: senza barra quelle che nella riga valgono 1, con la barra quelle che valgono 0. Poi si uniscono con OR.
+
+| Riga $x\,y\,z$ | Mintermine (vale 1 solo lì) | Maxtermine (vale 0 solo lì) |
+|---|---|---|
+| 101 | $x \wedge \overline{y} \wedge z$ | $\overline{x} \vee y \vee \overline{z}$ |
+| 110 | $x \wedge y \wedge \overline{z}$ | $\overline{x} \vee \overline{y} \vee z$ |
+| 000 | $\overline{x} \wedge \overline{y} \wedge \overline{z}$ | $x \vee y \vee z$ |
+
+Nei maxtermini le barre vanno al contrario: sulle variabili che nella riga valgono 1. La forma normale congiuntiva conviene quando gli zeri sono pochi.
+
+**Insiemi completi.** Un insieme di porte è funzionalmente completo se con quelle sole porte si costruisce un circuito per ogni funzione booleana.
+
+| Porte | Completo? | Perché |
+|---|---|---|
+| AND, OR, NOT | sì | forma normale disgiuntiva |
+| AND, NOT oppure OR, NOT | sì | l'altra porta si ricava con De Morgan |
+| AND, OR | no | con tutti gli ingressi a 0 l'uscita è 0: niente NOT |
+| NAND da sola, NOR da sola | sì | con una sola si costruiscono NOT, AND e OR |
+
+**Con la NAND**, che dà 0 solo con due 1:
+
+| Si vuole | Con sole NAND | Porte |
+|---|---|---|
+| $\overline{x}$ | $x \uparrow x$ | 1 |
+| $x \wedge y$ | $(x \uparrow y) \uparrow (x \uparrow y)$ | 2 |
+| $x \vee y$ | $(x \uparrow x) \uparrow (y \uparrow y)$ | 3 |
+
+Con la NOR, che dà 1 solo con due 0, AND e OR si scambiano: l'OR costa 2 porte e l'AND 3. Una NAND si fa con 4 NOR e una NOR con 4 NAND.
+
+::: prova Una funzione di due variabili vale 0 solo nella riga $x = 0$, $y = 1$. Scrivi la sua forma normale congiuntiva.
+Un solo maxtermine, con la barra sulla variabile che nella riga vale 1: $x \vee \overline{y}$.
+:::
+
+> [!RICORDA]
+> - Mintermine: AND, 1 in una riga. Maxtermine: OR, 0 in una riga.
+> - Righe a 1 unite da OR; righe a 0 unite da AND.
+> - NAND da sola e NOR da sola sono complete; AND e OR insieme no.
+
+## 27 · Sommatori e ALU a 1 bit (gio 03/12)
+
+**Semisommatore.** Somma due bit e dà due uscite: il bit di somma, che è lo XOR, e il riporto, che è l'AND. Lette insieme sono la somma scritta con due cifre binarie.
+
+```grafico
+titolo: Il semisommatore. I due ingressi x e y vanno tutti e due sia nella porta XOR, che dà il bit di somma s, sia nella porta AND, che dà il riporto c
+x: 0 10
+y: 0.2 4.6
+assi: no
+griglia: no
+testo: 0.8 3.5 | grigio | "x"
+testo: 0.8 1.3 | grigio | "y"
+segmento: 1.1 3.5 4.0 3.5 | grigio
+segmento: 1.1 1.3 4.0 1.3 | grigio
+segmento: 2.2 3.5 2.2 1.7 | grigio
+segmento: 2.2 1.7 4.0 1.7 | grigio
+segmento: 3.0 1.3 3.0 3.1 | grigio
+segmento: 3.0 3.1 4.0 3.1 | grigio
+poligono: 4.0 2.8 5.8 2.8 5.8 3.8 4.0 3.8 | blu | pieno
+testo: 4.9 3.3 | blu | "XOR"
+poligono: 4.0 1.0 5.8 1.0 5.8 2.0 4.0 2.0 | ambra | pieno
+testo: 4.9 1.5 | ambra | "AND"
+freccia: 5.8 3.3 7.4 3.3 | blu
+testo: 8.5 3.3 | blu | "s, somma"
+freccia: 5.8 1.5 7.4 1.5 | ambra
+testo: 8.6 1.5 | ambra | "c, riporto"
+```
+
+**Sommatore completo.** Ha un terzo ingresso, il riporto che arriva dalla colonna a destra. Il bit di somma vale 1 quando gli ingressi a 1 sono in numero dispari; il riporto in uscita vale 1 quando almeno due ingressi valgono 1. Si costruisce con due semisommatori e una OR.
+
+**Numeri di più bit.** Un sommatore completo per colonna; il riporto in uscita di ognuno entra nel successivo, e quello della prima colonna è 0. Per $0110 + 0111$ i riporti tra le colonne, da destra, sono 0, 1, 1, e il risultato è 1101.
+
+**Multiplexer.** Un selettore: più ingressi, un'uscita, e delle linee di controllo che dicono quale ingresso passa. Con $n$ linee di controllo si sceglie tra $2^n$ ingressi.
+
+**ALU a 1 bit.** Calcola insieme AND, OR e somma dei due ingressi; un multiplexer fa uscire quello richiesto dalle linee `Operation`: 00 per AND, 01 per OR, 10 per la somma. Per numeri di $n$ bit si mettono in fila $n$ ALU a 1 bit, con le stesse linee `Operation` e la catena dei riporti.
+
+::: prova Un sommatore completo riceve 1, 1 e riporto in ingresso 0. Quanto valgono somma e riporto in uscita? E con riporto in ingresso 1?
+Con 0: il totale è 2, cioè 10 in binario: somma 0, riporto 1. Con 1: il totale è 3, cioè 11: somma 1, riporto 1.
+:::
+
+> [!RICORDA]
+> - Semisommatore: somma XOR, riporto AND.
+> - Sommatore completo: somma «numero dispari di 1», riporto «almeno due 1».
+> - ALU: tutte le operazioni insieme, il multiplexer sceglie. 00 AND, 01 OR, 10 somma.
+
+## 28 · ALU: sottrazione e confronto (ven 04/12)
+
+**Sottrazione.** In complemento a 2 l'opposto di un numero si ottiene invertendo i bit e sommando 1. Quindi `a − b` è `a` più `b` invertito più 1. L'ALU inverte `b` con la linea `Binvert`, e l'1 entra dal riporto in ingresso della prima posizione. Le due cose vanno sempre insieme: una linea sola, `Bnegate`.
+
+Per $5 - 3$ su 4 bit: $0101 + 1100 + 1 = 0010$, con un riporto finale che si butta.
+
+**NOR.** Per De Morgan è l'AND dei due ingressi negati. Serve una linea in più, `Ainvert`, per invertire anche `a`.
+
+**Confronto.** `a` è minore di `b` quando `a − b` è negativo, cioè quando il bit più significativo della differenza vale 1. Quel bit, l'uscita `Set` dell'ultima posizione, viene portato all'ingresso `Less` della posizione 0; nelle altre posizioni `Less` vale 0. Si sceglie con `Operation` uguale a 11.
+
+**Overflow.** Il risultato di una somma con segno non sta nei bit a disposizione. Due modi di vederlo: gli addendi hanno lo stesso segno e il risultato ha il segno opposto; oppure, nell'ultima posizione, il riporto in ingresso e quello in uscita sono diversi. Il riporto finale da solo non basta.
+
+| `Ainvert` | `Bnegate` | `Operation` | Che cosa calcola |
+|---|---|---|---|
+| 0 | 0 | 00 | `a` AND `b` |
+| 0 | 0 | 01 | `a` OR `b` |
+| 0 | 0 | 10 | `a + b` |
+| 0 | 1 | 10 | `a − b` |
+| 0 | 1 | 11 | 1 se `a < b`, altrimenti 0 |
+| 1 | 1 | 00 | `a` NOR `b` |
+
+::: prova Su 4 bit in complemento a 2, la somma $0110 + 0011$ va in overflow? E $1110 + 0011$?
+La prima sì: $6 + 3 = 9$ non sta tra −8 e 7, e infatti il risultato 1001 è negativo. La seconda no: sono $-2$ e $3$, di segno diverso, e con segni diversi l'overflow non c'è mai; il risultato è 0001.
+:::
+
+> [!RICORDA]
+> - Sottrazione: inverti `b`, somma, aggiungi 1 dal primo riporto.
+> - NOR: AND dei due ingressi negati.
+> - Minore: il bit di segno di `a − b`.
+> - Overflow: i due riporti dell'ultima posizione sono diversi.
+
+## Verso l'esame
+
+- **Dalla tabella alla formula** è un quiz vero delle simulazioni (simulazione 1 del 2023/24, domanda 5): si risolve con i mintermini, o scartando le formule che sbagliano una riga.
+- **Un circuito con due NAND che si richiamano** è nella simulazione 2, domanda 3: per rispondere basta la tabella della NAND, applicata più volte finché i valori non cambiano più.
+- **Il complemento a 2** è nella simulazione 2, domanda 8. Sottrazione e overflow nell'ALU sono lo stesso conto, fatto da un circuito.
+- Su sommatori e ALU nelle simulazioni che ho non ci sono domande: quest'anno il docente ci ha dedicato due lezioni, quindi conviene saper seguire una somma colonna per colonna e leggere le linee di controllo.
+
+## Domande di ripasso
+
+::: domanda Come si scrive la forma normale disgiuntiva di una funzione?
+Un mintermine per ogni riga in cui la funzione vale 1, uniti da OR. In un mintermine la barra va sulle variabili che nella riga valgono 0.
+:::
+
+::: domanda Perché AND e OR non sono un insieme completo?
+Perché un circuito fatto solo di AND e di OR, con tutti gli ingressi a 0, dà 0: non può fare la NOT.
+:::
+
+::: domanda Che cosa calcolano le due uscite di un sommatore completo?
+Il bit di somma vale 1 quando gli ingressi a 1 sono in numero dispari; il riporto in uscita vale 1 quando almeno due ingressi valgono 1.
+:::
+
+::: domanda Come fa l'ALU a sottrarre con un sommatore?
+Inverte i bit del secondo operando e mette a 1 il riporto in ingresso della prima posizione: è la somma con l'opposto in complemento a 2.
+:::
+
+::: domanda Come si riconosce l'overflow nel circuito?
+Nella posizione più significativa il riporto in ingresso e quello in uscita sono diversi.
+:::
+
+## Quiz d'esame
+
+Le domande con la data sono vere: vengono dalla simulazione d'esame 2 del 2023/24, dove ogni voce ha un menù di risposte; qui sono riscritte come scelta tra cinque. Su porte complete, sommatori e ALU le simulazioni che ho non hanno domande: quelle sono sul modello delle lezioni. Tutte le risposte sono ricontrollate con un programma.
+
+```quiz
+D: Simulazione 2 del 2023/24, domanda 3. Due NAND si richiamano: quella in alto riceve l'ingresso in alto e l'uscita dell'altra; quella in basso riceve l'ingresso in basso e l'uscita della prima, che è $y$. Con l'ingresso in alto a 1 e quello in basso a 0, su che valore si stabilizza $y$?
++ 0
+- 1
+- dipende dal valore di prima
+- non si stabilizza mai
+- vale 1 per un istante e poi 0, all'infinito
+= La NAND in basso riceve uno 0, quindi dà 1 qualunque sia $y$. La NAND in alto riceve allora due 1 e dà 0. La più insidiosa è «dipende dal valore di prima»: succede solo quando tutti e due gli ingressi valgono 1.
+
+D: Simulazione 2 del 2023/24, domanda 8. Quanto vale 10000001 in complemento a 2 su 8 bit?
++ $-127$
+- $-1$
+- $129$
+- $-128$
+- $127$
+= Il bit di sinistra vale $-128$, e $-128 + 1 = -127$. La più insidiosa è $-1$: legge il primo bit come un segno meno davanti a 0000001, che non è il complemento a 2.
+
+D: Simulazione 2 del 2023/24, domanda 8. Quanto vale 11111111 in complemento a 2 su 8 bit?
++ $-1$
+- $255$
+- $-127$
+- $-128$
+- $-255$
+= $-128 + 127 = -1$. Controllo con la regola dell'ALU: invertendo i bit viene 00000000, e sommando 1 viene 1, l'opposto. La più insidiosa è 255: è la lettura senza segno.
+
+D: Sul modello della simulazione 1, domanda 5. Una tabella ha $y = 1$ solo nelle righe $x_1 x_2 x_3$ = 010, 011, 101 e 110. Quale di questi è uno dei maxtermini della sua forma normale congiuntiva?
++ $\overline{x_1} \vee \overline{x_2} \vee \overline{x_3}$
+- $\overline{x_1} \vee x_2 \vee \overline{x_3}$
+- $x_1 \wedge x_2 \wedge x_3$
+- $x_1 \vee \overline{x_2} \vee x_3$
+- $\overline{x_1} \wedge \overline{x_2} \wedge \overline{x_3}$
+= Le righe a 0 sono 000, 001, 100 e 111; il maxtermine della riga 111 ha la barra su tutte e tre le variabili. La più insidiosa è $x_1 \vee \overline{x_2} \vee x_3$: è il maxtermine della riga 010, dove la funzione vale 1.
+
+D: Quale espressione con sole NAND è uguale a $x \wedge y$?
++ $(x \uparrow y) \uparrow (x \uparrow y)$
+- $(x \uparrow x) \uparrow (y \uparrow y)$
+- $x \uparrow y$
+- $(x \uparrow y) \uparrow x$
+- $(x \uparrow x) \uparrow y$
+= La NAND negata, e la negazione si fa mandando lo stesso segnale sui due ingressi di un'altra NAND. La più insidiosa è $(x \uparrow x) \uparrow (y \uparrow y)$: è la NAND delle due negazioni, cioè l'OR.
+
+D: Sommando 1011 e 0110 con quattro sommatori completi in fila, che cosa esce sui quattro bit del risultato?
++ 0001
+- 1101
+- 1111
+- 0010
+- 10001
+= Colonna per colonna da destra: 1, poi 0 con riporto 1, poi 0 con riporto 1, poi 0 con riporto 1. La più insidiosa è 10001: è la somma vera, 17, ma ha cinque bit; il quinto è il riporto in uscita, che nei quattro bit non c'è.
+
+D: Un'ALU a 4 bit riceve `a = 0100` e `b = 0110`, con `Ainvert` a 0, `Bnegate` a 1 e `Operation` a 11. Che cosa esce da `Result`?
++ 0001
+- 1110
+- 0000
+- 1010
+- 0100
+= Calcola `a − b`, che è 1110, e ne porta il bit di segno nelle unità: 4 è minore di 6. La più insidiosa è 1110: è la differenza, che uscirebbe con `Operation` a 10.
+
+D: Su 4 bit in complemento a 2, quale di queste somme va in overflow?
++ 1000 + 1111
+- 1011 + 0110
+- 1111 + 0001
+- 0110 + 0001
+- 0011 + 1100
+= $-8 + (-1) = -9$ non sta tra −8 e 7: il risultato 0111 è positivo. La più insidiosa è 1011 + 0110: il riporto finale vale 1, ma sono $-5$ e $6$, di segno diverso, e il risultato 0001 è giusto.
+
+D: Con quali linee di controllo (`Ainvert`, `Bnegate`, `Operation`) l'ALU della lezione 28 calcola la NOR?
++ 1, 1, 00
+- 0, 0, 11
+- 1, 1, 01
+- 0, 1, 00
+- 1, 0, 01
+= La NOR è l'AND dei due ingressi negati: tutti e due invertiti, e si sceglie l'AND. La più insidiosa è «1, 1, 01»: con gli ingressi negati e l'OR viene la NAND.
+```
+
+## Fonti
+
+- Le lezioni complete: [26 · Mintermini, maxtermini e insiemi completi di porte](26_forme_normali_porte_complete.html), [27 · Semisommatore, sommatore completo e ALU a 1 bit](27_sommatori_alu.html), [28 · ALU: sottrazione, NOR, confronto e overflow](28_alu_sottrazione_confronto.html), con i disegni dei circuiti, gli esempi e gli esercizi.
+- Simulazione d'esame 2 del 2023/24, domande 3 e 8, dalla copia svolta a mano di uno studente.
+- I conti sono ricontrollati con un programma, su un modello dell'ALU a 4 bit.
+
+
+---
+
 <!-- FILE: contesto_ai/MDAG/corso.md -->
 > File: `contesto_ai/MDAG/corso.md`
 
@@ -109072,6 +109348,553 @@ D: Sul modello degli esempi del libro. Quale di questi sottoinsiemi è un sottog
 - Le lezioni complete: [D19 · Operazioni e gruppi](D19_operazioni_gruppi.html) e [D20 · Sottogruppi](D20_sottogruppi.html), con le dimostrazioni, gli esempi e gli esercizi.
 - A. Mori, *Lezioni di Matematica Discreta*, cap. 2, pp. 29–34, e cap. 6, pp. 107–114.
 - Appelli del 04/02/2025 (problema 2, versione A), del 13/01/2026 (problema 1, versioni B e D) e del 01/07/2026 (problema 2, versione B): testi dal Moodle del corso 2025/26. Delle versioni B e D non ho la soluzione ufficiale: i conti sono miei, fatti con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/riassunti/settimana_10_AG.md -->
+> File: `contesto_ai/MDAG/riassunti/settimana_10_AG.md`
+
+```yaml
+corso: MDAG
+modulo: AG
+lezione: S10
+tipo: riassunto
+titolo: "Settimana 10 (AG): isometrie, prodotto vettoriale, rette, piani, angoli e distanze"
+data: 2026-12-03
+docenti: Reto Buzano e Marco Radeschi
+sopratitolo: Riassunto settimanale · Algebra lineare e Geometria · Canale B · 30/11 – 04/12/2026
+descrizione: >-
+  Riassunto della settimana 10 di Algebra lineare e Geometria: isometrie del piano e dello spazio, matrici
+  ortogonali, prodotto vettoriale e area del parallelogramma, forma cartesiana e parametrica, rette e piani nello
+  spazio, intersezioni, angoli e distanze.
+lede: >-
+  Le tre lezioni sullo spazio euclideo in poche pagine: i movimenti che non deformano, il prodotto vettoriale, e le
+  formule per angoli e distanze tra rette e piani. Sono le formule dell'ultimo quiz e dell'ultimo problema di quasi
+  ogni appello.
+materiale: dispense
+scheda:
+  Lezioni: "[L22](L22_spazio_euclideo_1.html) mar 01/12 · [L23](L23_spazio_euclideo_2.html) mer 02/12 · [L24](L24_spazio_euclideo_3.html) gio 03/12, nel canale B"
+  Dispense: Buzano e Radeschi 2026, pp. 111–128
+  Tempo di ripasso: 40 minuti
+fonte: >-
+  Gli appunti delle lezioni L22, L23 e L24 di Algebra lineare e Geometria, scritti sulle dispense 2026 di Buzano e
+  Radeschi; appelli dell'08/02/2024, del 10/07/2024, del 16/01/2025, del 10/07/2025, del 05/02/2026 e del 03/06/2026
+appunti_html: appunti/MDAG/riassunto_settimana_10_AG.html
+genera_html: true
+```
+
+## In breve
+
+- Un'**isometria** è un movimento che non deforma: conserva lunghezze, distanze e angoli. Nel piano, quelle che tengono ferma l'origine sono le **rotazioni** e le **riflessioni**.
+- La matrice di un'isometria è una **matrice ortogonale**: le sue colonne sono lunghe 1 e perpendicolari tra loro. Il suo determinante vale 1 o −1.
+- Il **prodotto vettoriale** di due vettori dello spazio è un vettore perpendicolare a tutti e due. La sua lunghezza è l'**area del parallelogramma** che i due vettori hanno per lati.
+- Una retta o un piano si scrive in **forma parametrica** (un punto più i multipli di certi vettori) o in **forma cartesiana** (con equazioni).
+- Il vettore dei coefficienti dell'equazione di un piano è il suo **vettore normale**, perpendicolare al piano. Dalla forma parametrica lo si trova con il prodotto vettoriale.
+- Se due oggetti si incontrano se ne misura l'**angolo**; altrimenti la **distanza**, che è sempre la lunghezza del segmento perpendicolare.
+- Angolo tra retta e piano: un angolo retto **meno** l'angolo tra la retta e il vettore normale.
+
+> [!NOTA] Le lezioni della settimana
+> Nel canale B: martedì 01/12 la L22, mercoledì 02/12 la L23, giovedì 03/12 la L24, dal calendario ufficiale. Le dispense hanno una lezione per incontro; non ho controllato in aula che il ritmo sia rimasto quello.
+
+## L22 · Isometrie e matrici ortogonali (mar 01/12)
+
+**Isometrie del piano.** Un movimento rigido del piano che tiene ferma l'origine è una rotazione oppure una riflessione rispetto a una retta per l'origine. Tutte e due sono applicazioni lineari, e si scrivono con una matrice.
+
+| Movimento | Matrice | Determinante |
+|---|---|---|
+| rotazione antioraria di angolo $\theta$ | $\begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}$ | $1$ |
+| riflessione | $\begin{pmatrix} \cos\theta & \sin\theta \\ \sin\theta & -\cos\theta \end{pmatrix}$ | $-1$ |
+
+**Matrici ortogonali.** Una matrice quadrata $A$ è ortogonale quando $A^T A = I$: la trasposta è l'inversa. Detto con le colonne: sono lunghe 1 e a due a due perpendicolari, cioè sono una base ortonormale ([L21](L21_prodotti_scalari_3.html)). Il determinante di una matrice ortogonale è 1 oppure −1.
+
+Le matrici ortogonali non sono un sottospazio vettoriale delle matrici: la matrice nulla non è ortogonale, e la somma di due ortogonali di solito non lo è.
+
+**Nello spazio** le isometrie che tengono ferma l'origine sono di due tipi. Le rotazioni intorno a una retta hanno determinante 1. Le antirotazioni, cioè una rotazione seguita da una riflessione, hanno determinante −1.
+
+**Prodotto vettoriale.** Per due vettori dello spazio:
+
+$$(v_1, v_2, v_3) \times (w_1, w_2, w_3) = (v_2 w_3 - v_3 w_2,\; v_3 w_1 - v_1 w_3,\; v_1 w_2 - v_2 w_1)$$
+
+Il risultato è perpendicolare a tutti e due i vettori, ed è il vettore nullo esattamente quando i due vettori sono uno multiplo dell'altro.
+
+::: prova Calcola $(1, 2, 0) \times (2, 3, 4)$ e controlla che il risultato sia perpendicolare al primo vettore.
+$(2 \cdot 4 - 0 \cdot 3,\; 0 \cdot 2 - 1 \cdot 4,\; 1 \cdot 3 - 2 \cdot 2) = (8, -4, -1)$. Il prodotto scalare con $(1, 2, 0)$ è $8 - 8 + 0 = 0$.
+:::
+
+> [!RICORDA]
+> - Ortogonale: $A^T A = I$; colonne ortonormali; determinante 1 o −1.
+> - Rotazione: determinante 1. Riflessione: determinante −1.
+> - Il prodotto vettoriale è perpendicolare ai due fattori.
+
+## L23 · Prodotto vettoriale, rette e piani (mer 02/12)
+
+**La lunghezza è un'area.** La lunghezza del prodotto vettoriale di due vettori è l'area del parallelogramma che hanno per lati. Viene dall'identità di Lagrange: il quadrato di quella lunghezza è il prodotto dei quadrati delle due lunghezze, meno il quadrato del prodotto scalare.
+
+```grafico
+titolo: Il parallelogramma con lati v e w. La sua area è la lunghezza del prodotto vettoriale di v e w, che è un vettore perpendicolare al foglio. Se v e w sono paralleli il parallelogramma si schiaccia, l'area è zero e il prodotto vettoriale è il vettore nullo
+x: 0 10
+y: 0 4.4
+assi: no
+griglia: no
+poligono: 1.0 0.6 6.0 0.6 8.0 3.4 3.0 3.4 | blu | pieno
+freccia: 1.0 0.6 6.0 0.6 | ambra
+freccia: 1.0 0.6 3.0 3.4 | verde
+testo: 3.5 1.0 | ambra | "v"
+testo: 1.5 2.2 | verde | "w"
+testo: 4.6 2.0 | blu | "area"
+```
+
+**Le regole.** Scambiando i fattori il prodotto vettoriale cambia segno. Si distribuisce sulle somme e porta fuori i numeri. Non è associativo: le parentesi contano.
+
+**Due modi di scrivere una retta o un piano.**
+
+| | Forma parametrica | Forma cartesiana |
+|---|---|---|
+| Che cosa dà | come sono fatti i punti | la condizione per starci |
+| Retta nello spazio | un punto più i multipli di un vettore di direzione | due equazioni |
+| Piano nello spazio | un punto più le combinazioni di due vettori | una equazione $ax + by + cz = d$ |
+
+Un sottospazio affine è un sottospazio vettoriale spostato: il sottospazio di partenza è la sua **giacitura**.
+
+**Dal piano parametrico all'equazione.** Il vettore $(a, b, c)$ dei coefficienti è perpendicolare al piano: è il **vettore normale**. Si ottiene come prodotto vettoriale dei due vettori della forma parametrica; il numero $d$ si trova sostituendo un punto del piano.
+
+**Intersezioni.** Tre tipi di conto: due forme cartesiane si mettono a sistema; una parametrica si sostituisce dentro una cartesiana; due parametriche si uguagliano.
+
+::: prova Scrivi in forma cartesiana il piano che passa per $(0, 1, 1)$ e ha come vettori $(1, 0, 0)$ e $(0, 1, 2)$.
+Il vettore normale: $(1, 0, 0) \times (0, 1, 2) = (0, -2, 1)$. L'equazione è $-2y + z = d$, e con il punto $(0, 1, 1)$ viene $d = -1$. Cambiando i segni: $2y - z = 1$.
+:::
+
+> [!RICORDA]
+> - Lunghezza di $v \times w$: area del parallelogramma.
+> - Scambiare i fattori cambia il segno.
+> - Vettore normale di un piano: i coefficienti dell'equazione, oppure il prodotto vettoriale dei due vettori del piano.
+
+## L24 · Angoli e distanze (gio 03/12)
+
+**Angoli.** Si calcolano tutti con il coseno dell'angolo tra due vettori, cioè il prodotto scalare diviso per il prodotto delle lunghezze, preso in valore assoluto per avere l'angolo acuto.
+
+| Tra | Quali vettori | Attenzione |
+|---|---|---|
+| due rette che si incontrano | le due direzioni | si prende l'angolo acuto |
+| una retta e un piano | la direzione e il vettore normale | il risultato va **tolto** da un angolo retto |
+| due piani | i due vettori normali | si prende l'angolo acuto |
+
+```grafico
+titolo: Un piano visto di taglio, con il suo vettore normale n, e una retta di direzione v che lo attraversa. L'angolo tra la retta e il piano è alfa. Quello che si calcola con il prodotto scalare è beta, l'angolo tra v e n. Insieme fanno un angolo retto
+x: 0 10
+y: 0 4.6
+assi: no
+griglia: no
+segmento: 0.6 0.8 9.4 0.8 | blu
+testo: 8.6 0.4 | blu | "piano"
+freccia: 4.0 0.8 4.0 4.2 | verde
+testo: 3.6 4.0 | verde | "n"
+freccia: 4.0 0.8 8.0 3.2 | ambra
+testo: 8.3 3.4 | ambra | "v"
+testo: 6.2 1.3 | accento | "alfa"
+testo: 4.7 2.7 | accento | "beta"
+```
+
+**Distanze.** Tre formule, tutte «quanto è lungo il segmento perpendicolare».
+
+| Distanza tra | Formula |
+|---|---|
+| il punto $P$ e la retta per $Q$ con direzione $v$ | $\dfrac{\lVert (P - Q) \times v \rVert}{\lVert v \rVert}$ |
+| due rette sghembe, per $P$ e $Q$, con direzioni $v$ e $w$ | $\dfrac{\lvert \det(Q - P,\, v,\, w) \rvert}{\lVert v \times w \rVert}$ |
+| il punto $(x_0, y_0, z_0)$ e il piano $ax + by + cz = d$ | $\dfrac{\lvert a x_0 + b y_0 + c z_0 - d \rvert}{\sqrt{a^2 + b^2 + c^2}}$ |
+
+Nella prima è un'area divisa per una base; nella seconda un volume diviso per un'area di base. Se nella seconda viene 0 e le direzioni non sono parallele, le due rette si incontrano.
+
+All'esame non c'è la calcolatrice: gli angoli si riconoscono dal coseno, e le distanze si lasciano con le radici.
+
+::: prova Calcola la distanza del punto $(1, 2, 3)$ dal piano $2x - y + 2z = 1$.
+Al numeratore $\lvert 2 - 2 + 6 - 1 \rvert = 5$; al denominatore $\sqrt{4 + 1 + 4} = 3$. La distanza è $\frac{5}{3}$.
+:::
+
+> [!RICORDA]
+> - Retta e piano: angolo retto meno l'angolo tra direzione e normale.
+> - Punto e piano: l'equazione calcolata nel punto, in valore assoluto, divisa per la lunghezza del normale.
+> - Rette sghembe: determinante diviso per la lunghezza del prodotto vettoriale.
+
+## Verso l'esame
+
+- **L'ultimo quiz** di molti appelli è una distanza tra due rette o un angolo tra retta e piano: una formula e un conto con numeri piccoli.
+- **Riconoscere una matrice ortogonale**: si controlla che le colonne siano lunghe 1 e perpendicolari. Il determinante uguale a 1 o −1 da solo non basta.
+- **Nei problemi** una retta è data spesso come intersezione di due piani: la sua direzione è il prodotto vettoriale dei due vettori normali.
+- Se la formula per le rette sghembe dà 0, non è un errore: le rette si incontrano, e il problema chiede allora il punto e l'angolo.
+
+## Domande di ripasso
+
+::: domanda Quando una matrice è ortogonale?
+Quando la sua trasposta è la sua inversa. Le colonne sono lunghe 1 e a due a due perpendicolari.
+:::
+
+::: domanda Che cosa dicono direzione e lunghezza del prodotto vettoriale?
+La direzione è perpendicolare ai due vettori; la lunghezza è l'area del parallelogramma che hanno per lati.
+:::
+
+::: domanda Come si trova l'equazione di un piano dato in forma parametrica?
+Il prodotto vettoriale dei due vettori dà il vettore normale, cioè i coefficienti; il termine noto si trova sostituendo un punto del piano.
+:::
+
+::: domanda Come si calcola l'angolo tra una retta e un piano?
+Si calcola l'angolo acuto tra la direzione della retta e il vettore normale del piano, e lo si toglie da un angolo retto.
+:::
+
+::: domanda Qual è la formula della distanza tra due rette sghembe?
+Il valore assoluto del determinante della matrice con colonne la differenza dei due punti e le due direzioni, diviso per la lunghezza del prodotto vettoriale delle direzioni.
+:::
+
+## Quiz d'esame
+
+Tutte le domande con la data sono vere, e sono a risposta chiusa anche nell'appello: le cinque risposte sono quelle del foglio. Ho ricontrollato tutti i risultati con sympy.
+
+```quiz
+D: Appello del 10/07/2024, domanda 2. Sia $V = M(2, \mathbb{R})$ lo spazio delle matrici reali $2 \times 2$ e $O(2)$ il sottoinsieme delle matrici ortogonali. La dimensione di $O(2)$ è:
++ $O(2)$ non ha una dimensione perché non è un sottospazio vettoriale
+- due
+- quattro
+- tre
+- uno
+= La matrice nulla non è ortogonale, quindi $O(2)$ non contiene il vettore nullo di $V$ e non è un sottospazio. La più insidiosa è «uno»: le rotazioni dipendono da un solo angolo, ma «dimensione» qui vuol dire dimensione di un sottospazio vettoriale.
+
+D: Appello del 16/01/2025, domanda 4. La distanza tra il piano $\pi = \{x + 2y + 2z = -1\}$ e il punto $P = (0, 4, 3)$ è:
++ $5$
+- $14$
+- $\frac{13}{3}$
+- $\sqrt{-2}$
+- $\sqrt{6}$
+= $\lvert 0 + 8 + 6 - (-1) \rvert = 15$, diviso per $\sqrt{1 + 4 + 4} = 3$. La più insidiosa è $\frac{13}{3}$: viene da $8 + 6 - 1$, cioè dal segno sbagliato sul termine noto.
+
+D: Appello del 10/07/2025, domanda 8. L'angolo tra il piano $\Pi = \{x + z = 3\}$ e la retta $r = (1, 0, 1) + s\,(2, 2, 0)$ è:
++ $\frac{\pi}{6}$
+- $\frac{\pi}{3}$
+- $\frac{1}{2}$
+- $0$
+- $\frac{\pi}{2} - \frac{1}{2}$
+= Il vettore normale è $(1, 0, 1)$; con la direzione $(2, 2, 0)$ il coseno è $\frac{2}{\sqrt 2 \cdot \sqrt 8} = \frac 12$, quindi l'angolo con il normale è $\frac{\pi}{3}$. L'angolo con il piano è $\frac{\pi}{2} - \frac{\pi}{3}$. La più insidiosa è $\frac{\pi}{3}$: è l'angolo con il vettore normale, a un passo dalla fine.
+
+D: Appello dell'08/02/2024, domanda 10. La distanza tra le rette $r_1 = (2, 0, 0) + \mathrm{Span}(1, 1, 1)$ e $r_2 = (1, 2, 0) + \mathrm{Span}(-1, 1, -1)$ è:
++ $\frac{1}{\sqrt 2}$
+- $2\sqrt 2$
+- $2$
+- $4\sqrt 2$
+- $8$
+= $(1, 1, 1) \times (-1, 1, -1) = (-2, 0, 2)$, di lunghezza $2\sqrt 2$; il determinante vale $-2$. La distanza è $\frac{2}{2\sqrt 2}$. La più insidiosa è $2\sqrt 2$: è il denominatore, non la distanza.
+
+D: Appello del 03/06/2026, domanda 10. La distanza tra le due rette $r_1 = (2, 1, 1) + \mathrm{Span}(1, 2, 0)$ e $r_2 = (1, 1, 1) + \mathrm{Span}(2, 3, 4)$ è:
++ $\frac{8}{9}$
+- $0$
+- $\frac{2}{3}$
+- $-\frac{2}{3}$
+- $1$
+= $(1, 2, 0) \times (2, 3, 4) = (8, -4, -1)$, di lunghezza 9; la differenza dei punti è $(-1, 0, 0)$, e il suo prodotto scalare con quel vettore vale $-8$. La più insidiosa è $-\frac{2}{3}$: una distanza non è mai negativa, e si scarta senza fare conti.
+
+D: Appello del 05/02/2026, domanda 10. La distanza tra le due rette $r_1 = (1, 1, 1) + \mathrm{Span}(0, 1, 2)$ e $r_2 = (2, 3, 4) + \mathrm{Span}(2, 2, 2)$ è:
++ $0$
+- $4$
+- $\sqrt 2$
+- $2\sqrt 3$
+- $(1, 4, 3)$
+= Il determinante con colonne $(1, 2, 3)$, $(0, 1, 2)$ e $(2, 2, 2)$ vale 0: le rette si incontrano, nel punto $(1, 2, 3)$. La più insidiosa è $(1, 4, 3)$: è un vettore, e una distanza è un numero.
+
+D: Sul modello dei quiz. Quale di queste matrici è ortogonale?
++ $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$
+- $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$
+- $\begin{pmatrix} 2 & 0 \\ 0 & \frac12 \end{pmatrix}$
+- $\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$
+- $\begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}$
+= È la rotazione di un angolo retto: colonne lunghe 1 e perpendicolari. La più insidiosa è quella con le righe $(2, 0)$ e $(0, \frac12)$: ha determinante 1, ma le colonne non sono lunghe 1.
+
+D: Sul modello dei quiz. Quanto vale l'area del parallelogramma con lati $(1, 1, 0)$ e $(0, 1, 1)$?
++ $\sqrt 3$
+- $1$
+- $3$
+- $\sqrt 2$
+- $2$
+= Il prodotto vettoriale è $(1, -1, 1)$, di lunghezza $\sqrt 3$. La più insidiosa è 3: è il quadrato della lunghezza, dimenticando la radice.
+```
+
+## Fonti
+
+- Le lezioni complete: [L22 · Lo spazio euclideo I](L22_spazio_euclideo_1.html), [L23 · Lo spazio euclideo II](L23_spazio_euclideo_2.html), [L24 · Lo spazio euclideo III](L24_spazio_euclideo_3.html), con i disegni, gli esempi e gli esercizi.
+- R. Buzano e M. Radeschi, dispense di Algebra lineare e Geometria 2026, pp. 111–128.
+- Appelli di Algebra lineare e Geometria dell'08/02/2024 (domanda 10), del 10/07/2024 (domanda 2), del 16/01/2025 (domanda 4), del 10/07/2025 (domanda 8), del 05/02/2026 (domanda 10) e del 03/06/2026 (domanda 10), con le soluzioni ufficiali.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/riassunti/settimana_10_MD.md -->
+> File: `contesto_ai/MDAG/riassunti/settimana_10_MD.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: S10
+tipo: riassunto
+titolo: "Settimana 10 (MD): Lagrange, Eulero, omomorfismi e nucleo"
+data: 2026-12-04
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Riassunto settimanale · Matematica Discreta · Canali A, B e C · 27/11 – 04/12/2026
+descrizione: >-
+  Riassunto della settimana 10 di Matematica Discreta: sottogruppi degli interi, laterali e teorema di Lagrange,
+  periodo di un elemento, teoremi di Eulero e di Fermat, resto di una potenza, omomorfismi, nucleo e criterio di
+  iniettività.
+lede: >-
+  Tre lezioni in poche pagine: un sottogruppo divide il gruppo in parti uguali, e da qui vengono il teorema di
+  Lagrange e il modo di calcolare il resto di una potenza enorme; poi le funzioni che rispettano l'operazione, e
+  l'insieme che dice se sono iniettive.
+materiale: libro
+scheda:
+  Lezioni: "[D21](D21_laterali_lagrange.html) ven 27/11 · [D22](D22_fermat_eulero_omomorfismi.html) lun 30/11 · [D23](D23_omomorfismi_nucleo.html) ven 04/12"
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 113–127, e cap. 7, pp. 145–149
+  Tempo di ripasso: 45 minuti
+fonte: >-
+  Gli appunti delle lezioni D21, D22 e D23 di Matematica Discreta, scritti sul libro di A. Mori; appello del
+  10/09/2026, appello del 14/01/2025, quiz del 2021–25
+appunti_html: appunti/MDAG/riassunto_settimana_10_MD.html
+genera_html: true
+```
+
+## In breve
+
+- I sottogruppi degli interi con la somma sono **solo** gli insiemi dei multipli di un numero.
+- Un **laterale** di un sottogruppo è il sottogruppo «spostato» da un elemento. I laterali hanno tutti lo stesso numero di elementi e dividono il gruppo in parti che non si sovrappongono.
+- **Teorema di Lagrange**: in un gruppo finito l'ordine di un sottogruppo divide l'ordine del gruppo. Non vale al contrario.
+- Il **periodo** di un elemento è il numero delle sue potenze diverse. Divide l'ordine del gruppo, quindi un elemento elevato all'ordine del gruppo dà il neutro.
+- **Eulero**: se un numero e il modulo non hanno divisori comuni, il numero elevato alla funzione di Eulero del modulo dà resto 1. **Fermat** è il caso del modulo primo.
+- Per il **resto di una potenza** si divide l'esponente per la funzione di Eulero del modulo e si tiene il resto.
+- Un **omomorfismo** è una funzione tra gruppi che manda un prodotto nel prodotto delle immagini. Manda il neutro nel neutro e gli inversi negli inversi.
+- Il **nucleo** è l'insieme degli elementi che vanno sul neutro. L'omomorfismo è iniettivo esattamente quando nel nucleo c'è solo il neutro.
+
+> [!NOTA] Le lezioni della settimana
+> Qui ci sono tre lezioni. La D21 è di venerdì 27/11: l'ho scritta dopo aver pubblicato il riassunto della settimana 9, quindi la metto qui. Le altre due sono della settimana dal 30/11 al 04/12: la D22 di lunedì e la D23 di venerdì. Mercoledì 02/12 nel canale B l'ora era di Algebra lineare. Gli argomenti sono ricostruiti dal libro e dal diario dell'anno scorso.
+
+## D21 · Laterali e teorema di Lagrange (ven 27/11)
+
+**I sottogruppi degli interi.** Ogni sottogruppo degli interi con la somma è fatto dai multipli di un numero. Si scrive $n\mathbb{Z}$, e $n$ è il più piccolo positivo del sottogruppo. L'intersezione di due di questi sono i multipli del minimo comune multiplo; il più piccolo sottogruppo che ne contiene due sono i multipli del massimo comun divisore.
+
+**Laterali.** Preso un sottogruppo $H$ e un elemento $g$, il laterale sinistro $gH$ è l'insieme dei prodotti di $g$ per gli elementi di $H$. Con la somma si scrive $g + H$.
+
+```grafico
+titolo: Gli interi divisi in tre righe dal sottogruppo dei multipli di 3. La prima riga è il sottogruppo. Le altre due sono lo stesso sottogruppo spostato di 1 e di 2: sono i suoi laterali. Ogni intero sta in una riga sola
+x: 0 10
+y: 0 4.4
+assi: no
+griglia: no
+poligono: 0.3 3.0 9.7 3.0 9.7 4.0 0.3 4.0 | verde | pieno
+testo: 1.3 3.5 | verde | "3Z"
+testo: 5.9 3.5 | verde | "… −6  −3  0  3  6 …"
+poligono: 0.3 1.7 9.7 1.7 9.7 2.7 0.3 2.7 | blu | pieno
+testo: 1.3 2.2 | blu | "3Z + 1"
+testo: 5.9 2.2 | blu | "… −5  −2  1  4  7 …"
+poligono: 0.3 0.4 9.7 0.4 9.7 1.4 0.3 1.4 | ambra | pieno
+testo: 1.3 0.9 | ambra | "3Z + 2"
+testo: 5.9 0.9 | ambra | "… −4  −1  2  5  8 …"
+```
+
+Tre fatti sui laterali:
+
+- ogni laterale ha tanti elementi quanti $H$;
+- due elementi danno lo stesso laterale quando l'inverso del primo per il secondo sta in $H$; con la somma, quando la loro differenza sta in $H$;
+- due laterali diversi non hanno elementi in comune, e insieme coprono il gruppo.
+
+**Lagrange.** Contando gli elementi del gruppo laterale per laterale: l'ordine del gruppo è il numero dei laterali per l'ordine di $H$. Quindi l'ordine di $H$ divide quello del gruppo.
+
+| Che cosa dice | Esempio |
+|---|---|
+| quali ordini sono impossibili | $S_4$, con 24 elementi, non ha sottogruppi di ordine 7 o 10 |
+| ordine primo: solo i due sottogruppi che ci sono sempre | un gruppo con 7 elementi |
+| ordini senza divisori comuni: l'intersezione è il solo neutro | sottogruppi di ordine 12 e 5 |
+| **non** dice che per ogni divisore c'è un sottogruppo | $A_4$ ha 12 elementi e nessun sottogruppo di ordine 6 |
+
+::: prova Un gruppo ha 30 elementi. Può avere un sottogruppo di ordine 12? Due suoi sottogruppi hanno ordine 6 e 5: quanti elementi ha la loro intersezione?
+No: 12 non divide 30. L'ordine dell'intersezione divide 6 e 5, quindi è 1.
+:::
+
+> [!RICORDA]
+> - Sottogruppi di $\mathbb{Z}$: gli $n\mathbb{Z}$.
+> - I laterali sono una partizione in parti uguali.
+> - $\lvert H \rvert$ divide $\lvert G \rvert$; non vale al contrario.
+
+## D22 · Periodo, Eulero e omomorfismi (lun 30/11)
+
+**Potenze e periodo.** Le potenze di un elemento formano un sottogruppo. Per un elemento $g$ si scrive $\langle g \rangle$, e il suo ordine è il periodo di $g$: il più piccolo esponente positivo che dà il neutro. Se le potenze di un elemento sono tutto il gruppo, il gruppo è **ciclico**.
+
+**Conseguenze di Lagrange.** Il periodo divide l'ordine del gruppo, quindi $g^{\lvert G \rvert} = e$ per ogni elemento. Per cercare il periodo basta provare i divisori dell'ordine. Un gruppo di ordine primo è ciclico.
+
+**Nel gruppo delle classi invertibili**, che ha $\varphi(N)$ elementi, questo diventa:
+
+| Teorema | Ipotesi | Conclusione |
+|---|---|---|
+| Eulero | $\mathrm{MCD}(a, N) = 1$ | $a^{\varphi(N)} \equiv 1 \bmod N$ |
+| Fermat | $p$ primo che non divide $a$ | $a^{p-1} \equiv 1 \bmod p$ |
+
+> [!METODO] Il resto di $a^e$ nella divisione per $N$
+> 1. Riduci la base modulo $N$ e controlla che non abbia divisori comuni con $N$.
+> 2. Calcola $\varphi(N)$ dalla fattorizzazione.
+> 3. Dividi l'esponente per $\varphi(N)$ e tieni il resto $r$.
+> 4. Calcola $a^r$ e riducilo.
+>
+> Ultima cifra: modulo 10, con $\varphi(10) = 4$. Ultime due: modulo 100, con $\varphi(100) = 40$.
+
+Per $5^{864735}$ modulo 42: $\varphi(42) = 12$, l'esponente diviso per 12 dà resto 3, e $5^3 = 125$ dà resto 41.
+
+**Omomorfismi.** Una funzione $\phi$ da un gruppo a un altro è un omomorfismo quando $\phi(g_1 * g_2) = \phi(g_1) \star \phi(g_2)$: operare e poi applicare, o applicare e poi operare, dà lo stesso risultato.
+
+| È un omomorfismo | Non lo è |
+|---|---|
+| $k \mapsto nk$ sugli interi con la somma | $k \mapsto k + 1$ |
+| $k \mapsto r^k$, dalla somma al prodotto | $x \mapsto x^2$ sui reali con la somma |
+| $x \mapsto x^2$ sui reali non nulli con il prodotto | $g \mapsto g^{-1}$ in un gruppo non commutativo |
+| il segno di una permutazione | |
+
+::: prova Qual è l'ultima cifra di $7^{2026}$?
+Modulo 10, con $\varphi(10) = 4$: 2026 diviso per 4 dà resto 2, e $7^2 = 49$. L'ultima cifra è 9.
+:::
+
+> [!RICORDA]
+> - Periodo: divide l'ordine del gruppo. $g^{\lvert G \rvert} = e$.
+> - Eulero e Fermat: sempre controllare il massimo comun divisore.
+> - Dell'esponente conta il resto modulo $\varphi(N)$.
+> - Omomorfismo: l'immagine del prodotto è il prodotto delle immagini.
+
+## D23 · Omomorfismi e nucleo (ven 04/12)
+
+**Che cosa conserva.** Un omomorfismo manda il neutro nel neutro, l'inverso nell'inverso, la potenza nella potenza. Al contrario: se $f(e)$ non è il neutro, $f$ non è un omomorfismo. Per questo $f(n) = an + b$ con $b$ diverso da 0 non lo è.
+
+**Sottogruppi.** L'immagine di un sottogruppo è un sottogruppo, e la controimmagine pure. In particolare l'immagine di $\phi$ è un sottogruppo del gruppo di arrivo.
+
+**I nomi.** Monomorfismo: iniettivo. Epimorfismo: suriettivo. **Isomorfismo**: biiettivo; due gruppi isomorfi hanno la stessa struttura.
+
+**Il nucleo.** $\ker(\phi)$ è l'insieme degli elementi del gruppo di partenza che vanno sul neutro del gruppo di arrivo. È un sottogruppo. Si calcola risolvendo $\phi(g) = e$, con il neutro giusto: 0 per la somma, 1 o l'identità per il prodotto e la composizione.
+
+| Omomorfismo | Nucleo | Iniettivo? |
+|---|---|---|
+| $k \mapsto nk$, con $n \ne 0$ | $\{0\}$ | sì |
+| $x \mapsto x^2$ sui reali non nulli | $\{1, -1\}$ | no |
+| il segno su $S_n$ | le permutazioni pari | no, per $n > 2$ |
+| $k \mapsto g^k$, con $g$ di periodo $n$ | $n\mathbb{Z}$ | no |
+
+**Il criterio.** Un omomorfismo è iniettivo esattamente quando il nucleo contiene solo il neutro. Due elementi hanno la stessa immagine quando stanno nello stesso laterale del nucleo.
+
+**L'omomorfismo delle potenze**, quello degli appelli: $f(k) = \sigma^k$, dagli interi a un gruppo di permutazioni. Il nucleo sono i multipli del periodo di $\sigma$; l'immagine sono le potenze di $\sigma$, tante quante il periodo.
+
+::: prova In $S_7$ sia $\sigma = (1\,2\,3\,4)(5\,6)$ e $f(k) = \sigma^k$, dagli interi a $S_7$. Qual è il nucleo? Quanti elementi ha l'immagine?
+$\sigma$ ha periodo $\mathrm{mcm}(4, 2) = 4$. Il nucleo è $4\mathbb{Z}$, l'immagine ha 4 elementi.
+:::
+
+> [!RICORDA]
+> - Il neutro va nel neutro: se non succede, non è un omomorfismo.
+> - Nucleo: chi va sul neutro. È un sottogruppo del gruppo di partenza.
+> - Iniettivo esattamente quando il nucleo è il solo neutro.
+> - $k \mapsto \sigma^k$: nucleo i multipli del periodo, immagine le potenze.
+
+## Verso l'esame
+
+- **Il resto di una potenza** è una domanda fissa dei quiz: quattro versioni nello stesso quiz del 2021–25, con moduli 40, 52, 44 e 36. Si risolve in tre righe con Eulero.
+- **Lagrange** entra nei problemi sulle permutazioni come una riga: due sottogruppi con ordini senza divisori comuni si intersecano nel solo neutro (10/09/2026).
+- **«Dimostrare che $f$ è un omomorfismo e calcolarne nucleo e immagine»** è l'ultimo punto del problema sulle permutazioni in molti appelli (14/01/2025, tutte le versioni).
+- Prima di calcolare un periodo, la permutazione va scritta in cicli disgiunti, leggendo i cicli da destra a sinistra.
+
+## Domande di ripasso
+
+::: domanda Come sono fatti i sottogruppi degli interi con la somma?
+Sono gli insiemi dei multipli di un numero naturale, e non ce ne sono altri.
+:::
+
+::: domanda Che cosa dice il teorema di Lagrange, e che cosa non dice?
+L'ordine di un sottogruppo divide l'ordine del gruppo. Non dice che per ogni divisore dell'ordine ci sia un sottogruppo con quell'ordine.
+:::
+
+::: domanda Perché un elemento elevato all'ordine del gruppo dà il neutro?
+Perché il suo periodo divide l'ordine del gruppo, e l'elemento elevato al periodo dà il neutro.
+:::
+
+::: domanda Come si calcola il resto di una potenza con esponente enorme?
+Si controlla che base e modulo non abbiano divisori comuni, si divide l'esponente per la funzione di Eulero del modulo, e si calcola la potenza con il resto come esponente.
+:::
+
+::: domanda Come si riconosce un omomorfismo iniettivo?
+Dal nucleo: è iniettivo esattamente quando il nucleo contiene solo il neutro.
+:::
+
+## Quiz d'esame
+
+Le domande con «quiz del 2021–25» sono a risposta chiusa anche nella prova, e le risposte sono quelle del foglio. Le altre vengono dai problemi degli appelli, che sono a risposta aperta: qui sono riscritte come scelta tra cinque risposte, e ho preso versioni diverse da quelle svolte nelle lezioni. Dove non c'è la soluzione ufficiale i conti sono miei, fatti con un programma.
+
+```quiz
+D: Quiz del 2021–25, domanda 9. Il resto della divisione di $7^{34}$ per 40 è
++ 9
+- 1
+- 23
+- 11
+- 7
+= $\mathrm{MCD}(7, 40) = 1$ e $\varphi(40) = \varphi(8)\varphi(5) = 16$. $34 = 16 \cdot 2 + 2$, quindi resta $7^2 = 49$, che dà resto 9. La più insidiosa è 1: sarebbe giusto con un esponente multiplo di 16.
+
+D: Quiz del 2021–25, domanda 9, altra versione. Il resto della divisione di $5^{50}$ per 52 è
++ 25
+- 15
+- 5
+- 23
+- 31
+= $\varphi(52) = \varphi(4)\varphi(13) = 24$ e $50 = 24 \cdot 2 + 2$: resta $5^2 = 25$. La più insidiosa è 5: è la base, cioè il risultato se dell'esponente restasse 1.
+
+D: Quiz del 2021–25, domanda 9, altra versione. Il resto della divisione di $5^{63}$ per 36 è
++ 17
+- 5
+- 15
+- 25
+- 7
+= $\varphi(36) = \varphi(4)\varphi(9) = 12$ e $63 = 12 \cdot 5 + 3$: resta $5^3 = 125 = 108 + 17$. La più insidiosa è 25: viene da $5^2$, cioè da un resto dell'esponente sbagliato di uno.
+
+D: Appello del 10/09/2026, problema 1, versione B, punto c). In $S_8$ sia $\sigma = (5\,1\,3\,6)(5\,7)(1\,6\,2\,4)$, con i cicli letti da destra a sinistra, e $H = \langle \sigma \rangle$. Sia $\tau = (2\,5\,7\,1\,8)$. Qual è il minimo intero $k > 0$ per cui $\tau^k$ sta in $H$?
++ 5
+- 1
+- 12
+- 60
+- non esiste
+= In cicli disgiunti $\sigma = (1\,5\,7)(2\,4\,3\,6)$, di periodo 12: $H$ ha ordine 12. Le potenze di $\tau$ sono un sottogruppo di ordine 5. Per Lagrange l'intersezione ha un ordine che divide 12 e 5, cioè 1: $\tau^k$ sta in $H$ solo se è l'identità, e il primo $k$ è 5. La più insidiosa è 60: è il minimo comune multiplo dei due periodi, ma non serve arrivare fin lì.
+
+D: Appello del 10/09/2026, problema 1, versione C. In $S_8$ sia $\sigma = (1\,8\,4\,2)(1\,6)(8\,2\,7\,5)$, con i cicli letti da destra a sinistra. Quanti elementi ha il sottogruppo $\langle \sigma \rangle$?
++ 12
+- 7
+- 4
+- 8
+- 24
+= In cicli disgiunti $\sigma = (1\,6\,8)(2\,7\,5\,4)$: tipo $(4, 3)$, periodo 12, e il sottogruppo generato ha tanti elementi quanto il periodo. La più insidiosa è 7: è la somma delle lunghezze dei cicli, non il loro minimo comune multiplo.
+
+D: Appello del 14/01/2025, problema 1, versione B, punto c). In $S_6$ sia $\sigma = (1\,2\,5)(3\,6)$ e $f : \mathbb{Z} \to S_6$, $f(n) = \sigma^n$. Quale affermazione è giusta?
++ $f$ non è né iniettiva né suriettiva
+- $f$ è iniettiva ma non suriettiva
+- $f$ è suriettiva ma non iniettiva
+- $f$ è un isomorfismo
+- $f$ non è un omomorfismo
+= Il nucleo è $6\mathbb{Z}$, che non è il solo 0: non è iniettiva. L'immagine ha 6 elementi su 720: non è suriettiva. La più insidiosa è «$f$ è iniettiva ma non suriettiva»: gli interi sono infiniti, ma interi diversi, come 0 e 6, danno la stessa potenza.
+
+D: Sul modello di un quiz del 2021–25 («Sia $G$ un gruppo di ordine 24. Una sola delle seguenti affermazioni è vera»; nel file alcune risposte non si leggono). Quale affermazione è vera per ogni gruppo $G$ di ordine 24?
++ non esistono sottogruppi di ordine 10
+- $G$ è ciclico
+- esiste un elemento di periodo 24
+- $G$ è commutativo
+- esiste un elemento di periodo 5
+= 10 non divide 24, e per Lagrange basta. La più insidiosa è «esiste un elemento di periodo 24»: vorrebbe dire che il gruppo è ciclico, e $S_4$, che ha 24 elementi, non lo è.
+
+D: Sul modello dei problemi sulle classi resto. Qual è il periodo di $\bar 3$ nel gruppo $\mathbb{Z}_{13}^\times$?
++ 3
+- 12
+- 4
+- 6
+- 13
+= $3^3 = 27 = 26 + 1$. Il periodo divide 12, e 3 è il primo divisore che funziona. La più insidiosa è 12: è l'ordine del gruppo, e $\bar 3^{12} = \bar 1$ è vero, ma il periodo è il più piccolo esponente.
+```
+
+## Fonti
+
+- Le lezioni complete: [D21 · Sottogruppi degli interi, laterali e teorema di Lagrange](D21_laterali_lagrange.html), [D22 · Conseguenze di Lagrange, Fermat, Eulero e omomorfismi](D22_fermat_eulero_omomorfismi.html), [D23 · Proprietà degli omomorfismi e nucleo](D23_omomorfismi_nucleo.html), con le dimostrazioni, gli esempi e gli esercizi.
+- A. Mori, *Lezioni di Matematica Discreta*, cap. 6, pp. 113–127, e cap. 7, pp. 145–149.
+- Quiz del 2021–25 (domanda 9 nelle sue versioni, e la domanda sul gruppo di ordine 24); appello del 10/09/2026 (problema 1, versioni B e C); appello del 14/01/2025 (problema 1, versione B): testi dal Moodle del corso 2025/26. Delle versioni B e C non ho la soluzione ufficiale: i conti sono miei, fatti con un programma.
 
 
 ---

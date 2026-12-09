@@ -112,6 +112,14 @@ Il canale C è partito con le slide "Azzeramento" e "Rappresentazione", in linea
 - lun 23/11: sezione 3.2 dalla 3.2.26 (definizione della concatenazione di stringhe) fino alla fine: definizione di sottostringa, iniettività e suriettività dell'inversione di stringhe, suriettività e non iniettività della composizione di stringhe; sezione 3.3: relazioni riflessive, simmetriche e antisimmetriche, fino all'esempio 3.3.15 (una relazione sia simmetrica sia antisimmetrica). Negli appunti è la lezione 23.
 - gio 26/11: sezioni 11.1 e 11.2, circuiti combinatori e loro proprietà; sezione 11.3, algebre di Boole. Negli appunti è la lezione 24.
 - ven 27/11: sezione 11.3, algebre di Boole e deduzioni equazionali. Negli appunti è la lezione 25, scritta prima della lezione.
+- Le lezioni 27, 28 e 29 del docente, tra il 27/11 e il 10/12, non le ho: mi manca il diario. Negli appunti sarebbero la 26, la 27 e la 28.
+- gio 10/12, 9–11 (prevista): sezione 12.1, circuiti sequenziali e macchine a stati finiti. Flip-flop come implementazione della macchina a stati finiti per la memoria di 1 bit. Negli appunti è la lezione 29, scritta prima della lezione.
+- ven 11/12, 11–13 (prevista): sezione 12.2, automi a stati finiti; sezione 12.3, linguaggi e grammatiche, con particolare riferimento alle grammatiche regolari. Omessi l'esempio 12.3.9 e le grammatiche di Lindenmayer (dalla definizione 12.3.17 in poi). Negli appunti è la lezione 30, scritta prima della lezione.
+- lun 14/12, 9–11 (prevista): sezione 12.4, equivalenza tra grammatiche regolari e automi non deterministici a stati finiti. Negli appunti è la lezione 31, scritta prima della lezione.
+- gio 17/12, 9–11 (prevista): sezione 12.5, equivalenza tra grammatiche regolari, automi deterministici e automi non deterministici a stati finiti. Negli appunti è la lezione 32, scritta prima della lezione.
+- ven 18/12, 11–13 (prevista): principio del minimo; ripasso sulle lezioni 19–22 del docente (prove per induzione e invarianti); esempio di un quiz su questi argomenti. Negli appunti è la lezione 33, scritta prima della lezione.
+- ven 08/01/2027, 11–13 (recupero, previsto): ripasso sul capitolo 3.3 dalla 3.3.15 alla fine: relazioni transitive, di ordine parziale e di ordine totale; esempio 3.3.27 sull'intersezione e l'unione di relazioni transitive; relazioni di equivalenza; due quiz sulle proprietà delle relazioni. Omesse le sezioni 3.4, 3.5 e 3.6 e il capitolo 5. Negli appunti è la lezione 34, scritta prima della lezione.
+- lun 11/01/2027, 9–11 (recupero, previsto): simulazione d'esame, con le due simulazioni della pagina d'esame; il docente ricorda che non ci si può preparare facendo solo simulazioni e vecchi compiti. Negli appunti è la lezione 35, scritta prima della lezione.
 
 ## Materiale
 

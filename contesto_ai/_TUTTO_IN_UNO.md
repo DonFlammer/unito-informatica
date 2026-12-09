@@ -28961,7 +28961,9 @@ Il canale C è partito con le slide "Azzeramento" e "Rappresentazione", in linea
 - lun 23/11: sezione 3.2 dalla 3.2.26 (definizione della concatenazione di stringhe) fino alla fine: definizione di sottostringa, iniettività e suriettività dell'inversione di stringhe, suriettività e non iniettività della composizione di stringhe; sezione 3.3: relazioni riflessive, simmetriche e antisimmetriche, fino all'esempio 3.3.15 (una relazione sia simmetrica sia antisimmetrica). Negli appunti è la lezione 23.
 - gio 26/11: sezioni 11.1 e 11.2, circuiti combinatori e loro proprietà; sezione 11.3, algebre di Boole. Negli appunti è la lezione 24.
 - ven 27/11: sezione 11.3, algebre di Boole e deduzioni equazionali. Negli appunti è la lezione 25, scritta prima della lezione.
-- Le lezioni 27, 28 e 29 del docente, tra il 27/11 e il 10/12, non le ho: mi manca il diario. Negli appunti sarebbero la 26, la 27 e la 28.
+- lun 30/11: sezione 11.4, mintermini e maxtermini; sezione 11.5, basi di porte per i circuiti e completezza, escluso il semisommatore e il sommatore completo (11.5.10); definibilità di AND, OR, NOT con NOR e con NAND, e di NOR con NAND e viceversa. Negli appunti è la lezione 26.
+- gio 03/12: sezione 11.5, semisommatore («somma con riporto di 2 bit») e sommatore completo (esempio 11.5.10), fino alla fine; unità logico-aritmetica dai lucidi del vecchio corso di Architettura, prima parte. Negli appunti è la lezione 27.
+- ven 04/12: unità logico-aritmetica, seconda parte. Negli appunti è la lezione 28.
 - gio 10/12, 9–11 (prevista): sezione 12.1, circuiti sequenziali e macchine a stati finiti. Flip-flop come implementazione della macchina a stati finiti per la memoria di 1 bit. Negli appunti è la lezione 29, scritta prima della lezione.
 - ven 11/12, 11–13 (prevista): sezione 12.2, automi a stati finiti; sezione 12.3, linguaggi e grammatiche, con particolare riferimento alle grammatiche regolari. Omessi l'esempio 12.3.9 e le grammatiche di Lindenmayer (dalla definizione 12.3.17 in poi). Negli appunti è la lezione 30, scritta prima della lezione.
 - lun 14/12, 9–11 (prevista): sezione 12.4, equivalenza tra grammatiche regolari e automi non deterministici a stati finiti. Negli appunti è la lezione 31, scritta prima della lezione.
@@ -46560,6 +46562,1551 @@ Principio di dualità | Il duale di un teorema sulle algebre di Boole è ancora 
 
 ---
 
+<!-- FILE: contesto_ai/FDA/lezioni/26_forme_normali_porte_complete.md -->
+> File: `contesto_ai/FDA/lezioni/26_forme_normali_porte_complete.md`
+
+```yaml
+corso: FDA
+lezione: "26"
+titolo: "Mintermini, maxtermini e insiemi completi di porte"
+data: 2026-11-30
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 26 · Libro, parte 2, §11.4–11.5
+simboli_logici: si
+descrizione: >-
+  Appunti della lezione 26 di Fondamenti dell'Informatica (canale B): funzioni booleane, mintermini e forma normale
+  disgiuntiva, maxtermini e forma normale congiuntiva, insiemi di porte funzionalmente completi, le porte NAND e NOR
+  e come con una sola di esse si costruiscono NOT, AND e OR.
+lede: >-
+  Data una tabella di verità qualsiasi, c'è un modo meccanico per scrivere una formula che la realizza: un pezzo per
+  ogni riga in cui l'uscita vale 1. Da qui viene che tre tipi di porte bastano per ogni circuito. E ne basta anche
+  uno solo, la NAND.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §11.4 e §11.5 (fino al semisommatore escluso)
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 27 del docente); risposte ufficiali alle domande di ripasso e agli
+  esercizi dei §11.4 e §11.5 (appendice pubblicata sul Moodle del canale A); simulazione d'esame 1 del 2023/24,
+  domanda 5
+appunti_html: appunti/FDA/26_forme_normali_porte_complete.html
+genera_html: true
+```
+
+## In breve
+
+- Una **funzione booleana** prende $n$ bit e ne restituisce uno. È descritta per intero dalla sua tabella, che ha $2^n$ righe.
+- Un **mintermine** è un AND di tutte le variabili, ognuna con o senza la barra: vale 1 in **una sola riga** della tabella.
+- **Forma normale disgiuntiva**: l'OR dei mintermini delle righe in cui la funzione vale 1. Esiste per ogni funzione che non sia sempre 0.
+- Un **maxtermine** è un OR di tutte le variabili, e vale 0 in una sola riga. **Forma normale congiuntiva**: l'AND dei maxtermini delle righe in cui la funzione vale 0.
+- Un insieme di porte è **funzionalmente completo** se con quelle sole porte si costruisce un circuito per ogni funzione booleana. AND, OR e NOT insieme lo sono; AND e OR senza la NOT no.
+- La porta **NAND** da sola è completa, e così la **NOR**: con una sola di esse si costruiscono NOT, AND e OR.
+
+> [!CANALI]
+> Nel canale B è la lezione di lunedì 30/11, dalle 9 alle 11. Per il docente è la lezione 27: qui è la 26. Il diario del canale B dice: «Sezione 11.4: minterm, maxterm. Sezione 11.5: basi di gate per circuiti e completezza. Escluso Half e Full Adder 11.5.10. Definibilità di and, or, not in termini di NOR, NAND e di NOR in termini di NAND e viceversa». Continua la [lezione 24](24_circuiti_combinatori_algebre_boole.html); semisommatore e sommatore sono nella [lezione 27](27_sommatori_alu.html).
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi.
+>
+> **Che cosa non so.** Il libro Pearson non ce l'ho. Definizioni ed enunciati sono quelli delle risposte ufficiali alle domande di ripasso dei §11.4 e §11.5, tradotti; le costruzioni con la NOR sono la risposta ufficiale all'esercizio 17 del §11.5. Gli esempi sono miei. Tutte le uguaglianze di questa lezione le ho controllate con un programma su tutte le combinazioni dei bit.
+
+## Funzioni booleane
+
+Nella [lezione 24](24_circuiti_combinatori_algebre_boole.html) si partiva da un circuito e se ne scriveva la tabella. Qui si fa il viaggio inverso: qualcuno dà la tabella, cioè dice che cosa deve uscire per ogni combinazione degli ingressi, e bisogna trovare la formula e il circuito.
+
+> [!DEF] Funzione booleana (libro, §11.4, domanda di ripasso 2)
+> Una **funzione booleana** è una funzione $f(x_1, \dots, x_n) = X(x_1, \dots, x_n)$, dove $X$ è un'espressione booleana.
+
+**Come si legge.** Gli ingressi sono $n$ bit, l'uscita è un bit, e la regola è data da una formula con AND, OR e NOT. La domanda della lezione è se **ogni** tabella con $n$ ingressi viene da una formula. La risposta è sì, e la dimostrazione è un metodo per scriverla.
+
+Le tabelle possibili sono tante. Con $n$ ingressi le righe sono $2^n$, e in ogni riga l'uscita si può scegliere in due modi: le funzioni sono $2^{2^n}$. Con due ingressi sono 16, con tre sono 256.
+
+Un esempio che torna spesso è l'**OR esclusivo**, o XOR: vale 1 quando i due ingressi sono **diversi**.
+
+| $x_1$ | $x_2$ | $x_1 \oplus x_2$ |
+|---|---|---|
+| 1 | 1 | 0 |
+| 1 | 0 | 1 |
+| 0 | 1 | 1 |
+| 0 | 0 | 0 |
+
+È il connettivo $\oplus$ della [lezione 06](06_proposizioni_connettivi_tavole.html). Non è una delle tre porte di base: va costruito.
+
+::: prova Quante righe ha la tabella di una funzione booleana di 4 variabili? Quante sono le funzioni booleane di una sola variabile, e quali?
+16 righe. Le funzioni di una variabile sono $2^2 = 4$: sempre 0, sempre 1, $x$ e $\overline{x}$.
+:::
+
+> [!RICORDA]
+> - $n$ ingressi: $2^n$ righe, $2^{2^n}$ funzioni.
+> - XOR: 1 quando gli ingressi sono diversi.
+
+## Mintermini e forma normale disgiuntiva
+
+L'idea è costruire una formula che «accende» una riga alla volta. Prendiamo la riga in cui $x_1 = 1$, $x_2 = 0$, $x_3 = 1$. La formula $x_1 \wedge \overline{x_2} \wedge x_3$ vale 1 proprio lì: un AND vale 1 solo se tutti i suoi pezzi valgono 1, e i pezzi sono scelti apposta. In ogni altra riga almeno un pezzo vale 0.
+
+> [!DEF] Mintermine (libro, §11.4, domanda di ripasso 3)
+> Un **mintermine** nelle variabili $x_1, \dots, x_n$ è un'espressione booleana della forma $y_1 \wedge y_2 \wedge \dots \wedge y_n$, dove ogni $y_i$ è $x_i$ oppure $\overline{x_i}$.
+
+**Come si legge.** Un AND in cui compaiono **tutte** le variabili, una volta ciascuna, con la barra o senza. Ogni mintermine vale 1 in una sola riga: quella in cui le variabili senza barra valgono 1 e quelle con la barra valgono 0.
+
+Per avere una funzione che vale 1 in più righe, si uniscono con OR i mintermini di quelle righe.
+
+> [!TEOREMA] Forma normale disgiuntiva (libro, §11.4, domande di ripasso 4 e 5)
+> Ogni funzione booleana $f$ che non vale sempre 0 si scrive come $f(x_1, \dots, x_n) = m_1 \vee m_2 \vee \dots \vee m_k$, dove gli $m_i$ sono i mintermini delle righe in cui $f$ vale 1.
+
+**Come si legge.** Per ogni riga con uscita 1 si scrive il suo mintermine: variabile senza barra dove nella riga c'è 1, con la barra dove c'è 0. Poi si mette un OR tra tutti. La scrittura che si ottiene si chiama **forma normale disgiuntiva**.
+
+**Esempio svolto.** La funzione «maggioranza» di tre bit: vale 1 quando almeno due ingressi valgono 1.
+
+| $x$ | $y$ | $z$ | $f$ | Mintermine |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | $x \wedge y \wedge z$ |
+| 1 | 1 | 0 | 1 | $x \wedge y \wedge \overline{z}$ |
+| 1 | 0 | 1 | 1 | $x \wedge \overline{y} \wedge z$ |
+| 1 | 0 | 0 | 0 | |
+| 0 | 1 | 1 | 1 | $\overline{x} \wedge y \wedge z$ |
+| 0 | 1 | 0 | 0 | |
+| 0 | 0 | 1 | 0 | |
+| 0 | 0 | 0 | 0 | |
+
+$$f = (x \wedge y \wedge z) \vee (x \wedge y \wedge \overline{z}) \vee (x \wedge \overline{y} \wedge z) \vee (\overline{x} \wedge y \wedge z)$$
+
+La forma normale è sicura, non corta. Questa funzione si scrive anche $(x \wedge y) \vee (x \wedge z) \vee (y \wedge z)$, con meno porte: ho controllato che le due formule abbiano la stessa tabella. Trovare la formula più corta è un altro problema, più difficile; la forma normale garantisce che una formula **c'è**.
+
+Per lo XOR le righe con uscita 1 sono due: $x_1 \oplus x_2 = (x_1 \wedge \overline{x_2}) \vee (\overline{x_1} \wedge x_2)$.
+
+::: prova Scrivi la forma normale disgiuntiva della funzione di due variabili che vale 1 solo quando $x$ e $y$ sono uguali.
+Le righe con uscita 1 sono 11 e 00: $(x \wedge y) \vee (\overline{x} \wedge \overline{y})$.
+:::
+
+> [!RICORDA]
+> - Mintermine: AND di tutte le variabili; vale 1 in una riga sola.
+> - Forma normale disgiuntiva: un mintermine per ogni riga con uscita 1, uniti da OR.
+> - 1 nella riga → variabile senza barra; 0 → con la barra.
+
+## Maxtermini e forma normale congiuntiva
+
+Lo stesso gioco si può fare al contrario, guardando le righe in cui l'uscita vale 0. Invece di accendere una riga alla volta, se ne **spegne** una alla volta.
+
+> [!DEF] Maxtermine e forma normale congiuntiva (libro, §11.4, domande di ripasso 6 e 7)
+> Un **maxtermine** è un'espressione della forma $y_1 \vee y_2 \vee \dots \vee y_n$, dove ogni $y_i$ è $x_i$ oppure $\overline{x_i}$. Ogni funzione booleana che non vale sempre 1 si scrive come AND di maxtermini: è la sua **forma normale congiuntiva**.
+
+**Come si legge.** Un maxtermine è un OR di tutte le variabili, e un OR vale 0 solo se tutti i suoi pezzi valgono 0: quindi vale 0 in **una sola riga**. Per spegnere la riga in cui $x = 1$, $y = 0$, $z = 0$ serve $\overline{x} \vee y \vee z$: la barra va, stavolta, sulle variabili che nella riga valgono **1**. L'AND di tutti i maxtermini delle righe a 0 vale 0 in quelle righe e 1 in tutte le altre.
+
+Per la maggioranza le righe a 0 sono quattro:
+
+$$f = (\overline{x} \vee y \vee z) \wedge (x \vee \overline{y} \vee z) \wedge (x \vee y \vee \overline{z}) \wedge (x \vee y \vee z)$$
+
+| | Forma normale disgiuntiva | Forma normale congiuntiva |
+|---|---|---|
+| Si guardano le righe con uscita | 1 | 0 |
+| Ogni riga dà un | mintermine, AND di tutte le variabili | maxtermine, OR di tutte le variabili |
+| La barra va sulle variabili che nella riga valgono | 0 | 1 |
+| I pezzi si uniscono con | OR | AND |
+| Conviene quando | gli 1 sono pochi | gli 0 sono pochi |
+
+::: prova Scrivi la forma normale congiuntiva dello XOR di due variabili.
+Le righe a 0 sono 11 e 00. La riga 11 dà $\overline{x_1} \vee \overline{x_2}$, la riga 00 dà $x_1 \vee x_2$. Quindi $x_1 \oplus x_2 = (x_1 \vee x_2) \wedge (\overline{x_1} \vee \overline{x_2})$.
+:::
+
+> [!RICORDA]
+> - Maxtermine: OR di tutte le variabili; vale 0 in una riga sola.
+> - Forma normale congiuntiva: un maxtermine per ogni riga con uscita 0, uniti da AND.
+> - Qui la barra va dove nella riga c'è 1.
+
+## Insiemi completi di porte
+
+Una fabbrica di circuiti vorrebbe produrre pochi tipi di porte. Quanti ne servono, come minimo, per costruire qualunque circuito?
+
+> [!DEF] Porta e insieme funzionalmente completo (libro, §11.5, domande di ripasso 1 e 2)
+> Una **porta** è una funzione da $n$ bit a un bit. Un insieme di porte $G$ è **funzionalmente completo** se, per ogni $n$ e per ogni funzione $f$ da $n$ bit a un bit, si può costruire un circuito combinatorio che calcola $f$ usando solo porte di $G$.
+
+**Come si legge.** «Completo» vuol dire che non manca niente: qualunque tabella si voglia, con quelle porte si riesce a farla.
+
+**AND, OR e NOT insieme sono un insieme completo.** È quello che dice la forma normale disgiuntiva: ogni funzione è un OR di AND di variabili, con o senza barra. Per la funzione che vale sempre 0, che non ha mintermini, basta $x \wedge \overline{x}$.
+
+**Ne bastano due.** Per De Morgan l'AND si ricava da OR e NOT, e l'OR da AND e NOT:
+
+$$x \wedge y = \overline{\overline{x} \vee \overline{y}} \qquad\qquad x \vee y = \overline{\overline{x} \wedge \overline{y}}$$
+
+Quindi anche OR con NOT, e AND con NOT, sono insiemi completi. La prima uguaglianza è la risposta ufficiale all'esercizio 1 del §11.5.
+
+**AND e OR da sole non bastano.** Un circuito fatto solo di AND e di OR, quando tutti gli ingressi valgono 0, dà 0: un AND di zeri è 0, un OR di zeri è 0, e così per ogni porta fino all'uscita. La NOT, che con ingresso 0 dà 1, non si può costruire. È l'argomento della risposta ufficiale all'esercizio 2.
+
+| Insieme di porte | Completo? | Perché |
+|---|---|---|
+| AND, OR, NOT | sì | forma normale disgiuntiva |
+| AND, NOT | sì | l'OR si ricava con De Morgan |
+| OR, NOT | sì | l'AND si ricava con De Morgan |
+| AND, OR | no | con tutti gli ingressi a 0 l'uscita è 0: niente NOT |
+| NOT | no | una porta con un solo ingresso non combina due bit |
+
+::: prova Scrivi $x \vee y \vee z$ usando solo AND e NOT.
+$\overline{\overline{x} \wedge \overline{y} \wedge \overline{z}}$: è De Morgan con tre variabili. Vale 0 solo quando tutte e tre le negazioni valgono 1, cioè quando $x$, $y$ e $z$ valgono 0.
+:::
+
+> [!RICORDA]
+> - Completo: con quelle porte si costruisce ogni funzione booleana.
+> - Per mostrare che un insieme è completo: costruire con le sue porte quelle di un insieme già noto come completo.
+> - Per mostrare che non lo è: trovare qualcosa che tutti i suoi circuiti hanno in comune, e una funzione che non ce l'ha.
+
+## NAND e NOR: una porta sola
+
+Si può scendere a **un solo** tipo di porta. Le porte che ci riescono sono due.
+
+> [!DEF] Porte NAND e NOR (libro, §11.5, domanda di ripasso 4)
+> La porta **NAND** riceve due bit $x_1$ e $x_2$ e dà 0 se tutti e due valgono 1, e 1 altrimenti: è la negazione dell'AND. Si scrive $x_1 \uparrow x_2$. La porta **NOR** dà 1 se tutti e due valgono 0, e 0 altrimenti: è la negazione dell'OR. Si scrive $x_1 \downarrow x_2$.
+
+**Come si legge.** NAND sta per «not AND», NOR per «not OR». Le due frecce sono solo nomi per le operazioni.
+
+| $x$ | $y$ | $x \uparrow y$ (NAND) | $x \downarrow y$ (NOR) |
+|---|---|---|---|
+| 1 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 1 |
+
+**Con la sola NAND.** Il trucco è mandare lo stesso segnale su tutti e due gli ingressi: $x \uparrow x$ è la negazione di $x \wedge x$, cioè di $x$.
+
+| Si vuole | Con sole NAND | Porte |
+|---|---|---|
+| $\overline{x}$ | $x \uparrow x$ | 1 |
+| $x \wedge y$ | $(x \uparrow y) \uparrow (x \uparrow y)$ | 2 |
+| $x \vee y$ | $(x \uparrow x) \uparrow (y \uparrow y)$ | 3 |
+
+- L'AND è una NAND seguita da una NOT, e la NOT è un'altra NAND.
+- L'OR viene da De Morgan: $x \vee y = \overline{\overline{x} \wedge \overline{y}}$, cioè la NAND delle due negazioni.
+
+```grafico
+titolo: NOT, AND e OR costruite con sole porte NAND. In alto: lo stesso ingresso su tutti e due i fili di una NAND dà la negazione. Al centro: una NAND seguita da una NAND usata come negazione dà l'AND. In basso: due negazioni seguite da una NAND danno l'OR
+x: 0 10
+y: 0 6.6
+assi: no
+griglia: no
+testo: 0.7 5.6 | accento | "NOT"
+testo: 1.9 5.6 | grigio | "x"
+segmento: 2.2 5.6 3.3 5.6 | grigio
+segmento: 3.3 5.35 3.3 5.85 | grigio
+segmento: 3.3 5.85 4.0 5.85 | grigio
+segmento: 3.3 5.35 4.0 5.35 | grigio
+poligono: 4.0 5.1 5.6 5.1 5.6 6.1 4.0 6.1 | blu | pieno
+testo: 4.8 5.6 | blu | "NAND"
+freccia: 5.6 5.6 7.0 5.6 | grigio
+testo: 8.2 5.6 | verde | "non x"
+testo: 0.7 3.5 | accento | "AND"
+testo: 1.9 3.75 | grigio | "x"
+testo: 1.9 3.25 | grigio | "y"
+segmento: 2.2 3.75 3.0 3.75 | grigio
+segmento: 2.2 3.25 3.0 3.25 | grigio
+poligono: 3.0 3.0 4.6 3.0 4.6 4.0 3.0 4.0 | blu | pieno
+testo: 3.8 3.5 | blu | "NAND"
+segmento: 4.6 3.5 5.3 3.5 | grigio
+segmento: 5.3 3.25 5.3 3.75 | grigio
+segmento: 5.3 3.75 6.0 3.75 | grigio
+segmento: 5.3 3.25 6.0 3.25 | grigio
+poligono: 6.0 3.0 7.6 3.0 7.6 4.0 6.0 4.0 | blu | pieno
+testo: 6.8 3.5 | blu | "NAND"
+freccia: 7.6 3.5 8.4 3.5 | grigio
+testo: 9.2 3.5 | verde | "x e y"
+testo: 0.7 1.3 | accento | "OR"
+testo: 1.9 2.0 | grigio | "x"
+testo: 1.9 0.6 | grigio | "y"
+segmento: 2.2 2.0 2.6 2.0 | grigio
+segmento: 2.6 1.8 2.6 2.2 | grigio
+segmento: 2.6 2.2 3.0 2.2 | grigio
+segmento: 2.6 1.8 3.0 1.8 | grigio
+poligono: 3.0 1.55 4.6 1.55 4.6 2.45 3.0 2.45 | blu | pieno
+testo: 3.8 2.0 | blu | "NAND"
+segmento: 2.2 0.6 2.6 0.6 | grigio
+segmento: 2.6 0.4 2.6 0.8 | grigio
+segmento: 2.6 0.8 3.0 0.8 | grigio
+segmento: 2.6 0.4 3.0 0.4 | grigio
+poligono: 3.0 0.15 4.6 0.15 4.6 1.05 3.0 1.05 | blu | pieno
+testo: 3.8 0.6 | blu | "NAND"
+segmento: 4.6 2.0 5.3 2.0 | grigio
+segmento: 5.3 2.0 5.3 1.55 | grigio
+segmento: 5.3 1.55 6.0 1.55 | grigio
+segmento: 4.6 0.6 5.3 0.6 | grigio
+segmento: 5.3 0.6 5.3 1.05 | grigio
+segmento: 5.3 1.05 6.0 1.05 | grigio
+poligono: 6.0 0.8 7.6 0.8 7.6 1.8 6.0 1.8 | blu | pieno
+testo: 6.8 1.3 | blu | "NAND"
+freccia: 7.6 1.3 8.4 1.3 | grigio
+testo: 9.2 1.3 | verde | "x o y"
+```
+
+Siccome NOT, AND e OR formano un insieme completo, e tutte e tre si costruiscono con la NAND, **la NAND da sola è un insieme completo**. È la domanda di ripasso 5 del §11.5.
+
+**Con la sola NOR** è tutto scambiato. Sono le formule della risposta ufficiale all'esercizio 17:
+
+| Si vuole | Con sole NOR | Porte |
+|---|---|---|
+| $\overline{x}$ | $x \downarrow x$ | 1 |
+| $x \vee y$ | $(x \downarrow y) \downarrow (x \downarrow y)$ | 2 |
+| $x \wedge y$ | $(x \downarrow x) \downarrow (y \downarrow y)$ | 3 |
+
+**L'una con l'altra.** Con le tabelle qui sopra si traduce anche una porta nell'altra. La NAND è la negazione dell'AND: si costruisce l'AND con tre NOR e lo si nega con una quarta.
+
+$$x \uparrow y = \big[(x \downarrow x) \downarrow (y \downarrow y)\big] \downarrow \big[(x \downarrow x) \downarrow (y \downarrow y)\big]$$
+
+Allo stesso modo la NOR è l'OR, fatto con tre NAND, negato con una quarta:
+
+$$x \downarrow y = \big[(x \uparrow x) \uparrow (y \uparrow y)\big] \uparrow \big[(x \uparrow x) \uparrow (y \uparrow y)\big]$$
+
+Nel disegno di un circuito il pezzo tra parentesi quadre si costruisce una volta sola e si collega ai due ingressi dell'ultima porta: per questo le porte sono quattro e non sei.
+
+Le fabbriche usano davvero quasi solo NAND: è la porta che con i transistor costa meno.
+
+::: prova Costruisci lo XOR con sole NAND, partendo da $x \oplus y = (x \wedge \overline{y}) \vee (\overline{x} \wedge y)$. Non importa usare poche porte.
+$\overline{x} = x \uparrow x$ e $\overline{y} = y \uparrow y$. Un OR di due AND è una NAND di due NAND: $(a \wedge b) \vee (c \wedge d) = (a \uparrow b) \uparrow (c \uparrow d)$, per De Morgan. Quindi $x \oplus y = \big(x \uparrow (y \uparrow y)\big) \uparrow \big((x \uparrow x) \uparrow y\big)$: cinque porte.
+:::
+
+> [!RICORDA]
+> - NAND: 0 solo con due 1. NOR: 1 solo con due 0.
+> - Stesso segnale sui due ingressi: la porta diventa una NOT.
+> - Con la NAND: AND in 2 porte, OR in 3. Con la NOR il contrario.
+> - NAND da sola, e NOR da sola, sono insiemi completi.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $x \oplus y$ | «x xor y» | 1 quando i due bit sono diversi | $1 \oplus 1 = 0$ |
+| $x \wedge \overline{y} \wedge z$ | «x e non y e zeta» | un mintermine: vale 1 solo nella riga 101 | forma normale disgiuntiva |
+| $\overline{x} \vee y \vee z$ | «non x o y o zeta» | un maxtermine: vale 0 solo nella riga 100 | forma normale congiuntiva |
+| $x \uparrow y$ | «x nand y» | la negazione di $x \wedge y$ | $1 \uparrow 1 = 0$ |
+| $x \downarrow y$ | «x nor y» | la negazione di $x \vee y$ | $0 \downarrow 0 = 1$ |
+| $2^{2^n}$ | «due alla due alla enne» | quante sono le funzioni booleane di $n$ variabili | 16 per $n = 2$ |
+
+## Verso l'esame
+
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+
+**Che cosa serve di questa lezione**
+
+1. **Dalla tabella alla formula**: è un quiz delle simulazioni del 2023/24, e si risolve con i mintermini.
+2. **Riconoscere quali formule hanno la stessa tabella di un circuito**: si confrontano riga per riga, o si usa De Morgan.
+3. **Domande sì/no sulla completezza**: la NAND da sola basta? AND e OR bastano?
+4. **Costruire NOT, AND e OR con NAND o con NOR.**
+
+### Una domanda d'esame, letta insieme
+
+**Simulazione d'esame 1 del 2023/24, domanda 5.** Una tabella di verità con ingressi $x_1$, $x_2$, $x_3$ e uscita $y$, in cui $y$ vale 1 solo nelle righe 010, 011, 101 e 110. Si chiede quale formula la realizza.
+
+**In pratica chiede:** la forma normale disgiuntiva, oppure di scartare le formule che sbagliano almeno una riga.
+
+> [!ESEMPIO] · la soluzione
+> **Con i mintermini.** Un mintermine per ogni riga con uscita 1:
+>
+> | Riga | Mintermine |
+> |---|---|
+> | 010 | $\overline{x_1} \wedge x_2 \wedge \overline{x_3}$ |
+> | 011 | $\overline{x_1} \wedge x_2 \wedge x_3$ |
+> | 101 | $x_1 \wedge \overline{x_2} \wedge x_3$ |
+> | 110 | $x_1 \wedge x_2 \wedge \overline{x_3}$ |
+>
+> La formula è l'OR dei quattro. Nel quiz è scritta con la notazione dell'algebra di Boole, il prodotto al posto dell'AND e il più al posto dell'OR: $\overline{x_1}\,x_2\,\overline{x_3} + \overline{x_1}\,x_2\,x_3 + x_1\,\overline{x_2}\,x_3 + x_1\,x_2\,\overline{x_3}$.
+>
+> **Scartando.** Una risposta come $\overline{x_1}\,x_2 + x_1\,x_2\,x_3$ si elimina con una riga: in 111 vale 1, mentre $y$ vale 0. Una formula corta non è sbagliata per forza: i primi due mintermini insieme fanno $\overline{x_1}\,x_2$. Bisogna controllare le righe.
+>
+> **Con i maxtermini** si arriverebbe a una formula diversa e altrettanto giusta: le righe a 0 sono 000, 001, 100 e 111, e la forma normale congiuntiva è $(x_1 \vee x_2 \vee x_3)(x_1 \vee x_2 \vee \overline{x_3})(\overline{x_1} \vee x_2 \vee x_3)(\overline{x_1} \vee \overline{x_2} \vee \overline{x_3})$. Controllata con un programma.
+
+> [!METODO] Dalla tabella alla formula
+> 1. Segna le righe in cui l'uscita vale 1.
+> 2. Per ogni riga scrivi un AND di tutte le variabili: senza barra dove c'è 1, con la barra dove c'è 0.
+> 3. Unisci gli AND con OR.
+> 4. Se le righe a 1 sono molte e quelle a 0 poche, fai il contrario: un OR per ogni riga a 0, con la barra dove c'è 1, e un AND tra tutti.
+> 5. Per controllare una formula proposta, cerca una riga in cui sbaglia: ne basta una.
+
+### Errori da evitare
+
+- Nei maxtermini, mettere la barra dove nella riga c'è 0, come nei mintermini: è il contrario.
+- Dimenticare una variabile in un mintermine: quel pezzo varrebbe 1 in due righe.
+- Pensare che la forma normale sia l'unica formula giusta, o la più corta.
+- Dire che AND e OR formano un insieme completo perché «sono le porte principali».
+- Confondere NAND e NOR con AND e OR con gli ingressi negati: $x \uparrow y$ è $\overline{x \wedge y}$, non $\overline{x} \wedge \overline{y}$.
+
+## Quiz
+
+```quiz
+D: In quante righe della tabella vale 1 il mintermine $x \wedge \overline{y} \wedge z$?
+N: 1
+= Solo nella riga con $x = 1$, $y = 0$, $z = 1$: in ogni altra riga almeno uno dei tre pezzi vale 0.
+
+D: Quante sono le funzioni booleane di 2 variabili?
+N: 16
+= La tabella ha 4 righe, e in ognuna l'uscita si sceglie in 2 modi: $2^4$.
+
+D: (Simulazione d'esame 1 del 2023/24, domanda 5.) Una tabella ha $y = 1$ solo nelle righe $x_1 x_2 x_3$ = 010, 011, 101 e 110. Qual è il mintermine della riga 101?
++ $x_1 \wedge \overline{x_2} \wedge x_3$
+- $\overline{x_1} \wedge x_2 \wedge \overline{x_3}$
+- $x_1 \vee \overline{x_2} \vee x_3$
+- $x_1 \wedge x_3$
+- $\overline{x_1} \vee x_2 \vee \overline{x_3}$
+= Senza barra le variabili che nella riga valgono 1, con la barra quella che vale 0, tutte unite da AND. La più insidiosa è $x_1 \wedge x_3$: vale 1 nella riga 101, ma anche nella 111, perché manca $x_2$.
+
+D: Qual è il maxtermine che vale 0 solo nella riga $x = 1$, $y = 0$, $z = 0$?
++ $\overline{x} \vee y \vee z$
+- $x \vee \overline{y} \vee \overline{z}$
+- $x \wedge \overline{y} \wedge \overline{z}$
+- $\overline{x} \wedge y \wedge z$
+- $\overline{x} \vee \overline{y} \vee \overline{z}$
+= Un OR vale 0 solo se tutti i pezzi valgono 0: la barra va sulla variabile che nella riga vale 1. La più insidiosa è $x \vee \overline{y} \vee \overline{z}$: è la regola dei mintermini applicata a un OR, e in quella riga vale 1.
+
+D: Quale di questi insiemi di porte **non** è funzionalmente completo?
++ AND e OR
+- AND e NOT
+- OR e NOT
+- la sola NAND
+- la sola NOR
+= Con tutti gli ingressi a 0, un circuito di sole AND e OR dà 0: non può fare la NOT. La più insidiosa è «la sola NAND»: sembra troppo poco, e invece con la NAND si costruiscono NOT, AND e OR.
+
+D: Quanto vale $x \uparrow x$, dove $\uparrow$ è la NAND?
++ $\overline{x}$
+- $x$
+- sempre 1
+- sempre 0
+- $x \wedge x$
+= La NAND è la negazione dell'AND, e $x \wedge x = x$. La più insidiosa è «sempre 1»: con $x = 1$ la NAND riceve due 1 e dà 0.
+
+D: Quale espressione con sole NAND è uguale a $x \vee y$?
++ $(x \uparrow x) \uparrow (y \uparrow y)$
+- $(x \uparrow y) \uparrow (x \uparrow y)$
+- $x \uparrow y$
+- $(x \uparrow x) \uparrow y$
+- $(x \uparrow y) \uparrow y$
+= È De Morgan: la NAND delle due negazioni. La più insidiosa è $(x \uparrow y) \uparrow (x \uparrow y)$: è la NAND negata, cioè l'AND.
+
+D: Quante porte NOR servono, con la costruzione della lezione, per ottenere una NAND?
+N: 4
+= Tre per l'AND, cioè $(x \downarrow x) \downarrow (y \downarrow y)$, e una per negarlo, collegando la sua uscita ai due ingressi dell'ultima porta.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: un mintermine
+Scrivi il mintermine nelle variabili $x$, $y$, $z$ che vale 1 solo nella riga 001, e quello che vale 1 solo nella riga 110.
+::: soluzione
+$\overline{x} \wedge \overline{y} \wedge z$ e $x \wedge y \wedge \overline{z}$.
+:::
+
+::: esercizio base Riscaldamento: tabelle di NAND e NOR
+Calcola $1 \uparrow 0$, $1 \uparrow 1$, $0 \downarrow 0$, $1 \downarrow 0$.
+::: soluzione
+$1 \uparrow 0 = 1$, $1 \uparrow 1 = 0$, $0 \downarrow 0 = 1$, $1 \downarrow 0 = 0$.
+:::
+
+::: esercizio medio Le due forme normali
+La funzione $f(x, y)$ vale 1 nelle righe 11, 10 e 00, e 0 nella riga 01. Scrivi la forma normale disgiuntiva e quella congiuntiva. Riconosci la funzione?
+::: soluzione
+Disgiuntiva: $(x \wedge y) \vee (x \wedge \overline{y}) \vee (\overline{x} \wedge \overline{y})$. Congiuntiva: un solo maxtermine, per la riga 01: $x \vee \overline{y}$. È il condizionale «se $y$ allora $x$». Con uno zero solo la forma congiuntiva è molto più corta.
+:::
+
+::: esercizio medio AND con sole NOR
+Controlla con la tabella che $(x \downarrow x) \downarrow (y \downarrow y)$ è uguale a $x \wedge y$.
+::: soluzione
+| $x$ | $y$ | $x \downarrow x$ | $y \downarrow y$ | risultato |
+|---|---|---|---|---|
+| 1 | 1 | 0 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 |
+
+L'ultima colonna è la NOR delle due precedenti: vale 1 solo quando sono tutte e due 0. È la tabella dell'AND.
+:::
+
+::: esercizio esame Dalla tabella alla formula
+«Una funzione di tre variabili vale 1 esattamente quando un numero dispari di ingressi vale 1. Scrivi la sua forma normale disgiuntiva.»
+::: soluzione
+Le righe con un numero dispari di 1 sono 100, 010, 001 e 111: $(x \wedge \overline{y} \wedge \overline{z}) \vee (\overline{x} \wedge y \wedge \overline{z}) \vee (\overline{x} \wedge \overline{y} \wedge z) \vee (x \wedge y \wedge z)$. È $x \oplus y \oplus z$: tornerà nella lezione 27 come bit di somma del sommatore.
+:::
+
+::: esercizio difficile La sola NOT, e la sola AND
+Spiega perché la sola porta AND non è un insieme completo, senza usare il risultato su AND e OR.
+::: soluzione
+In un circuito di sole AND, se tutti gli ingressi valgono 1 ogni porta riceve degli 1 e dà 1, fino all'uscita. Quindi nessun circuito di sole AND calcola la NOT, che con ingresso 1 deve dare 0. Vale anche l'argomento con gli zeri: con tutti gli ingressi a 0 l'uscita è 0.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cos'è un mintermine, e in quante righe vale 1?
+Un AND in cui compaiono tutte le variabili, ognuna con o senza la barra. Vale 1 in una sola riga della tabella.
+:::
+
+::: domanda Come si scrive la forma normale disgiuntiva di una funzione?
+Si prende il mintermine di ogni riga in cui la funzione vale 1 e si uniscono con OR.
+:::
+
+::: domanda Che differenza c'è tra mintermini e maxtermini nel mettere le barre?
+Nei mintermini la barra va sulle variabili che nella riga valgono 0; nei maxtermini su quelle che valgono 1.
+:::
+
+::: domanda Quando un insieme di porte è funzionalmente completo?
+Quando, per ogni funzione booleana, si può costruire un circuito combinatorio che la calcola usando solo quelle porte.
+:::
+
+::: domanda Perché la NAND da sola è un insieme completo?
+Perché con la NAND si costruiscono la NOT, l'AND e l'OR, che insieme sono un insieme completo.
+:::
+
+## Glossario
+
+```glossario
+Funzione booleana | Funzione da n bit a un bit data da un'espressione booleana.
+OR esclusivo (XOR) | Operazione che vale 1 quando i due ingressi sono diversi.
+Mintermine | AND di tutte le variabili, ognuna con o senza barra; vale 1 in una sola riga.
+Forma normale disgiuntiva | OR dei mintermini delle righe in cui la funzione vale 1.
+Maxtermine | OR di tutte le variabili, ognuna con o senza barra; vale 0 in una sola riga.
+Forma normale congiuntiva | AND dei maxtermini delle righe in cui la funzione vale 0.
+Insieme funzionalmente completo | Insieme di porte con cui si costruisce un circuito per ogni funzione booleana.
+NAND | Porta che dà 0 solo quando tutti e due gli ingressi valgono 1.
+NOR | Porta che dà 1 solo quando tutti e due gli ingressi valgono 0.
+```
+
+## Checklist
+
+```checklist
+- So scrivere il mintermine di una riga della tabella.
+- So scrivere la forma normale disgiuntiva di una funzione data con la tabella.
+- So scrivere un maxtermine e la forma normale congiuntiva.
+- So dire quali insiemi di porte sono completi e perché AND e OR non bastano.
+- So le tabelle di NAND e NOR.
+- So costruire NOT, AND e OR con sole NAND, e con sole NOR.
+- So costruire la NAND con le NOR e la NOR con le NAND.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B (Berardi), lezione 27 del docente, 30/11/2026: «Sezione 11.4: minterm, maxterm. Sezione 11.5: basi di gate per circuiti e completezza. Escluso Half e Full Adder 11.5.10. Definibilità di and, or, not in termini di NOR, NAND e di NOR in termini di NAND e viceversa».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §11.4 e §11.5. Il libro non l'ho: definizioni ed enunciati vengono dalle risposte ufficiali alle domande di ripasso, e le formule con la NOR dalla risposta all'esercizio 17 del §11.5, nell'appendice pubblicata sul Moodle del canale A.
+- Simulazione d'esame 1 del 2023/24, domanda 5, dalla copia svolta a mano di uno studente.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/27_sommatori_alu.md -->
+> File: `contesto_ai/FDA/lezioni/27_sommatori_alu.md`
+
+```yaml
+corso: FDA
+lezione: "27"
+titolo: "Semisommatore, sommatore completo e ALU a 1 bit"
+data: 2026-12-03
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 27 · Libro, parte 2, §11.5 (fine) e unità logico-aritmetica
+simboli_logici: si
+descrizione: >-
+  Appunti della lezione 27 di Fondamenti dell'Informatica (canale B): il semisommatore, il sommatore completo, la
+  somma di numeri di più bit con la catena dei riporti, il multiplexer, e la prima parte dell'unità logico-aritmetica:
+  l'ALU a 1 bit con AND, OR e somma, e l'ALU a più bit.
+lede: >-
+  Con le porte della lezione scorsa si costruisce il primo circuito che fa un conto: la somma di due bit. Mettendone
+  in fila tanti si sommano numeri interi. Aggiungendo un selettore si ottiene l'unità logico-aritmetica, il pezzo del
+  processore che fa le operazioni.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §11.5 dal semisommatore alla fine
+  Altro materiale: lucidi sull'unità logico-aritmetica del vecchio corso di Architettura
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 28 del docente); risposte ufficiali alle domande di ripasso e agli
+  esercizi del §11.5 (appendice pubblicata sul Moodle del canale A); lucidi «Logica digitale» del vecchio corso di
+  Architetture, pubblicati sul Moodle del canale A
+appunti_html: appunti/FDA/27_sommatori_alu.html
+genera_html: true
+```
+
+## In breve
+
+- Il **semisommatore** somma due bit: il bit di somma è lo XOR dei due ingressi, il riporto è il loro AND.
+- Il **sommatore completo** somma tre bit, i due delle cifre e il riporto che arriva da destra. Dà un bit di somma e un riporto in uscita.
+- Per sommare due numeri di $n$ bit si mettono **in fila** $n$ sommatori completi: il riporto in uscita di ognuno è il riporto in ingresso del successivo.
+- Un **multiplexer** è un selettore: ha più ingressi, un'uscita, e delle linee di controllo che decidono quale ingresso passa.
+- L'**ALU a 1 bit** calcola insieme AND, OR e somma dei suoi due ingressi, e un multiplexer sceglie quale risultato far uscire.
+- Un'ALU per numeri di $n$ bit è fatta di $n$ ALU a 1 bit, una per posizione, collegate dalla catena dei riporti.
+
+> [!CANALI]
+> Nel canale B è la lezione di giovedì 03/12, dalle 9 alle 11. Per il docente è la lezione 28: qui è la 27. Il diario del canale B dice: «Sezione 11.5 Half-Adder, ovvero "somma con riporto di 2 bit". Da Full-Adder (ovvero l'Esempio 11.5.10) incluso, fino alla fine. Full Adder è l'argomento: "somma con input: due bit e un riporto, con output: 1 bit e un riporto". Lezione su Unità Logico Aritmetica del vecchio corso di Architettura usando i lucidi di uno studente del prof. Gaeta su ALU: prima parte».
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi. Se l'ALU sia in programma negli altri canali non lo so.
+>
+> **Che cosa non so.** Il libro Pearson non ce l'ho: per semisommatore e sommatore uso le risposte ufficiali del §11.5. I lucidi che il docente ha usato per l'ALU non li ho. Ho usato i lucidi «Logica digitale» del vecchio corso di Architetture, che sono sul Moodle del canale A e trattano gli stessi argomenti. Dove il docente abbia diviso la prima parte dalla seconda è una mia ipotesi: qui c'è l'ALU con AND, OR e somma; sottrazione, NOR, confronto e overflow sono nella [lezione 28](28_alu_sottrazione_confronto.html). Tabelle e circuiti li ho controllati con un programma, su tutte le coppie di numeri di 4 bit.
+
+## Il semisommatore
+
+Sommare due cifre binarie dà quattro casi: 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1, e 1 + 1 = 10, cioè «0 e porto 1». Il risultato ha due cifre, quindi il circuito ha due uscite.
+
+| $x$ | $y$ | riporto $c$ | somma $s$ |
+|---|---|---|---|
+| 1 | 1 | 1 | 0 |
+| 1 | 0 | 0 | 1 |
+| 0 | 1 | 0 | 1 |
+| 0 | 0 | 0 | 0 |
+
+Le due colonne sono funzioni già note. Il bit di somma vale 1 quando gli ingressi sono diversi: è lo **XOR** della [lezione 26](26_forme_normali_porte_complete.html). Il riporto vale 1 solo con due 1: è l'**AND**.
+
+> [!DEF] Semisommatore (libro, §11.5, domanda di ripasso 8)
+> Il **semisommatore** (*half adder*) è il circuito con due ingressi $x$ e $y$ e due uscite: il bit di somma $s = x \oplus y$ e il riporto $c = x \wedge y$.
+
+**Come si legge.** Le due uscite, lette come numero binario di due cifre $cs$, sono la somma dei due ingressi: $x + y = 2c + s$. «Semi» perché fa metà del lavoro: non sa ricevere un riporto.
+
+```grafico
+titolo: Il semisommatore. I due ingressi x e y vanno tutti e due sia nella porta XOR, che dà il bit di somma s, sia nella porta AND, che dà il riporto c
+x: 0 10
+y: 0.2 4.6
+assi: no
+griglia: no
+testo: 0.8 3.5 | grigio | "x"
+testo: 0.8 1.3 | grigio | "y"
+segmento: 1.1 3.5 4.0 3.5 | grigio
+segmento: 1.1 1.3 4.0 1.3 | grigio
+segmento: 2.2 3.5 2.2 1.7 | grigio
+segmento: 2.2 1.7 4.0 1.7 | grigio
+segmento: 3.0 1.3 3.0 3.1 | grigio
+segmento: 3.0 3.1 4.0 3.1 | grigio
+poligono: 4.0 2.8 5.8 2.8 5.8 3.8 4.0 3.8 | blu | pieno
+testo: 4.9 3.3 | blu | "XOR"
+poligono: 4.0 1.0 5.8 1.0 5.8 2.0 4.0 2.0 | ambra | pieno
+testo: 4.9 1.5 | ambra | "AND"
+freccia: 5.8 3.3 7.4 3.3 | blu
+testo: 8.5 3.3 | blu | "s, somma"
+freccia: 5.8 1.5 7.4 1.5 | ambra
+testo: 8.6 1.5 | ambra | "c, riporto"
+```
+
+Lo XOR non è una porta di base, ma si costruisce con AND, OR e NOT: $x \oplus y = (x \vee y) \wedge \overline{x \wedge y}$, «almeno uno, ma non tutti e due».
+
+::: prova Un semisommatore riceve $x = 1$ e $y = 1$. Quanto valgono $s$ e $c$? Che numero rappresentano insieme?
+$s = 0$ e $c = 1$. Insieme sono 10 in binario, cioè 2: uno più uno.
+:::
+
+> [!RICORDA]
+> - Somma: XOR. Riporto: AND.
+> - $x + y = 2c + s$.
+
+## Il sommatore completo
+
+Nella somma in colonna di due numeri, da una colonna in poi arriva anche il riporto della colonna a destra. Le cifre da sommare sono tre.
+
+> [!DEF] Sommatore completo (libro, §11.5, domanda di ripasso 9)
+> Il **sommatore completo** (*full adder*) è il circuito con tre ingressi, i bit $x$ e $y$ e il riporto in ingresso $c_{in}$, e due uscite, il bit di somma $s$ e il riporto in uscita $c_{out}$, tali che $x + y + c_{in} = 2c_{out} + s$.
+
+**Come si legge.** Somma tre bit e scrive il risultato, che va da 0 a 3, con due cifre binarie. Nei lucidi dell'ALU gli ingressi si chiamano `a`, `b` e `CarryIn`, le uscite `Sum` e `CarryOut`.
+
+| $x$ | $y$ | $c_{in}$ | $c_{out}$ | $s$ | totale |
+|---|---|---|---|---|---|
+| 1 | 1 | 1 | 1 | 1 | 3 |
+| 1 | 1 | 0 | 1 | 0 | 2 |
+| 1 | 0 | 1 | 1 | 0 | 2 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 0 | 2 |
+| 0 | 1 | 0 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 1 | 1 |
+| 0 | 0 | 0 | 0 | 0 | 0 |
+
+Le due uscite, a parole:
+
+- $s$ vale 1 quando gli ingressi a 1 sono in numero **dispari**: $s = x \oplus y \oplus c_{in}$;
+- $c_{out}$ vale 1 quando **almeno due** ingressi valgono 1: è la funzione «maggioranza» della lezione 26, $(x \wedge y) \vee (x \wedge c_{in}) \vee (y \wedge c_{in})$.
+
+**Con due semisommatori.** Il primo somma $x$ e $y$; il secondo somma il risultato con $c_{in}$. Un riporto esce se lo produce il primo oppure il secondo: mai tutti e due insieme.
+
+```grafico
+titolo: Il sommatore completo fatto con due semisommatori e una OR. Il primo semisommatore somma x e y. Il secondo somma il risultato con il riporto in ingresso, e dà il bit di somma s. Il riporto in uscita vale 1 se uno dei due semisommatori ne ha prodotto uno
+x: 0 10
+y: 0 5.4
+assi: no
+griglia: no
+testo: 0.6 4.5 | grigio | "x"
+testo: 0.6 3.7 | grigio | "y"
+segmento: 0.9 4.5 1.8 4.5 | grigio
+segmento: 0.9 3.7 1.8 3.7 | grigio
+poligono: 1.8 3.3 3.8 3.3 3.8 4.9 1.8 4.9 | blu | pieno
+testo: 2.8 4.1 | blu | "semi 1"
+testo: 0.7 2.3 | grigio | "c in"
+segmento: 1.2 2.3 5.0 2.3 | grigio
+segmento: 3.8 4.5 4.4 4.5 | blu
+segmento: 4.4 4.5 4.4 3.1 | blu
+segmento: 4.4 3.1 5.0 3.1 | blu
+poligono: 5.0 1.9 7.0 1.9 7.0 3.5 5.0 3.5 | blu | pieno
+testo: 6.0 2.7 | blu | "semi 2"
+freccia: 7.0 3.1 8.4 3.1 | blu
+testo: 9.0 3.1 | blu | "s"
+segmento: 3.8 3.7 4.0 3.7 | ambra
+segmento: 4.0 3.7 4.0 0.7 | ambra
+segmento: 4.0 0.7 7.0 0.7 | ambra
+segmento: 6.0 1.9 6.0 1.3 | ambra
+segmento: 6.0 1.3 7.0 1.3 | ambra
+poligono: 7.0 0.4 8.0 0.4 8.0 1.6 7.0 1.6 | ambra | pieno
+testo: 7.5 1.0 | ambra | "OR"
+freccia: 8.0 1.0 8.6 1.0 | ambra
+testo: 9.3 1.0 | ambra | "c out"
+```
+
+::: prova Un sommatore completo riceve $x = 1$, $y = 0$, $c_{in} = 1$. Quanto valgono $s$ e $c_{out}$?
+Il totale è 2, cioè 10 in binario: $s = 0$ e $c_{out} = 1$. Due ingressi su tre valgono 1: maggioranza sì, numero dispari no.
+:::
+
+> [!RICORDA]
+> - Tre ingressi, due uscite: $x + y + c_{in} = 2c_{out} + s$.
+> - $s$: numero dispari di 1. $c_{out}$: almeno due 1.
+> - Due semisommatori e una OR.
+
+## Sommare numeri di più bit
+
+Un sommatore completo fa **una colonna** della somma. Per due numeri di 4 bit servono quattro colonne, e il riporto di ognuna passa a quella alla sua sinistra.
+
+```grafico
+titolo: La somma 0110 + 0111 con quattro sommatori completi in fila. Si parte da destra, dalla colonna delle unità, dove il riporto in ingresso è 0. Le frecce ambra sono i riporti che passano da una colonna alla successiva: 0, poi 1, poi 1. In basso il risultato, 1101
+x: 0 10
+y: 0 5.6
+assi: no
+griglia: no
+poligono: 0.9 2.0 2.5 2.0 2.5 3.4 0.9 3.4 | blu | pieno
+testo: 1.7 2.7 | blu | "+"
+poligono: 3.3 2.0 4.9 2.0 4.9 3.4 3.3 3.4 | blu | pieno
+testo: 4.1 2.7 | blu | "+"
+poligono: 5.7 2.0 7.3 2.0 7.3 3.4 5.7 3.4 | blu | pieno
+testo: 6.5 2.7 | blu | "+"
+poligono: 8.1 2.0 9.7 2.0 9.7 3.4 8.1 3.4 | blu | pieno
+testo: 8.9 2.7 | blu | "+"
+testo: 1.7 4.9 | grigio | "0 0"
+testo: 4.1 4.9 | grigio | "1 1"
+testo: 6.5 4.9 | grigio | "1 1"
+testo: 8.9 4.9 | grigio | "0 1"
+freccia: 1.7 4.5 1.7 3.5 | grigio
+freccia: 4.1 4.5 4.1 3.5 | grigio
+freccia: 6.5 4.5 6.5 3.5 | grigio
+freccia: 8.9 4.5 8.9 3.5 | grigio
+freccia: 8.1 2.7 7.35 2.7 | ambra
+testo: 7.7 3.1 | ambra | "0"
+freccia: 5.7 2.7 4.95 2.7 | ambra
+testo: 5.3 3.1 | ambra | "1"
+freccia: 3.3 2.7 2.55 2.7 | ambra
+testo: 2.9 3.1 | ambra | "1"
+freccia: 1.7 2.0 1.7 1.1 | verde
+freccia: 4.1 2.0 4.1 1.1 | verde
+freccia: 6.5 2.0 6.5 1.1 | verde
+freccia: 8.9 2.0 8.9 1.1 | verde
+testo: 1.7 0.6 | verde | "1"
+testo: 4.1 0.6 | verde | "1"
+testo: 6.5 0.6 | verde | "0"
+testo: 8.9 0.6 | verde | "1"
+```
+
+Colonna per colonna, da destra, per $0110 + 0111$, cioè $6 + 7$:
+
+| Colonna | $x$ | $y$ | $c_{in}$ | $s$ | $c_{out}$ |
+|---|---|---|---|---|---|
+| unità | 0 | 1 | 0 | 1 | 0 |
+| seconda | 1 | 1 | 0 | 0 | 1 |
+| terza | 1 | 1 | 1 | 1 | 1 |
+| quarta | 0 | 0 | 1 | 1 | 0 |
+
+Il risultato è 1101, cioè 13. La prima colonna non ha nessuno alla sua destra: il suo riporto in ingresso è 0. L'ultimo riporto in uscita, se vale 1, dice che il risultato non sta in 4 bit.
+
+È lo stesso conto del **sommatore seriale** della [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html), fatto in un altro modo: lì c'è un solo sommatore completo, che fa una colonna per scatto e ricorda il riporto; qui ci sono tanti sommatori quante sono le colonne, e il riporto viaggia su un filo.
+
+Il §11.5 si chiude con due osservazioni. Trovare il circuito con il minor numero di porte per una funzione data è un problema difficile, il **problema della minimizzazione**. E i circuiti si costruiscono a pezzi: componenti piccoli che sono a loro volta circuiti interi, i **circuiti integrati**. Il sommatore completo è uno di questi pezzi, e da qui in poi lo si disegna come una scatola.
+
+::: prova Somma 0101 e 0011 colonna per colonna, scrivendo i riporti.
+Unità: 1 + 1 = 0 con riporto 1. Seconda: 0 + 1 + 1 = 0 con riporto 1. Terza: 1 + 0 + 1 = 0 con riporto 1. Quarta: 0 + 0 + 1 = 1. Risultato 1000: 5 più 3 fa 8.
+:::
+
+> [!RICORDA]
+> - Un sommatore completo per colonna.
+> - Il riporto in uscita di una colonna è il riporto in ingresso della successiva.
+> - Il riporto in ingresso della prima colonna è 0.
+
+## Il multiplexer
+
+Un circuito che fa più operazioni deve poterne scegliere una. Il pezzo che sceglie è il **multiplexer**, o selettore: un deviatoio, come quello dei binari.
+
+> [!DEF] Multiplexer
+> Un **multiplexer** con due ingressi $a$ e $b$ ha una linea di controllo $s$ e un'uscita: l'uscita è uguale ad $a$ se $s = 0$, a $b$ se $s = 1$.
+
+**Come si legge.** La linea di controllo non è un dato: è il comando che decide quale dei due dati passa. Come formula: $(a \wedge \overline{s}) \vee (b \wedge s)$. Con $s = 0$ il secondo pezzo si spegne e resta $a$; con $s = 1$ si spegne il primo e resta $b$.
+
+Con più linee di controllo si sceglie tra più ingressi: con 2 linee tra 4, con 3 tra 8, con $n$ tra $2^n$. Le linee di controllo, lette come numero binario, dicono il numero dell'ingresso scelto.
+
+::: prova Un multiplexer con quattro ingressi $d_0$, $d_1$, $d_2$, $d_3$ ha le linee di controllo a 10. Quale ingresso passa? Quante linee di controllo servono per 16 ingressi?
+10 in binario è 2: passa $d_2$. Per 16 ingressi servono 4 linee, perché $2^4 = 16$.
+:::
+
+> [!RICORDA]
+> - Multiplexer: più ingressi, un'uscita, linee di controllo che scelgono.
+> - $n$ linee di controllo scelgono tra $2^n$ ingressi.
+
+## L'ALU a 1 bit
+
+L'**unità logico-aritmetica**, in inglese *arithmetic logic unit* o **ALU**, è il circuito del processore che fa le operazioni: quelle logiche, come AND e OR, e quelle aritmetiche, come la somma. Si costruisce a partire da un pezzo che lavora su un bit solo.
+
+L'idea è un po' sprecona: il circuito calcola **tutte** le operazioni insieme, e un multiplexer fa uscire solo quella richiesta.
+
+```grafico
+titolo: L'ALU a 1 bit. Gli ingressi a e b arrivano a una porta AND, a una porta OR e a un sommatore completo, che lavorano tutti e tre insieme. Il multiplexer a destra fa uscire uno dei tre risultati, scelto dalle due linee Operation. Il sommatore ha in più il riporto in ingresso e quello in uscita
+x: 0 10
+y: 0 6.4
+assi: no
+griglia: no
+testo: 0.6 4.6 | grigio | "a"
+testo: 0.6 3.2 | grigio | "b"
+segmento: 0.9 4.6 1.6 4.6 | grigio
+segmento: 0.9 3.2 2.1 3.2 | grigio
+segmento: 1.6 5.2 1.6 1.9 | grigio
+segmento: 2.1 4.8 2.1 1.5 | grigio
+segmento: 1.6 5.2 3.2 5.2 | grigio
+segmento: 2.1 4.8 3.2 4.8 | grigio
+segmento: 1.6 3.6 3.2 3.6 | grigio
+segmento: 2.1 3.2 3.2 3.2 | grigio
+segmento: 1.6 1.9 3.2 1.9 | grigio
+segmento: 2.1 1.5 3.2 1.5 | grigio
+poligono: 3.2 4.6 4.8 4.6 4.8 5.4 3.2 5.4 | blu | pieno
+testo: 4.0 5.0 | blu | "AND"
+poligono: 3.2 3.0 4.8 3.0 4.8 3.8 3.2 3.8 | blu | pieno
+testo: 4.0 3.4 | blu | "OR"
+poligono: 3.2 1.2 4.8 1.2 4.8 2.2 3.2 2.2 | ambra | pieno
+testo: 4.0 1.7 | ambra | "+"
+freccia: 4.0 2.9 4.0 2.25 | ambra
+testo: 5.3 2.6 | ambra | "CarryIn"
+freccia: 4.0 1.2 4.0 0.5 | ambra
+testo: 5.5 0.5 | ambra | "CarryOut"
+poligono: 6.6 1.2 7.8 1.2 7.8 5.4 6.6 5.4 | verde | pieno
+testo: 7.2 3.3 | verde | "mux"
+segmento: 4.8 5.0 6.6 5.0 | grigio
+segmento: 4.8 3.4 6.6 3.4 | grigio
+segmento: 4.8 1.7 6.6 1.7 | grigio
+freccia: 7.8 3.3 8.7 3.3 | verde
+testo: 9.3 3.3 | verde | "Result"
+freccia: 7.2 6.1 7.2 5.45 | accento
+testo: 8.6 6.0 | accento | "Operation"
+```
+
+| `Operation` | Che cosa esce da `Result` |
+|---|---|
+| 00 | `a` AND `b` |
+| 01 | `a` OR `b` |
+| 10 | il bit di somma di `a`, `b` e `CarryIn` |
+
+Le linee `Operation` sono due perché le scelte sono tre, e con una linea sola se ne distinguono due. La quarta combinazione, 11, resta libera: servirà nella [lezione 28](28_alu_sottrazione_confronto.html).
+
+`CarryOut` non passa dal multiplexer: esce sempre, anche quando l'operazione scelta è AND o OR. In quei casi nessuno lo guarda.
+
+::: prova Un'ALU a 1 bit riceve `a = 1`, `b = 1`, `CarryIn = 0`. Che cosa esce da `Result` con `Operation` uguale a 00, a 01 e a 10?
+Con 00: 1 AND 1 = 1. Con 01: 1 OR 1 = 1. Con 10: il bit di somma di 1 + 1 + 0, che è 0, con `CarryOut` uguale a 1.
+:::
+
+> [!RICORDA]
+> - L'ALU calcola tutto, il multiplexer sceglie.
+> - `Operation`: 00 AND, 01 OR, 10 somma.
+> - `CarryIn` e `CarryOut` riguardano solo il sommatore.
+
+## L'ALU a più bit
+
+Un'ALU per numeri di più bit si ottiene mettendo in fila tante ALU a 1 bit quanti sono i bit, una per posizione. Ognuna lavora sulla coppia di bit di `a` e di `b` che stanno nella stessa posizione.
+
+- Le linee `Operation` sono **le stesse per tutte**: tutte le posizioni fanno la stessa operazione.
+- Per AND e OR ogni posizione lavora per conto suo: sono operazioni **bit a bit**.
+- Per la somma serve la catena dei riporti: il `CarryOut` della posizione $i$ è il `CarryIn` della posizione $i + 1$, come nel disegno dei quattro sommatori.
+- Il `CarryIn` della posizione 0, quella delle unità, per una somma normale vale 0. Mettendolo a 1 si calcola `a + b + 1`: sembra inutile, ed è la chiave della sottrazione.
+
+**Esempio svolto**, su 4 bit, con `a = 0101` e `b = 0011`:
+
+| `Operation` | Operazione | `Result` |
+|---|---|---|
+| 00 | AND bit a bit | 0001 |
+| 01 | OR bit a bit | 0111 |
+| 10 | somma | 1000 |
+
+I lucidi parlano di un'ALU a 64 bit, quella di un processore RISC-V: lo schema è identico, con 64 pezzi al posto di 4.
+
+::: prova Con `a = 1100` e `b = 1010`, che cosa calcola un'ALU a 4 bit con `Operation` 00? E con 01?
+AND bit a bit: 1000. OR bit a bit: 1110. In ogni posizione si guardano solo i due bit di quella posizione.
+:::
+
+> [!RICORDA]
+> - $n$ ALU a 1 bit in fila, stesse linee `Operation`.
+> - AND e OR: bit a bit. Somma: con la catena dei riporti.
+> - `CarryIn` della posizione 0: 0 per la somma.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $s$ | «esse» | il bit di somma | $1 + 1$: $s = 0$ |
+| $c$, $c_{out}$ | «ci», «ci out» | il riporto in uscita | $1 + 1$: $c = 1$ |
+| $c_{in}$ | «ci in» | il riporto che arriva dalla colonna a destra | 0 nella colonna delle unità |
+| $x \oplus y$ | «x xor y» | 1 se i due bit sono diversi | il bit di somma del semisommatore |
+| `Operation` | «operation» | le linee di controllo del multiplexer dell'ALU | 10 = somma |
+| `CarryIn`, `CarryOut` | «carry in», «carry out» | i riporti, nei lucidi dell'ALU | sono $c_{in}$ e $c_{out}$ |
+| `Result` | «result» | l'uscita dell'ALU | il risultato scelto |
+
+## Verso l'esame
+
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+
+Nelle simulazioni del 2023/24 che ho, sommatori e ALU non compaiono: quelle simulazioni sono di un anno in cui questa parte, a quanto ne so, non si faceva così. Quest'anno il docente le ha dedicato due lezioni, quindi una domanda è possibile. Quello che conviene saper fare:
+
+1. **la tabella** del semisommatore e del sommatore completo, e le formule delle due uscite;
+2. **una somma in binario** colonna per colonna, con i riporti;
+3. dire **che cosa esce** da un'ALU, dati gli ingressi e le linee `Operation`;
+4. dire quante linee di controllo ha un multiplexer.
+
+Le somme in binario e l'overflow c'erano già nella [lezione 03](03_interi_con_segno_virgola_mobile.html), e sono nelle simulazioni: qui cambia solo che il conto lo fa un circuito.
+
+### Una domanda sul modello, letta insieme
+
+«Un sommatore a 4 bit è fatto con quattro sommatori completi in fila. Riceve 1011 e 0110. Scrivi i quattro bit del risultato, i riporti tra una colonna e l'altra, e il riporto in uscita dell'ultima colonna.»
+
+**In pratica chiede:** la somma in colonna, tenendo traccia dei riporti.
+
+> [!ESEMPIO] · la soluzione
+> | Colonna | $x$ | $y$ | $c_{in}$ | $s$ | $c_{out}$ |
+> |---|---|---|---|---|---|
+> | unità | 1 | 0 | 0 | 1 | 0 |
+> | seconda | 1 | 1 | 0 | 0 | 1 |
+> | terza | 0 | 1 | 1 | 0 | 1 |
+> | quarta | 1 | 0 | 1 | 0 | 1 |
+>
+> Il risultato su 4 bit è **0001**, e l'ultimo riporto in uscita è **1**. Come numeri senza segno: $11 + 6 = 17$, che in binario è 10001. Il quinto bit non ci sta: è proprio il riporto in uscita.
+
+> [!METODO] Seguire un sommatore
+> 1. Scrivi i due numeri uno sopra l'altro, allineati a destra.
+> 2. Parti dalla colonna di destra con riporto in ingresso 0.
+> 3. In ogni colonna conta gli 1 tra $x$, $y$ e $c_{in}$: 0 o 2 danno $s = 0$, 1 o 3 danno $s = 1$; 2 o 3 danno $c_{out} = 1$.
+> 4. Porta $c_{out}$ nella colonna a sinistra.
+> 5. L'ultimo $c_{out}$ a 1 vuol dire che il risultato non sta nei bit a disposizione, se i numeri sono senza segno.
+
+### Errori da evitare
+
+- Partire da sinistra: i riporti viaggiano da destra a sinistra.
+- Dimenticare il riporto in ingresso in una colonna.
+- Dire che il riporto del sommatore completo è l'AND dei tre ingressi: è la maggioranza, basta che due valgano 1.
+- Pensare che l'ALU calcoli solo l'operazione scelta: le calcola tutte, e il multiplexer ne fa uscire una.
+- Confondere le linee di controllo con i dati.
+
+## Quiz
+
+```quiz
+D: Nel semisommatore, quali funzioni dei due ingressi sono il bit di somma e il riporto?
++ somma: XOR; riporto: AND
+- somma: OR; riporto: AND
+- somma: AND; riporto: XOR
+- somma: XOR; riporto: OR
+- somma: OR; riporto: XOR
+= La somma vale 1 quando gli ingressi sono diversi, il riporto solo con due 1. La più insidiosa è «somma: OR; riporto: AND»: l'OR sbaglia solo la riga 1 + 1, dove darebbe 1 invece di 0.
+
+D: Un sommatore completo riceve $x = 1$, $y = 1$, $c_{in} = 1$. Quanto valgono $s$ e $c_{out}$?
++ $s = 1$, $c_{out} = 1$
+- $s = 0$, $c_{out} = 1$
+- $s = 1$, $c_{out} = 0$
+- $s = 0$, $c_{out} = 0$
+- non si può: il totale non sta in due bit
+= Il totale è 3, che in binario è 11. La più insidiosa è «$s = 0$, $c_{out} = 1$»: è il risultato con due ingressi a 1, non tre.
+
+D: In quante righe della tabella del sommatore completo il riporto in uscita vale 1?
+N: 4
+= Nelle righe con almeno due ingressi a 1: 111, 110, 101 e 011.
+
+D: Quanti sommatori completi servono per sommare due numeri di 8 bit con la catena dei riporti?
+N: 8
+= Uno per colonna. Quello delle unità potrebbe essere un semisommatore, ma di solito si usa un sommatore completo con il riporto in ingresso a 0.
+
+D: Sommando 0110 e 0111 con quattro sommatori completi in fila, quanto vale il riporto che passa dalla seconda colonna alla terza?
++ 1
+- 0
+- 2
+- dipende dal riporto in ingresso della terza colonna
+- non c'è nessun riporto tra quelle colonne
+= Nella seconda colonna si sommano 1, 1 e il riporto 0 che arriva dalle unità: somma 0, riporto 1. La più insidiosa è 0: è il riporto che esce dalla colonna delle unità, dove si sommano 0 e 1.
+
+D: Quante linee di controllo ha un multiplexer che sceglie tra 8 ingressi?
+N: 3
+= $2^3 = 8$: tre bit bastano per numerare otto ingressi.
+
+D: Un'ALU a 4 bit riceve `a = 0101` e `b = 0011`, con `Operation` uguale a 01. Che cosa esce da `Result`?
++ 0111
+- 0001
+- 1000
+- 0110
+- 0101
+= Con 01 l'operazione è OR, bit a bit. La più insidiosa è 0110: è lo XOR bit a bit, cioè la somma senza i riporti.
+
+D: Nell'ALU a 1 bit della lezione, quando `Operation` vale 00, che cosa fa il sommatore?
++ calcola comunque la somma, ma il multiplexer non la fa uscire
+- resta spento
+- calcola l'AND
+- dà sempre 0
+- riceve i bit dall'AND
+= Tutte e tre le parti lavorano sempre; `Operation` decide solo quale risultato passa. La più insidiosa è «resta spento»: in un circuito combinatorio non c'è niente che si accende e si spegne, ogni porta calcola sempre la sua uscita.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: la tabella del semisommatore
+Scrivi la tabella del semisommatore e controlla, riga per riga, che $x + y = 2c + s$.
+::: soluzione
+Riga 11: $c = 1$, $s = 0$, e $2 + 0 = 2$. Righe 10 e 01: $c = 0$, $s = 1$, e $0 + 1 = 1$. Riga 00: $c = 0$, $s = 0$, e 0.
+:::
+
+::: esercizio base Riscaldamento: una somma
+Somma 0011 e 0001 colonna per colonna, con i riporti.
+::: soluzione
+Unità: 1 + 1 = 0, riporto 1. Seconda: 1 + 0 + 1 = 0, riporto 1. Terza: 0 + 0 + 1 = 1, riporto 0. Quarta: 0. Risultato 0100: 3 più 1 fa 4.
+:::
+
+::: esercizio medio Lo XOR con le porte di base
+Controlla con la tabella che $(x \vee y) \wedge \overline{x \wedge y}$ è lo XOR, e di' quante porte AND, OR e NOT servono per un semisommatore costruito così.
+::: soluzione
+| $x$ | $y$ | $x \vee y$ | $\overline{x \wedge y}$ | risultato |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 0 |
+
+Per lo XOR: una OR, una AND, una NOT e un'altra AND. L'AND di $x$ e $y$ è già il riporto, quindi il semisommatore ha in tutto quattro porte: una OR, due AND, una NOT.
+:::
+
+::: esercizio medio Il sommatore completo con le formule
+Calcola $s = x \oplus y \oplus c_{in}$ e $c_{out} = (x \wedge y) \vee (x \wedge c_{in}) \vee (y \wedge c_{in})$ per $x = 0$, $y = 1$, $c_{in} = 1$, e controlla con il totale.
+::: soluzione
+$s = 0 \oplus 1 \oplus 1 = 0$. $c_{out} = 0 \vee 0 \vee 1 = 1$. Il totale è 2, cioè 10 in binario: torna.
+:::
+
+::: esercizio esame Che cosa esce dall'ALU
+«Un'ALU a 4 bit, con `Operation` 00 per AND, 01 per OR, 10 per la somma, riceve `a = 0110` e `b = 0011`. Scrivi `Result` nei tre casi, e il riporto in uscita dell'ultima posizione nel caso della somma.»
+::: soluzione
+AND: 0010. OR: 0111. Somma: 1001, cioè $6 + 3 = 9$, con riporto in uscita 0. I riporti tra le colonne, da destra: 0, 1, 1.
+:::
+
+::: esercizio difficile Mai due riporti insieme
+Nel sommatore completo fatto con due semisommatori, spiega perché i due semisommatori non possono dare riporto 1 tutti e due nella stessa somma.
+::: soluzione
+Il primo dà riporto 1 solo se $x = y = 1$; in quel caso il suo bit di somma è 0. Il secondo riceve quel bit di somma e $c_{in}$, e dà riporto 1 solo se tutti e due valgono 1: ma il primo vale 0. Quindi, se il primo dà riporto, il secondo no. Per questo basta una OR per mettere insieme i due riporti, e il totale non supera mai 3.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cosa calcola un semisommatore?
+La somma di due bit, scritta con due cifre: il bit di somma, che è lo XOR degli ingressi, e il riporto, che è il loro AND.
+:::
+
+::: domanda Che cosa ha in più un sommatore completo?
+Un terzo ingresso, il riporto che arriva dalla colonna a destra. Le uscite sono il bit di somma e il riporto in uscita.
+:::
+
+::: domanda Come si sommano due numeri di n bit?
+Con n sommatori completi in fila: il riporto in uscita di ogni colonna è il riporto in ingresso della colonna successiva, e quello della prima colonna è 0.
+:::
+
+::: domanda Che cos'è un multiplexer?
+Un circuito con più ingressi, un'uscita e delle linee di controllo, che fa uscire l'ingresso scelto dalle linee di controllo.
+:::
+
+::: domanda Come fa un'ALU a 1 bit a fare operazioni diverse?
+Calcola insieme AND, OR e somma dei suoi ingressi, e un multiplexer comandato dalle linee Operation fa uscire il risultato richiesto.
+:::
+
+## Glossario
+
+```glossario
+Semisommatore (half adder) | Circuito che somma due bit: dà il bit di somma e il riporto.
+Sommatore completo (full adder) | Circuito che somma due bit e un riporto in ingresso: dà il bit di somma e il riporto in uscita.
+Riporto | La cifra che si porta nella colonna a sinistra quando la somma di una colonna è 2 o 3.
+Catena dei riporti | Collegamento in cui il riporto in uscita di ogni sommatore è il riporto in ingresso del successivo.
+Multiplexer | Selettore: fa uscire uno dei suoi ingressi, scelto dalle linee di controllo.
+ALU | Unità logico-aritmetica: il circuito che fa le operazioni logiche e aritmetiche del processore.
+Operazione bit a bit | Operazione fatta separatamente su ogni coppia di bit nella stessa posizione.
+Circuito integrato | Componente che contiene un intero circuito, usato come pezzo di circuiti più grandi.
+```
+
+## Checklist
+
+```checklist
+- So la tabella del semisommatore e le formule delle sue due uscite.
+- So la tabella del sommatore completo e che cosa dicono, a parole, somma e riporto.
+- So costruire un sommatore completo con due semisommatori e una OR.
+- So sommare due numeri binari seguendo i riporti colonna per colonna.
+- So che cosa fa un multiplexer e quante linee di controllo servono.
+- So dire che cosa esce da un'ALU a 1 bit per ogni valore di Operation.
+- So come si passa dall'ALU a 1 bit a quella a più bit.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B (Berardi), lezione 28 del docente, 03/12/2026: semisommatore, sommatore completo fino alla fine del §11.5, e prima parte della lezione sull'unità logico-aritmetica del vecchio corso di Architettura.
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §11.5. Il libro non l'ho: uso le risposte ufficiali alle domande di ripasso 6–9 e agli esercizi, nell'appendice pubblicata sul Moodle del canale A.
+- «Logica digitale», lucidi del vecchio corso di Architetture, sul Moodle del canale A: addizionatori, multiplexer, ALU a 1 bit e a 64 bit. I lucidi usati dal docente del canale B non li ho.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/28_alu_sottrazione_confronto.md -->
+> File: `contesto_ai/FDA/lezioni/28_alu_sottrazione_confronto.md`
+
+```yaml
+corso: FDA
+lezione: "28"
+titolo: "ALU: sottrazione, NOR, confronto e overflow"
+data: 2026-12-04
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 28 · Unità logico-aritmetica, seconda parte
+simboli_logici: si
+descrizione: >-
+  Appunti della lezione 28 di Fondamenti dell'Informatica (canale B): la seconda parte dell'unità logico-aritmetica.
+  Come si fa la sottrazione con un sommatore, la NOR con una AND, il confronto «minore di» con una sottrazione, come
+  si riconosce l'overflow, e le quattro linee di controllo dell'ALU.
+lede: >-
+  L'ALU della lezione scorsa sa fare AND, OR e somma. Con due invertitori e un ingresso in più, lo stesso circuito
+  fa anche la sottrazione, la NOR e il confronto tra due numeri. Non si aggiungono operazioni: si riusano quelle che
+  ci sono.
+materiale: slide
+scheda:
+  Materiale: lucidi sull'unità logico-aritmetica del vecchio corso di Architettura
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 29 del docente); lucidi «Logica digitale» del vecchio corso di
+  Architetture, pubblicati sul Moodle del canale A
+appunti_html: appunti/FDA/28_alu_sottrazione_confronto.html
+genera_html: true
+```
+
+## In breve
+
+- **Sottrazione**: `a − b` è `a` più l'opposto di `b`, e in complemento a 2 l'opposto si ottiene **invertendo i bit e sommando 1**. L'ALU inverte `b` con la linea `Binvert` e somma 1 mettendo a 1 il riporto in ingresso della prima posizione.
+- Le due cose si fanno sempre insieme, quindi le comanda una linea sola: `Bnegate`.
+- **NOR**: per De Morgan è l'AND dei due ingressi negati. Basta poter invertire anche `a`, con la linea `Ainvert`.
+- **Confronto** (*set on less than*): `a` è minore di `b` quando `a − b` è negativo, cioè quando il bit più significativo della differenza vale 1.
+- **Overflow**: il risultato di una somma con segno non sta nei bit a disposizione. Succede quando, nell'ultima posizione, il riporto in ingresso e quello in uscita sono diversi.
+- L'ALU completa ha **quattro linee di controllo**: `Ainvert`, `Bnegate` e le due di `Operation`.
+
+> [!CANALI]
+> Nel canale B è la lezione di venerdì 04/12, dalle 11 alle 13. Per il docente è la lezione 29: qui è la 28. Il diario del canale B dice: «Lezione su Unità Logico Aritmetica del vecchio corso di Architettura usando i lucidi di uno studente del prof. Gaeta su ALU: seconda parte». Continua la [lezione 27](27_sommatori_alu.html).
+>
+> **Canali A e C.** Se l'ALU sia in programma negli altri canali non lo so. L'esame è comune.
+>
+> **Che cosa non so.** I lucidi usati dal docente non li ho: ho seguito i lucidi «Logica digitale» del vecchio corso di Architetture, sul Moodle del canale A, che costruiscono la stessa ALU, quella di un processore RISC-V. Che cosa il docente abbia messo nella prima parte e che cosa nella seconda è una mia ipotesi. Ho costruito un modello dell'ALU a 4 bit in un programma e ho controllato tutte le operazioni su tutte le 256 coppie di ingressi.
+
+## La sottrazione con un sommatore
+
+Nella [lezione 03](03_interi_con_segno_virgola_mobile.html) i numeri negativi si scrivevano in complemento a 2, e per cambiare segno a un numero la ricetta era: **invertire tutti i bit e sommare 1**. Su 4 bit, da 0011, che è 3, si passa a 1100 e poi a 1101, che è −3.
+
+Sottrarre è sommare l'opposto:
+
+$$a - b = a + (-b) = a + \overline{b} + 1$$
+
+dove $\overline{b}$ è `b` con tutti i bit invertiti. Nell'ALU ci sono già quasi tutti i pezzi.
+
+- **Invertire `b`**: prima del sommatore si mette una NOT e un multiplexer, che sceglie tra `b` e la sua negazione. La linea che comanda si chiama `Binvert`.
+- **Sommare 1**: il riporto in ingresso della posizione 0, quella delle unità, era fermo a 0. Mettendolo a 1 il sommatore calcola `a + b + 1` senza nessuna porta in più.
+
+```grafico
+titolo: Il pezzo che si aggiunge all'ALU a 1 bit, davanti all'ingresso b. Il filo di b si divide: un ramo va dritto al multiplexer, l'altro passa da una NOT. La linea Binvert sceglie quale dei due far proseguire verso la AND, la OR e il sommatore della lezione 27
+x: 0 10
+y: 0 4.6
+assi: no
+griglia: no
+testo: 0.8 2.6 | grigio | "b"
+segmento: 1.1 2.6 2.0 2.6 | grigio
+segmento: 2.0 3.3 2.0 1.9 | grigio
+segmento: 2.0 3.3 5.6 3.3 | grigio
+segmento: 2.0 1.9 3.0 1.9 | grigio
+poligono: 3.0 1.5 4.4 1.5 4.4 2.3 3.0 2.3 | rosa | pieno
+testo: 3.7 1.9 | rosa | "NOT"
+segmento: 4.4 1.9 5.6 1.9 | grigio
+poligono: 5.6 1.3 6.8 1.3 6.8 3.9 5.6 3.9 | verde | pieno
+testo: 6.2 2.6 | verde | "mux"
+freccia: 6.2 0.4 6.2 1.25 | rosa
+testo: 7.7 0.6 | rosa | "Binvert"
+freccia: 6.8 2.6 8.2 2.6 | verde
+testo: 8.4 3.2 | verde | "b o non b"
+testo: 3.8 3.7 | grigio | "b"
+testo: 4.7 1.25 | grigio | "non b"
+```
+
+Tutto il resto dell'ALU resta com'era: quello che prima riceveva `b` ora riceve l'uscita di questo multiplexer.
+
+**Esempio svolto.** $5 - 3$ su 4 bit: `a = 0101`, `b = 0011`. Con `Binvert` a 1 il sommatore riceve 0101 e 1100, e il riporto in ingresso della posizione 0 vale 1.
+
+| Posizione | bit di `a` | bit di `b` invertito | `CarryIn` | somma | `CarryOut` |
+|---|---|---|---|---|---|
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 1 | 1 | 0 |
+| 2 | 1 | 1 | 0 | 0 | 1 |
+| 3 | 0 | 1 | 1 | 0 | 1 |
+
+Il risultato è 0010, cioè 2. L'ultimo riporto in uscita, 1, si butta via: in complemento a 2 è normale, e non vuol dire overflow.
+
+**Una linea sola.** `Binvert` e il riporto in ingresso della posizione 0 valgono sempre la stessa cosa: tutti e due 0 per la somma, tutti e due 1 per la sottrazione. Si collegano insieme e si comandano con una sola linea, `Bnegate`: «prendi l'opposto di `b`».
+
+::: prova Calcola $3 - 5$ su 4 bit come fa l'ALU: `a = 0011`, `b = 0101`. Che numero è il risultato, letto in complemento a 2?
+`b` invertito è 1010. $0011 + 1010 + 1 = 1110$. In complemento a 2 è $-8 + 4 + 2 = -2$.
+:::
+
+> [!RICORDA]
+> - $a - b = a + \overline{b} + 1$.
+> - `Binvert` inverte `b`; il `CarryIn` della posizione 0 a 1 aggiunge l'1.
+> - Insieme sono `Bnegate`.
+
+## La NOR con una AND
+
+Manca un'operazione logica che i processori usano: la NOR. Invece di aggiungere una porta, si usa De Morgan, come nella [lezione 26](26_forme_normali_porte_complete.html):
+
+$$\overline{a \vee b} = \overline{a} \wedge \overline{b}$$
+
+La NOR è l'**AND dei due ingressi negati**. `b` si può già invertire. Basta mettere lo stesso meccanismo anche su `a`: una NOT e un multiplexer, comandati da una linea nuova, `Ainvert`. Con `Ainvert` e `Binvert` a 1 e `Operation` a 00, dalla porta AND esce la NOR.
+
+Su 4 bit, con `a = 0101` e `b = 0011`: i due invertiti sono 1010 e 1100, e il loro AND è 1000. Controllo: l'OR è 0111, e la sua negazione è 1000.
+
+Con le stesse linee e `Operation` a 01 uscirebbe $\overline{a} \vee \overline{b}$, che per De Morgan è la NAND: gratis.
+
+::: prova Che cosa esce dall'ALU a 4 bit con `a = 1100`, `b = 1010`, `Ainvert` e `Binvert` a 1 e `Operation` 00?
+Gli invertiti sono 0011 e 0101; il loro AND è 0001. È la NOR: l'OR di 1100 e 1010 è 1110, negato 0001.
+:::
+
+> [!RICORDA]
+> - NOR = AND degli ingressi negati.
+> - Serve `Ainvert`, oltre a `Binvert`.
+
+## Il confronto: minore di
+
+L'ultima operazione risponde a una domanda: `a` è minore di `b`? Il risultato vale 1 se sì, 0 se no. Nei lucidi è l'istruzione *set on less than*, `slt`. Scritto su $n$ bit, il risultato ha tutti i bit a 0 tranne, al più, quello delle unità.
+
+L'idea è riusare la sottrazione:
+
+$$a < b \quad\text{esattamente quando}\quad a - b < 0$$
+
+e un numero in complemento a 2 è negativo quando il suo **bit più significativo** vale 1. Quindi: si calcola `a − b`, si guarda il bit di segno del risultato, e lo si porta nel bit delle unità.
+
+Nel circuito servono due aggiunte.
+
+- Il multiplexer di ogni posizione ha un quarto ingresso, `Less`, scelto con `Operation` uguale a 11. È la combinazione rimasta libera nella lezione 27.
+- `Less` vale 0 in tutte le posizioni tranne la 0. Nella posizione 0 è collegato a un'uscita nuova dell'ultima posizione, `Set`: il bit di somma del suo sommatore, cioè il segno di `a − b`.
+
+```grafico
+titolo: Il confronto su 4 bit. Le quattro ALU a 1 bit calcolano a − b. Il bit di somma dell'ultima posizione, che è il segno della differenza, esce da Set e torna indietro fino all'ingresso Less della posizione 0. Gli ingressi Less delle altre posizioni sono fissi a 0. Il risultato è 000 seguito da quel bit
+x: 0 10
+y: 0 5.2
+assi: no
+griglia: no
+poligono: 0.8 2.0 2.4 2.0 2.4 3.4 0.8 3.4 | blu | pieno
+testo: 1.6 2.7 | blu | "ALU 3"
+poligono: 3.2 2.0 4.8 2.0 4.8 3.4 3.2 3.4 | blu | pieno
+testo: 4.0 2.7 | blu | "ALU 2"
+poligono: 5.6 2.0 7.2 2.0 7.2 3.4 5.6 3.4 | blu | pieno
+testo: 6.4 2.7 | blu | "ALU 1"
+poligono: 8.0 2.0 9.6 2.0 9.6 3.4 8.0 3.4 | blu | pieno
+testo: 8.8 2.7 | blu | "ALU 0"
+segmento: 1.2 3.4 1.2 4.5 | rosa
+segmento: 1.2 4.5 9.2 4.5 | rosa
+freccia: 9.2 4.5 9.2 3.45 | rosa
+testo: 2.1 4.85 | rosa | "Set"
+testo: 8.5 4.85 | rosa | "Less"
+freccia: 1.6 2.0 1.6 1.1 | verde
+freccia: 4.0 2.0 4.0 1.1 | verde
+freccia: 6.4 2.0 6.4 1.1 | verde
+freccia: 8.8 2.0 8.8 1.1 | verde
+testo: 1.6 0.6 | verde | "0"
+testo: 4.0 0.6 | verde | "0"
+testo: 6.4 0.6 | verde | "0"
+testo: 8.8 0.6 | rosa | "segno"
+```
+
+**Esempio svolto**, su 4 bit.
+
+| `a` | `b` | `a − b` | bit di segno | risultato |
+|---|---|---|---|---|
+| 0011 (3) | 0101 (5) | 1110 (−2) | 1 | 0001: sì, 3 è minore di 5 |
+| 0101 (5) | 0011 (3) | 0010 (2) | 0 | 0000: no |
+
+Per il confronto le linee sono quelle della sottrazione, `Bnegate` a 1, con `Operation` a 11 al posto di 10.
+
+> [!APPROFONDIMENTO] Quando il segno mente
+> Se la sottrazione va in overflow, il bit di segno del risultato è sbagliato, e il confronto fatto così dà la risposta sbagliata. Su 4 bit, con `a = 0001` e `b = 1000`, cioè 1 e −8: la differenza vera è 9, che non sta in 4 bit; il circuito ottiene 1001, con il bit di segno a 1, e direbbe che 1 è minore di −8. Con il mio modello a 4 bit succede in 64 coppie su 256, tutte e sole quelle in cui la sottrazione va in overflow. Un'ALU vera corregge il bit `Set` usando il segnale di overflow della prossima sezione. Nei lucidi che ho questo dettaglio non c'è, e all'esame non dovrebbe servire.
+
+::: prova Su 4 bit, che cosa dà il confronto per `a = 0010` e `b = 0010`? Perché?
+`a − b` è 0000: bit di segno 0, risultato 0000. Due numeri uguali non sono uno minore dell'altro.
+:::
+
+> [!RICORDA]
+> - $a < b$ quando $a - b$ è negativo: si guarda il bit più significativo della differenza.
+> - `Set` dell'ultima posizione va nel `Less` della posizione 0.
+> - `Operation` 11, con `Bnegate` a 1.
+
+## L'overflow
+
+Su 4 bit in complemento a 2 si rappresentano i numeri da −8 a 7. La somma $5 + 4$ fa 9, che non ci sta: il circuito calcola 0101 + 0100 = 1001, che letto con il segno è −7. Due numeri positivi hanno dato un risultato negativo. È l'**overflow** della [lezione 03](03_interi_con_segno_virgola_mobile.html).
+
+> [!DEF] Overflow nell'ALU
+> In una somma o in una sottrazione di interi con segno in complemento a 2 c'è **overflow** quando il risultato non è rappresentabile con i bit a disposizione. Si riconosce dal fatto che, nella posizione più significativa, il riporto in ingresso e il riporto in uscita sono **diversi**.
+
+**Come si legge.** Ci sono due modi di accorgersene, e dicono la stessa cosa.
+
+- **Dai segni**: in una somma, i due addendi hanno lo stesso segno e il risultato ha il segno opposto. Con addendi di segno diverso l'overflow non può esserci.
+- **Dai riporti**: nell'ultima colonna, `CarryIn` e `CarryOut` sono uno 0 e l'altro 1. Il circuito usa questo: basta uno XOR tra i due riporti.
+
+| Somma su 4 bit | `CarryIn` ultima | `CarryOut` ultima | Overflow |
+|---|---|---|---|
+| 0101 + 0100 = 1001 ($5 + 4$) | 1 | 0 | **sì** |
+| 0110 + 0001 = 0111 ($6 + 1$) | 0 | 0 | no |
+| 1011 + 0110 = 0001 ($-5 + 6$) | 1 | 1 | no |
+| 1000 + 1111 = 0111 ($-8 + (-1)$) | 0 | 1 | **sì** |
+
+> [!TRAPPOLA] Il riporto finale non è l'overflow
+> Nella terza riga l'ultimo riporto in uscita vale 1 e il risultato è giusto: $-5 + 6 = 1$. Nella prima vale 0 e il risultato è sbagliato. Per i numeri **con segno** conta il confronto tra i due riporti dell'ultima colonna, non il riporto in uscita da solo. Il riporto in uscita da solo segnala che il risultato non ci sta solo per i numeri **senza segno**.
+
+::: prova Su 4 bit, $0111 + 0001$ va in overflow? Rispondi con i segni e con i riporti.
+Sì. Con i segni: due positivi, 7 e 1, danno 1000, che è negativo. Con i riporti: i riporti passano per tutte le colonne, quindi nell'ultima `CarryIn` vale 1; lì si sommano 0, 0 e 1, e `CarryOut` vale 0. Sono diversi.
+:::
+
+> [!RICORDA]
+> - Overflow: stesso segno gli addendi, segno opposto il risultato.
+> - Nel circuito: `CarryIn` diverso da `CarryOut` nell'ultima posizione.
+> - Il solo `CarryOut` finale non basta.
+
+## Le linee di controllo
+
+Messa insieme, l'ALU ha due ingressi di dati, `a` e `b`, un'uscita `Result`, il segnale di overflow, e **quattro linee di controllo**: `Ainvert`, `Bnegate` e le due di `Operation`.
+
+| `Ainvert` | `Bnegate` | `Operation` | Che cosa calcola |
+|---|---|---|---|
+| 0 | 0 | 00 | `a` AND `b` |
+| 0 | 0 | 01 | `a` OR `b` |
+| 0 | 0 | 10 | `a + b` |
+| 0 | 1 | 10 | `a − b` |
+| 0 | 1 | 11 | 1 se `a < b`, altrimenti 0 |
+| 1 | 1 | 00 | `a` NOR `b` |
+
+Sei operazioni con quattro linee. Il processore non «sceglie un circuito»: mette quattro bit sulle linee di controllo, e lo stesso circuito fa una cosa o l'altra.
+
+Nell'ultima riga `Bnegate` a 1 mette a 1 anche il riporto in ingresso della posizione 0, che per la NOR non serve: non dà fastidio, perché con `Operation` 00 il sommatore non viene guardato.
+
+Negli schemi l'ALU si disegna come un trapezio con una tacca, con `a` e `b` che entrano da un lato, `Result` che esce dall'altro e le linee di controllo dall'alto. Lo stesso simbolo si usa anche per un addizionatore: per questo si scrive sempre dentro quale dei due è.
+
+::: prova Quali valori vanno sulle quattro linee per calcolare `a − b`? E per sapere se `a` è minore di `b`?
+Sottrazione: `Ainvert` 0, `Bnegate` 1, `Operation` 10. Confronto: `Ainvert` 0, `Bnegate` 1, `Operation` 11. Cambia solo quale risultato esce dal multiplexer.
+:::
+
+> [!RICORDA]
+> - Quattro linee: `Ainvert`, `Bnegate`, due di `Operation`.
+> - 0000 AND, 0001 OR, 0010 somma, 0110 sottrazione, 0111 confronto, 1100 NOR.
+> - Stesso circuito, comandi diversi.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $\overline{b}$ | «b negato» | `b` con tutti i bit invertiti | $\overline{0011} = 1100$ |
+| $a + \overline{b} + 1$ | «a più b negato più uno» | il modo in cui l'ALU calcola $a - b$ | $0101 + 1100 + 1 = 0010$ |
+| `Binvert`, `Ainvert` | «b invert», «a invert» | linee che fanno entrare l'ingresso negato | NOR: tutte e due a 1 |
+| `Bnegate` | «b negate» | `Binvert` e il primo `CarryIn` insieme | 1 per la sottrazione |
+| `Less`, `Set` | «less», «set» | l'ingresso e l'uscita in più per il confronto | `Set` è il segno di $a - b$ |
+| `slt` | «set on less than» | l'operazione di confronto | 1 se $a < b$ |
+
+## Verso l'esame
+
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+
+Nelle simulazioni del 2023/24 che ho l'ALU non c'è. Ci sono però, in tutte e due, il **complemento a 2** e, nella lezione 03, l'**overflow**: questa lezione mostra come il circuito fa quei conti. Quello che conviene saper fare:
+
+1. calcolare una **sottrazione** in complemento a 2 come somma: invertire, sommare, aggiungere 1;
+2. dire se una somma con segno va in **overflow**, dai segni o dai riporti;
+3. dire **quale operazione** fa l'ALU, conoscendo i valori delle linee di controllo;
+4. spiegare perché il confronto si fa con una sottrazione.
+
+### Una domanda sul modello, letta insieme
+
+«Un'ALU a 4 bit lavora su interi in complemento a 2. Riceve `a = 0111` e `b = 0011`, con `Bnegate` a 1 e `Operation` a 10. Che cosa esce da `Result`? C'è overflow?»
+
+**In pratica chiede:** una sottrazione, $7 - 3$, fatta come la fa il circuito.
+
+> [!ESEMPIO] · la soluzione
+> `b` invertito è 1100. Il riporto in ingresso della posizione 0 vale 1.
+>
+> | Posizione | bit di `a` | bit di `b` invertito | `CarryIn` | somma | `CarryOut` |
+> |---|---|---|---|---|---|
+> | 0 | 1 | 0 | 1 | 0 | 1 |
+> | 1 | 1 | 0 | 1 | 0 | 1 |
+> | 2 | 1 | 1 | 1 | 1 | 1 |
+> | 3 | 0 | 1 | 1 | 0 | 1 |
+>
+> `Result` è **0100**, cioè 4. Nell'ultima posizione `CarryIn` e `CarryOut` valgono tutti e due 1: **niente overflow**. Il riporto finale a 1 si butta.
+
+> [!METODO] Che cosa fa l'ALU
+> 1. Leggi le linee: `Ainvert`, `Bnegate`, `Operation`.
+> 2. Se `Ainvert` vale 1, inverti i bit di `a`. Se `Bnegate` vale 1, inverti i bit di `b` e metti a 1 il primo riporto.
+> 3. `Operation` 00: AND bit a bit. 01: OR bit a bit. 10: somma con i riporti. 11: fai la somma, prendi il bit più significativo e mettilo nelle unità, con zeri davanti.
+> 4. Per l'overflow guarda i due riporti dell'ultima posizione: diversi, overflow.
+
+### Errori da evitare
+
+- Invertire `b` e dimenticare il +1: si ottiene $a - b - 1$.
+- Prendere il riporto in uscita finale per overflow.
+- Cercare l'overflow in una somma di un positivo e un negativo: non può esserci.
+- Pensare che per la NOR serva una porta in più.
+- Nel confronto, leggere tutto `a − b` come risultato: il risultato è solo il suo bit di segno, spostato nelle unità.
+
+## Quiz
+
+```quiz
+D: Come calcola l'ALU la sottrazione `a − b`?
++ somma `a`, `b` con i bit invertiti e 1
+- somma `a` e `b` con i bit invertiti
+- sottrae bit a bit, con un circuito di prestiti
+- somma `a` invertito e `b`
+- fa l'AND di `a` con `b` invertito
+= In complemento a 2 l'opposto di `b` è `b` invertito più 1. La più insidiosa è «somma `a` e `b` con i bit invertiti»: manca il +1, e il risultato viene più piccolo di uno.
+
+D: Su 4 bit, quanto fa $0110 - 0010$ calcolato dall'ALU?
++ 0100
+- 0011
+- 1000
+- 0101
+- 1100
+= $0110 + 1101 + 1 = 0100$, con un riporto finale che si butta: 6 meno 2 fa 4. La più insidiosa è 0011: è il risultato senza il +1.
+
+D: Da dove arriva l'1 che si somma nella sottrazione?
++ dal riporto in ingresso della posizione delle unità
+- da un sommatore in più, messo dopo l'ALU
+- dal riporto in uscita dell'ultima posizione
+- dalla linea `Ainvert`
+- dal multiplexer del risultato
+= Quel riporto in ingresso è libero, perché la prima colonna non ha nessuno alla sua destra. La più insidiosa è «da un sommatore in più, messo dopo l'ALU»: funzionerebbe, ma costerebbe un secondo sommatore, mentre così non serve nessuna porta.
+
+D: Quale uguaglianza permette all'ALU di calcolare la NOR con la porta AND?
++ $\overline{a \vee b} = \overline{a} \wedge \overline{b}$
+- $\overline{a \vee b} = \overline{a} \vee \overline{b}$
+- $\overline{a \wedge b} = \overline{a} \wedge \overline{b}$
+- $a \vee b = \overline{a} \wedge \overline{b}$
+- $\overline{a \vee b} = a \wedge b$
+= È De Morgan: negando un OR si ottiene l'AND delle negazioni. La più insidiosa è $\overline{a \vee b} = \overline{a} \vee \overline{b}$: «distribuisce» la barra senza cambiare l'operazione.
+
+D: Per il confronto «`a` minore di `b`», quale bit decide il risultato?
++ il bit più significativo di `a − b`
+- il bit meno significativo di `a − b`
+- il riporto in uscita di `a + b`
+- il bit più significativo di `b`
+- l'AND di tutti i bit di `a − b`
+= `a − b` è negativo quando il suo bit di segno vale 1. La più insidiosa è «il bit meno significativo di `a − b`»: è lì che il risultato viene **scritto**, ma il valore arriva dal bit più significativo.
+
+D: Su 4 bit in complemento a 2, quale di queste somme va in overflow?
++ 0101 + 0100
+- 0110 + 0001
+- 1011 + 0110
+- 1111 + 0001
+- 0011 + 1100
+= $5 + 4 = 9$ non sta tra −8 e 7: il risultato 1001 è negativo. La più insidiosa è 1111 + 0001: il riporto finale vale 1, ma è $-1 + 1 = 0$, giusto; con addendi di segno diverso l'overflow non c'è mai.
+
+D: Come riconosce l'overflow il circuito?
++ il riporto in ingresso e il riporto in uscita dell'ultima posizione sono diversi
+- il riporto in uscita dell'ultima posizione vale 1
+- il riporto in ingresso della prima posizione vale 1
+- il risultato ha tutti i bit a 1
+- i due ingressi sono uguali
+= Uno XOR tra i due riporti dell'ultima colonna. La più insidiosa è «il riporto in uscita dell'ultima posizione vale 1»: è il criterio per i numeri senza segno, e con il segno sbaglia in tutti e due i versi.
+
+D: Quante linee di controllo ha l'ALU completa della lezione?
+N: 4
+= `Ainvert`, `Bnegate` e le due linee di `Operation`.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: l'opposto
+Su 4 bit, scrivi l'opposto di 0110 con la regola «inverti e somma 1», e controlla il valore.
+::: soluzione
+Invertito: 1001. Più 1: 1010. In complemento a 2 vale $-8 + 2 = -6$: è l'opposto di 6.
+:::
+
+::: esercizio base Riscaldamento: le linee
+Quali valori di `Ainvert`, `Bnegate` e `Operation` servono per l'OR? E per la NOR?
+::: soluzione
+OR: 0, 0, 01. NOR: 1, 1, 00.
+:::
+
+::: esercizio medio Una sottrazione con risultato negativo
+Calcola $2 - 6$ su 4 bit come fa l'ALU, con la tabella dei riporti, e di' se c'è overflow.
+::: soluzione
+`a = 0010`, `b = 0110`, invertito 1001, primo riporto 1. Posizione 0: 0 + 1 + 1 = 0, riporto 1. Posizione 1: 1 + 0 + 1 = 0, riporto 1. Posizione 2: 0 + 0 + 1 = 1, riporto 0. Posizione 3: 0 + 1 + 0 = 1, riporto 0. Risultato 1100, cioè −4. Nell'ultima posizione i due riporti sono 0 e 0: niente overflow.
+:::
+
+::: esercizio medio Overflow sì o no
+Su 4 bit in complemento a 2, per ognuna di queste somme di' se c'è overflow: $0100 + 0100$, $1100 + 1100$, $1000 + 1000$.
+::: soluzione
+$4 + 4 = 8$: overflow, il risultato 1000 è negativo. $-4 + (-4) = -8$: niente overflow, 1000 è proprio −8. $-8 + (-8) = -16$: overflow, il risultato 0000 non è negativo.
+:::
+
+::: esercizio esame Dalle linee al risultato
+«Un'ALU a 4 bit riceve `a = 0100` e `b = 0110`. Scrivi `Result` per le linee (`Ainvert`, `Bnegate`, `Operation`) uguali a 0, 0, 10; a 0, 1, 10; a 0, 1, 11.»
+::: soluzione
+Somma: $0100 + 0110 = 1010$; come numeri con segno $4 + 6 = 10$ non ci sta, e infatti c'è overflow. Sottrazione: $0100 + 1001 + 1 = 1110$, cioè −2. Confronto: il bit di segno di 1110 è 1, quindi `Result` è 0001: 4 è minore di 6.
+:::
+
+::: esercizio difficile La NAND gratis
+Con quali linee di controllo l'ALU della lezione calcola la NAND di `a` e `b`? Controlla su `a = 0101`, `b = 0011`.
+::: soluzione
+`Ainvert` 1, `Bnegate` 1, `Operation` 01: esce l'OR dei due ingressi negati, che per De Morgan è la negazione dell'AND. Gli invertiti sono 1010 e 1100, il loro OR è 1110. L'AND di 0101 e 0011 è 0001, e negato fa 1110.
+:::
+
+## Domande di ripasso
+
+::: domanda Perché un sommatore basta per fare la sottrazione?
+Perché in complemento a 2 sottrarre `b` è sommare il suo opposto, che si ottiene invertendo i bit di `b` e sommando 1; l'1 entra dal riporto in ingresso della prima posizione.
+:::
+
+::: domanda Che cosa comanda la linea Bnegate?
+Due cose insieme: l'inversione dei bit di `b` e il riporto in ingresso della posizione delle unità, messo a 1.
+:::
+
+::: domanda Come si calcola la NOR nell'ALU?
+Invertendo tutti e due gli ingressi e usando la porta AND, per la legge di De Morgan.
+:::
+
+::: domanda Come si decide se a è minore di b?
+Si calcola `a − b` e si guarda il bit più significativo del risultato: se vale 1 la differenza è negativa, quindi `a` è minore di `b`.
+:::
+
+::: domanda Come si riconosce l'overflow in una somma con segno?
+Gli addendi hanno lo stesso segno e il risultato ha il segno opposto; nel circuito, il riporto in ingresso e quello in uscita dell'ultima posizione sono diversi.
+:::
+
+## Glossario
+
+```glossario
+Complemento a 2 | Il modo di scrivere gli interi con segno in cui l'opposto si ottiene invertendo i bit e sommando 1.
+Binvert | Linea di controllo che fa entrare nel circuito l'ingresso b negato.
+Bnegate | Linea unica che comanda insieme Binvert e il riporto in ingresso della prima posizione.
+Ainvert | Linea di controllo che fa entrare l'ingresso a negato.
+Set on less than | Operazione che dà 1 se il primo numero è minore del secondo, 0 altrimenti.
+Bit di segno | Il bit più significativo di un numero in complemento a 2: vale 1 per i negativi.
+Overflow | Il risultato di un'operazione con segno non è rappresentabile con i bit a disposizione.
+Linee di controllo | Gli ingressi che non portano dati ma decidono quale operazione fa il circuito.
+```
+
+## Checklist
+
+```checklist
+- So calcolare una sottrazione come somma: inverto, sommo, aggiungo 1.
+- So che cosa comandano Binvert, Bnegate e Ainvert.
+- So perché la NOR si ottiene dalla porta AND.
+- So spiegare come si fa il confronto con una sottrazione.
+- So riconoscere l'overflow dai segni e dai due riporti dell'ultima posizione.
+- So distinguere il riporto finale dall'overflow.
+- So la tabella delle linee di controllo per le sei operazioni.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B (Berardi), lezione 29 del docente, 04/12/2026: «Lezione su Unità Logico Aritmetica del vecchio corso di Architettura usando i lucidi di uno studente del prof. Gaeta su ALU: seconda parte».
+- «Logica digitale», lucidi del vecchio corso di Architetture, sul Moodle del canale A: ALU a 1 bit con sottrazione e NOR, ALU per `slt`, overflow, controllo delle operazioni. I lucidi usati dal docente del canale B non li ho.
+- Il modello dell'ALU a 4 bit con cui ho controllato tutte le operazioni è un mio programma.
+
+
+---
+
 <!-- FILE: contesto_ai/FDA/lezioni/29_circuiti_sequenziali_macchine_stati_finiti.md -->
 > File: `contesto_ai/FDA/lezioni/29_circuiti_sequenziali_macchine_stati_finiti.md`
 
@@ -46604,7 +48151,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, prevista per giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula va diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
 >
-> **Mancano tre lezioni.** Le lezioni 27, 28 e 29 del docente, che qui sarebbero la 26, la 27 e la 28, non ci sono: di quelle non ho il diario.
+> **Le lezioni prima di questa.** Il semisommatore e il sommatore completo, che qui servono per il sommatore seriale, sono nella [lezione 27](27_sommatori_alu.html); le porte NAND e NOR nella [lezione 26](26_forme_normali_porte_complete.html).
 >
 > **Canali A e C.** Il libro e l'esame sono gli stessi. Il canale A (Cardone) segue le proprie note; l'ordine degli argomenti può essere diverso.
 >
@@ -50227,7 +51774,7 @@ La preparazione: il tempo avanzava. Si guarda quali quattro quiz sono andati mal
 | 2 | il numero 3,625 in virgola fissa e in virgola mobile a 8 bit; in quale delle due c'è troncamento | [lezione 03](03_interi_con_segno_virgola_mobile.html) |
 | 3 | il valore di una formula con due frecce, riga per riga | [lezione 07](07_condizionali_equivalenza_logica.html) |
 | 4 | sette proprietà di una relazione su cinque elementi | lezioni [22](22_funzioni_sequenze_stringhe.html), [23](23_stringhe_concatenazione_relazioni.html), [34](34_ripasso_relazioni_ordine_equivalenza.html) |
-| 5 | quali formule hanno una tabella di verità data | [lezione 05](05_esercizi_circuiti_rappresentazioni.html) |
+| 5 | quali formule hanno una tabella di verità data | lezioni [05](05_esercizi_circuiti_rappresentazioni.html) e [26](26_forme_normali_porte_complete.html) |
 | 6 | un circuito: è combinatorio? Quali formule lo descrivono? | lezioni [05](05_esercizi_circuiti_rappresentazioni.html) e [12](12_esercizi_logica.html) |
 | 7 | una macchina a stati finiti con quattro stati: uscite, e se è un automa | [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) |
 | 8 | quali stringhe genera una grammatica di parole palindrome | [lezione 30](30_automi_linguaggi_grammatiche.html) |
@@ -50304,12 +51851,12 @@ Nel programma di quest'anno ci sono argomenti che in quelle diciotto domande non
 | funzioni iniettive e suriettive sulle stringhe, sequenze, sommatorie | lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html) |
 | transitività, ordini parziali e totali | [34](34_ripasso_relazioni_ordine_equivalenza.html) |
 | deduzioni nelle algebre di Boole | [25](25_algebre_boole_deduzioni_equazionali.html) |
+| maxtermini, insiemi completi di porte, NAND e NOR | [26](26_forme_normali_porte_complete.html) |
+| semisommatore, sommatore completo, unità logico-aritmetica | lezioni [27](27_sommatori_alu.html) e [28](28_alu_sottrazione_confronto.html) |
 | da automa a grammatica, automi non deterministici, costruzione dei sottoinsiemi | lezioni [31](31_grammatiche_regolari_automi_non_deterministici.html) e [32](32_automi_deterministici_non_deterministici.html) |
 | principio del minimo | [33](33_principio_minimo_ripasso_induzione_invarianti.html) |
 
 Per ognuno di questi il modello di domanda è nella sezione «Verso l'esame» della lezione, e sulla pagina d'esame di Moodle ci sono i quiz di ripasso divisi per lezione, che il docente indica come la preparazione vera.
-
-Mancano anche, in questi appunti, le lezioni 27, 28 e 29 del docente, quelle tra le algebre di Boole e i circuiti sequenziali: non ne ho il diario e non le ho scritte.
 
 ::: prova All'esame trovi: «L'unione di due relazioni transitive è sempre transitiva?». Nelle simulazioni non c'era. In quale lezione è la risposta, e qual è?
 Nella lezione 34. No: $\{(1,2)\}$ e $\{(2,3)\}$ sono transitive, la loro unione no, perché manca $(1,3)$.
@@ -53187,6 +54734,10 @@ Le lezioni seguono il libro di Andrea Mori e gli argomenti indicati per il canal
 | D18 | Classi invertibili, divisori dello zero e funzione di Eulero | cap. 7, pp. 136–141 | `lezioni/D18_invertibili_divisori_zero_eulero.md` · HTML: `appunti/MDAG/D18_invertibili_divisori_zero_eulero.html` | tabella di $\mathbb{Z}_{10}$, classi invertibili e divisori dello zero (definizione 7.11), criterio del massimo comun divisore (teorema 7.12, con dimostrazione), inversa con Euclide e Bézout ($\overline{17}$ in $\mathbb{Z}_{54}$), $\mathbb{Z}_N^\times$, funzione di Eulero (definizione 7.15), $\varphi(p^e)$ (proposizione 7.18), formula per più primi (7.17, solo enunciato); quiz del 14/01/2025, 08/06/2026, 10/09/2026, quiz 2021–25, prova del 23/01/2020; 2 disegni. Refuso del libro a p. 141 («59825» per 59895). Lezione del 20/11/2026; argomenti ricostruiti dal diario 2025/26 (lezione 18) |
 | D19 | Operazioni e gruppi | cap. 2, pp. 29–34 e cap. 6, pp. 107–111 | `lezioni/D19_operazioni_gruppi.md` · HTML: `appunti/MDAG/D19_operazioni_gruppi.html` | operazione binaria (definizione 2.26), sottoinsieme chiuso, associativa e commutativa, elemento neutro e sua unicità, elementi invertibili, inverso di un prodotto, semigruppi, monoidi e gruppi (definizione 6.1), gruppo degli invertibili di un monoide, gruppi commutativi, notazione additiva e moltiplicativa, proprietà di ogni gruppo (6.6) e legge di cancellazione, gruppo prodotto; problema 2 del 04/02/2025 (versione A); 2 disegni. Lezione del 23/11/2026; argomenti ricostruiti dal diario 2025/26 (lezione 19) |
 | D20 | Sottogruppi | cap. 6, pp. 111–114 | `lezioni/D20_sottogruppi.md` · HTML: `appunti/MDAG/D20_sottogruppi.html` | sottogruppo (definizione 6.8, $H < G$), i tre controlli e l'associativa ereditata (nota 6.9), esempi ($\mathbb{Z} < \mathbb{Q} < \mathbb{R}$, $\mathbb{Q}^\times < \mathbb{R}^\times$, $\{1, -1\}$, gruppo alterno $A_n$) e non esempi, i multipli $n\mathbb{Z}$, criterio $h_1 * h_2^{-1} \in H$ (proposizione 6.10, con dimostrazione), nei gruppi finiti basta la chiusura (aggiunta mia), intersezione (proposizione 6.12) e unione ($2\mathbb{Z} \cup 3\mathbb{Z}$); problemi del 04/02/2025, 13/01/2026 e 01/07/2026, prova del 23/01/2020; 2 disegni. Lezione del 25/11/2026; argomenti ricostruiti dal diario 2025/26 (lezione 20) |
+| D21 | Sottogruppi degli interi, laterali e teorema di Lagrange | cap. 6, pp. 113–117 | `lezioni/D21_laterali_lagrange.md` · HTML: `appunti/MDAG/D21_laterali_lagrange.html` | i sottogruppi di $(\mathbb{Z}, +)$ sono gli $n\mathbb{Z}$ (teorema 6.11), intersezione e minimo comune multiplo, laterali sinistri e destri (definizione 6.13), laterali di $n\mathbb{Z}$ come classi resto, proprietà dei laterali e partizione (proposizione 6.14), teorema di Lagrange (6.15), Lagrange non vale al contrario (nota 6.16, $A_4$), intersezione di sottogruppi con ordini senza divisori comuni; appello del 10/09/2026 |
+| D22 | Conseguenze di Lagrange, Fermat, Eulero e omomorfismi | cap. 6, pp. 117–119 e 124–127; cap. 7, pp. 145 e 147–149 | `lezioni/D22_fermat_eulero_omomorfismi.md` · HTML: `appunti/MDAG/D22_fermat_eulero_omomorfismi.html` | sottogruppo generato da un elemento e periodo (definizioni 6.23 e 6.24), gruppi ciclici e generatori, il periodo divide l'ordine e $g^{\lvert G \rvert} = e$ (proposizione 6.26), $A_5$ senza sottogruppi di ordine 30, teoremi di Eulero e di Fermat (7.24 e 7.25), resto di una potenza e ultime cifre, omomorfismo (definizione 6.17) con esempi e non esempi; riepiloghi degli esami del 2017 e del 2018, appello del 03/02/2026; svista del libro su $28^{203}$ |
+| D23 | Proprietà degli omomorfismi e nucleo | cap. 6, pp. 120–126 | `lezioni/D23_omomorfismi_nucleo.md` · HTML: `appunti/MDAG/D23_omomorfismi_nucleo.html` | neutro, inversi e potenze (proposizione 6.18), uso «in negativo», immagine e controimmagine di sottogruppi, monomorfismo, epimorfismo, isomorfismo (definizione 6.19), nucleo (definizione 6.20), iniettivo esattamente quando il nucleo è $\{e\}$ (teorema 6.21), omomorfismo delle potenze $k \mapsto g^k$ con nucleo e immagine; appello del 14/01/2025 |
+| D24 | Omomorfismi tra classi resto, funzione di Eulero di un prodotto e RSA | cap. 7, pp. 134–135, 139–142 e 149–150 | `lezioni/D24_omomorfismi_classi_resto_rsa.md` · HTML: `appunti/MDAG/D24_omomorfismi_classi_resto_rsa.html` | buona definizione di una funzione sulle classi resto, riduzione del modulo (proposizione 7.8), funzioni $[k] \mapsto [ak]$ e $[k] \mapsto g^{ak}$, gruppi ciclici e $\mathbb{Z}_N$ (7.7), $\mathbb{Z}_{ab} \simeq \mathbb{Z}_a \times \mathbb{Z}_b$ (7.16), $\varphi(ab) = \varphi(a)\varphi(b)$ (7.17), RSA (nota 7.27); prova del 2021/22, appello del 03/02/2026, riepiloghi del 2017 e del 2018 |
 
 ## Algebra lineare e Geometria (parte 2, modB)
 
@@ -66389,6 +67940,2042 @@ Intersezione di sottogruppi | Gli elementi comuni a due sottogruppi: formano un 
 - Diario delle lezioni del canale B 2025/26, lezione 20: sottogruppi, criterio, intersezione e unione.
 - Appello di Matematica Discreta del 04/02/2025, problema 2, versione A; appello del 13/01/2026, problema 1, versione A; appello del 01/07/2026, problema 2, versione A; prova scritta del 23/01/2020, punto 3. Tutti con le soluzioni ufficiali.
 - I conti degli esempi e degli esercizi sono ricontrollati con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/lezioni/D21_laterali_lagrange.md -->
+> File: `contesto_ai/MDAG/lezioni/D21_laterali_lagrange.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: D21
+titolo: Sottogruppi degli interi, laterali e teorema di Lagrange
+data: 2026-11-27
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Parte 1 (modA) · Matematica Discreta · Canali A, B e C · Lezione D21
+descrizione: >-
+  Appunti della lezione D21 di Matematica Discreta (MDAG, parte 1, canali A, B e C): tutti i sottogruppi degli interi
+  sono fatti dai multipli di un numero, laterali sinistri e destri di un sottogruppo, i laterali come partizione del
+  gruppo, teorema di Lagrange e che cosa non dice, con il problema d'esame del 10/09/2026.
+lede: >-
+  Un sottogruppo taglia il gruppo in fette tutte della stessa grandezza. Da qui viene il teorema di Lagrange: il
+  numero di elementi di un sottogruppo divide quello del gruppo. All'esame serve per escludere in una riga che un
+  sottogruppo di un certo ordine esista.
+materiale: libro
+scheda:
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 113–117
+  Docenti: Andrea Mori (canale B), Ignazio Longhi e Lea Terracini (canali A e C) · A.A. 2026/27
+  Tempo di studio: 1 ora e mezza
+fonte: >-
+  A. Mori, Lezioni di Matematica Discreta (testo del canale B), cap. 6 «Gruppi», pp. 113–117 (teorema 6.11,
+  definizione 6.13, proposizione 6.14, teorema 6.15, nota 6.16); diario delle lezioni del canale B 2025/26,
+  lezione 21; appello di Matematica Discreta del 10/09/2026, problema 1, versione A
+appunti_html: appunti/MDAG/D21_laterali_lagrange.html
+genera_html: true
+```
+
+## In breve
+
+- I sottogruppi degli interi con la somma sono **solo** gli insiemi dei multipli di un numero: $n\mathbb{Z}$, e nient'altro.
+- Preso un sottogruppo e un elemento del gruppo, il **laterale sinistro** è l'insieme dei prodotti di quell'elemento per gli elementi del sottogruppo: il sottogruppo «spostato».
+- Ogni laterale ha **tanti elementi quanti ne ha il sottogruppo**.
+- Due laterali o sono lo stesso insieme o non hanno elementi in comune: i laterali sono una **partizione** del gruppo.
+- **Teorema di Lagrange**: in un gruppo finito, il numero di elementi di un sottogruppo divide il numero di elementi del gruppo.
+- Lagrange dice quali ordini sono **impossibili**. Non dice che per ogni divisore c'è un sottogruppo.
+
+> [!CANALI]
+> Matematica Discreta ha **lo stesso programma e la stessa prova d'esame** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di venerdì 27/11/2026, dalle 9 alle 11, con Andrea Mori. Gli argomenti di questa lezione non li ho: li ho ricostruiti dal diario dell'anno scorso, in cui la ventunesima lezione era «Classificazione dei sottogruppi di $(\mathbb{Z}, +)$. Laterali destri e sinistri di un sottogruppo. I laterali (sinistri) costituiscono una partizione di un gruppo. Teorema di Lagrange». Quando il docente pubblica gli argomenti, controllo e aggiorno.
+>
+> **Dove sta nel libro.** Capitolo 6, pp. 113–117: il teorema 6.11 chiude la sezione «Sottogruppi», poi viene la sezione «Il teorema di Lagrange».
+>
+> **Rispetto al libro.** Tra gli esempi uso anche le classi resto invertibili della [D18](D18_invertibili_divisori_zero_eulero.html), che il libro a questo punto non ha ancora.
+
+## Tutti i sottogruppi degli interi
+
+Nella [D20](D20_sottogruppi.html) i multipli di un intero erano un esempio di sottogruppo degli interi con la somma: i pari, i multipli di 3, e così via. La domanda adesso è se ce ne sono altri, fatti in modo diverso.
+
+Proviamo a costruirne uno. Vogliamo un sottogruppo $H$ che contenga 12 e 18. Allora deve contenere anche $18 - 12 = 6$, perché un sottogruppo è chiuso per la differenza. E se contiene 6 contiene tutti i multipli di 6, tra cui 12 e 18. Il più piccolo sottogruppo con dentro 12 e 18 è $6\mathbb{Z}$: ancora un insieme di multipli.
+
+Non è un caso.
+
+> [!TEOREMA] I sottogruppi degli interi (libro, teorema 6.11)
+> I sottogruppi di $(\mathbb{Z}, +)$ sono tutti e soli quelli della forma $n\mathbb{Z}$, con $n$ un numero naturale.
+
+**Come si legge.** Ogni sottogruppo degli interi è l'insieme dei multipli di un numero, e quel numero è il più piccolo intero positivo che sta nel sottogruppo. Con $n = 0$ viene il sottogruppo $\{0\}$, con $n = 1$ tutto $\mathbb{Z}$.
+
+> [!DIM] · Perché è vero
+> Sia $H$ un sottogruppo di $\mathbb{Z}$. Se $H = \{0\}$, è $0\mathbb{Z}$. Altrimenti $H$ contiene un intero $h$ diverso da 0, e con lui il suo opposto $-h$: uno dei due è positivo. Chiamiamo $n$ il **più piccolo** intero positivo di $H$.
+>
+> **Tutti i multipli di $n$ stanno in $H$**: sommando $n$ con sé stesso, e prendendo gli opposti, non si esce da $H$.
+>
+> **In $H$ non c'è altro.** Prendi un elemento $m$ di $H$ e dividilo per $n$ con la divisione euclidea della [D14](D14_interi_divisibilita_divisione_euclidea.html): $m = qn + r$, con il resto $r$ tra 0 e $n - 1$. Allora $r = m - qn$ è la differenza di due elementi di $H$, quindi sta in $H$. Ma $r$ è più piccolo di $n$, e $n$ era il più piccolo positivo di $H$: l'unica possibilità è $r = 0$. Quindi $m = qn$ è un multiplo di $n$.
+
+Il teorema dà subito due conti utili. L'intersezione di due sottogruppi è un sottogruppo (D20), quindi anche $12\mathbb{Z} \cap 18\mathbb{Z}$ è della forma $n\mathbb{Z}$: sono i numeri multipli sia di 12 sia di 18, cioè i multipli del minimo comune multiplo, $36\mathbb{Z}$.
+
+::: prova Qual è il più piccolo sottogruppo di $\mathbb{Z}$ che contiene 10 e 15? E che cos'è $10\mathbb{Z} \cap 15\mathbb{Z}$?
+Deve contenere $15 - 10 = 5$, e $5\mathbb{Z}$ contiene sia 10 sia 15: è $5\mathbb{Z}$, i multipli del massimo comun divisore. L'intersezione è $30\mathbb{Z}$, i multipli del minimo comune multiplo.
+:::
+
+> [!RICORDA]
+> - I sottogruppi di $(\mathbb{Z}, +)$ sono gli $n\mathbb{Z}$, e basta.
+> - $n$ è il più piccolo positivo del sottogruppo.
+> - $a\mathbb{Z} \cap b\mathbb{Z}$: i multipli del minimo comune multiplo.
+
+## I laterali
+
+I multipli di 3 sono un sottogruppo degli interi, ma non li riempiono tutti. Che cosa resta fuori? I numeri che divisi per 3 danno resto 1, e quelli che danno resto 2. Tutti e due questi insiemi si ottengono **spostando** i multipli di 3: aggiungendo 1 a ognuno, oppure 2.
+
+```grafico
+titolo: Gli interi divisi in tre righe dal sottogruppo dei multipli di 3. La prima riga è il sottogruppo. Le altre due sono lo stesso sottogruppo spostato di 1 e di 2: sono i suoi laterali. Ogni intero sta in una riga sola
+x: 0 10
+y: 0 4.4
+assi: no
+griglia: no
+poligono: 0.3 3.0 9.7 3.0 9.7 4.0 0.3 4.0 | verde | pieno
+testo: 1.3 3.5 | verde | "3Z"
+testo: 5.9 3.5 | verde | "… −6  −3  0  3  6 …"
+poligono: 0.3 1.7 9.7 1.7 9.7 2.7 0.3 2.7 | blu | pieno
+testo: 1.3 2.2 | blu | "3Z + 1"
+testo: 5.9 2.2 | blu | "… −5  −2  1  4  7 …"
+poligono: 0.3 0.4 9.7 0.4 9.7 1.4 0.3 1.4 | ambra | pieno
+testo: 1.3 0.9 | ambra | "3Z + 2"
+testo: 5.9 0.9 | ambra | "… −4  −1  2  5  8 …"
+```
+
+Questi insiemi spostati si chiamano **laterali**. Solo il primo è un sottogruppo: gli altri due non contengono lo 0.
+
+In un gruppo qualsiasi, scritto con il prodotto, «spostare» vuol dire moltiplicare tutti gli elementi di $H$ per uno stesso elemento $g$.
+
+> [!DEF] Laterali (libro, definizione 6.13)
+> Sia $G$ un gruppo, $H$ un suo sottogruppo e $g$ un elemento di $G$. Il **laterale sinistro** di $H$ definito da $g$ è l'insieme $gH = \{gh : h \in H\}$. Il **laterale destro** è $Hg = \{hg : h \in H\}$. L'elemento $g$ è un **rappresentante** del laterale.
+
+**Come si legge.** Si prende $g$ e lo si moltiplica per ogni elemento di $H$, uno alla volta: i risultati formano $gH$. «Sinistro» perché $g$ sta a sinistra. Con la somma si scrive $g + H$: per esempio $1 + 3\mathbb{Z}$, che il libro scrive $3\mathbb{Z} + 1$.
+
+Tre osservazioni, tutte del libro.
+
+- **$H$ è un laterale di sé stesso**: $H = eH$, con $e$ il neutro.
+- **Lo stesso laterale ha tanti rappresentanti.** $3\mathbb{Z} + 1$, $3\mathbb{Z} + 4$ e $3\mathbb{Z} - 2$ sono lo stesso insieme. Per i multipli di $n$ si può sempre scegliere un rappresentante tra 0 e $n - 1$: i laterali di $n\mathbb{Z}$ sono le **classi resto** modulo $n$ della [D17](D17_congruenze_classi_resto.html).
+- **In un gruppo commutativo** sinistro e destro coincidono, perché $gh = hg$. In un gruppo non commutativo di solito no.
+
+**Esempio svolto, non commutativo.** Nel gruppo $S_3$ delle permutazioni di tre elementi, prendi il sottogruppo $H = \{\mathrm{id}, (1\,2)\}$ e la permutazione $\sigma = (1\,2\,3)$. Le composizioni si leggono da destra a sinistra, come nella [D11](D11_cicli_disgiunti.html).
+
+| | per $\mathrm{id}$ | per $(1\,2)$ | laterale |
+|---|---|---|---|
+| $\sigma$ a sinistra | $\sigma$ | $(1\,2\,3)(1\,2) = (1\,3)$ | $\sigma H = \{\sigma, (1\,3)\}$ |
+| $\sigma$ a destra | $\sigma$ | $(1\,2)(1\,2\,3) = (2\,3)$ | $H\sigma = \{\sigma, (2\,3)\}$ |
+
+I due laterali sono diversi. Da qui in poi parlo solo dei laterali sinistri: per i destri vale tutto allo stesso modo.
+
+::: prova Nel gruppo $\mathbb{Z}_{10}^\times = \{\bar 1, \bar 3, \bar 7, \bar 9\}$ con il prodotto, $H = \{\bar 1, \bar 9\}$ è un sottogruppo. Calcola il laterale $\bar 3 H$ e il laterale $\bar 7 H$.
+$\bar 3 H = \{\bar 3 \cdot \bar 1, \bar 3 \cdot \bar 9\} = \{\bar 3, \bar 7\}$, perché $27$ dà resto 7. $\bar 7 H = \{\bar 7, \bar 3\}$, perché $63$ dà resto 3. Sono lo stesso laterale, con due rappresentanti diversi.
+:::
+
+> [!RICORDA]
+> - $gH$: tutti i prodotti di $g$ per gli elementi di $H$.
+> - Con la somma: $g + H$. I laterali di $n\mathbb{Z}$ sono le classi resto.
+> - $H$ è un laterale; gli altri laterali non sono sottogruppi.
+> - Sinistro e destro coincidono nei gruppi commutativi.
+
+## I laterali dividono il gruppo in parti uguali
+
+Nel disegno delle tre righe si vedono due cose: ogni intero sta in una riga sola, e le righe sono «grandi uguali». Vale per ogni sottogruppo di ogni gruppo.
+
+> [!PROP] Proprietà dei laterali (libro, proposizione 6.14)
+> Sia $G$ un gruppo e $H$ un suo sottogruppo.
+>
+> 1. Per ogni $g$ c'è una biiezione tra $H$ e $gH$.
+> 2. $g_1 H = g_2 H$ esattamente quando $g_1^{-1} g_2$ sta in $H$.
+> 3. I laterali sinistri formano una partizione di $G$.
+
+**Come si legge.**
+
+1. Ogni laterale ha lo stesso numero di elementi di $H$: moltiplicando per $g$ due elementi diversi di $H$ si ottengono due risultati diversi, per la legge di cancellazione della [D19](D19_operazioni_gruppi.html).
+2. È il modo per sapere se due elementi danno lo stesso laterale senza calcolarlo. Con la somma diventa: $g_1 + H = g_2 + H$ quando $g_2 - g_1$ sta in $H$. Per $3\mathbb{Z}$: 1 e 7 danno lo stesso laterale perché $7 - 1 = 6$ è multiplo di 3.
+3. «Partizione» è quella della [D02](D02_complementare_induzione_partizioni.html): ogni elemento di $G$ sta in uno e un solo laterale.
+
+> [!DIM] · Perché i laterali sono una partizione
+> **Ogni elemento sta in un laterale.** $g = ge$ sta in $gH$, perché il neutro $e$ sta in $H$.
+>
+> **Due laterali con un elemento in comune sono uguali.** Se $\gamma$ sta sia in $g_1 H$ sia in $g_2 H$, allora $\gamma = g_1 h_1 = g_2 h_2$ per due elementi $h_1$, $h_2$ di $H$. Moltiplicando a sinistra per $g_1^{-1}$ e a destra per $h_2^{-1}$ viene $g_1^{-1} g_2 = h_1 h_2^{-1}$, che sta in $H$. Per il punto 2 i due laterali coincidono.
+
+**Esempio svolto.** I laterali sinistri di $H = \{\mathrm{id}, (1\,2)\}$ in $S_3$. Gli elementi di $S_3$ sono sei.
+
+| Rappresentante | Laterale |
+|---|---|
+| $\mathrm{id}$, oppure $(1\,2)$ | $\{\mathrm{id}, (1\,2)\}$ |
+| $(1\,2\,3)$, oppure $(1\,3)$ | $\{(1\,2\,3), (1\,3)\}$ |
+| $(1\,3\,2)$, oppure $(2\,3)$ | $\{(1\,3\,2), (2\,3)\}$ |
+
+Tre laterali da due elementi: $3 \cdot 2 = 6$, e ci sono tutti.
+
+```grafico
+titolo: I sei elementi di S3 divisi nei tre laterali sinistri del sottogruppo H, che è la casella verde. Le caselle hanno tutte due elementi e non si sovrappongono: per questo 6 è 3 volte 2
+x: 0 10
+y: 0 3.4
+assi: no
+griglia: no
+poligono: 0.3 0.6 3.3 0.6 3.3 2.8 0.3 2.8 | verde | pieno
+testo: 1.8 2.2 | verde | "id"
+testo: 1.8 1.2 | verde | "(1 2)"
+testo: 1.8 3.1 | verde | "H"
+poligono: 3.5 0.6 6.5 0.6 6.5 2.8 3.5 2.8 | blu | pieno
+testo: 5.0 2.2 | blu | "(1 2 3)"
+testo: 5.0 1.2 | blu | "(1 3)"
+testo: 5.0 3.1 | blu | "(1 2 3)H"
+poligono: 6.7 0.6 9.7 0.6 9.7 2.8 6.7 2.8 | ambra | pieno
+testo: 8.2 2.2 | ambra | "(1 3 2)"
+testo: 8.2 1.2 | ambra | "(2 3)"
+testo: 8.2 3.1 | ambra | "(1 3 2)H"
+```
+
+::: prova In $(\mathbb{Z}_{12}, +)$ prendi il sottogruppo $H = \{\bar 0, \bar 4, \bar 8\}$. Quanti laterali ha? Scrivili.
+Ogni laterale ha 3 elementi e gli elementi sono 12: i laterali sono 4. $H = \{\bar 0, \bar 4, \bar 8\}$, $\bar 1 + H = \{\bar 1, \bar 5, \bar 9\}$, $\bar 2 + H = \{\bar 2, \bar 6, \bar{10}\}$, $\bar 3 + H = \{\bar 3, \bar 7, \bar{11}\}$.
+:::
+
+> [!RICORDA]
+> - Ogni laterale ha tanti elementi quanti $H$.
+> - $g_1 H = g_2 H$ quando $g_1^{-1} g_2$ sta in $H$.
+> - Due laterali diversi non hanno elementi in comune, e insieme coprono tutto il gruppo.
+
+## Il teorema di Lagrange
+
+Il numero di elementi di un gruppo finito si chiama **ordine** del gruppo. Per un gruppo $G$ si scrive $|G|$. Il conto dell'esempio, tre caselle da due, funziona sempre.
+
+> [!TEOREMA] Teorema di Lagrange (libro, teorema 6.15)
+> Sia $G$ un gruppo finito di ordine $n$ e sia $H$ un sottogruppo di $G$ di ordine $d$. Allora $d$ divide $n$.
+
+**Come si legge.** Un sottogruppo non può avere un numero qualsiasi di elementi: solo un divisore dell'ordine del gruppo. Un gruppo con 12 elementi può avere sottogruppi con 1, 2, 3, 4, 6 o 12 elementi, mai con 5 o con 8.
+
+> [!DIM] · Perché è vero
+> I laterali sinistri di $H$ sono una partizione di $G$, e sono in numero finito: chiamiamolo $t$. Ognuno ha $d$ elementi, come $H$. Contando gli elementi di $G$ laterale per laterale:
+>
+> $$n = \underbrace{d + d + \dots + d}_{t \text{ volte}} = t \cdot d$$
+>
+> Quindi $d$ divide $n$, e il quoziente $t$ è il numero dei laterali.
+
+**Due usi immediati, dal libro.**
+
+- $S_4$ ha $4! = 24$ elementi. I suoi sottogruppi possono avere solo 1, 2, 3, 4, 6, 8, 12 o 24 elementi. Un sottogruppo con 7 o con 10 elementi non esiste.
+- Se l'ordine di $G$ è un **numero primo** $p$, i divisori sono solo 1 e $p$: gli unici sottogruppi sono $\{e\}$ e $G$.
+
+> [!TRAPPOLA] Lagrange non funziona al contrario
+> Il teorema dice: se c'è un sottogruppo di ordine $d$, allora $d$ divide $n$. **Non** dice che per ogni divisore $d$ di $n$ c'è un sottogruppo di ordine $d$ (libro, nota 6.16). Il controesempio più piccolo è il gruppo $A_4$ delle permutazioni pari di quattro elementi: ha 12 elementi, 6 divide 12, ma un sottogruppo con 6 elementi non c'è. L'ho controllato con un programma, provando tutti i sottoinsiemi. Dividere l'ordine è una condizione necessaria, non sufficiente.
+
+In $(\mathbb{Z}_{12}, +)$ invece c'è un sottogruppo per ogni divisore, e uno solo:
+
+| Ordine | Sottogruppo di $\mathbb{Z}_{12}$ |
+|---|---|
+| 1 | $\{\bar 0\}$ |
+| 2 | $\{\bar 0, \bar 6\}$ |
+| 3 | $\{\bar 0, \bar 4, \bar 8\}$ |
+| 4 | $\{\bar 0, \bar 3, \bar 6, \bar 9\}$ |
+| 6 | $\{\bar 0, \bar 2, \bar 4, \bar 6, \bar 8, \bar{10}\}$ |
+| 12 | tutto $\mathbb{Z}_{12}$ |
+
+**Un uso che torna all'esame: l'intersezione di due sottogruppi.** Se $H$ ha 12 elementi e $K$ ne ha 5, la loro intersezione è un sottogruppo sia di $H$ sia di $K$ (D20). Per Lagrange il suo ordine divide 12 e divide 5: può essere solo 1. Quindi $H \cap K = \{e\}$, senza calcolare niente. Funziona ogni volta che i due ordini non hanno divisori comuni.
+
+::: prova Un gruppo $G$ ha 35 elementi. Può avere un sottogruppo con 10 elementi? Due suoi sottogruppi hanno 5 e 7 elementi: quanti elementi ha la loro intersezione?
+No: 10 non divide 35. L'intersezione ha un ordine che divide sia 5 sia 7, quindi 1: contiene solo il neutro.
+:::
+
+> [!RICORDA]
+> - $|H|$ divide $|G|$. Il quoziente è il numero dei laterali.
+> - Serve per dire «non esiste».
+> - Ordine primo: solo i due sottogruppi che ci sono sempre.
+> - Non vale al contrario: $A_4$ non ha sottogruppi di ordine 6.
+> - Ordini senza divisori comuni: l'intersezione è $\{e\}$.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $n\mathbb{Z}$ | «enne zeta» | i multipli di $n$ | $3\mathbb{Z} = \{\dots, -3, 0, 3, 6, \dots\}$ |
+| $gH$ | «gi acca» | laterale sinistro: i prodotti $gh$ con $h$ in $H$ | $(1\,2\,3)H = \{(1\,2\,3), (1\,3)\}$ |
+| $Hg$ | «acca gi» | laterale destro: i prodotti $hg$ | $H(1\,2\,3) = \{(1\,2\,3), (2\,3)\}$ |
+| $g + H$ | «gi più acca» | il laterale, quando l'operazione è la somma | $1 + 3\mathbb{Z}$ |
+| $\lvert G \rvert$ | «ordine di gi» | il numero di elementi del gruppo | $\lvert S_4 \rvert = 24$ |
+| $d \mid n$ | «di divide enne» | $n$ è multiplo di $d$ | $4 \mid 12$ |
+
+## Verso l'esame
+
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+
+**Che cosa serve di questa lezione**
+
+1. **Lagrange per escludere**: «può esistere un sottogruppo di ordine…?», «quanti elementi ha l'intersezione?». È una riga in un punto di un problema, come nell'appello del 10/09/2026.
+2. **L'ordine di un sottogruppo generato da una permutazione** è il suo periodo ([D12](D12_tipo_periodo_permutazioni.html)): si usa insieme a Lagrange.
+3. **I sottogruppi di $\mathbb{Z}$**: sapere che sono gli $n\mathbb{Z}$, e che intersezione vuol dire minimo comune multiplo.
+4. Scrivere i laterali di un sottogruppo non è un esercizio tipico dei problemi, ma serve per capire le classi resto e la dimostrazione di Lagrange.
+
+### Una domanda vera, letta insieme
+
+**Appello del 10/09/2026, problema 1, versione A, punto c).** In $S_8$ si considera $\sigma = (2\,4\,6\,7)(2\,3)(4\,7\,1\,8)$. Sia $\tau = (1\,2\,3\,4\,5)$ e sia $H = \langle \sigma \rangle$ il sottogruppo di $S_8$ generato da $\sigma$. Determinare il minimo intero $k > 0$ per cui $\tau^k \in H$.
+
+**In pratica chiede:** quali potenze di $\tau$ sono anche potenze di $\sigma$. Il sottogruppo generato da $\sigma$ è l'insieme di tutte le sue potenze.
+
+> [!ESEMPIO] · la soluzione, passo per passo
+> **1. Il periodo di $\sigma$.** In cicli disgiunti, leggendo da destra: $\sigma = (1\,8\,6\,7)(2\,3\,4)$. Il tipo è $(4, 3)$ e il periodo è il minimo comune multiplo, 12. Le potenze diverse di $\sigma$ sono 12: $H$ ha ordine 12.
+>
+> **2. Il periodo di $\tau$.** È un ciclo di lunghezza 5: periodo 5. Le potenze di $\tau$ formano un sottogruppo $K$ di ordine 5.
+>
+> **3. Lagrange.** $H \cap K$ è un sottogruppo di $H$ e di $K$: il suo ordine divide 12 e divide 5. L'unico divisore comune è 1, quindi $H \cap K = \{\mathrm{id}\}$.
+>
+> **4. La conclusione.** Una potenza $\tau^k$ sta in $H$ solo se è l'identità, cioè quando 5 divide $k$. Il minimo $k$ positivo è **5**.
+>
+> È la soluzione ufficiale. Ho ricontrollato con un programma: nessuna tra $\tau$, $\tau^2$, $\tau^3$, $\tau^4$ è una potenza di $\sigma$.
+
+> [!METODO] Usare Lagrange in un problema
+> 1. Trova l'ordine dei sottogruppi in gioco. Per il sottogruppo generato da una permutazione è il periodo.
+> 2. Un sottogruppo di un sottogruppo ha un ordine che divide quello del più grande.
+> 3. Se un sottogruppo sta dentro due sottogruppi, il suo ordine divide tutti e due gli ordini: divide il loro massimo comun divisore.
+> 4. Se il massimo comun divisore è 1, il sottogruppo è $\{e\}$.
+
+### Errori da evitare
+
+- Usare Lagrange al contrario: «6 divide 12, quindi c'è un sottogruppo di ordine 6».
+- Dire che un laterale è un sottogruppo: lo è solo $H$ stesso.
+- Confondere $3\mathbb{Z}$, che è un sottogruppo, con $3\mathbb{Z} + 1$, che è un laterale.
+- In un gruppo non commutativo, scrivere $gH = Hg$ senza controllare.
+- Dimenticare che il teorema di Lagrange parla di gruppi **finiti**.
+
+## Quiz
+
+```quiz
+D: (Sul modello dell'appello del 10/09/2026, problema 1.) In un gruppo, $H$ è un sottogruppo di ordine 12 e $K$ un sottogruppo di ordine 5. Quanti elementi ha $H \cap K$?
++ 1
+- 5
+- 12
+- 60
+- non si può sapere senza conoscere il gruppo
+= L'ordine dell'intersezione divide sia 12 sia 5, quindi è 1: c'è solo il neutro. La più insidiosa è «non si può sapere senza conoscere il gruppo»: Lagrange basta, proprio perché 12 e 5 non hanno divisori comuni.
+
+D: Un gruppo ha 20 elementi. Quale di questi **non** può essere l'ordine di un suo sottogruppo?
++ 8
+- 4
+- 5
+- 10
+- 20
+= 8 non divide 20. La più insidiosa è 20: tutto il gruppo è un sottogruppo di sé stesso, quindi 20 è possibile.
+
+D: Qual è il più piccolo sottogruppo di $(\mathbb{Z}, +)$ che contiene 8 e 12?
++ $4\mathbb{Z}$
+- $2\mathbb{Z}$
+- $24\mathbb{Z}$
+- $8\mathbb{Z}$
+- $20\mathbb{Z}$
+= Contiene $12 - 8 = 4$, e $4\mathbb{Z}$ contiene 8 e 12: sono i multipli del massimo comun divisore. La più insidiosa è $24\mathbb{Z}$: i multipli del minimo comune multiplo sono l'intersezione $8\mathbb{Z} \cap 12\mathbb{Z}$, che non contiene né 8 né 12.
+
+D: In $(\mathbb{Z}, +)$, quale di questi insiemi è lo stesso laterale di $5\mathbb{Z} + 2$?
++ $5\mathbb{Z} + 17$
+- $5\mathbb{Z} + 5$
+- $5\mathbb{Z} - 2$
+- $5\mathbb{Z} + 10$
+- $2\mathbb{Z} + 5$
+= $17 - 2 = 15$ è multiplo di 5, quindi 17 e 2 danno lo stesso laterale. La più insidiosa è $5\mathbb{Z} - 2$: $-2$ e $2$ differiscono di 4, che non è multiplo di 5; $-2$ sta nel laterale di 3.
+
+D: Quanti laterali sinistri ha un sottogruppo di ordine 4 in un gruppo di ordine 24?
+N: 6
+= I laterali hanno tutti 4 elementi e coprono il gruppo senza sovrapporsi: $24 / 4$.
+
+D: Nel gruppo $S_3$, con $H = \{\mathrm{id}, (1\,2)\}$ e le composizioni lette da destra a sinistra, qual è il laterale sinistro $(1\,2\,3)H$?
++ $\{(1\,2\,3), (1\,3)\}$
+- $\{(1\,2\,3), (2\,3)\}$
+- $\{(1\,2\,3), (1\,2)\}$
+- $\{(1\,2\,3), (1\,3\,2)\}$
+- $\{\mathrm{id}, (1\,2)\}$
+= $(1\,2\,3)(1\,2)$: prima $(1\,2)$, poi $(1\,2\,3)$; 1 va in 2 e poi in 3, 3 va in 1, 2 resta fermo. La più insidiosa è $\{(1\,2\,3), (2\,3)\}$: è il laterale destro $H(1\,2\,3)$.
+
+D: Quale affermazione sul teorema di Lagrange è **falsa**?
++ Se $d$ divide l'ordine di $G$, allora $G$ ha un sottogruppo di ordine $d$
+- L'ordine di un sottogruppo divide l'ordine del gruppo
+- Un gruppo di ordine primo ha solo due sottogruppi
+- Il numero dei laterali di $H$ è $\lvert G \rvert$ diviso $\lvert H \rvert$
+- $S_4$ non ha sottogruppi di ordine 10
+= È il teorema letto al contrario, e non vale: $A_4$ ha 12 elementi e nessun sottogruppo di ordine 6. La più insidiosa è «Un gruppo di ordine primo ha solo due sottogruppi»: è vera, perché un primo ha solo i divisori 1 e sé stesso.
+
+D: In $(\mathbb{Z}_{12}, +)$, quanti elementi ha il laterale $\bar 5 + H$ con $H = \{\bar 0, \bar 3, \bar 6, \bar 9\}$?
+N: 4
+= Ogni laterale ha tanti elementi quanti $H$. È $\{\bar 5, \bar 8, \bar{11}, \bar 2\}$.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: multipli
+Scrivi cinque elementi di $7\mathbb{Z}$ e di' se $-21$ e $15$ ci stanno.
+::: soluzione
+Per esempio $-14, -7, 0, 7, 14$. $-21 = 7 \cdot (-3)$ ci sta; 15 no, perché diviso per 7 dà resto 1.
+:::
+
+::: esercizio base Riscaldamento: divisori
+Quali ordini può avere un sottogruppo di un gruppo con 18 elementi?
+::: soluzione
+I divisori di 18: 1, 2, 3, 6, 9, 18.
+:::
+
+::: esercizio base Riscaldamento: un laterale con la somma
+In $(\mathbb{Z}_{10}, +)$ con $H = \{\bar 0, \bar 5\}$, scrivi il laterale $\bar 3 + H$.
+::: soluzione
+$\{\bar 3, \bar 8\}$.
+:::
+
+::: esercizio base Riscaldamento: stesso laterale?
+In $(\mathbb{Z}, +)$ con $H = 6\mathbb{Z}$, i numeri 4 e 22 danno lo stesso laterale? E 4 e 9?
+::: soluzione
+$22 - 4 = 18$ è multiplo di 6: sì. $9 - 4 = 5$ non lo è: no.
+:::
+
+::: esercizio medio Intersezione e somma di multipli
+Scrivi nella forma $n\mathbb{Z}$ l'intersezione $6\mathbb{Z} \cap 8\mathbb{Z}$ e il più piccolo sottogruppo di $\mathbb{Z}$ che contiene 6 e 8.
+::: soluzione
+L'intersezione è $24\mathbb{Z}$: il minimo comune multiplo di 6 e 8 è 24. Il più piccolo sottogruppo con 6 e 8 contiene $8 - 6 = 2$, e $2\mathbb{Z}$ li contiene tutti e due: è $2\mathbb{Z}$.
+:::
+
+::: esercizio medio Tutti i laterali
+Nel gruppo $\mathbb{Z}_{7}^\times = \{\bar 1, \bar 2, \bar 3, \bar 4, \bar 5, \bar 6\}$ con il prodotto, $H = \{\bar 1, \bar 6\}$ è un sottogruppo. Scrivi tutti i suoi laterali.
+::: soluzione
+$H = \{\bar 1, \bar 6\}$. $\bar 2 H = \{\bar 2, \bar{12}\} = \{\bar 2, \bar 5\}$. $\bar 3 H = \{\bar 3, \bar{18}\} = \{\bar 3, \bar 4\}$. Sono tre laterali da due elementi: $3 \cdot 2 = 6$.
+:::
+
+::: esercizio esame Lagrange su due sottogruppi
+«In $S_9$ siano $\alpha$ una permutazione di tipo $(4, 2)$ e $\beta$ un ciclo di lunghezza 7. Dimostrare che l'unica permutazione che è sia una potenza di $\alpha$ sia una potenza di $\beta$ è l'identità.»
+::: soluzione
+$\alpha$ ha periodo $\mathrm{mcm}(4, 2) = 4$: il sottogruppo delle sue potenze ha ordine 4. $\beta$ ha periodo 7: il sottogruppo delle sue potenze ha ordine 7. L'intersezione è un sottogruppo di tutti e due, quindi per Lagrange il suo ordine divide 4 e divide 7: è 1. Contiene solo l'identità.
+:::
+
+::: esercizio difficile Ordine primo
+Un gruppo $G$ ha 7 elementi e $g$ è un suo elemento diverso dal neutro. Spiega perché le potenze di $g$ sono tutti gli elementi di $G$.
+::: soluzione
+Le potenze di $g$ formano un sottogruppo $H$ (è chiuso, contiene $g^0 = e$ e gli inversi). $H$ contiene almeno $e$ e $g$, quindi ha più di un elemento. Per Lagrange il suo ordine divide 7, che è primo: può essere solo 7. Quindi $H = G$. È il fatto, ripreso nella prossima lezione, che un gruppo di ordine primo è generato da un qualsiasi elemento diverso dal neutro.
+:::
+
+## Domande di ripasso
+
+::: domanda Come sono fatti i sottogruppi di (Z, +)?
+Sono gli insiemi dei multipli di un numero naturale n, e non ce ne sono altri. Il numero n è il più piccolo intero positivo del sottogruppo.
+:::
+
+::: domanda Che cos'è un laterale sinistro?
+Presi un sottogruppo H e un elemento g, è l'insieme dei prodotti di g per gli elementi di H. Con la somma è l'insieme delle somme di g con gli elementi di H.
+:::
+
+::: domanda Quando due elementi danno lo stesso laterale sinistro?
+Quando l'inverso del primo per il secondo sta in H. Con la somma: quando la loro differenza sta in H.
+:::
+
+::: domanda Che cosa dice il teorema di Lagrange?
+In un gruppo finito, l'ordine di ogni sottogruppo divide l'ordine del gruppo.
+:::
+
+::: domanda Perché Lagrange non vale al contrario?
+Perché un divisore dell'ordine può non essere l'ordine di nessun sottogruppo: il gruppo delle permutazioni pari di quattro elementi ha 12 elementi e nessun sottogruppo con 6.
+:::
+
+## Glossario
+
+```glossario
+Multipli di n | L'insieme degli interi della forma n per k: è un sottogruppo degli interi con la somma.
+Laterale sinistro | L'insieme dei prodotti di un elemento fissato g per tutti gli elementi di un sottogruppo H.
+Laterale destro | L'insieme dei prodotti degli elementi di H per un elemento fissato g, con g a destra.
+Rappresentante | Un elemento che definisce un laterale; ogni elemento del laterale lo è.
+Ordine di un gruppo | Il numero dei suoi elementi.
+Teorema di Lagrange | In un gruppo finito l'ordine di un sottogruppo divide l'ordine del gruppo.
+Condizione necessaria | Una condizione che deve valere, ma che da sola non garantisce la conclusione.
+```
+
+## Checklist
+
+```checklist
+- So che i sottogruppi degli interi sono i multipli di un numero, e perché.
+- So calcolare l'intersezione di due sottogruppi degli interi.
+- So scrivere un laterale sinistro e uno destro.
+- So decidere se due elementi danno lo stesso laterale.
+- So perché i laterali hanno tutti lo stesso numero di elementi e sono una partizione.
+- So enunciare il teorema di Lagrange e ripeterne la dimostrazione.
+- So usare Lagrange per escludere un ordine e per l'intersezione di due sottogruppi.
+- So che Lagrange non vale al contrario, con il controesempio.
+```
+
+## Fonti
+
+- A. Mori, *Lezioni di Matematica Discreta* (testo del canale B), cap. 6 «Gruppi», pp. 113–117: teorema 6.11 con la dimostrazione, definizione 6.13 e osservazioni, proposizione 6.14, teorema 6.15, esempi su $S_4$ e sugli ordini primi, nota 6.16.
+- Diario delle lezioni del canale B 2025/26, lezione 21: sottogruppi di $(\mathbb{Z}, +)$, laterali, partizione, teorema di Lagrange.
+- Appello di Matematica Discreta del 10/09/2026, problema 1, versione A, con la soluzione ufficiale.
+- I conti degli esempi e degli esercizi, e il controesempio di $A_4$, sono ricontrollati con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/lezioni/D22_fermat_eulero_omomorfismi.md -->
+> File: `contesto_ai/MDAG/lezioni/D22_fermat_eulero_omomorfismi.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: D22
+titolo: Conseguenze di Lagrange, Fermat, Eulero e omomorfismi
+data: 2026-11-30
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Parte 1 (modA) · Matematica Discreta · Canali A, B e C · Lezione D22
+descrizione: >-
+  Appunti della lezione D22 di Matematica Discreta (MDAG, parte 1, canali A, B e C): potenze e periodo di un elemento
+  di un gruppo, il periodo divide l'ordine, i teoremi di Eulero e di Fermat, il resto della divisione di una potenza
+  con esponente enorme, e la definizione di omomorfismo di gruppi con i primi esempi.
+lede: >-
+  Elevando un elemento di un gruppo finito al numero di elementi del gruppo si torna sempre al neutro. Applicato
+  alle classi resto invertibili, questo fatto diventa il teorema di Eulero, con cui si calcola in tre righe il resto
+  di una potenza con un esponente di sei cifre. È un esercizio fisso dell'esame.
+materiale: libro
+scheda:
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 117–119 e 124–127; cap. 7, pp. 145 e 147–149
+  Docenti: Andrea Mori (canale B), Ignazio Longhi e Lea Terracini (canali A e C) · A.A. 2026/27
+  Tempo di studio: 2 ore
+fonte: >-
+  A. Mori, Lezioni di Matematica Discreta (testo del canale B), cap. 6, pp. 117–119 (definizione 6.17 ed esempi) e
+  pp. 124–127 (sottogruppo generato da un elemento, definizione 6.24, proposizione 6.26); cap. 7, p. 145 (teoremi
+  7.24 e 7.25) e pp. 147–149 (calcolo dei resti); diario delle lezioni del canale B 2025/26, lezione 22; prove
+  scritte dei riepiloghi degli esami del 2017 e del 2018, appello del 03/02/2026
+appunti_html: appunti/MDAG/D22_fermat_eulero_omomorfismi.html
+genera_html: true
+```
+
+## In breve
+
+- Le **potenze** di un elemento di un gruppo formano un sottogruppo. Il numero di potenze diverse è il **periodo** dell'elemento.
+- Per Lagrange, in un gruppo finito il periodo di ogni elemento **divide** l'ordine del gruppo.
+- Quindi un elemento elevato all'ordine del gruppo dà sempre il **neutro**.
+- **Teorema di Eulero**: se un numero e il modulo $N$ non hanno divisori comuni, quel numero elevato a $\varphi(N)$ dà resto 1 nella divisione per il modulo.
+- **Teorema di Fermat**: è il caso in cui il modulo è un primo $p$, e l'esponente è $p - 1$.
+- Per il **resto di una potenza enorme** si divide l'esponente per la funzione di Eulero del modulo e si tiene solo il resto.
+- Un **omomorfismo** è una funzione tra due gruppi che rispetta le operazioni: l'immagine di un prodotto è il prodotto delle immagini.
+
+> [!CANALI]
+> Matematica Discreta ha **lo stesso programma e la stessa prova d'esame** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di lunedì 30/11/2026, dalle 11 alle 13, con Andrea Mori. Gli argomenti di questa lezione non li ho: li ho ricostruiti dal diario dell'anno scorso, in cui la ventiduesima lezione era «Conseguenze del teorema di Lagrange: $g^n = e$ se $|G| = n$. Teoremi di Fermat ed Eulero. Il gruppo $A_5$ ha 60 elementi ma non possiede sottogruppi di ordine 30 (senza dimostrazione). Omomorfismi di gruppi. Esempi». Quando il docente pubblica gli argomenti, controllo e aggiorno.
+>
+> **Dove sta nel libro, e in che ordine.** Il libro mette prima gli omomorfismi (pp. 117–123) e poi le potenze di un elemento (pp. 124–127); Eulero e Fermat sono nel capitolo 7 (p. 145), con il calcolo dei resti (pp. 147–149). Qui seguo l'ordine del diario: prima le conseguenze di Lagrange, poi gli omomorfismi. Le proprietà degli omomorfismi e il nucleo sono nella [D23](D23_omomorfismi_nucleo.html).
+>
+> **Una svista del libro.** Nell'esempio delle ultime due cifre di $28^{203}$ (pp. 148–149) il risultato stampato è 48. Il resto giusto è **52**: lo dico nella sezione sui resti.
+
+## Le potenze di un elemento
+
+Nella [D12](D12_tipo_periodo_permutazioni.html) le potenze di una permutazione a un certo punto tornavano all'identità e poi si ripetevano: il numero di passi era il periodo. La stessa cosa succede in ogni gruppo finito.
+
+Prendi il gruppo $\mathbb{Z}_7^\times$ delle classi resto invertibili modulo 7, con il prodotto ([D18](D18_invertibili_divisori_zero_eulero.html)): ha 6 elementi. Le potenze di $\bar 3$:
+
+```grafico
+titolo: Le potenze della classe di 3 modulo 7. Ogni freccia è una moltiplicazione per 3. Dopo sei passi si torna a 1, e da lì il giro ricomincia: il periodo di 3 è 6, e le sue potenze sono tutti gli elementi del gruppo
+x: 0 10
+y: 0 3.6
+assi: no
+griglia: no
+poligono: 0.3 1.9 1.5 1.9 1.5 2.9 0.3 2.9 | verde | pieno
+testo: 0.9 2.4 | verde | "1"
+freccia: 1.5 2.4 1.95 2.4 | grigio
+poligono: 2.0 1.9 3.2 1.9 3.2 2.9 2.0 2.9 | blu | pieno
+testo: 2.6 2.4 | blu | "3"
+freccia: 3.2 2.4 3.65 2.4 | grigio
+poligono: 3.7 1.9 4.9 1.9 4.9 2.9 3.7 2.9 | blu | pieno
+testo: 4.3 2.4 | blu | "2"
+freccia: 4.9 2.4 5.35 2.4 | grigio
+poligono: 5.4 1.9 6.6 1.9 6.6 2.9 5.4 2.9 | blu | pieno
+testo: 6.0 2.4 | blu | "6"
+freccia: 6.6 2.4 7.05 2.4 | grigio
+poligono: 7.1 1.9 8.3 1.9 8.3 2.9 7.1 2.9 | blu | pieno
+testo: 7.7 2.4 | blu | "4"
+freccia: 8.3 2.4 8.75 2.4 | grigio
+poligono: 8.8 1.9 9.9 1.9 9.9 2.9 8.8 2.9 | blu | pieno
+testo: 9.35 2.4 | blu | "5"
+segmento: 9.35 1.9 9.35 0.8 | ambra
+segmento: 9.35 0.8 0.9 0.8 | ambra
+freccia: 0.9 0.8 0.9 1.85 | ambra
+testo: 5.0 0.4 | ambra | "per 3: 15 dà resto 1"
+```
+
+Le potenze della classe di 2 tornano a 1 prima: 2, 4, e poi 8, che dà resto 1. Tre passi.
+
+> [!DEF] Sottogruppo generato da un elemento e periodo (libro, definizioni 6.23 e 6.24)
+> Sia $G$ un gruppo e $g$ un suo elemento. L'insieme $\langle g \rangle = \{g^n : n \in \mathbb{Z}\}$ di tutte le potenze di $g$ è un sottogruppo di $G$: il **sottogruppo ciclico generato da $g$**. Il **periodo** di $g$ è l'ordine di $\langle g \rangle$.
+
+**Come si legge.** $\langle g \rangle$ è la lista di tutto quello che si ottiene moltiplicando $g$ per sé stesso, compresi il neutro $g^0$ e gli inversi. Il periodo è quante cose diverse ci sono nella lista. Se la lista è finita, il periodo è anche il **più piccolo esponente positivo** $n$ per cui $g^n = e$, e le potenze diverse sono $e, g, g^2, \dots, g^{n-1}$.
+
+Che sia un sottogruppo si vede con il criterio della [D20](D20_sottogruppi.html): $g^r \cdot (g^s)^{-1} = g^{r-s}$ è ancora una potenza di $g$ (libro, proposizione 6.22).
+
+| Elemento di $\mathbb{Z}_7^\times$ | Potenze | Periodo |
+|---|---|---|
+| $\bar 1$ | $\bar 1$ | 1 |
+| $\bar 2$ | $\bar 2, \bar 4, \bar 1$ | 3 |
+| $\bar 3$ | $\bar 3, \bar 2, \bar 6, \bar 4, \bar 5, \bar 1$ | 6 |
+| $\bar 4$ | $\bar 4, \bar 2, \bar 1$ | 3 |
+| $\bar 5$ | $\bar 5, \bar 4, \bar 6, \bar 2, \bar 3, \bar 1$ | 6 |
+| $\bar 6$ | $\bar 6, \bar 1$ | 2 |
+
+Quando le potenze di un elemento sono **tutto** il gruppo, come per $\bar 3$ e $\bar 5$, il gruppo è **ciclico** e quell'elemento è un **generatore**. Con la somma al posto del prodotto le «potenze» sono i multipli: $(\mathbb{Z}, +)$ è ciclico, generato da 1, e così $(\mathbb{Z}_N, +)$, generato da $\bar 1$.
+
+::: prova Nel gruppo $\mathbb{Z}_{10}^\times = \{\bar 1, \bar 3, \bar 7, \bar 9\}$ calcola il periodo di $\bar 3$ e quello di $\bar 9$. Il gruppo è ciclico?
+$\bar 3, \bar 9, \bar{27} = \bar 7, \bar{21} = \bar 1$: periodo 4. $\bar 9, \bar{81} = \bar 1$: periodo 2. Le potenze di $\bar 3$ sono tutti e quattro gli elementi: il gruppo è ciclico, generato da $\bar 3$.
+:::
+
+> [!RICORDA]
+> - $\langle g \rangle$: le potenze di $g$. È un sottogruppo.
+> - Periodo: quante potenze diverse, cioè il primo esponente positivo che dà il neutro.
+> - Gruppo ciclico: le potenze di un solo elemento lo riempiono tutto.
+
+## Il periodo divide l'ordine del gruppo
+
+Nella tabella i periodi sono 1, 2, 3 e 6: tutti divisori di 6, il numero di elementi del gruppo. È il teorema di Lagrange della [D21](D21_laterali_lagrange.html), applicato al sottogruppo delle potenze.
+
+> [!PROP] Elevare all'ordine del gruppo (libro, proposizione 6.26)
+> Sia $G$ un gruppo finito di ordine $n$ e sia $g$ un suo elemento. Allora il periodo di $g$ divide $n$, e $g^n = e$.
+
+**Come si legge.** Qualunque elemento, moltiplicato per sé stesso tante volte quanti sono gli elementi del gruppo, dà il neutro. Non serve sapere quale sia il suo periodo.
+
+> [!DIM] · Perché è vero
+> Il periodo $d$ di $g$ è l'ordine del sottogruppo $\langle g \rangle$, quindi per Lagrange divide $n$: $n = dk$. Allora
+>
+> $$g^n = g^{dk} = (g^d)^k = e^k = e$$
+
+**Tre conseguenze.**
+
+- **Per trovare il periodo si provano solo i divisori.** In $\mathbb{Z}_{13}^\times$, che ha 12 elementi, il periodo di $\bar 2$ è uno tra 1, 2, 3, 4, 6, 12. Siccome 2 alla quarta, 16, dà resto 3 e 2 alla sesta, 64, dà resto 12, nessun divisore più piccolo di 12 funziona: il periodo è 12, e $\bar 2$ genera il gruppo. È il ragionamento della soluzione ufficiale dell'appello del 03/02/2026.
+- **Un gruppo di ordine primo è ciclico.** Se $|G| = p$ è primo e $g$ non è il neutro, il periodo di $g$ divide $p$ e non è 1: è $p$. Le potenze di $g$ sono tutto $G$ (libro, p. 125).
+- **Gli esponenti si riducono.** Se $g^n = e$, in una potenza di $g$ si possono togliere dall'esponente tutti i multipli di $n$: $g^{qn + r} = g^r$.
+
+> [!NOTA] Ancora su Lagrange al contrario
+> Il gruppo $A_5$ delle permutazioni pari di cinque elementi ha $5!/2 = 60$ elementi, e 30 divide 60. Eppure $A_5$ non ha sottogruppi di ordine 30. È nel diario del docente, senza dimostrazione: è un altro esempio, dopo $A_4$ nella D21, del fatto che un divisore dell'ordine non garantisce un sottogruppo.
+
+::: prova In un gruppo con 15 elementi, quali periodi può avere un elemento? Quanto fa $g^{32}$, sapendo che $g^{15} = e$?
+I divisori di 15: 1, 3, 5, 15. $32 = 15 \cdot 2 + 2$, quindi $g^{32} = g^2$.
+:::
+
+> [!RICORDA]
+> - Il periodo di un elemento divide l'ordine del gruppo.
+> - $g^{|G|} = e$, sempre.
+> - Per cercare il periodo: solo i divisori dell'ordine.
+> - Ordine primo: gruppo ciclico.
+
+## I teoremi di Eulero e di Fermat
+
+La proposizione di prima, letta nel gruppo delle classi resto invertibili, diventa un fatto sui numeri interi. Il gruppo $\mathbb{Z}_N^\times$ ha $\varphi(N)$ elementi, dove $\varphi$ è la funzione di Eulero della D18, e una classe $\bar a$ ci sta quando $\mathrm{MCD}(a, N) = 1$.
+
+> [!TEOREMA] Teorema di Eulero (libro, teorema 7.24)
+> Sia $a$ un intero con $\mathrm{MCD}(a, N) = 1$. Allora $a^{\varphi(N)} \equiv 1 \bmod N$.
+
+**Come si legge.** Se $a$ e $N$ non hanno divisori comuni, la potenza di $a$ con esponente $\varphi(N)$ divisa per $N$ dà resto 1. Con il modulo 10 l'esponente è 4, e infatti 3 alla quarta fa 81, 7 alla quarta 2401, 9 alla quarta 6561: finiscono tutti con la cifra 1.
+
+> [!DIM] · Perché è vero
+> La classe $\bar a$ sta nel gruppo $\mathbb{Z}_N^\times$, che ha $\varphi(N)$ elementi. Per la proposizione 6.26, elevata all'ordine del gruppo dà il neutro: $\bar a^{\varphi(N)} = \bar 1$. Scritto con le congruenze è l'enunciato.
+
+> [!TEOREMA] Teorema di Fermat (libro, teorema 7.25)
+> Sia $p$ un numero primo e $a$ un intero che $p$ non divide. Allora $a^{p-1} \equiv 1 \bmod p$.
+
+**Come si legge.** È Eulero con $N = p$: per un primo $\varphi(p) = p - 1$, e «$p$ non divide $a$» è lo stesso che $\mathrm{MCD}(a, p) = 1$. Con il primo 7: 2 alla sesta fa 64, cioè 63 più 1.
+
+> [!TRAPPOLA] L'ipotesi sul massimo comun divisore
+> Se $a$ e $N$ hanno un divisore comune, il teorema di Eulero non si applica, e la conclusione è falsa: nessuna potenza di 2 dà resto 1 modulo 10, perché sono tutte pari. Prima di usarlo si controlla sempre $\mathrm{MCD}(a, N) = 1$.
+
+::: prova Quanto vale $\varphi(9)$? Controlla il teorema di Eulero per $a = 2$ e $N = 9$.
+$\varphi(9) = 9 - 3 = 6$. $2^6 = 64 = 63 + 1$, e 63 è multiplo di 9: resto 1.
+:::
+
+> [!RICORDA]
+> - Eulero: $\mathrm{MCD}(a, N) = 1$ dà $a^{\varphi(N)} \equiv 1 \bmod N$.
+> - Fermat: $p$ primo che non divide $a$ dà $a^{p-1} \equiv 1 \bmod p$.
+> - Sono $g^{|G|} = e$ nel gruppo $\mathbb{Z}_N^\times$.
+
+## Il resto di una potenza enorme
+
+Questo è l'uso da esame. Calcolare $5^{864735}$ è impossibile, ma il suo resto nella divisione per 42 si trova in tre righe: l'esponente si può ridurre.
+
+> [!METODO] Resto di $a^e$ nella divisione per $N$
+> 1. **Riduci la base**: sostituisci $a$ con il suo resto modulo $N$.
+> 2. **Controlla** che $\mathrm{MCD}(a, N) = 1$.
+> 3. **Calcola $\varphi(N)$** dalla fattorizzazione di $N$.
+> 4. **Dividi l'esponente** per $\varphi(N)$: $e = \varphi(N) \cdot q + r$.
+> 5. Allora $a^e \equiv a^r \bmod N$: calcola $a^r$, che ha un esponente piccolo, e riducilo.
+
+**Esempio svolto (libro, p. 147).** Il resto di $5^{864735}$ nella divisione per 42.
+
+1. $\mathrm{MCD}(5, 42) = 1$.
+2. $42 = 2 \cdot 3 \cdot 7$, quindi $\varphi(42) = 1 \cdot 2 \cdot 6 = 12$.
+3. $864735 = 12 \cdot 72061 + 3$.
+4. $5^{864735} \equiv 5^3 = 125 = 2 \cdot 42 + 41$.
+
+Il resto è **41**.
+
+**Ultime cifre.** Chiedere le ultime due cifre di un numero è chiedere il suo resto nella divisione per 100; l'ultima cifra è il resto per 10. Per il modulo 100 la funzione di Eulero vale 40, per il modulo 10 vale 4.
+
+**Somme di potenze.** Si trattano gli addendi uno alla volta e si sommano i resti. Dal libro: il resto di $7^{4106} + 11^{2171}$ nella divisione per 30. La funzione di Eulero di 30 vale 8. Il primo esponente diviso per 8 dà resto 2, il secondo dà resto 3. Quindi il primo addendo ha lo stesso resto di 7 al quadrato, 49, cioè 19; il secondo ha lo stesso resto di 11 al cubo, 1331, cioè 11. La somma dei due resti è 30, che dà resto **0**.
+
+> [!APPROFONDIMENTO] Quando la base e il modulo hanno un divisore comune
+> Eulero non si applica direttamente. Il libro (p. 148) spezza la base in fattori. Per $6^{755}$ modulo 62: $6 = 2 \cdot 3$. Per il fattore 3 vale Eulero, con $\varphi(62) = 30$: $3^{755} \equiv 3^5 = 243$, resto 57. Per il fattore 2 si cerca a mano una ripetizione: $2^6 = 64$ dà resto 2, quindi ogni sei fattori 2 ne valgono uno solo, e scendendo così si arriva a $2^{755} \equiv 2^5 = 32$. Il prodotto $57 \cdot 32 = 1824$ dà resto **26**.
+>
+> **La svista del libro.** L'esempio successivo, le ultime due cifre di $28^{203}$, parte da $4^5 \equiv 4 \cdot 3$ modulo 100, che è sbagliato: $4^5 = 1024$ dà resto 24, non 12. Il risultato stampato, 48, non è giusto. Il conto corretto: $28 = 4 \cdot 7$; $7^{203} \equiv 7^3 = 343$, resto 43; le potenze di 4 modulo 100 si ripetono ogni dieci passi a partire da $4^1$, e $4^{203} \equiv 4^3 = 64$; infine $64 \cdot 43 = 2752$, resto **52**. Controllato con un programma.
+
+::: prova Qual è l'ultima cifra di $3^{2026}$?
+Si lavora modulo 10. $\mathrm{MCD}(3, 10) = 1$ e $\varphi(10) = 4$. $2026 = 4 \cdot 506 + 2$, quindi $3^{2026} \equiv 3^2 = 9$. L'ultima cifra è 9.
+:::
+
+> [!RICORDA]
+> - Riduci la base, controlla il massimo comun divisore, calcola $\varphi(N)$.
+> - Dell'esponente conta solo il resto nella divisione per $\varphi(N)$.
+> - Ultima cifra: modulo 10. Ultime due: modulo 100.
+
+## Omomorfismi
+
+Fin qui ogni gruppo è stato studiato da solo. Per confrontare due gruppi servono funzioni dall'uno all'altro, ma non funzioni qualsiasi: funzioni che vanno d'accordo con le operazioni.
+
+L'esempio da tenere a mente è la regola delle potenze, $2^{h + k} = 2^h \cdot 2^k$. La funzione che manda $k$ in $2^k$ trasforma una **somma** di esponenti in un **prodotto** di risultati. Si può sommare prima e poi applicare la funzione, oppure applicarla e poi moltiplicare: viene lo stesso numero.
+
+```grafico
+titolo: La funzione che manda k in 2 alla k, sui numeri 3 e 4. Sopra: prima si somma, 3 più 4 fa 7, poi si applica la funzione e viene 128. Sotto: prima si applica la funzione, 8 e 16, poi si moltiplica, e viene ancora 128. È questo che vuol dire omomorfismo
+x: 0 10
+y: 0 4.6
+assi: no
+griglia: no
+poligono: 0.3 1.7 2.3 1.7 2.3 2.9 0.3 2.9 | grigio | pieno
+testo: 1.3 2.3 | grigio | "3 e 4"
+freccia: 2.3 2.7 4.0 3.7 | blu
+testo: 2.7 3.6 | blu | "somma"
+poligono: 4.0 3.2 6.0 3.2 6.0 4.2 4.0 4.2 | blu | pieno
+testo: 5.0 3.7 | blu | "7"
+freccia: 6.0 3.7 7.7 2.7 | blu
+testo: 7.4 3.6 | blu | "2 alla 7"
+freccia: 2.3 1.9 4.0 0.9 | ambra
+testo: 2.4 1.0 | ambra | "2 alla k"
+poligono: 4.0 0.4 6.0 0.4 6.0 1.4 4.0 1.4 | ambra | pieno
+testo: 5.0 0.9 | ambra | "8 e 16"
+freccia: 6.0 0.9 7.7 1.9 | ambra
+testo: 7.6 1.0 | ambra | "prodotto"
+poligono: 7.7 1.7 9.7 1.7 9.7 2.9 7.7 2.9 | verde | pieno
+testo: 8.7 2.3 | verde | "128"
+```
+
+> [!DEF] Omomorfismo (libro, definizione 6.17)
+> Siano $(G, *)$ e $(H, \star)$ due gruppi. Un **omomorfismo** da $G$ ad $H$ è una funzione $\phi : G \to H$ per cui $\phi(g_1 * g_2) = \phi(g_1) \star \phi(g_2)$ per ogni $g_1$, $g_2$ in $G$.
+
+**Come si legge.** A sinistra dell'uguale l'operazione è quella di $G$, fatta **prima** di applicare $\phi$. A destra è quella di $H$, fatta **dopo**. Le due operazioni possono essere diverse, come la somma e il prodotto dell'esempio.
+
+**Sono omomorfismi** (libro, pp. 118–119):
+
+| Funzione | Da … a … | Perché |
+|---|---|---|
+| $\phi(k) = nk$, con $n$ fissato | $(\mathbb{Z}, +) \to (\mathbb{Z}, +)$ | $n(h + k) = nh + nk$ |
+| $\phi(k) = r^k$, con $r \ne 0$ fissato | $(\mathbb{Z}, +) \to (\mathbb{R}^\times, \cdot)$ | $r^{h+k} = r^h r^k$ |
+| $\phi(x) = x^2$ | $(\mathbb{R}^\times, \cdot) \to (\mathbb{R}^\times, \cdot)$ | $(xy)^2 = x^2 y^2$ |
+| il segno di una permutazione | $(S_n, \circ) \to (\{1, -1\}, \cdot)$ | la parità di un prodotto, [D13](D13_scambi_parita.html) |
+| la funzione costante sul neutro | da qualsiasi gruppo a qualsiasi gruppo | $e = e \star e$ |
+
+Qui $\mathbb{R}^\times$ sono i numeri reali diversi da 0, con il prodotto.
+
+**Non sono omomorfismi:**
+
+| Funzione | Da … a … | Dove fallisce |
+|---|---|---|
+| $\phi(x) = x^2$ | $(\mathbb{R}, +) \to (\mathbb{R}, +)$ | $(1 + 1)^2 = 4$, ma $1^2 + 1^2 = 2$ |
+| $\phi(k) = k + 1$ | $(\mathbb{Z}, +) \to (\mathbb{Z}, +)$ | $\phi(1 + 1) = 3$, ma $\phi(1) + \phi(1) = 4$ |
+| $\phi(g) = g^{-1}$ | da $S_3$ a $S_3$ | l'inverso di un prodotto scambia l'ordine dei fattori |
+
+La stessa formula, $x^2$, è un omomorfismo con il prodotto e non lo è con la somma: conta l'operazione, non solo la formula.
+
+> [!TRAPPOLA] Una svista di stampa nel libro
+> A p. 119, tra gli esempi, la regola del logaritmo è stampata come «$\log(xy) = x + y$». È $\log(xy) = \log x + \log y$: il logaritmo è un omomorfismo dai reali positivi con il prodotto ai reali con la somma.
+
+::: prova La funzione $\phi(k) = 3k$ da $(\mathbb{Z}, +)$ a $(\mathbb{Z}, +)$ è un omomorfismo? E $\phi(k) = k^2$?
+La prima sì: $3(h + k) = 3h + 3k$. La seconda no: $\phi(1 + 1) = 4$, mentre $\phi(1) + \phi(1) = 2$.
+:::
+
+> [!RICORDA]
+> - Omomorfismo: $\phi(g_1 * g_2) = \phi(g_1) \star \phi(g_2)$.
+> - Operare e poi applicare, o applicare e poi operare: stesso risultato.
+> - Per dire di no basta una coppia di elementi su cui fallisce.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $\langle g \rangle$ | «generato da gi» | il sottogruppo di tutte le potenze di $g$ | in $\mathbb{Z}_7^\times$, $\langle \bar 2 \rangle = \{\bar 1, \bar 2, \bar 4\}$ |
+| $g^n = e$ | «gi alla enne uguale e» | la potenza $n$-esima di $g$ è il neutro | $\bar 2^3 = \bar 1$ in $\mathbb{Z}_7^\times$ |
+| $\varphi(N)$ | «fi di enne» | quanti numeri tra 1 e $N$ non hanno divisori comuni con $N$ | $\varphi(10) = 4$ |
+| $a \equiv b \bmod N$ | «a congruo a b modulo enne» | $a$ e $b$ hanno lo stesso resto nella divisione per $N$ | $81 \equiv 1 \bmod 10$ |
+| $\phi : G \to H$ | «fi da gi ad acca» | una funzione dal gruppo $G$ al gruppo $H$ | $\phi(k) = 2^k$ |
+| $\mathbb{R}^\times$ | «erre per» | i reali diversi da 0, con il prodotto | $-3 \in \mathbb{R}^\times$ |
+
+## Verso l'esame
+
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+
+**Che cosa serve di questa lezione**
+
+1. **Il resto di una potenza**, o le ultime cifre: è in quasi tutte le prove, nei quiz e nei problemi.
+2. **«Verificare che $\mathbb{Z}_p^\times$ è ciclico e generato da…»**: si calcolano le potenze, provando solo i divisori dell'ordine. Appello del 03/02/2026.
+3. **Il periodo di un elemento** di un gruppo di classi resto, e il fatto che divide l'ordine.
+4. **Dimostrare che una funzione è un omomorfismo**: si scrive la definizione su due elementi generici. Le domande complete, con nucleo e immagine, sono nella D23 e nella [D24](D24_omomorfismi_classi_resto_rsa.html).
+
+### Una domanda vera, letta insieme
+
+**Riepilogo degli esami del 2017, esercizio 3, punto b).** Determinare le ultime due cifre decimali del numero $41803^{1003}$.
+
+**In pratica chiede:** il resto di quella potenza nella divisione per 100.
+
+> [!ESEMPIO] · la soluzione, passo per passo
+> **1. Ridurre la base.** $41803$ diviso per 100 dà resto 3: basta calcolare $3^{1003}$ modulo 100.
+>
+> **2. Il massimo comun divisore.** $\mathrm{MCD}(3, 100) = 1$: Eulero si applica.
+>
+> **3. La funzione di Eulero.** $100 = 4 \cdot 25$, quindi $\varphi(100) = \varphi(4)\varphi(25) = 2 \cdot 20 = 40$. Allora $3^{40} \equiv 1 \bmod 100$.
+>
+> **4. Ridurre l'esponente.** $1003 = 40 \cdot 25 + 3$.
+>
+> **5. Il conto.** $3^{1003} \equiv 3^3 = 27$.
+>
+> Le ultime due cifre sono **27**. È la soluzione ufficiale, che chiama «teorema di Lagrange» il fatto che un elemento elevato all'ordine del gruppo dà il neutro.
+
+> [!ESAME] Riepilogo degli esami del 2018, esercizio 3, punto b)
+> «Calcolare il resto della divisione di $11^{95774}$ per 28.»
+>
+> $\mathrm{MCD}(11, 28) = 1$. $28 = 4 \cdot 7$, quindi $\varphi(28) = 2 \cdot 6 = 12$. $95774 = 12 \cdot 7981 + 2$. Allora $11^{95774} \equiv 11^2 = 121 = 4 \cdot 28 + 9$. Il resto è **9**. Controllato con un programma.
+
+> [!ESAME] Appello del 03/02/2026, problema 2, versione A, punto b)
+> «Verificare che il gruppo moltiplicativo $\mathbb{Z}_{11}^\times$ è ciclico e generato da $[2]_{11}$.»
+>
+> Il gruppo ha $\varphi(11) = 10$ elementi. Le potenze di 2 modulo 11: 2, 4, 8, 5, 10, 9, 7, 3, 6, 1. Sono dieci valori diversi prima di tornare a 1: il periodo di $[2]_{11}$ è 10, quindi le sue potenze sono tutto il gruppo. Più in fretta: il periodo divide 10, e $2^2 = 4$ e $2^5 = 32 \equiv 10$ non danno 1, quindi il periodo non è 1, 2 o 5: è 10.
+
+### Errori da evitare
+
+- Ridurre l'esponente modulo $N$ invece che modulo $\varphi(N)$.
+- Applicare Eulero senza controllare che base e modulo non abbiano divisori comuni.
+- Usare $p - 1$ come esponente quando il modulo non è primo: vale $\varphi(N)$, non $N - 1$.
+- Dimenticare di ridurre la base prima di cominciare.
+- Controllare che una funzione è un omomorfismo su un solo esempio numerico: per dire di sì serve il conto su elementi generici.
+
+## Quiz
+
+```quiz
+D: (Riepilogo degli esami del 2017, esercizio 3.) Quali sono le ultime due cifre decimali di $41803^{1003}$?
++ 27
+- 03
+- 09
+- 81
+- 01
+= La base si riduce a 3, $\varphi(100) = 40$ e $1003 = 40 \cdot 25 + 3$: resta $3^3 = 27$. La più insidiosa è 09: viene da $3^2$, cioè dall'aver ridotto male l'esponente.
+
+D: (Riepilogo degli esami del 2018, esercizio 3.) Qual è il resto della divisione di $11^{95774}$ per 28?
++ 9
+- 11
+- 1
+- 15
+- 25
+= $\varphi(28) = 12$ e $95774 = 12 \cdot 7981 + 2$: resta $11^2 = 121$, che dà resto 9. La più insidiosa è 1: sarebbe giusto se l'esponente fosse un multiplo di 12.
+
+D: (Dal libro, p. 147.) Qual è il resto della divisione di $5^{864735}$ per 42?
++ 41
+- 5
+- 25
+- 1
+- 37
+= $\varphi(42) = 12$ e $864735 = 12 \cdot 72061 + 3$: resta $5^3 = 125 = 84 + 41$. La più insidiosa è 1: sarebbe il resto se l'esponente fosse un multiplo di 12, ma avanza 3.
+
+D: (Sul modello dell'appello del 03/02/2026.) Qual è il periodo di $\bar 2$ nel gruppo $\mathbb{Z}_{11}^\times$?
++ 10
+- 5
+- 11
+- 2
+- 1
+= Il periodo divide 10; $2^2 = 4$ e $2^5 = 32$, che dà resto 10: né 2 né 5 funzionano, quindi è 10. La più insidiosa è 11: è il modulo, non l'ordine del gruppo, che è $\varphi(11) = 10$.
+
+D: In un gruppo con 12 elementi, quale di questi **non** può essere il periodo di un elemento?
++ 8
+- 1
+- 4
+- 6
+- 12
+= Il periodo divide l'ordine del gruppo, e 8 non divide 12. La più insidiosa è 1: è il periodo del neutro, che c'è sempre.
+
+D: Quale ipotesi serve per dire che $a^{\varphi(N)} \equiv 1 \bmod N$?
++ $\mathrm{MCD}(a, N) = 1$
+- $N$ primo
+- $a$ primo
+- $a < N$
+- $a$ dispari
+= È l'ipotesi del teorema di Eulero: la classe di $a$ deve stare nel gruppo degli invertibili. La più insidiosa è «$N$ primo»: è l'ipotesi del teorema di Fermat, che è un caso particolare; Eulero vale per ogni $N$.
+
+D: Quale di queste funzioni è un omomorfismo da $(\mathbb{Z}, +)$ a $(\mathbb{Z}, +)$?
++ $\phi(k) = 5k$
+- $\phi(k) = k + 5$
+- $\phi(k) = k^2$
+- $\phi(k) = 5$
+- $\phi(k) = \lvert k \rvert$
+= $5(h + k) = 5h + 5k$. La più insidiosa è $\phi(k) = k + 5$: è «quasi» lineare, ma $\phi(h + k)$ ha un solo $+5$ mentre $\phi(h) + \phi(k)$ ne ha due.
+
+D: Qual è l'ultima cifra di $7^{222}$?
+N: 9
+= $\varphi(10) = 4$ e $222 = 4 \cdot 55 + 2$: resta $7^2 = 49$, che finisce con 9.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: le potenze
+Scrivi le potenze di $\bar 6$ in $\mathbb{Z}_7^\times$ e il suo periodo.
+::: soluzione
+$\bar 6$, $\bar{36} = \bar 1$. Periodo 2.
+:::
+
+::: esercizio base Riscaldamento: Fermat
+Quanto vale il resto di $3^6$ nella divisione per 7, senza fare il conto?
+::: soluzione
+7 è primo e non divide 3: per Fermat $3^{6} \equiv 1$. Il resto è 1.
+:::
+
+::: esercizio base Riscaldamento: la funzione di Eulero
+Calcola $\varphi(30)$ e $\varphi(100)$.
+::: soluzione
+$30 = 2 \cdot 3 \cdot 5$: $\varphi(30) = 1 \cdot 2 \cdot 4 = 8$. $100 = 4 \cdot 25$: $\varphi(100) = 2 \cdot 20 = 40$.
+:::
+
+::: esercizio base Riscaldamento: ridurre un esponente
+Sapendo che $g^{12} = e$, a quale potenza con esponente tra 0 e 11 è uguale $g^{100}$?
+::: soluzione
+$100 = 12 \cdot 8 + 4$: $g^{100} = g^4$.
+:::
+
+::: esercizio medio Un resto con Fermat
+Calcola il resto di $2^{50}$ nella divisione per 7.
+::: soluzione
+$\varphi(7) = 6$ e $50 = 6 \cdot 8 + 2$. $2^{50} \equiv 2^2 = 4$. Il resto è 4.
+:::
+
+::: esercizio medio I generatori
+Nel gruppo $\mathbb{Z}_{13}^\times$ la classe di 2 ha periodo 12. Qual è il periodo di $\bar 3$? È un generatore?
+::: soluzione
+$3^2 = 9$, $3^3 = 27 = 26 + 1$: $\bar 3^3 = \bar 1$. Il periodo è 3, che divide 12. Non è un generatore: le sue potenze sono solo $\bar 1$, $\bar 3$, $\bar 9$.
+:::
+
+::: esercizio esame Una somma di potenze
+«Calcolare il resto della divisione per 30 del numero $7^{4106} + 11^{2171}$.» (libro, p. 147)
+::: soluzione
+$\mathrm{MCD}(7, 30) = \mathrm{MCD}(11, 30) = 1$ e $\varphi(30) = 8$. $4106 = 8 \cdot 513 + 2$: $7^{4106} \equiv 49$, resto 19. $2171 = 8 \cdot 271 + 3$: $11^{2171} \equiv 1331$, resto 11. La somma $19 + 11 = 30$ dà resto 0: il numero è divisibile per 30.
+:::
+
+::: esercizio difficile Un omomorfismo con le classi resto
+Dimostra che la funzione $\phi : (\mathbb{Z}, +) \to (\mathbb{Z}_7^\times, \cdot)$ data da $\phi(k) = \bar 3^k$ è un omomorfismo. Per quali $k$ vale $\phi(k) = \bar 1$?
+::: soluzione
+$\phi(h + k) = \bar 3^{h + k} = \bar 3^h \cdot \bar 3^k = \phi(h) \cdot \phi(k)$, per la regola delle potenze. $\bar 3$ ha periodo 6, quindi $\bar 3^k = \bar 1$ esattamente quando $k$ è multiplo di 6: sono gli elementi di $6\mathbb{Z}$. Nella D23 questo insieme si chiamerà nucleo.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cos'è il periodo di un elemento di un gruppo?
+Il numero di potenze diverse dell'elemento, cioè l'ordine del sottogruppo che genera. Se è finito, è il più piccolo esponente positivo che dà il neutro.
+:::
+
+::: domanda Perché un elemento elevato all'ordine del gruppo dà il neutro?
+Perché il suo periodo divide l'ordine del gruppo, per il teorema di Lagrange, e l'elemento elevato al periodo dà il neutro.
+:::
+
+::: domanda Che cosa dice il teorema di Eulero?
+Se a e N non hanno divisori comuni, a elevato alla funzione di Eulero di N dà resto 1 nella divisione per N.
+:::
+
+::: domanda Come si calcola il resto di una potenza con esponente molto grande?
+Si riduce la base modulo N, si controlla il massimo comun divisore, si divide l'esponente per la funzione di Eulero di N e si tiene il resto: la potenza con quell'esponente piccolo ha lo stesso resto.
+:::
+
+::: domanda Che cos'è un omomorfismo di gruppi?
+Una funzione tra due gruppi per cui l'immagine del prodotto di due elementi è il prodotto delle loro immagini.
+:::
+
+## Glossario
+
+```glossario
+Sottogruppo generato da g | L'insieme di tutte le potenze di g: è il più piccolo sottogruppo che contiene g.
+Periodo di un elemento | L'ordine del sottogruppo che genera; il più piccolo esponente positivo che dà il neutro.
+Gruppo ciclico | Gruppo in cui le potenze di un solo elemento sono tutti gli elementi.
+Generatore | Un elemento le cui potenze sono tutto il gruppo.
+Teorema di Eulero | Se a e N non hanno divisori comuni, a elevato a fi di N è congruo a 1 modulo N.
+Teorema di Fermat | Se p è primo e non divide a, a elevato a p meno 1 è congruo a 1 modulo p.
+Omomorfismo | Funzione tra due gruppi che manda il prodotto di due elementi nel prodotto delle loro immagini.
+```
+
+## Checklist
+
+```checklist
+- So calcolare le potenze e il periodo di un elemento in un gruppo di classi resto.
+- So perché il periodo divide l'ordine del gruppo.
+- So enunciare i teoremi di Eulero e di Fermat, con le loro ipotesi.
+- So calcolare il resto di una potenza con esponente enorme.
+- So trovare le ultime cifre di una potenza.
+- So verificare che un elemento genera un gruppo ciclico provando solo i divisori.
+- So dire che cos'è un omomorfismo e controllare la definizione su una funzione.
+- So mostrare con una coppia di elementi che una funzione non è un omomorfismo.
+```
+
+## Fonti
+
+- A. Mori, *Lezioni di Matematica Discreta* (testo del canale B), cap. 6, pp. 117–119 (definizione 6.17 e gli esempi di omomorfismi) e pp. 124–127 (proposizione 6.22, definizioni 6.23 e 6.24, proposizione 6.26); cap. 7, p. 145 (teoremi 7.24 e 7.25) e pp. 147–149 (calcolo dei resti).
+- Diario delle lezioni del canale B 2025/26, lezione 22.
+- Riepilogo degli esami del 2017, esercizio 3; riepilogo degli esami del 2018, esercizio 3; appello di Matematica Discreta del 03/02/2026. Tutti con le soluzioni ufficiali.
+- Tutti i resti e i periodi sono ricontrollati con un programma, compreso l'esempio del libro su $28^{203}$, il cui risultato stampato è sbagliato.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/lezioni/D23_omomorfismi_nucleo.md -->
+> File: `contesto_ai/MDAG/lezioni/D23_omomorfismi_nucleo.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: D23
+titolo: Proprietà degli omomorfismi e nucleo
+data: 2026-12-04
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Parte 1 (modA) · Matematica Discreta · Canali A, B e C · Lezione D23
+descrizione: >-
+  Appunti della lezione D23 di Matematica Discreta (MDAG, parte 1, canali A, B e C): che cosa conserva un omomorfismo
+  (neutro, inversi, potenze, sottogruppi), come si usa per dire che una funzione non è un omomorfismo, i nomi
+  monomorfismo, epimorfismo, isomorfismo, il nucleo, e il criterio «iniettivo esattamente quando il nucleo contiene
+  solo il neutro», con il problema d'esame del 14/01/2025.
+lede: >-
+  Per sapere se un omomorfismo è iniettivo non serve confrontare tutte le coppie di elementi: basta guardare che cosa
+  finisce sul neutro. Quell'insieme è il nucleo, ed è la cosa che i problemi d'esame chiedono di calcolare.
+materiale: libro
+scheda:
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 120–126
+  Docenti: Andrea Mori (canale B), Ignazio Longhi e Lea Terracini (canali A e C) · A.A. 2026/27
+  Tempo di studio: 1 ora e mezza
+fonte: >-
+  A. Mori, Lezioni di Matematica Discreta (testo del canale B), cap. 6 «Gruppi», pp. 120–126 (proposizione 6.18,
+  definizioni 6.19 e 6.20, teorema 6.21, l'omomorfismo delle potenze); esercizi 6.14 e 6.15; diario delle lezioni del
+  canale B 2025/26, lezione 23; appello di Matematica Discreta del 14/01/2025, problema 1
+appunti_html: appunti/MDAG/D23_omomorfismi_nucleo.html
+genera_html: true
+```
+
+## In breve
+
+- Un omomorfismo manda il **neutro nel neutro**, l'**inverso nell'inverso** e le **potenze nelle potenze**.
+- Queste proprietà servono anche al contrario: una funzione che non manda il neutro nel neutro **non** è un omomorfismo.
+- L'**immagine** di un omomorfismo è un sottogruppo del gruppo di arrivo.
+- Un omomorfismo biiettivo si chiama **isomorfismo**: due gruppi isomorfi sono lo stesso gruppo con i nomi degli elementi cambiati.
+- Il **nucleo** è l'insieme degli elementi che finiscono sul neutro. È un sottogruppo del gruppo di partenza.
+- Un omomorfismo è **iniettivo esattamente quando il nucleo contiene solo il neutro**.
+- Per la funzione che manda un intero nella potenza di un elemento fissato con quell'esponente: il nucleo sono i multipli del periodo dell'elemento, l'immagine sono le sue potenze.
+
+> [!CANALI]
+> Matematica Discreta ha **lo stesso programma e la stessa prova d'esame** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di venerdì 04/12/2026, dalle 9 alle 11, con Andrea Mori. Gli argomenti di questa lezione non li ho: li ho ricostruiti dal diario dell'anno scorso, in cui la ventitreesima lezione era «Proprietà generali degli omomorfismi di gruppi. Nucleo di un omomorfismo. Un omomorfismo è iniettivo se e soltanto [se] il nucleo è banale». Quando il docente pubblica gli argomenti, controllo e aggiorno.
+>
+> **Dove sta nel libro.** Capitolo 6, pp. 120–124, più l'omomorfismo delle potenze alle pp. 125–126. Continua la [D22](D22_fermat_eulero_omomorfismi.html), dove c'è la definizione di omomorfismo.
+>
+> **Una parola.** Il libro dice «nucleo banale» per il nucleo fatto dal solo neutro, e «sottogruppo banale» per $\{e\}$: all'esame si può scrivere così.
+
+## Che cosa conserva un omomorfismo
+
+La definizione di omomorfismo parla solo del prodotto di due elementi. Da quella sola richiesta ne seguono altre: un omomorfismo rispetta tutto quello che in un gruppo si costruisce con l'operazione.
+
+> [!PROP] Proprietà degli omomorfismi (libro, proposizione 6.18, punti 1–3)
+> Sia $\phi : G \to H$ un omomorfismo di gruppi. Allora:
+>
+> 1. $\phi(e_G) = e_H$;
+> 2. $\phi(g^{-1}) = \phi(g)^{-1}$ per ogni $g$;
+> 3. $\phi(g^n) = \phi(g)^n$ per ogni $g$ e ogni intero $n$.
+
+**Come si legge.** Il neutro di $G$ va nel neutro di $H$. L'immagine dell'inverso è l'inverso dell'immagine. L'immagine di una potenza è la potenza dell'immagine. Con la somma al posto del prodotto: $\phi(0) = 0$, $\phi(-g) = -\phi(g)$, $\phi(ng) = n\phi(g)$.
+
+> [!DIM] · Perché valgono
+> **1.** $e_G * e_G = e_G$. Applicando $\phi$: $\phi(e_G) \star \phi(e_G) = \phi(e_G)$. Per la legge di cancellazione in $H$ ([D19](D19_operazioni_gruppi.html)) resta $\phi(e_G) = e_H$.
+>
+> **2.** $g * g^{-1} = e_G$. Applicando $\phi$ e usando il punto 1: $\phi(g) \star \phi(g^{-1}) = e_H$. Quindi $\phi(g^{-1})$ è l'inverso di $\phi(g)$.
+>
+> **3.** Per $n$ positivo si applica la definizione $n - 1$ volte; per $n$ negativo si usa il punto 2.
+
+**L'uso al contrario.** Se una di queste tre cose fallisce, la funzione non è un omomorfismo. È il modo più rapido per dire di no (libro, p. 121).
+
+| Funzione | Gruppi | Che cosa fallisce |
+|---|---|---|
+| $f(n) = an + b$ con $b \ne 0$ | $(\mathbb{Z}, +) \to (\mathbb{Z}, +)$ | $f(0) = b$, non 0: il neutro non va nel neutro |
+| $f(x) = \lvert x \rvert$ | $(\mathbb{R}, +) \to (\mathbb{R}, +)$ | $f(-1) = 1$, mentre $-f(1) = -1$: l'opposto non va nell'opposto |
+
+Attenzione al verso: mandare il neutro nel neutro è **necessario**, non sufficiente. Il valore assoluto manda 0 in 0 e non è un omomorfismo lo stesso.
+
+::: prova La funzione $f(n) = 2n + 1$ da $(\mathbb{Z}, +)$ a $(\mathbb{Z}, +)$ è un omomorfismo? Rispondi in una riga.
+No: $f(0) = 1$, e un omomorfismo manda il neutro, che qui è 0, nel neutro.
+:::
+
+> [!RICORDA]
+> - $\phi(e) = e$, $\phi(g^{-1}) = \phi(g)^{-1}$, $\phi(g^n) = \phi(g)^n$.
+> - Se il neutro non va nel neutro: non è un omomorfismo.
+> - Se ci va: bisogna ancora controllare la definizione.
+
+## Immagine e controimmagine di un sottogruppo
+
+Un omomorfismo non rispetta solo i singoli elementi, ma anche i sottogruppi: ne manda uno in uno, e ne riporta indietro uno in uno.
+
+> [!PROP] Sottogruppi e omomorfismi (libro, proposizione 6.18, punti 4 e 5)
+> Sia $\phi : G \to H$ un omomorfismo.
+>
+> 4. Se $G_1$ è un sottogruppo di $G$, la sua immagine $\phi(G_1)$ è un sottogruppo di $H$.
+> 5. Se $H_1$ è un sottogruppo di $H$, la sua controimmagine $\phi^{-1}(H_1)$ è un sottogruppo di $G$.
+
+**Come si legge.** Immagine e controimmagine sono quelle della [D04](D04_funzioni_immagini_controimmagini.html): l'immagine di $G_1$ è l'insieme dei valori che $\phi$ prende sugli elementi di $G_1$; la controimmagine di $H_1$ è l'insieme degli elementi di $G$ che $\phi$ manda dentro $H_1$. Tutte e due si dimostrano con il criterio della [D20](D20_sottogruppi.html).
+
+I due casi che servono sempre:
+
+- prendendo come $G_1$ **tutto** $G$: l'**immagine** di $\phi$, cioè l'insieme di tutti i valori che prende, è un sottogruppo di $H$;
+- prendendo come $H_1$ il sottogruppo $\{e_H\}$: la sua controimmagine è un sottogruppo di $G$. È il nucleo, due sezioni più sotto.
+
+**Esempio.** La funzione $\phi(k) = 3k$ da $(\mathbb{Z}, +)$ in sé. La sua immagine è l'insieme dei multipli di 3: il sottogruppo $3\mathbb{Z}$. L'immagine del sottogruppo $2\mathbb{Z}$ dei pari è $6\mathbb{Z}$.
+
+::: prova L'omomorfismo $\phi(x) = x^2$ va dai reali non nulli con il prodotto in sé. Qual è la sua immagine? È un sottogruppo?
+I quadrati dei reali non nulli sono i reali positivi. Sono un sottogruppo: il prodotto di due positivi è positivo, 1 è positivo, l'inverso di un positivo è positivo.
+:::
+
+> [!RICORDA]
+> - L'immagine di un sottogruppo è un sottogruppo.
+> - La controimmagine di un sottogruppo è un sottogruppo.
+> - In particolare l'immagine di $\phi$ è un sottogruppo di $H$.
+
+## I nomi: iniettivo, suriettivo, isomorfismo
+
+Un omomorfismo è prima di tutto una funzione, quindi può essere iniettivo, suriettivo, biiettivo. Per gli omomorfismi questi casi hanno un nome.
+
+> [!DEF] I tipi di omomorfismo (libro, definizione 6.19)
+> Sia $\phi : G \to H$ un omomorfismo. Se $\phi$ è iniettivo è un **monomorfismo**; se è suriettivo, un **epimorfismo**; se è biiettivo, un **isomorfismo**. Se $G = H$ è un **endomorfismo**, e un endomorfismo biiettivo è un **automorfismo**. Se esiste un isomorfismo tra $G$ e $H$ i due gruppi sono **isomorfi**, e si scrive $G \simeq H$.
+
+**Come si legge.** Il nome che conta è **isomorfismo**. Due gruppi isomorfi hanno gli stessi elementi a meno del nome e la stessa tabella dell'operazione: tutto quello che vale in uno vale nell'altro.
+
+| Omomorfismo | Iniettivo? | Suriettivo? |
+|---|---|---|
+| $k \mapsto nk$ su $(\mathbb{Z}, +)$, con $n \ne 0$ | sì | solo per $n = 1$ e $n = -1$ |
+| $x \mapsto x^2$ sui reali non nulli | no: $x$ e $-x$ hanno lo stesso quadrato | no: i negativi non sono quadrati |
+| il segno, da $S_n$ a $\{1, -1\}$, con $n > 2$ | no | sì |
+| l'esponenziale, da $(\mathbb{R}, +)$ ai reali positivi con il prodotto | sì | sì |
+
+L'ultima riga è un isomorfismo: i reali con la somma e i reali positivi con il prodotto sono lo stesso gruppo. Il dizionario per passare dall'uno all'altro è l'esponenziale, e il logaritmo riporta indietro.
+
+Una conseguenza pratica: due gruppi finiti con un numero diverso di elementi non sono mai isomorfi, perché un isomorfismo è una biiezione.
+
+::: prova I gruppi $(\mathbb{Z}_4, +)$ e $(\mathbb{Z}_{10}^\times, \cdot)$ hanno tutti e due 4 elementi. La funzione che manda $\bar k$ in $\bar 3^k$ li mette in corrispondenza: scrivi i quattro valori.
+$\bar 0 \mapsto \bar 1$, $\bar 1 \mapsto \bar 3$, $\bar 2 \mapsto \bar 9$, $\bar 3 \mapsto \bar 7$. Sono quattro valori diversi: è una biiezione. Che sia ben definita e sia un omomorfismo si vede con gli strumenti della [D24](D24_omomorfismi_classi_resto_rsa.html).
+:::
+
+> [!RICORDA]
+> - Monomorfismo: iniettivo. Epimorfismo: suriettivo. Isomorfismo: biiettivo.
+> - Gruppi isomorfi: stessa struttura, nomi diversi.
+> - Numero di elementi diverso: non isomorfi.
+
+## Il nucleo
+
+Il segno manda ogni permutazione pari in 1 e ogni dispari in meno 1. Le pari, quelle che finiscono sul neutro del gruppo di arrivo, sono un sottogruppo: il gruppo alterno della [D13](D13_scambi_parita.html). Non è un caso.
+
+```grafico
+titolo: L'omomorfismo segno sul gruppo S3. Le tre permutazioni pari, in verde, vanno tutte in 1, che è il neutro del gruppo di arrivo: sono il nucleo. Le tre dispari vanno in −1. Due elementi vanno nello stesso posto: il segno non è iniettivo, e infatti il nucleo ha più di un elemento
+x: 0 10
+y: 0 4.4
+assi: no
+griglia: no
+poligono: 0.3 2.4 5.6 2.4 5.6 4.0 0.3 4.0 | verde | pieno
+testo: 2.95 3.55 | verde | "id   (1 2 3)   (1 3 2)"
+testo: 2.95 2.85 | verde | "il nucleo"
+poligono: 0.3 0.4 5.6 0.4 5.6 2.0 0.3 2.0 | grigio | pieno
+testo: 2.95 1.2 | grigio | "(1 2)   (1 3)   (2 3)"
+freccia: 5.6 3.2 7.6 3.2 | verde
+freccia: 5.6 1.2 7.6 1.2 | grigio
+poligono: 7.7 2.6 9.5 2.6 9.5 3.8 7.7 3.8 | verde | pieno
+testo: 8.6 3.2 | verde | "1"
+poligono: 7.7 0.6 9.5 0.6 9.5 1.8 7.7 1.8 | grigio | pieno
+testo: 8.6 1.2 | grigio | "−1"
+```
+
+> [!DEF] Nucleo (libro, definizione 6.20)
+> Sia $\phi : G \to H$ un omomorfismo di gruppi. Il **nucleo** di $\phi$ è il sottoinsieme $\ker(\phi) = \{g \in G : \phi(g) = e_H\}$.
+
+**Come si legge.** Sono gli elementi del gruppo di **partenza** che $\phi$ manda sul neutro del gruppo di **arrivo**. «ker» viene dall'inglese *kernel*. Il nucleo è un sottogruppo di $G$, perché è la controimmagine del sottogruppo $\{e_H\}$. Contiene sempre almeno $e_G$.
+
+**Come si calcola**: si scrive l'equazione $\phi(g) = e_H$ e la si risolve.
+
+| Omomorfismo | L'equazione | Nucleo |
+|---|---|---|
+| $k \mapsto nk$ su $(\mathbb{Z}, +)$, $n \ne 0$ | $nk = 0$ | $\{0\}$ |
+| $x \mapsto x^2$ sui reali non nulli | $x^2 = 1$ | $\{1, -1\}$ |
+| il segno su $S_n$ | la permutazione è pari | $A_n$ |
+| $(m, n) \mapsto 2m - 3n$, da $\mathbb{Z} \times \mathbb{Z}$ a $\mathbb{Z}$ | $2m = 3n$ | le coppie $(3k, 2k)$ |
+
+Nella prima riga il neutro è lo 0, perché l'operazione è la somma. Nella seconda è 1, perché è il prodotto. Sbagliare neutro è l'errore più comune.
+
+::: prova Calcola il nucleo dell'omomorfismo $\phi(x) = x^3$ dai reali non nulli con il prodotto in sé.
+L'equazione è $x^3 = 1$, che tra i numeri reali ha la sola soluzione $x = 1$. Il nucleo è $\{1\}$.
+:::
+
+> [!RICORDA]
+> - Nucleo: gli elementi di $G$ che vanno sul neutro di $H$.
+> - È un sottogruppo di $G$.
+> - Si calcola risolvendo $\phi(g) = e_H$, con il neutro giusto.
+
+## Iniettivo quando il nucleo è il solo neutro
+
+Nel disegno il segno non è iniettivo, e il suo nucleo ha tre elementi. Nella tabella, $k \mapsto nk$ è iniettivo e il suo nucleo è $\{0\}$. Le due cose vanno sempre insieme.
+
+> [!TEOREMA] Criterio di iniettività (libro, teorema 6.21)
+> Sia $\phi : G \to H$ un omomorfismo. Allora $\phi$ è iniettivo se e soltanto se $\ker(\phi) = \{e_G\}$.
+
+**Come si legge.** Per una funzione qualsiasi, controllare l'iniettività vuol dire guardare tutte le coppie di elementi. Per un omomorfismo basta guardare **un solo valore**: chi va sul neutro. Se ci va solo il neutro, nessun'altra coppia di elementi può avere la stessa immagine.
+
+> [!DIM] · Perché è vero
+> **Se $\phi$ è iniettivo**: il neutro $e_G$ va in $e_H$. Un altro elemento del nucleo andrebbe anche lui in $e_H$, contro l'iniettività. Quindi nel nucleo c'è solo $e_G$.
+>
+> **Se il nucleo è $\{e_G\}$**: prendi $x$ e $y$ con $\phi(x) = \phi(y)$. Moltiplicando a destra per $\phi(y)^{-1}$ e usando le proprietà della prima sezione:
+>
+> $$\phi(x y^{-1}) = \phi(x) \star \phi(y)^{-1} = \phi(y) \star \phi(y)^{-1} = e_H$$
+>
+> Quindi $x y^{-1}$ sta nel nucleo, cioè $x y^{-1} = e_G$, cioè $x = y$.
+
+La dimostrazione dice anche di più: due elementi hanno la stessa immagine esattamente quando $x y^{-1}$ sta nel nucleo. Per la [D21](D21_laterali_lagrange.html) vuol dire che stanno nello stesso laterale del nucleo. Nel disegno del segno i due laterali sono le due caselle.
+
+**Esempi.**
+
+- Il quadrato sui reali non nulli ha nucleo $\{1, -1\}$: non è iniettivo.
+- Il cubo, dal «Prova tu» di prima, ha nucleo $\{1\}$: è iniettivo.
+- L'omomorfismo $(m, n) \mapsto 2m - 3n$ ha nel nucleo la coppia $(3, 2)$: non è iniettivo.
+
+::: prova L'omomorfismo $f(n) = (2n, -n)$ da $\mathbb{Z}$ a $\mathbb{Z} \times \mathbb{Z}$ è iniettivo? Usa il nucleo.
+Il neutro di arrivo è $(0, 0)$. $(2n, -n) = (0, 0)$ solo per $n = 0$: il nucleo è $\{0\}$, quindi è iniettivo.
+:::
+
+> [!RICORDA]
+> - Iniettivo esattamente quando $\ker(\phi) = \{e\}$.
+> - Per dire «non è iniettivo»: un elemento diverso dal neutro nel nucleo.
+> - Stessa immagine: stesso laterale del nucleo.
+
+## L'omomorfismo delle potenze
+
+L'omomorfismo che gli appelli chiedono più spesso è quello che conta le potenze di un elemento. Fissato un elemento $g$ di un gruppo $G$, è la funzione
+
+$$f : (\mathbb{Z}, +) \to G, \qquad f(k) = g^k$$
+
+- **È un omomorfismo** per la regola delle potenze: $g^{h + k} = g^h g^k$.
+- **L'immagine** è l'insieme di tutte le potenze di $g$: il sottogruppo $\langle g \rangle$ della D22.
+- **Il nucleo** è l'insieme degli esponenti $k$ con $g^k = e$. Se $g$ ha periodo $n$, sono i multipli di $n$: $\ker(f) = n\mathbb{Z}$ (libro, p. 126).
+
+```grafico
+titolo: L'omomorfismo che manda l'intero k nella potenza k-esima di una permutazione di periodo 6. Gli interi sono raggruppati per resto nella divisione per 6: ogni riga va in una sola potenza: la seconda in σ, la terza nel suo quadrato. La prima riga, i multipli di 6, va nell'identità: è il nucleo
+x: 0 10
+y: 0 4.4
+assi: no
+griglia: no
+poligono: 0.3 3.0 6.2 3.0 6.2 4.0 0.3 4.0 | verde | pieno
+testo: 3.25 3.5 | verde | "… −6   0   6   12 …"
+freccia: 6.2 3.5 7.6 3.5 | verde
+testo: 8.7 3.5 | verde | "identità"
+poligono: 0.3 1.7 6.2 1.7 6.2 2.7 0.3 2.7 | blu | pieno
+testo: 3.25 2.2 | blu | "… −5   1   7   13 …"
+freccia: 6.2 2.2 7.6 2.2 | blu
+testo: 8.7 2.2 | blu | "σ"
+poligono: 0.3 0.4 6.2 0.4 6.2 1.4 0.3 1.4 | ambra | pieno
+testo: 3.25 0.9 | ambra | "… −4   2   8   14 …"
+freccia: 6.2 0.9 7.6 0.9 | ambra
+testo: 8.7 0.9 | ambra | "σ²"
+```
+
+Il disegno mostra tre delle sei righe. Sono i laterali di $6\mathbb{Z}$, cioè le classi resto modulo 6: è l'idea da cui parte la prossima lezione.
+
+::: prova In $S_5$ sia $\alpha = (1\,2\,3)(4\,5)$ e sia $f(k) = \alpha^k$, da $(\mathbb{Z}, +)$ a $S_5$. Qual è il nucleo? Quanti elementi ha l'immagine?
+$\alpha$ ha periodo $\mathrm{mcm}(3, 2) = 6$. Il nucleo è $6\mathbb{Z}$. L'immagine sono le sei potenze diverse di $\alpha$.
+:::
+
+> [!RICORDA]
+> - $f(k) = g^k$ è un omomorfismo da $(\mathbb{Z}, +)$ a $G$.
+> - Nucleo: i multipli del periodo di $g$.
+> - Immagine: le potenze di $g$, tante quante il periodo.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $e_G$, $e_H$ | «e di gi», «e di acca» | il neutro del gruppo di partenza e quello del gruppo di arrivo | 0 per la somma, 1 per il prodotto |
+| $\phi(G_1)$ | «fi di gi uno» | l'immagine del sottogruppo $G_1$ | con $\phi(k) = 3k$: $\phi(2\mathbb{Z}) = 6\mathbb{Z}$ |
+| $\phi^{-1}(H_1)$ | «controimmagine di acca uno» | gli elementi che $\phi$ manda dentro $H_1$ | il nucleo è $\phi^{-1}(\{e_H\})$ |
+| $\ker(\phi)$ | «nucleo di fi» | gli elementi che vanno sul neutro | per il segno: $A_n$ |
+| $G \simeq H$ | «gi isomorfo ad acca» | esiste un isomorfismo tra i due gruppi | i reali con la somma e i reali positivi con il prodotto |
+| $k \mapsto g^k$ | «cappa va in gi alla cappa» | la funzione che manda $k$ in $g^k$ | l'omomorfismo delle potenze |
+
+## Verso l'esame
+
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+
+**Che cosa serve di questa lezione**
+
+1. **«Dimostrare che $f$ è un omomorfismo e calcolarne nucleo e immagine»**: è l'ultimo punto del problema sulle permutazioni in molti appelli. Quello del 14/01/2025 lo ha in tutte e quattro le versioni.
+2. **«Dire se $f$ è iniettiva»**: si risponde con il nucleo. Appello del 03/02/2026, nella D24.
+3. **Dire che una funzione non è un omomorfismo** con il neutro: una riga.
+4. I nomi monomorfismo, epimorfismo, isomorfismo: basta riconoscerli.
+
+### Una domanda vera, letta insieme
+
+**Appello del 14/01/2025, problema 1, versione A, punto c).** In $S_6$ si considera $\sigma = (1\,2\,4)(3\,5)$. Dimostrare che la funzione $f : \mathbb{Z} \to S_6$, $n \mapsto \sigma^n$, è un omomorfismo, e calcolarne nucleo e immagine.
+
+**In pratica chiede:** tre cose, nell'ordine: la definizione di omomorfismo, gli esponenti che danno l'identità, l'elenco delle potenze di $\sigma$.
+
+> [!ESEMPIO] · la soluzione, passo per passo
+> **1. Omomorfismo.** L'operazione di partenza è la somma, quella di arrivo la composizione. $f(n + m) = \sigma^{n + m} = \sigma^n \circ \sigma^m = f(n) \circ f(m)$.
+>
+> **2. Il periodo.** $\sigma$ è già in cicli disgiunti, di lunghezze 3 e 2: il periodo è $\mathrm{mcm}(3, 2) = 6$.
+>
+> **3. Il nucleo.** $\sigma^n = \mathrm{id}$ esattamente quando $n$ è multiplo del periodo: $\ker f = 6\mathbb{Z}$.
+>
+> **4. L'immagine.** Le potenze di $\sigma$, che sono sei:
+>
+> | $n$ | 0 | 1 | 2 | 3 | 4 | 5 |
+> |---|---|---|---|---|---|---|
+> | $\sigma^n$ | $\mathrm{id}$ | $(1\,2\,4)(3\,5)$ | $(1\,4\,2)$ | $(3\,5)$ | $(1\,2\,4)$ | $(1\,4\,2)(3\,5)$ |
+>
+> È la soluzione ufficiale. Il nucleo non è $\{0\}$, quindi $f$ non è iniettiva; l'immagine ha 6 elementi su 720, quindi non è suriettiva.
+
+> [!METODO] Omomorfismo, nucleo, immagine
+> 1. Scrivi quali sono le due operazioni e i due neutri.
+> 2. **Omomorfismo**: calcola $f$ su $g_1 * g_2$ generici e arriva a $f(g_1) \star f(g_2)$.
+> 3. **Nucleo**: risolvi $f(g) = e_H$. Per $n \mapsto \sigma^n$ sono i multipli del periodo di $\sigma$.
+> 4. **Immagine**: elenca i valori. Per $n \mapsto \sigma^n$ sono le potenze di $\sigma$, da $\sigma^0$ a $\sigma^{\text{periodo} - 1}$.
+> 5. **Iniettiva?** Solo se il nucleo contiene il solo neutro.
+
+> [!ESAME] Appello del 14/01/2025, problema 1, versione D, punto c)
+> La stessa domanda con $\sigma = (2\,4)(3\,5\,4)(1\,2\,4)$.
+>
+> Prima i cicli disgiunti, leggendo da destra: $\sigma = (1\,4)(2\,3\,5)$, tipo $(3, 2)$, periodo 6. Il nucleo è ancora $6\mathbb{Z}$. L'immagine: $\mathrm{id}$, $(1\,4)(2\,3\,5)$, $(2\,5\,3)$, $(1\,4)$, $(2\,3\,5)$, $(1\,4)(2\,5\,3)$. La soluzione ufficiale della versione D non c'è: ho fatto i conti con un programma.
+
+### Errori da evitare
+
+- Usare il neutro sbagliato nel nucleo: 0 se l'operazione di arrivo è la somma, 1 o l'identità se è il prodotto o la composizione.
+- Cercare il nucleo nel gruppo di arrivo: il nucleo sta nel gruppo di **partenza**.
+- Scrivere che il nucleo di $n \mapsto \sigma^n$ è $\{0, 6, 12, \dots\}$ dimenticando i negativi: è $6\mathbb{Z}$.
+- Dire «manda il neutro nel neutro, quindi è un omomorfismo».
+- Calcolare il periodo di una permutazione scritta con cicli non disgiunti senza prima riscriverla.
+
+## Quiz
+
+```quiz
+D: (Appello del 14/01/2025, problema 1, versione A.) In $S_6$ sia $\sigma = (1\,2\,4)(3\,5)$ e $f : \mathbb{Z} \to S_6$, $f(n) = \sigma^n$. Qual è il nucleo di $f$?
++ $6\mathbb{Z}$
+- $\{0\}$
+- $5\mathbb{Z}$
+- $3\mathbb{Z}$
+- $\{\mathrm{id}\}$
+= Il periodo di $\sigma$ è $\mathrm{mcm}(3, 2) = 6$, e $\sigma^n$ è l'identità per i multipli di 6. La più insidiosa è $\{\mathrm{id}\}$: l'identità sta nel gruppo di arrivo, mentre il nucleo è un insieme di interi, nel gruppo di partenza.
+
+D: (Appello del 14/01/2025, problema 1, versione A.) Con la stessa $f$, quanti elementi ha l'immagine?
+N: 6
+= L'immagine sono le potenze diverse di $\sigma$, tante quante il periodo.
+
+D: (Appello del 14/01/2025, problema 1, versione B.) In $S_6$ sia $\sigma = (1\,3)(2\,5\,3)(3\,6\,1)$, con i cicli letti da destra a sinistra. Qual è $\sigma^3$, che sta nell'immagine di $n \mapsto \sigma^n$?
++ $(3\,6)$
+- $(1\,2\,5)$
+- $(1\,5\,2)$
+- $\mathrm{id}$
+- $(1\,2\,5)(3\,6)$
+= In cicli disgiunti $\sigma = (1\,2\,5)(3\,6)$: al cubo il ciclo di lunghezza 3 sparisce e lo scambio resta. La più insidiosa è $\mathrm{id}$: il periodo è 6, non 3, perché c'è anche il ciclo di lunghezza 2.
+
+D: Quale di queste funzioni da $(\mathbb{Z}, +)$ a $(\mathbb{Z}, +)$ **non** è un omomorfismo?
++ $f(n) = 3n + 2$
+- $f(n) = 3n$
+- $f(n) = -n$
+- $f(n) = 0$
+- $f(n) = n$
+= $f(0) = 2$: il neutro non va nel neutro. La più insidiosa è $f(n) = 0$: sembra «troppo poco», ma è l'omomorfismo costante sul neutro.
+
+D: Qual è il nucleo dell'omomorfismo $x \mapsto x^2$ dai reali non nulli con il prodotto in sé?
++ $\{1, -1\}$
+- $\{0\}$
+- $\{1\}$
+- i reali positivi
+- $\{-1\}$
+= L'equazione è $x^2 = 1$, perché il neutro del prodotto è 1. La più insidiosa è $\{0\}$: 0 è il neutro della somma, e qui non sta nemmeno nel gruppo.
+
+D: Un omomorfismo $\phi : G \to H$ ha nucleo con 3 elementi. Che cosa si può dire?
++ $\phi$ non è iniettivo
+- $\phi$ è iniettivo
+- $\phi$ non è suriettivo
+- $\phi$ è un isomorfismo
+- $G$ ha 3 elementi
+= È iniettivo solo se nel nucleo c'è il solo neutro. La più insidiosa è «$\phi$ non è suriettivo»: il nucleo non dice niente sulla suriettività; il segno ha un nucleo grande ed è suriettivo.
+
+D: Sia $\phi : G \to H$ un omomorfismo. Quale di questi insiemi è un sottogruppo di $G$?
++ il nucleo di $\phi$
+- l'immagine di $\phi$
+- $\{e_H\}$
+- $H$
+- l'insieme dei $g$ con $\phi(g) \ne e_H$
+= Il nucleo è la controimmagine di $\{e_H\}$, quindi un sottogruppo del gruppo di partenza. La più insidiosa è «l'immagine di $\phi$»: è un sottogruppo, ma di $H$.
+
+D: L'omomorfismo $f(m, n) = 2m - 3n$ da $\mathbb{Z} \times \mathbb{Z}$ a $\mathbb{Z}$ (libro, esercizio 6.14) è iniettivo?
++ no: $(3, 2)$ sta nel nucleo
+- sì: il nucleo è $\{(0, 0)\}$
+- no: non è nemmeno un omomorfismo
+- sì: perché è suriettivo
+- no: perché $f(0, 0) = 0$
+= $2 \cdot 3 - 3 \cdot 2 = 0$, quindi una coppia diversa da $(0, 0)$ va sul neutro. La più insidiosa è «no: perché $f(0, 0) = 0$»: quello succede a ogni omomorfismo, e non dice niente sull'iniettività.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: il neutro
+Qual è il neutro di $(\mathbb{Z}_{12}, +)$? E quello di $\mathbb{Z}_{11}^\times$ con il prodotto? E quello di $S_5$?
+::: soluzione
+$\bar 0$, $\bar 1$, l'identità.
+:::
+
+::: esercizio base Riscaldamento: un no in una riga
+Spiega perché $f(n) = n - 4$ da $(\mathbb{Z}, +)$ in sé non è un omomorfismo.
+::: soluzione
+$f(0) = -4$, mentre un omomorfismo manda 0 in 0.
+:::
+
+::: esercizio base Riscaldamento: un nucleo
+Calcola il nucleo di $\phi(k) = 7k$ da $(\mathbb{Z}, +)$ in sé.
+::: soluzione
+$7k = 0$ solo per $k = 0$: il nucleo è $\{0\}$, e $\phi$ è iniettivo.
+:::
+
+::: esercizio base Riscaldamento: l'immagine
+Qual è l'immagine di $\phi(k) = 7k$? È suriettivo?
+::: soluzione
+$7\mathbb{Z}$, i multipli di 7. Non è suriettivo: 1 non è un multiplo di 7.
+:::
+
+::: esercizio medio Da $\mathbb{Z}$ a $\mathbb{Z} \times \mathbb{Z}$ (libro, esercizio 6.15)
+Quali di queste funzioni $f : \mathbb{Z} \to \mathbb{Z} \times \mathbb{Z}$ sono omomorfismi? $f(n) = (n - 1, n + 1)$; $f(n) = (3n, 0)$; $f(n) = (1, 5n)$; $f(n) = (2n, -n)$. Per quelle che lo sono, di' se sono iniettive e suriettive.
+::: soluzione
+La prima no: $f(0) = (-1, 1)$. La terza no: $f(0) = (1, 0)$. La seconda sì: $(3(n + m), 0) = (3n, 0) + (3m, 0)$; nucleo $\{0\}$, quindi iniettiva; non suriettiva, perché $(1, 0)$ non è un valore. La quarta sì, per lo stesso conto; nucleo $\{0\}$, iniettiva; non suriettiva, perché $(1, 0)$ non è della forma $(2n, -n)$.
+:::
+
+::: esercizio medio Da $\mathbb{Z} \times \mathbb{Z}$ a $\mathbb{Z}$ (libro, esercizio 6.14)
+Quali di queste funzioni $f : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$ sono omomorfismi? $f(m, n) = m + n - 1$; $f(m, n) = m^2 - n^2$; $f(m, n) = 2m - 3n$.
+::: soluzione
+La prima no: $f(0, 0) = -1$. La seconda no: $f(1, 0) + f(1, 0) = 2$, mentre $f(2, 0) = 4$. La terza sì: $2(m + m') - 3(n + n') = (2m - 3n) + (2m' - 3n')$. È suriettiva, perché $f(2, 1) = 1$ e quindi $f(2k, k) = k$ per ogni $k$; non è iniettiva, perché $f(3, 2) = 0$.
+:::
+
+::: esercizio esame Omomorfismo, nucleo e immagine
+«In $S_6$ sia $\sigma = (2\,3)(1\,4\,3)(3\,5\,2)$. Dimostrare che $f : \mathbb{Z} \to S_6$, $n \mapsto \sigma^n$, è un omomorfismo di gruppi, e calcolarne nucleo e immagine.» (appello del 14/01/2025, problema 1, versione C)
+::: soluzione
+$f(n + m) = \sigma^{n+m} = \sigma^n \circ \sigma^m$: è un omomorfismo. In cicli disgiunti, leggendo da destra, $\sigma = (1\,4\,2)(3\,5)$: periodo 6. Nucleo: $6\mathbb{Z}$. Immagine: $\mathrm{id}$, $(1\,4\,2)(3\,5)$, $(1\,2\,4)$, $(3\,5)$, $(1\,4\,2)$, $(1\,2\,4)(3\,5)$. Conti fatti con un programma.
+:::
+
+::: esercizio difficile Il nucleo è un sottogruppo, a mano
+Senza usare la proposizione sulle controimmagini, dimostra con il criterio della D20 che il nucleo di un omomorfismo $\phi : G \to H$ è un sottogruppo di $G$.
+::: soluzione
+Il nucleo non è vuoto, perché contiene $e_G$. Presi $x$ e $y$ nel nucleo: $\phi(x y^{-1}) = \phi(x) \star \phi(y)^{-1} = e_H \star e_H^{-1} = e_H$. Quindi $x y^{-1}$ sta nel nucleo. Per il criterio, il nucleo è un sottogruppo.
+:::
+
+## Domande di ripasso
+
+::: domanda Quali tre cose conserva sempre un omomorfismo?
+Il neutro, gli inversi e le potenze: il neutro va nel neutro, l'inverso di un elemento nell'inverso della sua immagine, la potenza di un elemento nella potenza della sua immagine.
+:::
+
+::: domanda Che cos'è un isomorfismo?
+Un omomorfismo biiettivo. Due gruppi tra cui ce n'è uno hanno la stessa struttura.
+:::
+
+::: domanda Che cos'è il nucleo di un omomorfismo?
+L'insieme degli elementi del gruppo di partenza che vanno sul neutro del gruppo di arrivo. È un sottogruppo del gruppo di partenza.
+:::
+
+::: domanda Come si riconosce un omomorfismo iniettivo?
+Dal nucleo: è iniettivo esattamente quando il nucleo contiene solo il neutro.
+:::
+
+::: domanda Qual è il nucleo della funzione che manda k nella potenza k-esima di un elemento di periodo n?
+L'insieme dei multipli di n.
+:::
+
+## Glossario
+
+```glossario
+Monomorfismo | Omomorfismo iniettivo.
+Epimorfismo | Omomorfismo suriettivo.
+Isomorfismo | Omomorfismo biiettivo.
+Gruppi isomorfi | Due gruppi tra cui esiste un isomorfismo: hanno la stessa struttura.
+Endomorfismo | Omomorfismo da un gruppo in sé stesso.
+Automorfismo | Endomorfismo biiettivo.
+Nucleo | L'insieme degli elementi che un omomorfismo manda sul neutro; è un sottogruppo del gruppo di partenza.
+Immagine | L'insieme dei valori di un omomorfismo; è un sottogruppo del gruppo di arrivo.
+```
+
+## Checklist
+
+```checklist
+- So le tre proprietà: neutro, inversi, potenze.
+- So usare il neutro per dire in una riga che una funzione non è un omomorfismo.
+- So che immagine e controimmagine di un sottogruppo sono sottogruppi.
+- So i nomi monomorfismo, epimorfismo, isomorfismo.
+- So calcolare il nucleo risolvendo un'equazione, con il neutro giusto.
+- So enunciare e dimostrare il criterio di iniettività.
+- So trattare l'omomorfismo delle potenze: nucleo e immagine.
+```
+
+## Fonti
+
+- A. Mori, *Lezioni di Matematica Discreta* (testo del canale B), cap. 6 «Gruppi», pp. 120–124: proposizione 6.18 con le dimostrazioni, i due esempi «in negativo», definizione 6.19 con gli esempi, definizione 6.20, teorema 6.21 con gli esempi; pp. 125–126 per l'omomorfismo delle potenze; esercizi 6.14 e 6.15 (soluzioni mie).
+- Diario delle lezioni del canale B 2025/26, lezione 23.
+- Appello di Matematica Discreta del 14/01/2025, problema 1, versioni A, B, C e D; la soluzione ufficiale c'è solo per la versione A.
+- I conti sulle permutazioni sono ricontrollati con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/lezioni/D24_omomorfismi_classi_resto_rsa.md -->
+> File: `contesto_ai/MDAG/lezioni/D24_omomorfismi_classi_resto_rsa.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: D24
+titolo: Omomorfismi tra classi resto, funzione di Eulero di un prodotto e RSA
+data: 2026-12-07
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Parte 1 (modA) · Matematica Discreta · Canali A, B e C · Lezione D24
+descrizione: >-
+  Appunti della lezione D24 di Matematica Discreta (MDAG, parte 1, canali A, B e C): quando una funzione definita
+  sulle classi resto è ben definita, gli omomorfismi da un gruppo di classi resto a un altro gruppo, l'isomorfismo
+  tra le classi modulo ab e le coppie di classi modulo a e modulo b, la funzione di Eulero di un prodotto e un cenno
+  all'algoritmo RSA, con i problemi d'esame del 2021/22 e del 03/02/2026.
+lede: >-
+  Una funzione definita sulle classi resto si scrive usando un rappresentante: prima di tutto bisogna controllare
+  che il risultato non dipenda da quale si sceglie. È la prima cosa che i problemi d'esame chiedono, con le parole
+  «verificare che f è ben definita».
+materiale: libro
+scheda:
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 7, pp. 134–135, 139–142 e 149–150
+  Docenti: Andrea Mori (canale B), Ignazio Longhi e Lea Terracini (canali A e C) · A.A. 2026/27
+  Tempo di studio: 2 ore
+fonte: >-
+  A. Mori, Lezioni di Matematica Discreta (testo del canale B), cap. 7 «Aritmetica modulare», pp. 134–135
+  (proposizioni 7.6, 7.7, 7.8), pp. 139–142 (proposizioni 7.16 e 7.17, nota 7.19), pp. 149–150 (nota 7.27),
+  esercizi 7.1 e 7.2; diario delle lezioni del canale B 2025/26, lezione 24; prova scritta del 2021/22, appello
+  del 03/02/2026, riepiloghi degli esami del 2017 e del 2018
+appunti_html: appunti/MDAG/D24_omomorfismi_classi_resto_rsa.html
+genera_html: true
+```
+
+## In breve
+
+- Una funzione sulle classi resto è **ben definita** quando due rappresentanti della stessa classe danno lo stesso risultato.
+- Per controllarlo basta aggiungere al rappresentante il modulo di partenza e vedere che il risultato non cambia.
+- «Leggere una classe con un altro modulo» è ben definito solo se il modulo nuovo **divide** quello vecchio.
+- La funzione che manda la classe di un intero nella potenza di un elemento con quell'esponente è ben definita solo se il periodo dell'elemento divide il modulo.
+- Se due moduli non hanno divisori comuni, una classe modulo il loro prodotto è la stessa cosa di una **coppia** di classi, una per ciascun modulo.
+- Da qui viene la regola $\varphi(ab) = \varphi(a)\varphi(b)$, valida solo quando i due fattori non hanno divisori comuni.
+- L'algoritmo **RSA** usa il teorema di Eulero per cifrare: chi conosce solo il prodotto di due primi grandi non riesce a decifrare.
+
+> [!CANALI]
+> Matematica Discreta ha **lo stesso programma e la stessa prova d'esame** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di lunedì 07/12/2026, dalle 11 alle 13, con Andrea Mori. Gli argomenti di questa lezione non li ho: li ho ricostruiti dal diario dell'anno scorso, in cui la ventiquattresima lezione, l'ultima del diario, era «Omomorfismi tra gruppi di classi resto (problema della buona definizione). Studio dell'omomorfismo $\mathbb{Z}_N \to \mathbb{Z}_A \times \mathbb{Z}_B$ quando $N = AB$. Moltiplicatività della funzione $\varphi$ di Eulero. L'algoritmo RSA a chiave pubblica (cenni)». Quando il docente pubblica gli argomenti, controllo e aggiorno.
+>
+> **Dove sta nel libro.** Capitolo 7: pp. 134–135 per gli omomorfismi tra classi resto, pp. 139–142 per il prodotto e la funzione di Eulero, pp. 149–150 per RSA. Sono le parti del capitolo 7 che nella [D17](D17_congruenze_classi_resto.html) e nella [D18](D18_invertibili_divisori_zero_eulero.html) avevo lasciato fuori perché usano i gruppi.
+>
+> **Che cosa serve all'esame.** Le prime tre sezioni e la regola sulla funzione di Eulero. RSA è un cenno: basta sapere come funziona.
+
+## Il problema della buona definizione
+
+Una classe resto ha tanti nomi: modulo 8, il 3 e l'11 stanno nella stessa classe, che si può scrivere con l'uno o con l'altro. Una funzione sulle classi si scrive quasi sempre con una formula sul **rappresentante**, e allora c'è un rischio: che la formula dia risultati diversi per due nomi della stessa classe. In quel caso non è una funzione.
+
+**Un esempio che non funziona (libro, p. 135).** «Manda la classe di $n$ modulo 8 nella classe di $n$ modulo 5».
+
+- Scritta con il 3, la classe va nella classe di 3 modulo 5.
+- Scritta con l'11, va nella classe di 11 modulo 5, che è la classe di 1.
+
+Un solo elemento di partenza, due risultati diversi: la regola non definisce una funzione.
+
+**Un esempio che funziona.** «Manda la classe di $n$ modulo 8 nella classe di $n$ modulo 4». Ora il 3 dà la classe di 3 modulo 4, e l'11, che diviso per 4 dà resto 3, dà la stessa classe.
+
+```grafico
+titolo: I numeri 3 e 11 sono due nomi della stessa classe modulo 8. A sinistra, letti modulo 5, finiscono in due classi diverse: la regola non è una funzione. A destra, letti modulo 4, finiscono nella stessa classe: la funzione è ben definita. La differenza è che 4 divide 8, mentre 5 no
+x: 0 10
+y: 0 4.6
+assi: no
+griglia: no
+poligono: 0.4 3.2 2.0 3.2 2.0 4.2 0.4 4.2 | grigio | pieno
+testo: 1.2 3.7 | grigio | "3"
+poligono: 2.6 3.2 4.2 3.2 4.2 4.2 2.6 4.2 | grigio | pieno
+testo: 3.4 3.7 | grigio | "11"
+freccia: 1.2 3.2 1.2 1.5 | rosa
+freccia: 3.4 3.2 3.4 1.5 | rosa
+poligono: 0.4 0.4 2.0 0.4 2.0 1.4 0.4 1.4 | rosa | pieno
+testo: 1.2 0.9 | rosa | "resto 3"
+poligono: 2.6 0.4 4.2 0.4 4.2 1.4 2.6 1.4 | rosa | pieno
+testo: 3.4 0.9 | rosa | "resto 1"
+testo: 2.3 2.4 | rosa | "mod 5"
+poligono: 5.8 3.2 7.4 3.2 7.4 4.2 5.8 4.2 | grigio | pieno
+testo: 6.6 3.7 | grigio | "3"
+poligono: 8.0 3.2 9.6 3.2 9.6 4.2 8.0 4.2 | grigio | pieno
+testo: 8.8 3.7 | grigio | "11"
+freccia: 6.6 3.2 7.4 1.5 | verde
+freccia: 8.8 3.2 8.0 1.5 | verde
+poligono: 6.6 0.4 8.8 0.4 8.8 1.4 6.6 1.4 | verde | pieno
+testo: 7.7 0.9 | verde | "resto 3"
+testo: 9.3 2.3 | verde | "mod 4"
+```
+
+> [!METODO] Verificare che una funzione su $\mathbb{Z}_N$ è ben definita
+> 1. Prendi due rappresentanti della stessa classe: $k$ e $k' = k + Nt$, con $t$ intero.
+> 2. Applica la formula a $k'$.
+> 3. Mostra che il risultato è lo stesso che per $k$: il pezzo in più, quello con $Nt$, deve sparire nel gruppo di arrivo.
+>
+> Per dire che **non** è ben definita basta un esempio: due numeri che differiscono di $N$ con risultati diversi. Di solito funziona già con 0 e $N$.
+
+::: prova La regola «manda $[k]_6$ in $[k]_4$» è ben definita? Prova con 0 e 6.
+No. $[0]_6 = [6]_6$, ma $[0]_4$ e $[6]_4 = [2]_4$ sono classi diverse.
+:::
+
+> [!RICORDA]
+> - Ben definita: il risultato non dipende dal rappresentante.
+> - Controllo: sostituisci $k$ con $k + Nt$.
+> - Per dire di no: un esempio, spesso 0 e $N$.
+
+## Da un modulo a un altro
+
+Il caso dell'esempio ha una risposta generale.
+
+> [!PROP] Ridurre il modulo (libro, proposizione 7.8)
+> Siano $M$ e $N$ due interi con $M$ che divide $N$. Allora la funzione $\phi_{N,M} : \mathbb{Z}_N \to \mathbb{Z}_M$ data da $\phi_{N,M}([n]_N) = [n]_M$ è un omomorfismo suriettivo.
+
+**Come si legge.** Se il modulo di arrivo divide quello di partenza, una classe si può leggere con il modulo più piccolo: due numeri che differiscono di un multiplo di 12 differiscono anche di un multiplo di 4. I gruppi sono quelli con la somma. Senza questa ipotesi la funzione non è nemmeno definita, come si è visto con 8 e 5.
+
+> [!DIM] · Perché è vero
+> **Ben definita.** Se $[n]_N = [n']_N$ allora $N$ divide $n - n'$. Siccome $M$ divide $N$, anche $M$ divide $n - n'$: $[n]_M = [n']_M$.
+>
+> **Omomorfismo.** $\phi([n]_N + [n']_N) = [n + n']_M = [n]_M + [n']_M$.
+>
+> **Suriettivo.** La classe $[n]_M$ è l'immagine di $[n]_N$.
+
+Il nucleo sono le classi dei multipli del modulo di arrivo. Dalle classi modulo 12 a quelle modulo 4: le classi di 0, di 4 e di 8.
+
+**Con un coefficiente.** Gli esercizi 7.1 e 7.2 del libro hanno funzioni in cui il rappresentante viene moltiplicato per un numero fisso $a$ prima di cambiare modulo. Il metodo è lo stesso: aggiungendo al rappresentante il modulo di partenza $N$, il risultato cresce di $aN$. Questo pezzo sparisce nel gruppo di arrivo solo se è un multiplo del modulo di arrivo.
+
+| Funzione | $aN$ | Ben definita? | Nucleo |
+|---|---|---|---|
+| $\mathbb{Z}_8 \to \mathbb{Z}_{12}$, $[k] \mapsto [3k]$ | 24 | sì: 12 divide 24 | $\{\bar 0, \bar 4\}$ |
+| $\mathbb{Z}_{14} \to \mathbb{Z}_{15}$, $[k] \mapsto [5k]$ | 70 | no: 15 non divide 70 | |
+| $\mathbb{Z}_{12} \to \mathbb{Z}_{16}$, $[k] \mapsto [4k]$ | 48 | sì: 16 divide 48 | $\{\bar 0, \bar 4, \bar 8\}$ |
+| $\mathbb{Z}_{10} \to \mathbb{Z}_6$, $[k] \mapsto [3k]$ | 30 | sì: 6 divide 30 | $\{\bar 0, \bar 2, \bar 4, \bar 6, \bar 8\}$ |
+
+Quando è ben definita, è anche un omomorfismo, per la proprietà distributiva. Il nucleo si trova cercando i rappresentanti che, moltiplicati per il coefficiente, danno un multiplo del modulo di arrivo. Nella prima riga: il triplo di un numero è multiplo di 12 quando il numero è multiplo di 4.
+
+> [!TRAPPOLA] Ben definita non vuol dire omomorfismo
+> La funzione $\mathbb{Z}_{21} \to \mathbb{Z}_{42}$, $[k] \mapsto [2k + 3]$ (libro, esercizio 7.1) è ben definita: $2(k + 21) + 3 = 2k + 3 + 42$. Ma manda $\bar 0$ in $\bar 3$, quindi non è un omomorfismo. Sono due controlli diversi, e vanno fatti tutti e due, in quest'ordine.
+
+::: prova La funzione $\mathbb{Z}_9 \to \mathbb{Z}_6$, $[k] \mapsto [2k]$ è ben definita? Se sì, calcola il nucleo.
+$2 \cdot 9 = 18$ è multiplo di 6: sì. Il nucleo: $2k$ multiplo di 6, cioè $k$ multiplo di 3: $\{\bar 0, \bar 3, \bar 6\}$.
+:::
+
+> [!RICORDA]
+> - $[n]_N \mapsto [n]_M$: ben definita quando $M$ divide $N$.
+> - $[k]_N \mapsto [ak]_M$: ben definita quando $M$ divide $aN$.
+> - Poi si controlla a parte che sia un omomorfismo.
+
+## Da un gruppo di classi resto a un gruppo qualsiasi
+
+Nella [D23](D23_omomorfismi_nucleo.html) l'omomorfismo delle potenze partiva dagli interi. All'esame parte spesso da un gruppo di classi resto, e manda la classe di $k$ nella potenza $g^k$. Qui la buona definizione non è gratis.
+
+Cambiando rappresentante, $g^{k + Nt} = g^k \cdot (g^N)^t$. Il pezzo in più sparisce quando $g^N = e$, cioè quando $N$ è un multiplo del periodo di $g$.
+
+> [!PROP] L'omomorfismo delle potenze sulle classi resto
+> Sia $g$ un elemento di periodo $d$ in un gruppo $G$. La funzione $f : \mathbb{Z}_N \to G$, $f([k]_N) = g^k$, è ben definita esattamente quando $d$ divide $N$. In quel caso è un omomorfismo, il suo nucleo sono le classi dei multipli di $d$ e la sua immagine sono le potenze di $g$.
+
+**Come si legge.** Il giro delle potenze è lungo quanto il periodo. Perché contare con un certo modulo abbia senso, in quel numero di passi il giro deve chiudersi un numero intero di volte. L'enunciato è scritto da me, mettendo insieme la dimostrazione della proposizione 7.7 del libro e le soluzioni ufficiali degli appelli.
+
+**Con un coefficiente nell'esponente**, cioè con $ak$ al posto di $k$, la condizione diventa: il periodo divide $aN$. Il nucleo sono le classi per cui l'esponente è un multiplo del periodo.
+
+**Un caso particolare (libro, proposizione 7.7).** Se il periodo dell'elemento è proprio il modulo, e le sue potenze sono tutto il gruppo, la funzione è un isomorfismo: ogni gruppo ciclico con $N$ elementi è isomorfo alle classi resto modulo $N$ con la somma. Il «Prova tu» della D23 sulle classi modulo 4 e sugli invertibili modulo 10 era questo.
+
+::: prova In $S_5$ sia $\alpha = (1\,2\,3)$. La funzione $\mathbb{Z}_{10} \to S_5$, $[k] \mapsto \alpha^k$ è ben definita? E $\mathbb{Z}_{12} \to S_5$?
+$\alpha$ ha periodo 3. 3 non divide 10: la prima non è ben definita ($\alpha^0 = \mathrm{id}$, ma $\alpha^{10} = \alpha$). 3 divide 12: la seconda sì, con nucleo $\{\bar 0, \bar 3, \bar 6, \bar 9\}$.
+:::
+
+> [!RICORDA]
+> - $[k]_N \mapsto g^k$: ben definita quando il periodo di $g$ divide $N$.
+> - $[k]_N \mapsto g^{ak}$: quando il periodo divide $aN$.
+> - Nucleo: le classi dei $k$ per cui l'esponente è multiplo del periodo.
+
+## Una classe modulo ab come coppia di classi
+
+Un numero tra 0 e 5 si riconosce da due informazioni: se è pari o dispari, e quanto dà di resto nella divisione per 3. Per esempio l'unico numero dispari con resto 2 è 5.
+
+```grafico
+titolo: I sei numeri da 0 a 5 messi in una griglia: la riga dice il resto nella divisione per 2, la colonna il resto nella divisione per 3. Ogni casella contiene un numero e uno solo: conoscere i due resti è lo stesso che conoscere il numero modulo 6
+x: 0 10
+y: 0 4.4
+assi: no
+griglia: no
+testo: 4.0 4.0 | grigio | "resto 0"
+testo: 6.2 4.0 | grigio | "resto 1"
+testo: 8.4 4.0 | grigio | "resto 2"
+testo: 6.2 0.3 | grigio | "nella divisione per 3"
+testo: 1.5 2.9 | grigio | "pari"
+testo: 1.5 1.5 | grigio | "dispari"
+poligono: 3.0 2.3 5.0 2.3 5.0 3.5 3.0 3.5 | blu | pieno
+testo: 4.0 2.9 | blu | "0"
+poligono: 5.2 2.3 7.2 2.3 7.2 3.5 5.2 3.5 | blu | pieno
+testo: 6.2 2.9 | blu | "4"
+poligono: 7.4 2.3 9.4 2.3 9.4 3.5 7.4 3.5 | blu | pieno
+testo: 8.4 2.9 | blu | "2"
+poligono: 3.0 0.9 5.0 0.9 5.0 2.1 3.0 2.1 | ambra | pieno
+testo: 4.0 1.5 | ambra | "3"
+poligono: 5.2 0.9 7.2 0.9 7.2 2.1 5.2 2.1 | ambra | pieno
+testo: 6.2 1.5 | ambra | "1"
+poligono: 7.4 0.9 9.4 0.9 9.4 2.1 7.4 2.1 | ambra | pieno
+testo: 8.4 1.5 | ambra | "5"
+```
+
+> [!PROP] Il prodotto di due moduli (libro, proposizione 7.16)
+> Sia $N = ab$ con $\mathrm{MCD}(a, b) = 1$. Allora la funzione $\phi : \mathbb{Z}_N \to \mathbb{Z}_a \times \mathbb{Z}_b$, $\phi([n]_N) = ([n]_a, [n]_b)$, è un isomorfismo: $(\mathbb{Z}_N, +) \simeq (\mathbb{Z}_a, +) \times (\mathbb{Z}_b, +)$.
+
+**Come si legge.** A una classe si associa la coppia dei suoi due resti. Se i due moduli non hanno divisori comuni, coppie e classi si corrispondono una a una, e sommare le classi è lo stesso che sommare le coppie componente per componente. Il gruppo a destra è il gruppo prodotto della [D19](D19_operazioni_gruppi.html).
+
+> [!DIM] · Perché è vero
+> **Ben definita e omomorfismo.** Ognuna delle due componenti è una riduzione del modulo, e $a$ e $b$ dividono $N$: si applica la proposizione 7.8.
+>
+> **Iniettiva.** Il nucleo: le classi $[n]_N$ con $n$ multiplo di $a$ e di $b$, cioè del loro minimo comune multiplo. Siccome $\mathrm{MCD}(a, b) = 1$, il minimo comune multiplo è $ab = N$. Quindi nel nucleo c'è solo $[0]_N$, e per il criterio della D23 $\phi$ è iniettiva.
+>
+> **Suriettiva.** I due insiemi hanno lo stesso numero di elementi, $N = a \cdot b$. Una funzione iniettiva tra due insiemi finiti con lo stesso numero di elementi è anche suriettiva ([D06](D06_insiemi_finiti_inclusione_esclusione.html)).
+
+**Se i due moduli hanno un divisore comune, non funziona.** Con 4 scritto come 2 per 2: i numeri 0 e 2 hanno tutti e due la coppia di resti zero e zero. La funzione non è iniettiva. I due gruppi non sono nemmeno isomorfi: le classi modulo 4 sono un gruppo ciclico, le coppie di classi modulo 2 no (libro, nota 7.19).
+
+> [!NOTA] Il nome
+> Letto al contrario, il risultato dice che un sistema di due congruenze, $n \equiv r \bmod a$ e $n \equiv s \bmod b$, con $a$ e $b$ senza divisori comuni, ha una soluzione e una sola modulo $ab$. È il **teorema cinese del resto**. Il libro non usa questo nome.
+
+::: prova Trova il numero tra 0 e 11 che dà resto 2 nella divisione per 3 e resto 3 nella divisione per 4.
+I numeri con resto 3 modulo 4 sono 3, 7, 11. Di questi, solo 11 dà resto 2 modulo 3. È 11, e per la proposizione non ce ne sono altri.
+:::
+
+> [!RICORDA]
+> - $n \mapsto ([n]_a, [n]_b)$ è un isomorfismo quando $\mathrm{MCD}(a, b) = 1$ e $N = ab$.
+> - Iniettiva per il nucleo, suriettiva per il conto degli elementi.
+> - Con un divisore comune non è iniettiva.
+
+## La funzione di Eulero di un prodotto
+
+L'isomorfismo della sezione precedente rispetta anche il **prodotto**: la coppia dei resti di un prodotto è il prodotto, componente per componente, delle coppie dei due fattori. Quindi una classe è invertibile esattamente quando i suoi due resti sono invertibili, ciascuno con il suo modulo.
+
+Con 12, scritto come 3 per 4:
+
+| Invertibile modulo 12 | Coppia di resti (modulo 3, modulo 4) |
+|---|---|
+| 1 | $(1, 1)$ |
+| 5 | $(2, 1)$ |
+| 7 | $(1, 3)$ |
+| 11 | $(2, 3)$ |
+
+Gli invertibili modulo 3 sono 1 e 2, quelli modulo 4 sono 1 e 3: le coppie possibili sono 2 per 2, cioè 4, e sono proprio quelle della tabella.
+
+> [!PROP] Moltiplicatività della funzione di Eulero (libro, proposizione 7.17)
+> Siano $a$ e $b$ interi positivi con $\mathrm{MCD}(a, b) = 1$. Allora $\varphi(ab) = \varphi(a)\varphi(b)$.
+
+**Come si legge.** Gli invertibili modulo il prodotto sono tanti quante le coppie fatte da un invertibile per ciascuno dei due moduli. È la regola usata nella D18 per calcolare la funzione di Eulero dalla fattorizzazione; là era senza dimostrazione, qui c'è il motivo.
+
+Insieme alla formula per le potenze di un primo, $\varphi(p^e) = p^{e-1}(p - 1)$, basta per ogni numero:
+
+$$\varphi(100) = \varphi(4)\,\varphi(25) = 2 \cdot 20 = 40 \qquad\qquad \varphi(72) = \varphi(8)\,\varphi(9) = 4 \cdot 6 = 24$$
+
+> [!TRAPPOLA] Solo senza divisori comuni
+> $24 = 4 \cdot 6$, ma $\varphi(24) = 8$ mentre $\varphi(4)\varphi(6) = 2 \cdot 2 = 4$ (libro, p. 140). Prima di spezzare un numero in due fattori bisogna che i fattori non abbiano divisori comuni: $24 = 3 \cdot 8$ va bene, e dà $2 \cdot 4 = 8$.
+
+> [!NOTA] Una svista di stampa nel libro
+> A p. 141 il primo esempio è stampato «$59825 = 3^2 \cdot 5 \cdot 11^3$». Quel prodotto fa 59895, e per 59895 il risultato $\varphi = 29040$ è giusto. L'avevo già segnalato nella D18.
+
+::: prova Quanti elementi ha il gruppo degli invertibili di $\mathbb{Z}_{35}$? E quello delle coppie invertibili in $\mathbb{Z}_8 \times \mathbb{Z}_{15}$?
+$\varphi(35) = \varphi(5)\varphi(7) = 4 \cdot 6 = 24$. Nel prodotto una coppia è invertibile quando lo sono le due componenti: $\varphi(8)\varphi(15) = 4 \cdot 8 = 32$. Il secondo è un punto del riepilogo degli esami del 2017.
+:::
+
+> [!RICORDA]
+> - $\varphi(ab) = \varphi(a)\varphi(b)$ quando $\mathrm{MCD}(a, b) = 1$.
+> - Viene dall'isomorfismo: invertibile modulo $ab$ vuol dire invertibile modulo $a$ e modulo $b$.
+> - Con un divisore comune la regola è falsa.
+
+## L'algoritmo RSA, in breve
+
+Il teorema di Eulero della [D22](D22_fermat_eulero_omomorfismi.html) è alla base del modo più diffuso di cifrare i dati che viaggiano in rete. Il libro lo racconta nella nota 7.27, con due personaggi: Anna deve ricevere un messaggio segreto da Bruno.
+
+| Passo | Chi | Che cosa fa |
+|---|---|---|
+| 1 | Anna | sceglie due primi grandi $p$ e $q$; calcola $n = pq$ e $\varphi(n) = (p - 1)(q - 1)$ |
+| 2 | Anna | sceglie $e$ e $d$ con $de \equiv 1 \bmod \varphi(n)$ |
+| 3 | Anna | pubblica $n$ ed $e$; tiene segreti $p$, $q$ e $d$ |
+| 4 | Bruno | ha un messaggio $m$, un numero più piccolo di $p$ e di $q$; calcola $h = m^e \bmod n$ e lo spedisce |
+| 5 | Anna | calcola $h^d \bmod n$ e ritrova $m$ |
+
+La coppia pubblicata al passo 3 è la **chiave pubblica**. Al passo 2, $d$ è l'inverso di $e$ modulo la funzione di Eulero di $n$: si trova con l'algoritmo di Euclide, come nella D18.
+
+```grafico
+titolo: Lo schema di RSA. Bruno conosce solo la chiave pubblica, n ed e, e con quella cifra il messaggio m. Sul canale viaggia h, che chiunque può leggere. Solo Anna ha l'esponente segreto d, che riporta h al messaggio di partenza
+x: 0 10
+y: 0 4.2
+assi: no
+griglia: no
+poligono: 0.3 1.3 2.5 1.3 2.5 3.1 0.3 3.1 | blu | pieno
+testo: 1.4 2.6 | blu | "Bruno"
+testo: 1.4 1.8 | blu | "ha m"
+freccia: 2.5 2.2 7.5 2.2 | ambra
+testo: 5.0 2.7 | ambra | "h = m alla e, mod n"
+testo: 5.0 1.7 | grigio | "tutti vedono h"
+poligono: 7.5 1.3 9.7 1.3 9.7 3.1 7.5 3.1 | verde | pieno
+testo: 8.6 2.6 | verde | "Anna"
+testo: 8.6 1.8 | verde | "h alla d"
+segmento: 8.6 3.1 8.6 3.5 | verde
+segmento: 8.6 3.5 1.4 3.5 | verde
+freccia: 1.4 3.5 1.4 3.15 | verde
+testo: 5.0 3.9 | verde | "pubblica n ed e"
+testo: 8.6 0.7 | verde | "ritrova m"
+```
+
+**Perché torna il messaggio.** Il prodotto $de$ è 1 più un multiplo di $\varphi(n)$: chiamiamo $t$ quante volte. Allora, modulo $n$:
+
+$$h^d \equiv (m^e)^d = m^{de}$$
+
+$$m^{de} = m \cdot \left(m^{\varphi(n)}\right)^t \equiv m \cdot 1 = m$$
+
+L'ultimo passaggio è il teorema di Eulero, che si può usare perché il messaggio, più piccolo dei due primi, non ha divisori comuni con il loro prodotto.
+
+**Un esempio con numeri piccoli**, mio, controllato con un programma.
+
+| Passo | Conto |
+|---|---|
+| i primi | $p = 3$, $q = 11$: $n = 33$ e $\varphi(n) = 2 \cdot 10 = 20$ |
+| gli esponenti | $e = 3$ e $d = 7$, perché $3 \cdot 7 = 21 \equiv 1 \bmod 20$ |
+| Bruno cifra $m = 4$ | $h = 4^3 = 64 \equiv 31 \bmod 33$ |
+| Anna decifra | $31 \equiv -2$, quindi $31^7 \equiv (-2)^7 = -128 \equiv 4 \bmod 33$ |
+
+Torna 4, il messaggio di partenza.
+
+**Perché è sicuro.** Chi intercetta il messaggio cifrato conosce anche la chiave pubblica. Per trovare l'esponente segreto gli servirebbe la funzione di Eulero di $n$, cioè i due primi: dovrebbe fattorizzare $n$. Con primi di centinaia di cifre nessuno sa farlo in tempi ragionevoli.
+
+::: prova Con $p = 5$ e $q = 7$: quanto valgono $n$ e $\varphi(n)$? Se $e = 5$, quale $d$ tra 1 e 23 funziona?
+$n = 35$, $\varphi(n) = 4 \cdot 6 = 24$. Serve $5d \equiv 1 \bmod 24$: $5 \cdot 5 = 25$, quindi $d = 5$.
+:::
+
+> [!RICORDA]
+> - Chiave pubblica: $n = pq$ ed $e$. Segreto: $d$, l'inverso di $e$ modulo $\varphi(n)$.
+> - Si cifra elevando a $e$, si decifra elevando a $d$.
+> - Funziona per il teorema di Eulero; è sicuro perché fattorizzare $n$ è difficile.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $[n]_N$ | «classe di enne modulo enne grande» | la classe resto di $n$ modulo $N$ | $[11]_8 = [3]_8$ |
+| $[k]_N \mapsto [ak]_M$ | «la classe di cappa va nella classe di a cappa» | una funzione tra classi resto data sul rappresentante | $[k]_8 \mapsto [3k]_{12}$ |
+| $\mathbb{Z}_a \times \mathbb{Z}_b$ | «zeta a per zeta bi» | le coppie fatte da una classe modulo $a$ e una modulo $b$ | $(\bar 1, \bar 2)$ in $\mathbb{Z}_2 \times \mathbb{Z}_3$ |
+| $\simeq$ | «isomorfo a» | c'è un isomorfismo tra i due gruppi | $\mathbb{Z}_6 \simeq \mathbb{Z}_2 \times \mathbb{Z}_3$ |
+| $\varphi(ab)$ | «fi di a bi» | la funzione di Eulero di un prodotto | $\varphi(35) = 24$ |
+| $m^e \bmod n$ | «emme alla e modulo enne» | il resto di $m^e$ nella divisione per $n$ | $4^3 \bmod 33 = 31$ |
+
+## Verso l'esame
+
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+
+**Che cosa serve di questa lezione**
+
+1. **«Verificare che $f$ è ben definita ed è un omomorfismo. Determinarne il nucleo»**, con $f$ che parte da un gruppo di classi resto: prova del 2021/22, riepilogo del 2018, appello del 03/02/2026.
+2. **Decidere se una funzione tra classi resto è ben definita**: esercizi 7.1 e 7.2 del libro.
+3. **$\varphi$ di un prodotto** e il numero degli invertibili di un prodotto di gruppi: riepilogo del 2017.
+4. RSA: non l'ho trovato in nessuna prova. Basta saperlo raccontare.
+
+### Una domanda vera, letta insieme
+
+**Prova scritta del 2021/22, problema 1, punto 3.** In $S_9$ si considera $\pi = (2\,9\,1\,3\,5\,6)(4\,8\,7)(1\,4\,3\,8\,6)$. Verificare che la funzione $f : \mathbb{Z}_8 \to S_9$, $f(\bar k) = \pi^{5k}$, è ben definita ed è un omomorfismo. Determinarne poi il nucleo.
+
+**In pratica chiede:** il periodo di $\pi$, poi i tre controlli nell'ordine: ben definita, omomorfismo, nucleo.
+
+> [!ESEMPIO] · la soluzione, passo per passo
+> **1. Il periodo.** In cicli disgiunti, leggendo da destra: $\pi = (1\,8\,2\,9)(3\,7\,4\,5\,6)$. Tipo $(5, 4)$, periodo $\mathrm{mcm}(5, 4) = 20$.
+>
+> **2. Ben definita.** Cambiando rappresentante, $k$ diventa $k + 8t$ e l'esponente $5k$ diventa $5k + 40t$. Siccome 40 è multiplo del periodo 20, $\pi^{40t} = \mathrm{id}$ e $\pi^{5k + 40t} = \pi^{5k}$.
+>
+> **3. Omomorfismo.** $f(\bar m + \bar n) = \pi^{5(m + n)} = \pi^{5m} \circ \pi^{5n} = f(\bar m) \circ f(\bar n)$.
+>
+> **4. Il nucleo.** $\pi^{5k} = \mathrm{id}$ quando $5k$ è multiplo di 20, cioè quando $k$ è multiplo di 4. Tra le classi modulo 8: $\ker(f) = \{\bar 0, \bar 4\}$.
+>
+> È la soluzione ufficiale. Il nucleo ha due elementi: $f$ non è iniettiva.
+
+> [!ESAME] Appello del 03/02/2026, problema 2, versione A, punto c)
+> «Dimostrare che la funzione $f : \mathbb{Z}_{20} \to \mathbb{Z}_{11}^\times$, $[n]_{20} \mapsto [2]_{11}^n$, è ben definita ed è un omomorfismo. Dire se $f$ è iniettiva.»
+>
+> Dal punto precedente dello stesso problema, $[2]_{11}$ ha periodo 10 (è nella D22). **Ben definita**: l'esponente $n$ diventa $n + 20t$, e $2^{20} = (2^{10})^2 \equiv 1$ modulo 11, quindi il risultato non cambia. **Omomorfismo**: $f([n] + [m]) = [2]^{n + m} = [2]^n [2]^m$; si va dalla somma al prodotto. **Nucleo**: $2^n \equiv 1$ quando 10 divide $n$; in $\mathbb{Z}_{20}$ sono $[0]$ e $[10]$. Il nucleo ha due elementi: $f$ **non è iniettiva**. È la soluzione ufficiale.
+
+> [!ESAME] Riepilogo degli esami del 2018, esercizio 2, punto c)
+> «Sia $\sigma = (1\,4)(2\,5\,3) \in S_5$. Dimostrare che $f([k]) = \sigma^{2k}$ definisce un omomorfismo $f : \mathbb{Z}_{18} \to S_5$ e se ne calcolino nucleo e immagine.»
+>
+> $\sigma$ ha periodo 6. **Ben definita**: $2(k + 18t) = 2k + 36t$, e 36 è multiplo di 6. **Omomorfismo**: $\sigma^{2k}\sigma^{2l} = \sigma^{2(k + l)}$. **Immagine**: le potenze di $\sigma$ con esponente pari, $\{\mathrm{id}, \sigma^2, \sigma^4\}$. **Nucleo**: $2k$ multiplo di 6, cioè $k$ multiplo di 3: $\{[0], [3], [6], [9], [12], [15]\}$. È la soluzione ufficiale.
+
+### Errori da evitare
+
+- Saltare la buona definizione e partire dall'omomorfismo: è il primo punto, e vale punti.
+- Controllare la buona definizione con il modulo di arrivo invece che con quello di partenza: il rappresentante cambia di multipli del modulo di **partenza**.
+- Scrivere il nucleo come insieme di interi quando il dominio è $\mathbb{Z}_N$: sono classi, e sono in numero finito.
+- Usare $\varphi(ab) = \varphi(a)\varphi(b)$ con due fattori che hanno un divisore comune.
+- In RSA, calcolare $d$ come inverso di $e$ modulo $n$: è modulo $\varphi(n)$.
+
+## Quiz
+
+```quiz
+D: (Prova scritta del 2021/22, problema 1.) In $S_9$ la permutazione $\pi$ ha periodo 20, e $f : \mathbb{Z}_8 \to S_9$ è data da $f(\bar k) = \pi^{5k}$. Qual è il nucleo di $f$?
++ $\{\bar 0, \bar 4\}$
+- $\{\bar 0\}$
+- $\{\bar 0, \bar 2, \bar 4, \bar 6\}$
+- $4\mathbb{Z}$
+- $\{\bar 0, \bar 5\}$
+= $5k$ dev'essere multiplo di 20, cioè $k$ multiplo di 4: nelle classi modulo 8 sono $\bar 0$ e $\bar 4$. La più insidiosa è $4\mathbb{Z}$: l'idea è giusta, ma il dominio è $\mathbb{Z}_8$ e il nucleo è fatto di classi, non di interi.
+
+D: (Appello del 03/02/2026, problema 2, versione A.) La funzione $f : \mathbb{Z}_{20} \to \mathbb{Z}_{11}^\times$, $[n]_{20} \mapsto [2]_{11}^n$, è un omomorfismo ben definito. Sapendo che $[2]_{11}$ ha periodo 10, $f$ è iniettiva?
++ no: il nucleo è $\{[0], [10]\}$
+- sì: il nucleo è $\{[0]\}$
+- no: il nucleo è $\{[0], [5], [10], [15]\}$
+- sì: perché 2 genera $\mathbb{Z}_{11}^\times$
+- no: perché $f$ non è suriettiva
+= $2^n \equiv 1$ modulo 11 quando 10 divide $n$, e in $\mathbb{Z}_{20}$ succede per 0 e per 10. La più insidiosa è «sì: perché 2 genera $\mathbb{Z}_{11}^\times$»: quello rende $f$ suriettiva, non iniettiva; il dominio ha 20 elementi e il gruppo di arrivo 10.
+
+D: (Riepilogo degli esami del 2018, esercizio 2.) Con $\sigma = (1\,4)(2\,5\,3)$ e $f : \mathbb{Z}_{18} \to S_5$, $f([k]) = \sigma^{2k}$, quanti elementi ha l'immagine di $f$?
+N: 3
+= $\sigma$ ha periodo 6, e le potenze con esponente pari sono tre: l'identità, $\sigma^2$ e $\sigma^4$.
+
+D: (Libro, esercizio 7.1.) Quale di queste regole **non** definisce una funzione?
++ $\mathbb{Z}_{14} \to \mathbb{Z}_{15}$, $[k] \mapsto [5k]$
+- $\mathbb{Z}_8 \to \mathbb{Z}_{12}$, $[k] \mapsto [3k]$
+- $\mathbb{Z}_{12} \to \mathbb{Z}_{16}$, $[k] \mapsto [4k]$
+- $\mathbb{Z}_{21} \to \mathbb{Z}_{42}$, $[k] \mapsto [2k + 3]$
+- $\mathbb{Z}_{10} \to \mathbb{Z}_6$, $[k] \mapsto [3k]$
+= Cambiando $k$ in $k + 14$ il risultato cambia di 70, che non è multiplo di 15. La più insidiosa è $[k] \mapsto [2k + 3]$ da $\mathbb{Z}_{21}$ a $\mathbb{Z}_{42}$: non è un omomorfismo, ma è ben definita, perché il risultato cambia di 42.
+
+D: La funzione $\mathbb{Z}_N \to \mathbb{Z}_M$ che manda $[n]_N$ in $[n]_M$ è ben definita esattamente quando:
++ $M$ divide $N$
+- $N$ divide $M$
+- $\mathrm{MCD}(M, N) = 1$
+- $M$ è più piccolo di $N$
+- $M$ e $N$ sono primi
+= Due numeri che differiscono di un multiplo di $N$ devono differire di un multiplo di $M$. La più insidiosa è «$M$ è più piccolo di $N$»: non basta, da $\mathbb{Z}_8$ a $\mathbb{Z}_5$ la regola non funziona.
+
+D: (Riepilogo degli esami del 2017, esercizio 3.) Quanti sono gli elementi invertibili di $\mathbb{Z}_{12} \times \mathbb{Z}_{10}$, cioè le coppie con tutte e due le componenti invertibili?
++ 16
+- 8
+- 120
+- 32
+- 40
+= $\varphi(12)\varphi(10) = 4 \cdot 4$. La più insidiosa è 32: è il numero per l'altro prodotto dello stesso esercizio, $\mathbb{Z}_8 \times \mathbb{Z}_{15}$, dove $\varphi(8)\varphi(15) = 4 \cdot 8$.
+
+D: Quanto vale $\varphi(24)$?
++ 8
+- 4
+- 12
+- 6
+- 23
+= $24 = 3 \cdot 8$ con fattori senza divisori comuni: $\varphi(3)\varphi(8) = 2 \cdot 4$. La più insidiosa è 4: viene da $\varphi(4)\varphi(6)$, ma 4 e 6 hanno il divisore comune 2 e la regola non si applica.
+
+D: In RSA con $p = 3$, $q = 11$ ed $e = 3$, qual è l'esponente segreto $d$?
+N: 7
+= $\varphi(33) = 2 \cdot 10 = 20$, e $3 \cdot 7 = 21$ dà resto 1 nella divisione per 20.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: due nomi
+Scrivi tre rappresentanti diversi della classe $[5]_{12}$.
+::: soluzione
+Per esempio 5, 17, $-7$: differiscono di multipli di 12.
+:::
+
+::: esercizio base Riscaldamento: ridurre il modulo
+In quale classe modulo 4 va la classe $[10]_{12}$ con la riduzione del modulo? E $[7]_{12}$?
+::: soluzione
+$[10]_4 = [2]_4$ e $[7]_4 = [3]_4$.
+:::
+
+::: esercizio base Riscaldamento: la coppia dei resti
+Quale coppia in $\mathbb{Z}_3 \times \mathbb{Z}_5$ corrisponde alla classe $[13]_{15}$?
+::: soluzione
+$13$ dà resto 1 modulo 3 e resto 3 modulo 5: $(\bar 1, \bar 3)$.
+:::
+
+::: esercizio base Riscaldamento: Eulero di un prodotto
+Calcola $\varphi(77)$ e $\varphi(60)$.
+::: soluzione
+$\varphi(77) = \varphi(7)\varphi(11) = 6 \cdot 10 = 60$. $60 = 4 \cdot 3 \cdot 5$: $\varphi(60) = 2 \cdot 2 \cdot 4 = 16$.
+:::
+
+::: esercizio medio Ben definite o no (libro, esercizio 7.2)
+Verifica che le funzioni $\mathbb{Z}_{10} \to \mathbb{Z}_6$, $[k] \mapsto [3k]$ e $\mathbb{Z}_{42} \to \mathbb{Z}_{36}$, $[k] \mapsto [6k]$ sono omomorfismi ben definiti e calcolane il nucleo.
+::: soluzione
+Prima: $3 \cdot 10 = 30$ è multiplo di 6, quindi è ben definita; $3(h + k) = 3h + 3k$; nucleo: $3k$ multiplo di 6, cioè $k$ pari: $\{\bar 0, \bar 2, \bar 4, \bar 6, \bar 8\}$. Seconda: $6 \cdot 42 = 252 = 36 \cdot 7$, ben definita; nucleo: $6k$ multiplo di 36, cioè $k$ multiplo di 6: $\{\bar 0, \bar 6, \bar{12}, \bar{18}, \bar{24}, \bar{30}, \bar{36}\}$.
+:::
+
+::: esercizio medio Un sistema di due congruenze
+Trova il numero tra 0 e 34 che dà resto 3 nella divisione per 5 e resto 2 nella divisione per 7.
+::: soluzione
+I numeri con resto 2 modulo 7: 2, 9, 16, 23, 30. I loro resti modulo 5: 2, 4, 1, 3, 0. È 23. Per la proposizione 7.16 è l'unico, perché 5 e 7 non hanno divisori comuni.
+:::
+
+::: esercizio esame Ben definita, omomorfismo, nucleo
+«In $S_7$ sia $\alpha = (1\,2\,3\,4)(5\,6\,7)$. Verificare che $f : \mathbb{Z}_{24} \to S_7$, $f(\bar k) = \alpha^{3k}$, è ben definita ed è un omomorfismo. Determinarne nucleo e immagine.»
+::: soluzione
+$\alpha$ ha periodo $\mathrm{mcm}(4, 3) = 12$. **Ben definita**: $3(k + 24t) = 3k + 72t$, e 72 è multiplo di 12. **Omomorfismo**: $\alpha^{3(h + k)} = \alpha^{3h} \circ \alpha^{3k}$. **Nucleo**: $3k$ multiplo di 12, cioè $k$ multiplo di 4: $\{\bar 0, \bar 4, \bar 8, \bar{12}, \bar{16}, \bar{20}\}$. **Immagine**: le potenze di $\alpha$ con esponente multiplo di 3: $\mathrm{id}$, $\alpha^3$, $\alpha^6$, $\alpha^9$. Sono 4 elementi, e $6 \cdot 4 = 24$: il numero di elementi del nucleo per quello dell'immagine dà l'ordine del dominio.
+:::
+
+::: esercizio difficile Perché non isomorfi
+Spiega perché $\mathbb{Z}_4$ e $\mathbb{Z}_2 \times \mathbb{Z}_2$, tutti e due con la somma e con 4 elementi, non sono isomorfi.
+::: soluzione
+In $\mathbb{Z}_2 \times \mathbb{Z}_2$ ogni elemento sommato con sé stesso dà $(\bar 0, \bar 0)$: tutti gli elementi diversi dal neutro hanno periodo 2. In $\mathbb{Z}_4$ la classe $\bar 1$ ha periodo 4. Un isomorfismo conserva le potenze, e quindi il periodo: un elemento di periodo 4 dovrebbe andare in un elemento di periodo 4, che dall'altra parte non c'è.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cosa vuol dire che una funzione sulle classi resto è ben definita?
+Che il risultato non dipende dal rappresentante scelto: due numeri della stessa classe danno lo stesso valore.
+:::
+
+::: domanda Quando la riduzione da Z_N a Z_M è ben definita?
+Quando M divide N.
+:::
+
+::: domanda Quando la funzione che manda la classe di k modulo N in g alla k è ben definita?
+Quando il periodo di g divide N, cioè quando g alla N è il neutro.
+:::
+
+::: domanda Che cosa dice la proposizione sul prodotto di due moduli?
+Se a e b non hanno divisori comuni, la funzione che manda una classe modulo ab nella coppia dei suoi resti modulo a e modulo b è un isomorfismo.
+:::
+
+::: domanda Come funziona RSA, in due frasi?
+Chi riceve pubblica il prodotto n di due primi e un esponente e, e tiene segreto l'inverso d di e modulo la funzione di Eulero di n. Chi spedisce eleva il messaggio a e modulo n; chi riceve eleva a d e ritrova il messaggio, per il teorema di Eulero.
+:::
+
+## Glossario
+
+```glossario
+Ben definita | Detto di una funzione sulle classi resto il cui valore non dipende dal rappresentante scelto.
+Rappresentante | Un numero qualsiasi della classe resto, usato per scriverla.
+Riduzione del modulo | La funzione che legge una classe modulo N come classe modulo un divisore M di N.
+Gruppo prodotto | Le coppie fatte da un elemento di un gruppo e uno di un altro, con l'operazione componente per componente.
+Teorema cinese del resto | Un sistema di due congruenze con moduli senza divisori comuni ha una sola soluzione modulo il prodotto dei moduli.
+Moltiplicatività | La proprietà della funzione di Eulero: il valore su un prodotto di fattori senza divisori comuni è il prodotto dei valori.
+RSA | Algoritmo di cifratura a chiave pubblica basato sul teorema di Eulero e sulla difficoltà di fattorizzare.
+Chiave pubblica | In RSA, la coppia fatta dal prodotto dei due primi e dall'esponente per cifrare.
+```
+
+## Checklist
+
+```checklist
+- So spiegare che cosa vuol dire «ben definita» e controllarlo cambiando rappresentante.
+- So quando la riduzione del modulo è ben definita.
+- So decidere se una funzione del tipo k va in a per k tra classi resto è ben definita, e calcolarne il nucleo.
+- So trattare una funzione dalle classi resto alle potenze di una permutazione: ben definita, omomorfismo, nucleo, immagine.
+- So perché le classi modulo ab corrispondono alle coppie di classi quando a e b non hanno divisori comuni.
+- So calcolare la funzione di Eulero di un prodotto, e quando la regola non vale.
+- So raccontare come funziona RSA e perché torna il messaggio.
+```
+
+## Fonti
+
+- A. Mori, *Lezioni di Matematica Discreta* (testo del canale B), cap. 7 «Aritmetica modulare»: pp. 134–135 (proposizioni 7.6, 7.7 e 7.8, l'esempio di 8 e 5), pp. 139–142 (proposizioni 7.16 e 7.17 con le dimostrazioni, l'esempio di 24, nota 7.19), pp. 149–150 (nota 7.27 su RSA), esercizi 7.1 e 7.2 (soluzioni mie).
+- Diario delle lezioni del canale B 2025/26, lezione 24.
+- Prova scritta del 2021/22, problema 1; appello di Matematica Discreta del 03/02/2026; riepilogo degli esami del 2018, esercizio 2; riepilogo degli esami del 2017, esercizio 3. Tutti con le soluzioni ufficiali.
+- L'esempio di RSA con $n = 33$ è mio. Tutti i conti sono ricontrollati con un programma.
 
 
 ---
@@ -93881,6 +97468,7 @@ corso: MDAG
 modulo: AG
 lezione: L22
 titolo: Lo spazio euclideo I
+data: 2026-12-01
 docenti: Reto Buzano e Marco Radeschi
 sopratitolo: Parte 2 (modB) · Algebra lineare e Geometria · Canali A, B e C · Lezione L22
 descrizione: >-
@@ -93915,7 +97503,7 @@ genera_html: true
 - All'esame servono due cose: riconoscere una matrice ortogonale nel quiz e usare il prodotto vettoriale nei problemi su rette e piani.
 
 > [!CANALI]
-> Le dispense di Algebra lineare e Geometria sono le stesse per i canali A, B e C (Buzano insegna nei canali A e B, Radeschi nei canali B e C), quindi questi appunti valgono per tutti e tre. Cambiano solo i giorni delle lezioni: gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)). Esame e quiz sono comuni.
+> Algebra lineare e Geometria ha **le stesse dispense e la stessa prova** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di martedì 01/12/2026, dalle 9 alle 11, con Reto Buzano e Marco Radeschi (dal calendario ufficiale del canale B). Le dispense hanno una lezione per incontro, e questa è la lezione 22. Gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)).
 
 ## Movimenti che non deformano (p. 111)
 
@@ -95943,6 +99531,7 @@ corso: MDAG
 modulo: AG
 lezione: L23
 titolo: Lo spazio euclideo II
+data: 2026-12-02
 docenti: Reto Buzano e Marco Radeschi
 sopratitolo: Parte 2 (modB) · Algebra lineare e Geometria · Canali A, B e C · Lezione L23
 descrizione: >-
@@ -95977,7 +99566,7 @@ genera_html: true
 - Per **intersecare** si fanno tre tipi di conti: si mettono insieme le prove, si mette la ricetta dentro la prova, oppure si uguagliano due ricette.
 
 > [!CANALI]
-> Le dispense di Algebra lineare e Geometria sono le stesse per i canali A, B e C (Buzano insegna nei canali A e B, Radeschi nei canali B e C), quindi questi appunti valgono per tutti e tre. Cambiano solo i giorni delle lezioni: gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)). Esame e quiz sono comuni.
+> Algebra lineare e Geometria ha **le stesse dispense e la stessa prova** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di mercoledì 02/12/2026, dalle 11 alle 13, con Reto Buzano e Marco Radeschi (dal calendario ufficiale del canale B). Le dispense hanno una lezione per incontro, e questa è la lezione 23. Gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)).
 
 ## Da dove ripartiamo: il prodotto vettoriale (pp. 114–116)
 
@@ -97040,6 +100629,7 @@ corso: MDAG
 modulo: AG
 lezione: L24
 titolo: Lo spazio euclideo III
+data: 2026-12-03
 docenti: Reto Buzano e Marco Radeschi
 sopratitolo: Parte 2 (modB) · Algebra lineare e Geometria · Canali A, B e C · Lezione L24
 descrizione: >-
@@ -97073,7 +100663,7 @@ genera_html: true
 - All'esame non c'è la calcolatrice: gli angoli si lasciano come $\arccos\frac 13$, le distanze come $\frac{2}{7}\sqrt{133}$, e vanno riconosciuti i valori notevoli.
 
 > [!CANALI]
-> Le dispense di Algebra lineare e Geometria sono le stesse per i canali A, B e C (Buzano insegna nei canali A e B, Radeschi nei canali B e C), quindi questi appunti valgono per tutti e tre. Cambiano solo i giorni delle lezioni: gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)). Esame e quiz sono comuni.
+> Algebra lineare e Geometria ha **le stesse dispense e la stessa prova** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di giovedì 03/12/2026, dalle 11 alle 13, con Reto Buzano e Marco Radeschi (dal calendario ufficiale del canale B). Le dispense hanno una lezione per incontro, e questa è la lezione 24. Gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)).
 
 ## Angoli e distanze: l'idea (p. 122)
 

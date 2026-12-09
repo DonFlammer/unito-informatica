@@ -2,6 +2,7 @@
 corso: FDA
 lezione: "25"
 titolo: "Algebre di Boole: deduzioni equazionali"
+data: 2026-11-27
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 25 · Libro, parte 2, §11.3
 simboli_logici: si

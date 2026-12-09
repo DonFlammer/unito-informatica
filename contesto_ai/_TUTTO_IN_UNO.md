@@ -28363,6 +28363,14 @@ Il canale C è partito con le slide "Azzeramento" e "Rappresentazione", in linea
 - lun 23/11: sezione 3.2 dalla 3.2.26 (definizione della concatenazione di stringhe) fino alla fine: definizione di sottostringa, iniettività e suriettività dell'inversione di stringhe, suriettività e non iniettività della composizione di stringhe; sezione 3.3: relazioni riflessive, simmetriche e antisimmetriche, fino all'esempio 3.3.15 (una relazione sia simmetrica sia antisimmetrica). Negli appunti è la lezione 23.
 - gio 26/11: sezioni 11.1 e 11.2, circuiti combinatori e loro proprietà; sezione 11.3, algebre di Boole. Negli appunti è la lezione 24.
 - ven 27/11: sezione 11.3, algebre di Boole e deduzioni equazionali. Negli appunti è la lezione 25, scritta prima della lezione.
+- Le lezioni 27, 28 e 29 del docente, tra il 27/11 e il 10/12, non le ho: mi manca il diario. Negli appunti sarebbero la 26, la 27 e la 28.
+- gio 10/12, 9–11 (prevista): sezione 12.1, circuiti sequenziali e macchine a stati finiti. Flip-flop come implementazione della macchina a stati finiti per la memoria di 1 bit. Negli appunti è la lezione 29, scritta prima della lezione.
+- ven 11/12, 11–13 (prevista): sezione 12.2, automi a stati finiti; sezione 12.3, linguaggi e grammatiche, con particolare riferimento alle grammatiche regolari. Omessi l'esempio 12.3.9 e le grammatiche di Lindenmayer (dalla definizione 12.3.17 in poi). Negli appunti è la lezione 30, scritta prima della lezione.
+- lun 14/12, 9–11 (prevista): sezione 12.4, equivalenza tra grammatiche regolari e automi non deterministici a stati finiti. Negli appunti è la lezione 31, scritta prima della lezione.
+- gio 17/12, 9–11 (prevista): sezione 12.5, equivalenza tra grammatiche regolari, automi deterministici e automi non deterministici a stati finiti. Negli appunti è la lezione 32, scritta prima della lezione.
+- ven 18/12, 11–13 (prevista): principio del minimo; ripasso sulle lezioni 19–22 del docente (prove per induzione e invarianti); esempio di un quiz su questi argomenti. Negli appunti è la lezione 33, scritta prima della lezione.
+- ven 08/01/2027, 11–13 (recupero, previsto): ripasso sul capitolo 3.3 dalla 3.3.15 alla fine: relazioni transitive, di ordine parziale e di ordine totale; esempio 3.3.27 sull'intersezione e l'unione di relazioni transitive; relazioni di equivalenza; due quiz sulle proprietà delle relazioni. Omesse le sezioni 3.4, 3.5 e 3.6 e il capitolo 5. Negli appunti è la lezione 34, scritta prima della lezione.
+- lun 11/01/2027, 9–11 (recupero, previsto): simulazione d'esame, con le due simulazioni della pagina d'esame; il docente ricorda che non ci si può preparare facendo solo simulazioni e vecchi compiti. Negli appunti è la lezione 35, scritta prima della lezione.
 
 ## Materiale
 
@@ -45278,6 +45286,7 @@ Algebra di Boole | Insieme con due operazioni, un complemento, uno 0 e un 1 che 
 corso: FDA
 lezione: "25"
 titolo: "Algebre di Boole: deduzioni equazionali"
+data: 2026-11-27
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 25 · Libro, parte 2, §11.3
 simboli_logici: si
@@ -45949,6 +45958,4052 @@ Principio di dualità | Il duale di un teorema sulle algebre di Boole è ancora 
 - Johnsonbaugh, parte 2 del libro di testo, §11.3: risposte ufficiali alle domande di ripasso (da 1 a 9), agli esercizi 2, 7, 8, 11, 14, 15, 18, 21 e 23 e all'autoverifica del capitolo 11 (domanda 4), nell'appendice «Soluzioni di altri esercizi del testo» (Moodle del canale A, aperto agli ospiti). Da lì vengono gli enunciati delle leggi, le deduzioni dell'assorbimento e dell'esercizio 13, i tre duali e l'esempio dei divisori di 6. Il libro non ce l'ho: i testi degli esercizi citati sono ricostruiti dalle risposte.
 - Simulazione d'esame 2 del 2023/24, quiz sulle algebre booleane (dalla copia compilata da uno studente, ricontrollata).
 - Le altre deduzioni, i disegni, i quiz e gli esercizi sono di questi appunti; le leggi le ho ricontrollate con un programma nelle algebre dei bit, dei sottoinsiemi e dei divisori di 6 e di 30.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/29_circuiti_sequenziali_macchine_stati_finiti.md -->
+> File: `contesto_ai/FDA/lezioni/29_circuiti_sequenziali_macchine_stati_finiti.md`
+
+```yaml
+corso: FDA
+lezione: "29"
+titolo: "Circuiti sequenziali e macchine a stati finiti"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 29 · Libro, parte 2, §12.1
+descrizione: >-
+  Appunti della lezione 29 di Fondamenti dell'Informatica (canale B): circuiti combinatori e sequenziali, il ritardo
+  unitario, il sommatore seriale, la definizione di macchina a stati finiti con funzione di transizione e funzione di
+  uscita, il diagramma di transizione, stringhe di ingresso e di uscita, il sommatore seriale e il flip-flop SR come
+  macchine a stati finiti, e il quiz delle simulazioni d'esame sulla macchina con quattro stati.
+lede: >-
+  Un circuito combinatorio risponde solo a quello che riceve adesso. Un circuito sequenziale ricorda: la sua risposta
+  dipende anche da quello che è successo prima. La macchina a stati finiti è il modo di descrivere questo ricordo con
+  un numero finito di situazioni, gli stati, e una tabella che dice come si passa dall'una all'altra.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §12.1
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: prevista per giovedì 10/12, 9–11
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 30 del docente); risposte ufficiali alle domande di ripasso e agli
+  esercizi del §12.1 e all'autoverifica del capitolo 12 (appendice pubblicata sul Moodle del canale A); simulazioni
+  d'esame 1 e 2 del 2023/24, quiz sulla macchina a stati finiti e sul flip-flop
+appunti_html: appunti/FDA/29_circuiti_sequenziali_macchine_stati_finiti.html
+genera_html: true
+```
+
+## In breve
+
+- Un circuito è **combinatorio** se l'uscita dipende solo dagli ingressi di adesso, **sequenziale** se dipende anche dalla storia passata. Il ricordo della storia è lo **stato**.
+- Il **ritardo unitario** restituisce al tempo $t$ il bit ricevuto al tempo $t - 1$. Con un sommatore completo e un ritardo per il riporto si costruisce il **sommatore seriale**.
+- Una **macchina a stati finiti** è fatta di sei cose: simboli di ingresso, simboli di uscita, stati, una funzione che dà lo stato successivo, una funzione che dà l'uscita, uno stato iniziale.
+- Il **diagramma di transizione** ha un cerchio per stato e una freccia per ogni coppia stato-ingresso, con l'etichetta `ingresso/uscita`.
+- Con una **stringa di ingresso** la macchina produce una stringa di uscita della stessa lunghezza: si segue una freccia per simbolo.
+- Il **flip-flop SR** è la macchina a stati finiti che ricorda un bit: due stati, e tre ingressi che dicono «metti a 1», «metti a 0», «tieni».
+
+> [!CANALI]
+> **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, prevista per giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula va diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
+>
+> **Mancano tre lezioni.** Le lezioni 27, 28 e 29 del docente, che qui sarebbero la 26, la 27 e la 28, non ci sono: di quelle non ho il diario.
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi. Il canale A (Cardone) segue le proprie note; l'ordine degli argomenti può essere diverso.
+>
+> **Che cosa ho usato.** Il libro Pearson non ce l'ho. Le definizioni vengono dalle risposte ufficiali alle domande di ripasso del §12.1, che le riportano per intero; i numeri degli esempi del libro non li conosco, e gli esempi di questa lezione sono un esercizio del libro di cui l'appendice dà la soluzione e altri scelti da me. Tutte le tabelle e le stringhe di uscita sono controllate con un programma.
+
+## Circuiti che ricordano
+
+Premi il tasto di una calcolatrice e sul visore compare una cifra: quello che vedi dipende dal tasto premuto adesso **e** dai tasti premuti prima. Un distributore accetta un'altra moneta oppure consegna il caffè a seconda di quanto è già stato inserito. Sono sistemi con una memoria.
+
+I circuiti della [lezione 24](24_circuiti_combinatori_algebre_boole.html) non ne hanno: sono **combinatori**. L'uscita è una funzione degli ingressi di quel momento, e con gli stessi ingressi danno sempre la stessa uscita.
+
+> [!DEF] Circuito combinatorio e circuito sequenziale
+> Un circuito è **combinatorio** se la sua uscita dipende solo dai valori degli ingressi in quel momento. È **sequenziale** se l'uscita dipende dagli ingressi e dallo **stato** del circuito, cioè da quello che è successo prima.
+
+**Come si legge.** In uno schema la differenza si vede: in un circuito sequenziale c'è almeno un filo che torna indietro, dall'uscita di una porta all'ingresso di una porta precedente. È quel filo che tiene il ricordo. Le simulazioni d'esame lo chiedono così: «Il circuito considerato è combinatorio? È sequenziale?». Il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), con le due uscite incrociate, è sequenziale.
+
+Nei circuiti sequenziali il tempo va a scatti, scanditi da un orologio: $t = 0, 1, 2, \dots$ A ogni scatto il circuito legge gli ingressi, produce un'uscita e, se serve, cambia stato.
+
+Il componente più piccolo con memoria:
+
+> [!DEF] Ritardo unitario (libro, §12.1, domanda di ripasso 1)
+> Un **ritardo unitario** riceve in ingresso al tempo $t$ un bit $x_t$ e dà in uscita $x_{t-1}$, il bit che aveva ricevuto al tempo $t - 1$.
+
+**Come si legge.** È una scatola che tiene un bit per uno scatto: quello che entra adesso esce al prossimo giro. Con la sequenza di ingressi 1, 0, 1, 1 le uscite sono, dal secondo scatto, 1, 0, 1.
+
+::: prova Un circuito ha due ingressi, una porta AND e una porta NOT, e nessun filo torna indietro. È combinatorio o sequenziale?
+Combinatorio: senza fili che tornano indietro l'uscita dipende solo dagli ingressi di quel momento.
+:::
+
+> [!RICORDA]
+> - Combinatorio: uscita = funzione degli ingressi di adesso.
+> - Sequenziale: uscita = funzione degli ingressi e dello stato.
+> - Ritardo unitario: esce al tempo $t$ quello che è entrato al tempo $t - 1$.
+
+## Il sommatore seriale
+
+Due numeri binari si sommano come in colonna: una coppia di cifre alla volta, da destra, portandosi dietro il riporto. Il **sommatore seriale** fa proprio questo. Riceve i due numeri un bit alla volta, a partire dai bit meno significativi, e a ogni scatto emette un bit della somma.
+
+Dentro ci sono due pezzi: un sommatore completo, che è combinatorio e somma tre bit dando una cifra e un riporto, e un ritardo unitario, che tiene il riporto fino allo scatto dopo.
+
+```grafico
+titolo: Lo schema del sommatore seriale. Il sommatore completo riceve i due bit di questo scatto e il riporto dello scatto prima; dà il bit della somma e un riporto nuovo, che passa nel ritardo e torna in ingresso al prossimo scatto. Il filo che torna indietro è quello che rende il circuito sequenziale
+x: 0 10
+y: 0.4 6.2
+assi: no
+griglia: no
+poligono: 3.2 2.6 6.8 2.6 6.8 5.0 3.2 5.0 | blu | pieno
+testo: 5 4.15 | blu | "sommatore"
+testo: 5 3.45 | blu | "completo"
+freccia: 1.4 4.5 3.15 4.5 | grigio
+testo: 0.8 4.5 | grigio | "x"
+freccia: 1.4 3.8 3.15 3.8 | grigio
+testo: 0.8 3.8 | grigio | "y"
+freccia: 6.8 4.3 8.6 4.3 | verde
+testo: 9.2 4.3 | verde | "s"
+poligono: 3.9 0.8 6.1 0.8 6.1 1.7 3.9 1.7 | ambra | pieno
+testo: 5 1.25 | ambra | "ritardo"
+segmento: 6.8 3.2 7.8 3.2 | ambra
+segmento: 7.8 3.2 7.8 1.25 | ambra
+freccia: 7.8 1.25 6.15 1.25 | ambra
+segmento: 3.9 1.25 2.2 1.25 | ambra
+segmento: 2.2 1.25 2.2 3.1 | ambra
+freccia: 2.2 3.1 3.15 3.1 | ambra
+testo: 8.9 2.2 | ambra | "riporto"
+testo: 5 5.65 | grigio | "un bit di x e uno di y per scatto"
+```
+
+Un esempio: $0110 + 0111$, cioè 6 più 7. I bit entrano da destra.
+
+| Scatto | bit di $x$ | bit di $y$ | riporto in ingresso | bit della somma | riporto in uscita |
+|---|---|---|---|---|---|
+| 0 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 1 |
+| 2 | 1 | 1 | 1 | 1 | 1 |
+| 3 | 0 | 0 | 1 | 1 | 0 |
+
+I bit della somma escono nell'ordine 1, 0, 1, 1, dal meno significativo: il numero è $1101$, cioè 13.
+
+Allo scatto 1 e allo scatto 2 il circuito riceve **gli stessi ingressi**, 1 e 1, e risponde in modo diverso: prima 0 e poi 1. La differenza la fa il riporto che ha in memoria. Un circuito combinatorio non potrebbe.
+
+::: prova Fai la tabella del sommatore seriale per $011 + 011$. Quali bit escono, e in che ordine?
+Scatto 0: 1 e 1, riporto 0: somma 0, riporto 1. Scatto 1: 1 e 1, riporto 1: somma 1, riporto 1. Scatto 2: 0 e 0, riporto 1: somma 1, riporto 0. Escono 0, 1, 1: il numero è $110$, cioè 6.
+:::
+
+> [!RICORDA]
+> - Sommatore seriale: un sommatore completo più un ritardo per il riporto.
+> - Stessi ingressi, uscite diverse: dipende dal riporto ricordato.
+
+## La macchina a stati finiti
+
+Per descrivere il sommatore seriale non servono i fili. Basta sapere tre cose: in quali situazioni può trovarsi, qui «ho un riporto» e «non ho un riporto»; che cosa emette in ogni situazione per ogni ingresso; in quale situazione passa. È questo il modello.
+
+> [!DEF] Macchina a stati finiti (libro, §12.1, domanda di ripasso 3)
+> Una **macchina a stati finiti** $M = (I, O, S, f, g, \sigma)$ è fatta di:
+>
+> - un insieme finito $I$ di **simboli di ingresso**;
+> - un insieme finito $O$ di **simboli di uscita**;
+> - un insieme finito $S$ di **stati**;
+> - una **funzione di stato successivo** $f$ da $S \times I$ in $S$;
+> - una **funzione di uscita** $g$ da $S \times I$ in $O$;
+> - uno **stato iniziale** $\sigma$, che è un elemento di $S$.
+
+**Come si legge.** La macchina è sempre in uno stato. Quando arriva un simbolo di ingresso guarda la coppia (stato in cui si trova, simbolo arrivato): la funzione $g$ dice che cosa emettere, la funzione $f$ dice in quale stato andare. Tutte e due sono funzioni su $S \times I$: per **ogni** stato e **ogni** simbolo c'è una risposta, e una sola. «Finiti» si riferisce al numero di stati: la memoria della macchina è limitata.
+
+Un esempio, che è l'esercizio 6 del §12.1: $I = \{a, b\}$, $O = \{0, 1\}$, $S = \{\sigma_0, \sigma_1\}$, stato iniziale $\sigma_0$. Le due funzioni si scrivono in una tabella, con una riga per stato:
+
+| Stato | $f$ con `a` | $f$ con `b` | $g$ con `a` | $g$ con `b` |
+|---|---|---|---|---|
+| $\sigma_0$ | $\sigma_1$ | $\sigma_0$ | 0 | 1 |
+| $\sigma_1$ | $\sigma_1$ | $\sigma_1$ | 1 | 1 |
+
+La prima riga si legge: «nello stato $\sigma_0$, se arriva `a` vado in $\sigma_1$ ed emetto 0; se arriva `b` resto in $\sigma_0$ ed emetto 1».
+
+::: prova Nella macchina della tabella, quanto valgono $f(\sigma_1, b)$ e $g(\sigma_0, a)$? Da quante caselle è fatta la tabella di una macchina con 4 stati e 3 simboli di ingresso?
+$f(\sigma_1, b) = \sigma_1$ e $g(\sigma_0, a) = 0$. Con 4 stati e 3 simboli le coppie sono 12: dodici caselle per $f$ e dodici per $g$.
+:::
+
+> [!RICORDA]
+> - Sei componenti: $I$, $O$, $S$, $f$, $g$, $\sigma$.
+> - $f$ dà lo stato successivo, $g$ l'uscita; tutte e due dipendono da stato e ingresso.
+> - Per ogni coppia stato-ingresso c'è esattamente una riga di risposta.
+
+## Il diagramma di transizione
+
+La stessa macchina si disegna, e disegnata si legge meglio.
+
+> [!DEF] Diagramma di transizione (libro, §12.1, domanda di ripasso 4)
+> Il **diagramma di transizione** di una macchina a stati finiti è un grafo orientato che ha per vertici gli stati. Una freccia senza partenza indica lo stato iniziale. C'è una freccia da $\sigma_1$ a $\sigma_2$ se esiste un ingresso $i$ con $f(\sigma_1, i) = \sigma_2$; se $g(\sigma_1, i) = o$, la freccia ha l'etichetta $i/o$.
+
+**Come si legge.** Un cerchio per stato. Da ogni cerchio parte una freccia per ogni simbolo di ingresso: l'etichetta `a/0` vuol dire «se arriva `a`, emetto 0 e seguo questa freccia». Una freccia che torna sullo stesso cerchio, un cappio, vuol dire che lo stato non cambia. Due frecce con la stessa partenza e lo stesso arrivo si possono disegnare come una sola con due etichette.
+
+```grafico
+titolo: Il diagramma della macchina dell'esempio. La freccia rossa indica lo stato iniziale $\sigma_0$. Su ogni freccia c'è `ingresso/uscita`: da $\sigma_0$ con `a` si emette 0 e si passa in $\sigma_1$; con `b` si emette 1 e si resta dove si è. Da $\sigma_1$ non si esce più
+x: 0 10
+y: 0.6 4.6
+assi: no
+griglia: no
+cerchio: 2.8 2.6 0.55 | blu
+testo: 2.8 2.6 | blu | "σ0"
+cerchio: 7.2 2.6 0.55 | blu
+testo: 7.2 2.6 | blu | "σ1"
+freccia: 1.5 2.6 2.21 2.6 | accento
+freccia: 3.35 2.6 6.61 2.6 | grigio
+testo: 4.98 2.94 | grigio | "a/0"
+arco: 2.8 3.39 0.36 -1.1 4.24 | grigio
+freccia: 2.5 3.19 2.64 3.07 | grigio
+testo: 2.8 4.05 | grigio | "b/1"
+arco: 7.2 3.39 0.36 -1.1 4.24 | grigio
+freccia: 6.9 3.19 7.04 3.07 | grigio
+testo: 7.2 4.05 | grigio | "a/1"
+arco: 7.2 1.81 0.36 2.04 7.38 | grigio
+freccia: 6.9 2.01 7.04 2.13 | grigio
+testo: 7.2 1.15 | grigio | "b/1"
+```
+
+Per controllare un diagramma: da **ogni** stato deve partire **una e una sola** freccia per ogni simbolo di ingresso. Qui i simboli sono due, e da ogni cerchio partono due frecce.
+
+::: prova Dal diagramma, ricostruisci la riga di $\sigma_1$ della tabella.
+I due cappi di $\sigma_1$ hanno le etichette `a/1` e `b/1`: con `a` resta in $\sigma_1$ ed emette 1, con `b` resta in $\sigma_1$ ed emette 1.
+:::
+
+> [!RICORDA]
+> - Cerchi = stati; freccia entrante senza partenza = stato iniziale.
+> - Etichetta `ingresso/uscita`.
+> - Da ogni stato, una freccia per ogni simbolo di ingresso.
+
+## Stringhe di ingresso e di uscita
+
+Una macchina non riceve un simbolo solo: ne riceve una fila, una **stringa di ingresso**. A ogni simbolo emette un simbolo di uscita, e alla fine ha prodotto una **stringa di uscita** lunga quanto quella di ingresso.
+
+Si procede così: si parte dallo stato iniziale; per ogni simbolo, nell'ordine, si scrive l'uscita e ci si sposta nello stato successivo.
+
+**Esempio svolto.** La macchina di prima riceve `bbab`.
+
+| Passo | Stato | Ingresso | Uscita | Stato successivo |
+|---|---|---|---|---|
+| 1 | $\sigma_0$ | `b` | 1 | $\sigma_0$ |
+| 2 | $\sigma_0$ | `b` | 1 | $\sigma_0$ |
+| 3 | $\sigma_0$ | `a` | 0 | $\sigma_1$ |
+| 4 | $\sigma_1$ | `b` | 1 | $\sigma_1$ |
+
+La stringa di uscita è `1101`.
+
+Che cosa fa questa macchina? Emette 1 a ogni simbolo, tranne una volta: alla **prima** `a` emette 0. Lo stato $\sigma_0$ vuol dire «non ho ancora visto una `a`», lo stato $\sigma_1$ «ne ho già vista una». Dare un significato a parole a ogni stato è il modo per capire una macchina, e anche per progettarne una.
+
+Altre prove: con `abba` l'uscita è `0111`; con `bbbb` è `1111`, perché la `a` non arriva mai.
+
+::: prova Che cosa emette la macchina con la stringa `bab`? In quale stato si trova alla fine?
+`101`. Parte da $\sigma_0$: con `b` emette 1 e resta; con `a` emette 0 e va in $\sigma_1$; con `b` emette 1 e resta in $\sigma_1$.
+:::
+
+> [!RICORDA]
+> - Una stringa di ingresso di $n$ simboli dà una stringa di uscita di $n$ simboli.
+> - Per ogni simbolo: prima l'uscita, poi il cambio di stato.
+> - Ogni stato ha un significato: «che cosa ricordo di quello che ho visto».
+
+## Il sommatore seriale come macchina
+
+Il sommatore seriale deve ricordare una cosa sola, il riporto. Due stati bastano:
+
+- `NC`: non c'è riporto (dall'inglese *no carry*). È lo stato iniziale;
+- `C`: c'è un riporto.
+
+I simboli di ingresso sono le coppie di bit che arrivano a ogni scatto: `00`, `01`, `10`, `11`. I simboli di uscita sono 0 e 1.
+
+| Stato | con `00` | con `01` | con `10` | con `11` |
+|---|---|---|---|---|
+| `NC` | resta in `NC`, emette 0 | resta in `NC`, emette 1 | resta in `NC`, emette 1 | va in `C`, emette 0 |
+| `C` | va in `NC`, emette 1 | resta in `C`, emette 0 | resta in `C`, emette 0 | resta in `C`, emette 1 |
+
+Ogni casella è una somma di tre bit: i due dell'ingresso più il riporto, che vale 0 in `NC` e 1 in `C`. La cifra delle unità è l'uscita; se il totale è 2 o 3, lo stato successivo è `C`.
+
+```grafico
+titolo: Il sommatore seriale come macchina a stati finiti. `NC` è «nessun riporto», `C` è «c'è un riporto». Le etichette sono `coppia di bit/bit della somma`: si cambia stato solo con `11` partendo da `NC` e con `00` partendo da `C`
+x: 0 10
+y: 0.6 5.4
+assi: no
+griglia: no
+cerchio: 2.8 3 0.55 | blu
+testo: 2.8 3 | blu | "NC"
+cerchio: 7.2 3 0.55 | blu
+testo: 7.2 3 | blu | "C"
+freccia: 1.5 3 2.21 3 | accento
+freccia: 3.3 3.22 6.66 3.22 | grigio
+testo: 4.98 3.56 | grigio | "11/0"
+freccia: 6.7 2.78 3.34 2.78 | grigio
+testo: 5.02 2.44 | grigio | "00/1"
+arco: 2.8 3.79 0.36 -1.1 4.24 | grigio
+freccia: 2.5 3.59 2.64 3.47 | grigio
+testo: 2.8 4.45 | grigio | "00/0"
+arco: 2.8 2.21 0.36 2.04 7.38 | grigio
+freccia: 2.5 2.41 2.64 2.53 | grigio
+testo: 2.8 1.55 | grigio | "01/1, 10/1"
+arco: 7.2 3.79 0.36 -1.1 4.24 | grigio
+freccia: 6.9 3.59 7.04 3.47 | grigio
+testo: 7.2 4.45 | grigio | "11/1"
+arco: 7.2 2.21 0.36 2.04 7.38 | grigio
+freccia: 6.9 2.41 7.04 2.53 | grigio
+testo: 7.2 1.55 | grigio | "01/0, 10/0"
+```
+
+Con $0110 + 0111$ le coppie, lette da destra, sono `01`, `11`, `11`, `00`. La macchina emette 1, 0, 1, 1 e passa per gli stati `NC`, `NC`, `C`, `C`, `NC`: sono i numeri della tabella del sommatore.
+
+::: prova La macchina è nello stato `C` e riceve `00`. Che cosa emette, e perché cambia stato?
+Emette 1 e va in `NC`: la somma è $0 + 0 + 1 = 1$, la cifra è 1 e non c'è un riporto nuovo.
+:::
+
+> [!RICORDA]
+> - Sommatore seriale: stati `NC` e `C`, ingressi le coppie di bit, uscita un bit.
+> - Lo stato è il riporto.
+
+## Il flip-flop SR: un bit di memoria
+
+Il flip-flop è il circuito che tiene un bit. Ha due ingressi, $S$ (*set*, «metti a 1») e $R$ (*reset*, «metti a 0»), e un'uscita $Q$.
+
+> [!DEF] Flip-flop SR (libro, §12.1, domanda di ripasso 5)
+> Il **flip-flop SR** è definito dalla tabella:
+>
+> | $S$ | $R$ | $Q$ |
+> |---|---|---|
+> | 1 | 1 | non ammesso |
+> | 1 | 0 | 1 |
+> | 0 | 1 | 0 |
+> | 0 | 0 | 1 se l'ultimo a valere 1 è stato $S$; 0 se è stato $R$ |
+
+**Come si legge.** Con $S = 1$ l'uscita diventa 1; con $R = 1$ diventa 0; con tutti e due a 0 l'uscita **resta com'era**. È l'ultima riga a fare la memoria: per sapere l'uscita non bastano gli ingressi di adesso, serve sapere quale dei due è stato messo a 1 per ultimo. Tutti e due a 1 insieme non si usa.
+
+L'ultima riga dice già quali sono gli stati: «l'ultimo a valere 1 è stato $S$», cioè $Q = 1$, e «l'ultimo a valere 1 è stato $R$», cioè $Q = 0$. Il flip-flop è una macchina a stati finiti:
+
+- simboli di ingresso: le coppie $SR$ ammesse, `10`, `01` e `00`;
+- simboli di uscita: 0 e 1;
+- stati: `Q=0` e `Q=1`;
+- uscita: il valore di $Q$ dopo l'ingresso.
+
+| Stato | con `10` (set) | con `01` (reset) | con `00` (tieni) |
+|---|---|---|---|
+| `Q=0` | va in `Q=1`, emette 1 | resta in `Q=0`, emette 0 | resta in `Q=0`, emette 0 |
+| `Q=1` | resta in `Q=1`, emette 1 | va in `Q=0`, emette 0 | resta in `Q=1`, emette 1 |
+
+```grafico
+titolo: Il flip-flop SR come macchina a stati finiti. Le etichette sono `SR/Q`. Il set `10` porta nello stato di destra, il reset `01` in quello di sinistra; con `00` si resta dove si è, e l'uscita è il bit ricordato
+x: 0 10
+y: 0.6 5.4
+assi: no
+griglia: no
+cerchio: 2.8 3 0.62 | blu
+testo: 2.8 3 | blu | "Q=0"
+cerchio: 7.2 3 0.62 | blu
+testo: 7.2 3 | blu | "Q=1"
+freccia: 1.43 3 2.14 3 | accento
+freccia: 3.38 3.22 6.58 3.22 | grigio
+testo: 4.98 3.56 | grigio | "10/1"
+freccia: 6.62 2.78 3.42 2.78 | grigio
+testo: 5.02 2.44 | grigio | "01/0"
+arco: 2.8 3.86 0.36 -1.1 4.24 | grigio
+freccia: 2.5 3.66 2.64 3.54 | grigio
+testo: 2.8 4.52 | grigio | "00/0"
+arco: 2.8 2.14 0.36 2.04 7.38 | grigio
+freccia: 2.5 2.34 2.64 2.46 | grigio
+testo: 2.8 1.48 | grigio | "01/0"
+arco: 7.2 3.86 0.36 -1.1 4.24 | grigio
+freccia: 6.9 3.66 7.04 3.54 | grigio
+testo: 7.2 4.52 | grigio | "00/1"
+arco: 7.2 2.14 0.36 2.04 7.38 | grigio
+freccia: 6.9 2.34 7.04 2.46 | grigio
+testo: 7.2 1.48 | grigio | "10/1"
+```
+
+È la frase del diario: il flip-flop come implementazione della macchina a stati finiti per la memoria di 1 bit. La macchina, cioè la tabella, dice **che cosa** deve fare una memoria di un bit. Il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), con le sue porte e i due fili incrociati, è un circuito che lo fa.
+
+Un esempio: partendo da `Q=0`, la sequenza di ingressi `00`, `10`, `00`, `00`, `01`, `00`, `10` dà le uscite 0, 1, 1, 1, 0, 0, 1. Dopo il set l'uscita resta 1 per due scatti di «tieni»; dopo il reset resta 0.
+
+Nelle simulazioni d'esame il flip-flop compare come circuito: «Se nell'ingresso alto mettiamo 1 e in quello basso zero, su quale valore si stabilizzerà l'output?». Lì la risposta dipende da come è disegnato, cioè da quale dei due ingressi fa da set; quella domanda è svolta nella [lezione 05](05_esercizi_circuiti_rappresentazioni.html). Le due risposte che non dipendono dal disegno: il circuito **non** è combinatorio, **è** sequenziale.
+
+::: prova Un flip-flop SR è nello stato `Q=1` e riceve `01`, poi `00`, poi `00`. Quali sono le uscite e lo stato finale?
+0, 0, 0, e lo stato finale è `Q=0`: il reset porta a 0, e i due «tieni» lo lasciano lì.
+:::
+
+> [!RICORDA]
+> - Flip-flop SR: `10` mette a 1, `01` mette a 0, `00` tiene, `11` non ammesso.
+> - Come macchina: due stati, `Q=0` e `Q=1`.
+> - È un circuito sequenziale: l'uscita dipende dall'ultimo set o reset.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $x_t$ | «x con t» | il bit in ingresso al tempo $t$ | il ritardo dà $x_{t-1}$ |
+| $M = (I, O, S, f, g, \sigma)$ | «emme» | una macchina a stati finiti con le sue sei componenti | la macchina dell'esercizio 6 |
+| $I$, $O$, $S$ | «i», «o», «esse» | simboli di ingresso, simboli di uscita, stati | $\{a, b\}$, $\{0, 1\}$, $\{\sigma_0, \sigma_1\}$ |
+| $f(\sigma, i)$ | «effe di sigma, i» | lo stato successivo | $f(\sigma_0, a) = \sigma_1$ |
+| $g(\sigma, i)$ | «gi di sigma, i» | il simbolo emesso | $g(\sigma_0, a) = 0$ |
+| $\sigma$ | «sigma» | lo stato iniziale; con un indice, uno stato | $\sigma_0$ |
+| `a/0` | «a barra zero» | etichetta di una freccia: ingresso `a`, uscita 0 | nel diagramma |
+| $S$, $R$, $Q$ | «esse», «erre», «cu» | set, reset e uscita del flip-flop | `10` porta $Q$ a 1 |
+
+## Verso l'esame
+
+L'esame è un quiz su Moodle con nove domande a risposta chiusa. Nelle simulazioni del 2023/24 su questi argomenti ce ne sono due: una sulla macchina a stati finiti disegnata, che è qui sotto, e una sul flip-flop come circuito. Quello che viene chiesto:
+
+1. **eseguire una macchina** su una stringa di ingresso e dare la stringa di uscita;
+2. dire se una certa stringa di uscita **può essere prodotta**, cercando un percorso nel diagramma;
+3. riconoscere un circuito **combinatorio** da uno **sequenziale**;
+4. dire se una macchina **è un automa**, che è l'argomento della [lezione 30](30_automi_linguaggi_grammatiche.html).
+
+### Una domanda d'esame, letta insieme
+
+*Simulazione d'esame 1 del 2023/24.* «Rispondere alle domande sulla macchina a stati finiti M disegnata in Figura. La macchina in Figura può generare l'output 0001? Selezionare l'output generato dalla macchina quando in input gli viene sottoposto `aabbcca`. La macchina in Figura può generare l'output 0101? La macchina in Figura è un automa a stati finiti?»
+
+```grafico
+titolo: La macchina M della simulazione d'esame, ridisegnata. Lo stato iniziale è `B`. I simboli di ingresso sono `a`, `b` e `c`; quelli di uscita 0, 1 e 2. Da `B` le frecce `b/0` e `c/0` vanno tutte e due in `D`
+x: 0 10
+y: 0.2 7.3
+assi: no
+griglia: no
+cerchio: 2.3 5.6 0.55 | blu
+testo: 2.3 5.6 | blu | "A"
+cerchio: 7.7 5.6 0.55 | blu
+testo: 7.7 5.6 | blu | "B"
+cerchio: 2.3 1.9 0.55 | blu
+testo: 2.3 1.9 | blu | "C"
+cerchio: 7.7 1.9 0.55 | blu
+testo: 7.7 1.9 | blu | "D"
+freccia: 9 5.6 8.29 5.6 | accento
+freccia: 2.8 5.82 7.16 5.82 | grigio
+testo: 4.98 6.16 | grigio | "a/1"
+freccia: 7.2 5.38 2.84 5.38 | grigio
+testo: 5.02 5.04 | grigio | "a/2"
+freccia: 2.52 5.1 2.52 2.44 | grigio
+testo: 2.86 3.77 | grigio | "c/2"
+freccia: 2.08 2.4 2.08 5.06 | grigio
+testo: 1.74 3.73 | grigio | "a/0"
+freccia: 7.69 5.05 7.69 2.49 | grigio
+testo: 7.69 3.77 | grigio | "b/0, c/0"
+freccia: 2.8 2.12 7.16 2.12 | grigio
+testo: 4.98 2.46 | grigio | "c/2"
+freccia: 7.2 1.68 2.84 1.68 | grigio
+testo: 5.02 1.34 | grigio | "b/2"
+freccia: 7.24 2.2 2.78 5.26 | grigio
+testo: 4.78 3.4 | grigio | "c/0"
+arco: 2.3 6.39 0.36 -1.1 4.24 | grigio
+freccia: 2 6.19 2.14 6.07 | grigio
+testo: 2.3 7.05 | grigio | "b/0"
+arco: 2.3 1.11 0.36 2.04 7.38 | grigio
+freccia: 2 1.31 2.14 1.43 | grigio
+testo: 2.3 0.45 | grigio | "b/1"
+arco: 7.7 1.11 0.36 2.04 7.38 | grigio
+freccia: 7.4 1.31 7.54 1.43 | grigio
+testo: 7.7 0.45 | grigio | "a/2"
+```
+
+La tabella, letta dal diagramma. Lo stato iniziale è `B`.
+
+| Stato | con `a` | con `b` | con `c` |
+|---|---|---|---|
+| `A` | va in `B`, emette 1 | resta in `A`, emette 0 | va in `C`, emette 2 |
+| `B` | va in `A`, emette 2 | va in `D`, emette 0 | va in `D`, emette 0 |
+| `C` | va in `A`, emette 0 | resta in `C`, emette 1 | va in `D`, emette 2 |
+| `D` | resta in `D`, emette 2 | va in `C`, emette 2 | va in `A`, emette 0 |
+
+**L'output con `aabbcca`.** Si parte da `B` e si segue una freccia per simbolo:
+
+| Passo | Stato | Ingresso | Uscita | Stato successivo |
+|---|---|---|---|---|
+| 1 | `B` | `a` | 2 | `A` |
+| 2 | `A` | `a` | 1 | `B` |
+| 3 | `B` | `b` | 0 | `D` |
+| 4 | `D` | `b` | 2 | `C` |
+| 5 | `C` | `c` | 2 | `D` |
+| 6 | `D` | `c` | 0 | `A` |
+| 7 | `A` | `a` | 1 | `B` |
+
+L'output è `2102201`.
+
+**Può generare 0001?** Qui l'ingresso non è dato: va cercato un percorso che parte da `B` ed emette 0, 0, 0, 1. Da `B` emettono 0 le frecce `b` e `c`, tutte e due verso `D`. Da `D` emette 0 solo `c`, verso `A`. Da `A` emette 0 il cappio `b`. Da `A` emette 1 la freccia `a`. Quindi **sì**: con l'ingresso `bcba`.
+
+**Può generare 0101?** Il primo 0 porta per forza in `D`. Da `D` le uscite possibili sono 2, 2 e 0: un 1 non esce mai. Quindi **no**.
+
+**È un automa a stati finiti?** **No.** Un automa è una macchina con uscite solo 0 e 1, in cui l'uscita dipende solo dallo stato in cui si arriva. Qui i simboli di uscita sono tre, 0, 1 e 2; e in `A`, per esempio, arrivano frecce con uscite diverse.
+
+Le tre risposte coincidono con quelle segnate nella copia svolta che ho; le ho ricontrollate con un programma che prova tutte le stringhe di ingresso di quattro simboli.
+
+> [!METODO] Eseguire una macchina a stati finiti
+> 1. Trova lo stato iniziale: la freccia che entra senza partire da un cerchio.
+> 2. Se il diagramma è intricato, ricopialo in una tabella: una riga per stato, una colonna per simbolo.
+> 3. Per ogni simbolo dell'ingresso scrivi una riga: stato, ingresso, uscita, stato successivo.
+> 4. La stringa di uscita è la colonna delle uscite, letta dall'alto.
+> 5. Per «può generare questo output?»: parti dallo stato iniziale e, per ogni simbolo di uscita, guarda quali frecce lo emettono. Se a un certo punto non ce n'è nessuna in nessuno dei percorsi aperti, la risposta è no.
+
+### Errori da evitare
+
+- Partire dallo stato disegnato per primo, o da quello con la lettera `A`, invece che dallo stato iniziale.
+- Leggere l'etichetta al contrario: in `a/1` l'ingresso è `a` e l'uscita è 1.
+- Emettere l'uscita dello stato di arrivo invece di quella della freccia che si percorre.
+- Confondere la direzione di due frecce parallele tra gli stessi due stati.
+- Rispondere «combinatorio» per un circuito con un filo che torna indietro.
+
+## Quiz
+
+```quiz
+D: Quale di queste descrizioni è quella di un circuito sequenziale?
++ l'uscita dipende dagli ingressi e da quello che è successo prima
+- l'uscita dipende solo dagli ingressi di quel momento
+- il circuito ha più di una porta logica
+- il circuito ha più di un'uscita
+- il circuito contiene almeno una porta NOT
+= Sequenziale vuol dire con memoria: conta anche la storia. La più insidiosa è «l'uscita dipende solo dagli ingressi di quel momento», che è la definizione di circuito combinatorio.
+
+D: Una macchina a stati finiti ha 3 stati e 2 simboli di ingresso. Quante frecce ha il suo diagramma di transizione, contando separatamente quelle con etichette diverse?
+N: 6
+= Una per ogni coppia stato-ingresso: 3 per 2.
+
+D: La macchina con stati $\sigma_0$ e $\sigma_1$ di questa lezione riceve la stringa `abba`. Qual è la stringa di uscita?
++ `0111`
+- `1101`
+- `0110`
+- `1111`
+- `0000`
+= La prima `a` fa emettere 0 e porta in $\sigma_1$, da dove ogni simbolo fa emettere 1. La più insidiosa è `0110`: tratta la seconda `a` come la prima, ma dopo la prima `a` la macchina non torna più in $\sigma_0$.
+
+D: Nel sommatore seriale visto come macchina, in quale stato si va e che cosa si emette dallo stato `C` con l'ingresso `01`?
++ si resta in `C` e si emette 0
+- si va in `NC` e si emette 1
+- si resta in `C` e si emette 1
+- si va in `NC` e si emette 0
+- si resta in `C` e non si emette niente
+= $0 + 1 + 1$ di riporto fa 2: cifra 0, riporto 1. La più insidiosa è «si va in `NC` e si emette 1»: è quello che succede se ci si dimentica il riporto in memoria.
+
+D: Un flip-flop SR riceve, nell'ordine, `10`, `00`, `00`. Quanto vale l'uscita $Q$ alla fine?
+N: 1
+= Il set porta $Q$ a 1, e con `00` l'uscita resta com'era.
+
+D: (Simulazione d'esame 1 del 2023/24.) Nella macchina con gli stati `A`, `B`, `C`, `D` della sezione «Verso l'esame», qual è l'output con l'ingresso `aabbcca`?
++ `2102201`
+- `1200222`
+- `2100221`
+- `2102210`
+- `0102201`
+= Si parte da `B`: `a` emette 2 e porta in `A`, `a` emette 1 e riporta in `B`, e così via. La più insidiosa è `1200222`: è quello che si ottiene partendo da `A` invece che dallo stato iniziale `B`.
+
+D: (Simulazione d'esame 1 del 2023/24.) La stessa macchina può generare l'output `0101`?
++ no: dopo il primo 0 si è nello stato `D`, da cui non esce mai un 1
+- sì, con l'ingresso `baba`
+- sì, con l'ingresso `bcba`
+- no, perché la macchina non emette mai il simbolo 1
+- no, perché le stringhe di uscita hanno sempre almeno un 2
+= Da `B` le due frecce che emettono 0 vanno in `D`, e da `D` escono solo 2, 2 e 0. La più insidiosa è «sì, con l'ingresso `bcba`»: quell'ingresso esiste, ma genera `0001`.
+
+D: (Simulazione d'esame 1 del 2023/24.) La stessa macchina è un automa a stati finiti?
++ no: ha tre simboli di uscita, e un automa emette solo 0 e 1 in base allo stato di arrivo
+- sì, perché ha un numero finito di stati
+- sì, perché ha uno stato iniziale
+- no, perché ha più di due stati
+- no, perché ha dei cappi
+= Ogni automa è una macchina a stati finiti, ma non viceversa. La più insidiosa è «sì, perché ha un numero finito di stati»: quello la rende una macchina a stati finiti, non un automa.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: leggere una tabella
+Una macchina ha $I = \{a, b\}$, $O = \{0, 1\}$, stati $\sigma_0$ e $\sigma_1$, stato iniziale $\sigma_0$. Con `a` da $\sigma_0$ va in $\sigma_1$ ed emette 0; con `b` da $\sigma_0$ resta ed emette 1; da $\sigma_1$ con `a` e con `b` resta ed emette 1. Qual è l'uscita con `aaaa`? E con `bbab`?
+::: soluzione
+È la macchina della lezione. Con `aaaa`: `0111`. Con `bbab`: `1101`.
+:::
+
+::: esercizio base Riscaldamento: dal diagramma alla tabella
+Scrivi la tabella della macchina del flip-flop a partire dal suo diagramma, e controlla che da ogni stato parta una freccia per ognuno dei tre ingressi.
+::: soluzione
+Da `Q=0`: con `10` va in `Q=1` ed emette 1; con `01` e con `00` resta ed emette 0. Da `Q=1`: con `10` e con `00` resta ed emette 1; con `01` va in `Q=0` ed emette 0. Tre frecce per stato, sei in tutto.
+:::
+
+::: esercizio medio Il sommatore in azione
+Usa la macchina del sommatore seriale per calcolare $0101 + 0011$. Scrivi le coppie di ingresso nell'ordine giusto, gli stati attraversati e l'uscita.
+::: soluzione
+I bit entrano da destra: le coppie sono `11`, `01`, `10`, `00`. Da `NC` con `11`: emette 0, va in `C`. Da `C` con `01`: emette 0, resta in `C`. Da `C` con `10`: emette 0, resta in `C`. Da `C` con `00`: emette 1, va in `NC`. Uscita 0, 0, 0, 1, dal bit meno significativo: il numero è $1000$, cioè 8. Infatti $5 + 3 = 8$.
+:::
+
+::: esercizio medio Progettare una macchina
+Disegna una macchina a stati finiti con $I = \{0, 1\}$ e $O = \{0, 1\}$ che emette 1 quando il simbolo appena letto è uguale al precedente, e 0 altrimenti. Al primo simbolo emette 0.
+::: soluzione
+Deve ricordare l'ultimo simbolo letto. Tre stati: `inizio`, `ultimo 0`, `ultimo 1`. Da `inizio`: con 0 va in `ultimo 0` ed emette 0; con 1 va in `ultimo 1` ed emette 0. Da `ultimo 0`: con 0 resta ed emette 1; con 1 va in `ultimo 1` ed emette 0. Da `ultimo 1`: con 1 resta ed emette 1; con 0 va in `ultimo 0` ed emette 0. Con l'ingresso `00110` l'uscita è `01010`.
+:::
+
+::: esercizio esame Un altro output
+Nella macchina della simulazione d'esame, con gli stati `A`, `B`, `C`, `D` e stato iniziale `B`: qual è l'output con l'ingresso `cab`? La macchina può generare l'output `0000`?
+::: soluzione
+Con `cab`: da `B` con `c` emette 0 e va in `D`; da `D` con `a` emette 2 e resta; da `D` con `b` emette 2 e va in `C`. Output `022`. Per `0000`: da `B` il primo 0 porta in `D`; da `D` lo 0 esce solo con `c`, verso `A`; da `A` lo 0 esce con il cappio `b`, quante volte si vuole. Sì: con l'ingresso `bcbb`.
+:::
+
+::: esercizio difficile Stessi ingressi, uscite diverse
+Spiega perché nessun circuito combinatorio può fare il lavoro del sommatore seriale, usando la tabella di $0110 + 0111$.
+::: soluzione
+Agli scatti 1 e 2 gli ingressi sono gli stessi, 1 e 1, ma le uscite sono diverse: 0 allo scatto 1, 1 allo scatto 2. In un circuito combinatorio l'uscita è una funzione degli ingressi di quel momento: a ingressi uguali corrisponde la stessa uscita. Quindi il sommatore seriale deve avere uno stato.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cos'è un ritardo unitario?
+Un componente che riceve al tempo $t$ un bit e dà in uscita il bit ricevuto al tempo $t - 1$.
+:::
+
+::: domanda Che cosa fa un sommatore seriale?
+Riceve due numeri binari, un bit alla volta dal meno significativo, e ne emette la somma, un bit alla volta.
+:::
+
+::: domanda Da che cosa è fatta una macchina a stati finiti?
+Da un insieme finito di simboli di ingresso, uno di simboli di uscita, uno di stati, una funzione di stato successivo e una di uscita definite su stato e ingresso, e uno stato iniziale.
+:::
+
+::: domanda Come si disegna il diagramma di transizione?
+Un vertice per stato, una freccia entrante per lo stato iniziale, e per ogni stato e ogni ingresso una freccia verso lo stato successivo, con l'etichetta ingresso/uscita.
+:::
+
+::: domanda Come è definito il flip-flop SR?
+Con $S = 1$ e $R = 0$ l'uscita è 1; con $S = 0$ e $R = 1$ è 0; con tutti e due a 0 l'uscita è 1 se l'ultimo a valere 1 è stato $S$, 0 se è stato $R$; tutti e due a 1 non è ammesso.
+:::
+
+## Glossario
+
+```glossario
+Circuito combinatorio | Circuito la cui uscita dipende solo dagli ingressi di quel momento.
+Circuito sequenziale | Circuito la cui uscita dipende dagli ingressi e dallo stato, cioè dalla storia passata.
+Stato | Quello che il circuito, o la macchina, ricorda di ciò che è successo prima.
+Ritardo unitario | Componente che dà in uscita al tempo t il bit ricevuto al tempo t − 1.
+Sommatore seriale | Circuito sequenziale che somma due numeri binari un bit alla volta.
+Macchina a stati finiti | Modello con simboli di ingresso e di uscita, stati, funzione di stato successivo, funzione di uscita e stato iniziale.
+Funzione di stato successivo | La funzione f che, dati stato e ingresso, dà il nuovo stato.
+Funzione di uscita | La funzione g che, dati stato e ingresso, dà il simbolo emesso.
+Diagramma di transizione | Disegno della macchina: cerchi per gli stati, frecce con etichetta ingresso/uscita.
+Flip-flop SR | Circuito sequenziale che ricorda un bit, con un ingresso per metterlo a 1 e uno per metterlo a 0.
+```
+
+## Checklist
+
+```checklist
+- So distinguere un circuito combinatorio da uno sequenziale.
+- So dire che cosa fa un ritardo unitario.
+- So fare la tabella del sommatore seriale per due numeri dati.
+- So elencare le sei componenti di una macchina a stati finiti.
+- So passare dalla tabella al diagramma di transizione e viceversa.
+- So calcolare la stringa di uscita per una stringa di ingresso.
+- So dire se una macchina può generare una certa stringa di uscita.
+- So descrivere il sommatore seriale come macchina con due stati.
+- So scrivere la tabella del flip-flop SR e la sua macchina a stati.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 30 del docente: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §12.1. Il libro non l'ho: le definizioni sono quelle delle risposte ufficiali alle domande di ripasso 1–5 e la macchina d'esempio è quella della risposta all'esercizio 6, nell'appendice pubblicata sul Moodle del canale A.
+- Simulazioni d'esame 1 e 2 del 2023/24, dalle copie svolte a mano di uno studente: domanda sulla macchina a stati finiti con quattro stati (testo e figura) e domanda sul flip-flop. Le risposte sono ricontrollate con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/30_automi_linguaggi_grammatiche.md -->
+> File: `contesto_ai/FDA/lezioni/30_automi_linguaggi_grammatiche.md`
+
+```yaml
+corso: FDA
+lezione: "30"
+titolo: "Automi a stati finiti, linguaggi e grammatiche"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 30 · Libro, parte 2, §12.2–12.3
+derivazioni: si
+descrizione: >-
+  Appunti della lezione 30 di Fondamenti dell'Informatica (canale B): dalla macchina a stati finiti all'automa, stati
+  accettanti, stringhe accettate e linguaggio riconosciuto, automi equivalenti, linguaggi formali, grammatiche a
+  struttura di frase, produzioni e derivazioni, linguaggio generato, forma di Backus, grammatiche dipendenti dal
+  contesto, libere dal contesto e regolari, con i quiz delle simulazioni d'esame su automi e grammatiche.
+lede: >-
+  Un automa a stati finiti legge una stringa e alla fine dice sì oppure no. Una grammatica fa il lavoro opposto: parte
+  da un simbolo e, riscrivendo, produce stringhe. Sono due modi di descrivere un insieme di stringhe, cioè un
+  linguaggio, e le prossime due lezioni mostrano quando descrivono gli stessi.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §12.2 e §12.3 (fino alla definizione 12.3.16)
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: prevista per venerdì 11/12, 11–13
+  Tempo di studio: 2 ore e mezza
+fonte: >-
+  Diario delle lezioni del canale B (lezione 31 del docente); risposte ufficiali alle domande di ripasso e agli
+  esercizi dei §12.2 e §12.3 (appendice pubblicata sul Moodle del canale A); simulazioni d'esame 1 e 2 del 2023/24,
+  quiz sull'automa e sulle grammatiche
+appunti_html: appunti/FDA/30_automi_linguaggi_grammatiche.html
+genera_html: true
+```
+
+## In breve
+
+- Un **automa a stati finiti** è una macchina a stati finiti che non emette simboli: ha degli **stati accettanti**, e una stringa è **accettata** se, dopo averla letta tutta, l'automa si trova in uno di quelli.
+- L'insieme delle stringhe accettate è il linguaggio **riconosciuto** dall'automa. Due automi sono **equivalenti** se accettano le stesse stringhe.
+- Un **linguaggio** su un alfabeto è un insieme di stringhe.
+- Una **grammatica** ha simboli non terminali, simboli terminali, **produzioni** e un simbolo iniziale. Una produzione dice che un pezzo di stringa si può riscrivere in un altro.
+- Una **derivazione** è una catena di riscritture. Il **linguaggio generato** è l'insieme delle stringhe di soli terminali che si derivano dal simbolo iniziale.
+- Tre tipi, dal più libero al più vincolato: **dipendente dal contesto**, **libera dal contesto**, **regolare**. In una grammatica regolare ogni produzione scrive un terminale, seguito al più da un non terminale, oppure la stringa vuota.
+
+> [!CANALI]
+> **Canale B.** È la lezione 31 del docente, la 30 di questi appunti, prevista per venerdì 11/12, dalle 11 alle 13. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) sulle macchine a stati finiti, e le stringhe delle lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html).
+>
+> **Che cosa è omesso.** Le grammatiche di Lindenmayer, con il fiocco di neve di von Koch e le curve frattali, non sono in programma: qui non ci sono. L'esempio 12.3.9 non so quale sia, perché il libro non ce l'ho; gli esempi di questa lezione vengono dagli esercizi di cui l'appendice dà la soluzione e dalle simulazioni d'esame.
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi.
+>
+> **Che cosa ho usato.** Le definizioni sono quelle delle risposte ufficiali alle domande di ripasso dei §12.2 e §12.3. Che gli automi e le grammatiche di questa lezione accettino e generino proprio le stringhe che dico l'ho controllato con un programma, su tutte le stringhe fino a una certa lunghezza.
+
+## Dalla macchina all'automa (§12.2)
+
+Una macchina a stati finiti traduce: per ogni simbolo che entra ne emette uno. Spesso però a una stringa non si chiede una traduzione, ma un giudizio: «questa è una data scritta bene?», «questo numero binario è pari?», «questa riga è un indirizzo valido?». Serve una macchina che alla fine dica sì oppure no.
+
+Si ottiene da una macchina a stati finiti di tipo particolare: i simboli di uscita sono solo 0 e 1, e l'uscita dipende solo dallo stato **in cui si arriva**. Tutte le frecce che entrano in uno stato emettono lo stesso simbolo. Allora l'uscita si può togliere dalle frecce e mettere sullo stato: gli stati in cui si arriva emettendo 1 si chiamano **accettanti**.
+
+```grafico
+titolo: Una macchina a stati finiti con uscite 0 e 1. Tutte le frecce che entrano in `D` emettono 1, tutte quelle che entrano in `P` emettono 0: l'uscita dipende solo dallo stato in cui si arriva
+x: 0 10
+y: 1.5 4.8
+assi: no
+griglia: no
+cerchio: 2.8 2.8 0.55 | blu
+testo: 2.8 2.8 | blu | "P"
+cerchio: 7.2 2.8 0.55 | blu
+testo: 7.2 2.8 | blu | "D"
+freccia: 1.5 2.8 2.21 2.8 | accento
+freccia: 3.3 3.02 6.66 3.02 | grigio
+testo: 4.98 3.36 | grigio | "a/1"
+freccia: 6.7 2.58 3.34 2.58 | grigio
+testo: 5.02 2.24 | grigio | "a/0"
+arco: 2.8 3.59 0.36 -1.1 4.24 | grigio
+freccia: 2.5 3.39 2.64 3.27 | grigio
+testo: 2.8 4.25 | grigio | "b/0"
+arco: 7.2 3.59 0.36 -1.1 4.24 | grigio
+freccia: 6.9 3.39 7.04 3.27 | grigio
+testo: 7.2 4.25 | grigio | "b/1"
+```
+
+Nella macchina del disegno le frecce che entrano in `D` emettono tutte 1, e quelle che entrano in `P` tutte 0. L'ultimo simbolo emesso dice in quale stato si è finiti. Tolte le uscite, resta questo:
+
+```grafico
+titolo: La stessa macchina vista come automa. Le uscite sono sparite dalle frecce; lo stato `D`, in cui si arrivava emettendo 1, è diventato accettante e ha il doppio cerchio. Ogni `a` fa cambiare stato, le `b` no
+x: 0 10
+y: 1.5 4.8
+assi: no
+griglia: no
+cerchio: 2.8 2.8 0.55 | blu
+testo: 2.8 2.8 | blu | "P"
+cerchio: 7.2 2.8 0.55 | blu
+cerchio: 7.2 2.8 0.42 | blu
+testo: 7.2 2.8 | blu | "D"
+freccia: 1.5 2.8 2.21 2.8 | accento
+freccia: 3.3 3.02 6.66 3.02 | grigio
+testo: 4.98 3.36 | grigio | "a"
+freccia: 6.7 2.58 3.34 2.58 | grigio
+testo: 5.02 2.24 | grigio | "a"
+arco: 2.8 3.59 0.36 -1.1 4.24 | grigio
+freccia: 2.5 3.39 2.64 3.27 | grigio
+testo: 2.8 4.25 | grigio | "b"
+arco: 7.2 3.59 0.36 -1.1 4.24 | grigio
+freccia: 6.9 3.39 7.04 3.27 | grigio
+testo: 7.2 4.25 | grigio | "b"
+```
+
+> [!DEF] Automa a stati finiti (libro, §12.2, domanda di ripasso 1)
+> Un **automa a stati finiti** $A = (I, S, f, \mathcal{A}, \sigma)$ è fatto di:
+>
+> - un insieme finito $I$ di simboli di ingresso;
+> - un insieme finito $S$ di stati;
+> - una funzione di stato successivo $f$ da $S \times I$ in $S$;
+> - un sottoinsieme $\mathcal{A}$ di $S$, gli **stati accettanti**;
+> - uno stato iniziale $\sigma$.
+
+**Come si legge.** È una macchina a stati finiti senza i simboli di uscita e senza la funzione $g$: al loro posto c'è l'elenco degli stati accettanti. Nel diagramma le frecce hanno solo il simbolo di ingresso, e gli stati accettanti hanno il **doppio cerchio**. Gli stati accettanti possono essere uno, molti, tutti o nessuno; lo stato iniziale può essere accettante.
+
+Il verso opposto è quello delle simulazioni d'esame: hai davanti una macchina a stati finiti e devi dire se è un automa. Lo è quando le uscite sono solo 0 e 1 e, stato per stato, le frecce entranti portano tutte la stessa uscita. La macchina con quattro stati della [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) non lo è: emette anche 2.
+
+::: prova In una macchina a stati finiti con uscite 0 e 1, nello stato `X` entrano tre frecce: `a/1`, `b/1` e `a/0`. La macchina può essere un automa?
+No: in `X` si arriva a volte emettendo 1 e a volte emettendo 0. L'uscita non dipende solo dallo stato di arrivo.
+:::
+
+> [!RICORDA]
+> - Automa: stati, simboli di ingresso, funzione di stato successivo, stati accettanti, stato iniziale.
+> - Niente uscite sulle frecce; doppio cerchio per gli stati accettanti.
+> - Una macchina è un automa se emette solo 0 e 1 e l'uscita dipende solo dallo stato di arrivo.
+
+## Stringhe accettate
+
+Un automa legge una stringa un simbolo alla volta, partendo dallo stato iniziale e seguendo le frecce. Conta solo dove si trova alla fine.
+
+> [!DEF] Stringa accettata (libro, §12.2, domanda di ripasso 2)
+> Una stringa è **accettata** da un automa a stati finiti $A$ se, quando viene data in ingresso ad $A$, l'ultimo stato raggiunto è uno stato accettante. L'insieme delle stringhe accettate da $A$ si scrive $Ac(A)$.
+
+**Come si legge.** Gli stati attraversati durante la lettura non contano: si può passare da uno stato accettante e poi uscirne. La **stringa vuota** $\lambda$ non fa muovere l'automa: è accettata quando lo stato iniziale è accettante. $Ac(A)$ è un insieme di stringhe, cioè un linguaggio: l'automa lo **riconosce**.
+
+**Esempio svolto.** L'automa con gli stati `P` e `D` del disegno legge `abb`.
+
+| Passo | Stato | Simbolo letto | Stato successivo |
+|---|---|---|---|
+| 1 | `P` | `a` | `D` |
+| 2 | `D` | `b` | `D` |
+| 3 | `D` | `b` | `D` |
+
+Finisce in `D`, che è accettante: `abb` è accettata. Con `abab` il percorso è `P`, `D`, `D`, `P`, `P`: finisce in `P`, ed è rifiutata.
+
+Che cosa riconosce? La `b` non fa mai cambiare stato; ogni `a` fa passare dall'uno all'altro. Lo stato `P` vuol dire «finora ho letto un numero **pari** di `a`», lo stato `D` «un numero **dispari**». L'automa accetta le stringhe su $\{a, b\}$ con un numero dispari di `a`. L'ho controllato su tutte le stringhe fino a 8 simboli.
+
+::: prova Lo stesso automa accetta `bab`? E la stringa vuota? E se anche `P` fosse accettante, quali stringhe accetterebbe?
+`bab` sì: una sola `a`. La stringa vuota no: lo stato iniziale `P` non è accettante. Con tutti e due gli stati accettanti l'automa accetterebbe ogni stringa.
+:::
+
+> [!RICORDA]
+> - Accettata: letta tutta la stringa, lo stato raggiunto è accettante.
+> - $Ac(A)$: l'insieme delle stringhe accettate.
+> - La stringa vuota è accettata se lo stato iniziale è accettante.
+
+## Automi equivalenti
+
+Lo stesso linguaggio si può riconoscere con automi diversi, per esempio con stati in più che non servono.
+
+> [!DEF] Automi equivalenti (libro, §12.2, domanda di ripasso 3)
+> Due automi a stati finiti sono **equivalenti** se accettano esattamente le stesse stringhe.
+
+**Come si legge.** Conta solo il risultato: $Ac(A) = Ac(A')$. I due automi possono avere un numero diverso di stati e diagrammi che non si somigliano.
+
+Un uso che torna negli esercizi del libro: se un automa riconosce un linguaggio, quello che si ottiene scambiando stati accettanti e non accettanti riconosce il **complemento**, cioè le stringhe che il primo rifiuta. Nell'automa di prima, rendendo accettante `P` al posto di `D` si riconoscono le stringhe con un numero pari di `a`.
+
+::: prova Un automa ha un terzo stato, che nessuna freccia raggiunge. Togliendolo si ottiene un automa equivalente?
+Sì: nessuna stringa porta in quello stato, quindi le stringhe accettate restano le stesse.
+:::
+
+> [!RICORDA]
+> - Equivalenti: stesse stringhe accettate.
+> - Scambiando accettanti e non accettanti si riconosce il complemento.
+
+## Linguaggi (§12.3)
+
+Le parole dell'italiano si scrivono con 26 lettere, ma non tutte le file di lettere sono parole. Le righe di un programma in C si scrivono con i caratteri della tastiera, ma non tutte le file di caratteri sono un programma. In tutti e due i casi c'è un alfabeto e un insieme di stringhe «giuste».
+
+> [!DEF] Linguaggio
+> Un **linguaggio** su un alfabeto $T$ è un insieme di stringhe su $T$, cioè un sottoinsieme di $T^*$.
+
+**Come si legge.** $T^*$ è l'insieme di tutte le stringhe che si possono scrivere con i simboli di $T$, compresa quella vuota: è la notazione della [lezione 22](22_funzioni_sequenze_stringhe.html). Un linguaggio ne sceglie alcune. Può essere finito, come $\{ab, ba\}$, o infinito, come l'insieme delle stringhe con un numero dispari di `a`.
+
+Le lingue che si parlano sono **linguaggi naturali**. Quelli di questa lezione sono **linguaggi formali**: insiemi di stringhe definiti con una regola precisa, che servono a comunicare con un calcolatore e come modello di quelli naturali.
+
+Un linguaggio infinito non si può elencare. Servono descrizioni finite, e ce ne sono due famiglie: una macchina che **riconosce** le stringhe, come l'automa, e un insieme di regole che le **genera**, la grammatica.
+
+::: prova Sull'alfabeto $\{0, 1\}$, il linguaggio «stringhe di lunghezza 2» quante stringhe contiene? E il linguaggio «stringhe che cominciano con 1»?
+Il primo quattro: `00`, `01`, `10`, `11`. Il secondo infinite.
+:::
+
+> [!RICORDA]
+> - Linguaggio su $T$: un insieme di stringhe su $T$.
+> - Due modi di descriverlo: riconoscerlo con una macchina, generarlo con una grammatica.
+
+## Grammatiche e derivazioni
+
+Una grammatica è un gioco di riscrittura. Si parte da un simbolo, e a ogni mossa si sostituisce un pezzo della stringa con un altro, secondo un elenco di regole permesse. Si finisce quando restano solo simboli dell'alfabeto.
+
+Un esempio con due regole: $S \to aSb$ e $S \to ab$. La prima dice «una $S$ si può riscrivere come `a`, poi $S$, poi `b`». Partendo da $S$:
+
+$$S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aaabbb$$
+
+Le prime due mosse usano la prima regola, l'ultima la seconda. La stringa `aaabbb` non contiene più $S$: è finita.
+
+> [!DEF] Grammatica a struttura di frase (libro, §12.3, domanda di ripasso 2)
+> Una **grammatica a struttura di frase** $G = (N, T, P, \sigma)$ è fatta di:
+>
+> - un insieme finito $N$ di simboli **non terminali**;
+> - un insieme finito $T$ di simboli **terminali**, senza elementi in comune con $N$;
+> - un insieme finito $P$ di **produzioni** $\alpha \to \beta$, dove $\alpha$ e $\beta$ sono stringhe di terminali e non terminali, e $\alpha$ contiene almeno un non terminale;
+> - un **simbolo iniziale** $\sigma$, che è un non terminale.
+
+**Come si legge.** I terminali sono l'alfabeto del linguaggio: le lettere che restano nella stringa finita. I non terminali sono simboli di servizio, che vanno riscritti: di solito lettere maiuscole. Una produzione $\alpha \to \beta$ si legge «$\alpha$ si può riscrivere come $\beta$». Il lato sinistro deve contenere un non terminale: una stringa di soli terminali non si riscrive più.
+
+> [!DEF] Derivazione e linguaggio generato (libro, §12.3, domande di ripasso 3–6)
+> Se $\alpha \to \beta$ è una produzione, la stringa $x\beta y$ è **direttamente derivabile** da $x\alpha y$. Una catena $\alpha_1 \Rightarrow \alpha_2 \Rightarrow \dots \Rightarrow \alpha_n$, in cui ogni stringa è direttamente derivabile dalla precedente, è una **derivazione** di $\alpha_n$ da $\alpha_1$. Il **linguaggio generato** da $G$, scritto $L(G)$, è l'insieme delle stringhe di soli terminali derivabili dal simbolo iniziale.
+
+**Come si legge.** A ogni passo si sceglie un pezzo della stringa uguale al lato sinistro di una produzione e lo si sostituisce con il lato destro; il resto, $x$ e $y$, resta com'è. La freccia semplice $\to$ sta nelle produzioni, quella doppia $\Rightarrow$ nei passi di una derivazione. Una stringa sta in $L(G)$ se **esiste** una derivazione che la produce: basta trovarne una.
+
+**Esempio svolto.** È l'esercizio 1 del §12.3: non terminali $\sigma$ e $A$, terminali `a` e `b`, simbolo iniziale $\sigma$, produzioni
+
+$$\sigma \to b\sigma \qquad \sigma \to aA \qquad \sigma \to b \qquad A \to a\sigma \qquad A \to bA \qquad A \to a$$
+
+Una derivazione di `bbabbab`, che è la risposta ufficiale all'esercizio 7:
+
+| Passo | Stringa | Produzione usata |
+|---|---|---|
+| 0 | $\sigma$ | simbolo iniziale |
+| 1 | $b\sigma$ | $\sigma \to b\sigma$ |
+| 2 | $bb\sigma$ | $\sigma \to b\sigma$ |
+| 3 | $bbaA$ | $\sigma \to aA$ |
+| 4 | $bbabA$ | $A \to bA$ |
+| 5 | $bbabbA$ | $A \to bA$ |
+| 6 | $bbabba\sigma$ | $A \to a\sigma$ |
+| 7 | $bbabbab$ | $\sigma \to b$ |
+
+In ogni stringa c'è un solo non terminale, sempre in fondo: la stringa cresce da sinistra a destra, un terminale per passo.
+
+Che linguaggio genera? Il non terminale in fondo fa da promemoria. Finché è $\sigma$, le `a` scritte finora sono in numero pari; ogni `a` lo fa diventare $A$, e la `a` successiva lo riporta a $\sigma$. Si può chiudere solo con $\sigma \to b$ o con $A \to a$: in tutti e due i casi il totale delle `a` è pari. La grammatica genera le stringhe non vuote su $\{a, b\}$ con un numero **pari** di `a`. L'ho controllato confrontando tutte le stringhe fino a 8 simboli: sono 255, e coincidono.
+
+Somiglia molto all'automa di prima, con i non terminali al posto degli stati. Non è un caso: è l'argomento della [lezione 31](31_grammatiche_regolari_automi_non_deterministici.html).
+
+::: prova Con la stessa grammatica, scrivi una derivazione di `aab`. Perché `ab` non si può derivare?
+$\sigma \Rightarrow aA \Rightarrow aa\sigma \Rightarrow aab$. Per `ab`: dopo $\sigma \Rightarrow aA$ serve una `b` finale, ma da $A$ la `b` si ottiene solo con $A \to bA$, che lascia ancora un non terminale. Con una sola `a` non si può chiudere.
+:::
+
+> [!RICORDA]
+> - Grammatica: non terminali, terminali, produzioni, simbolo iniziale.
+> - $\to$ nelle produzioni, $\Rightarrow$ nei passi della derivazione.
+> - $L(G)$: le stringhe di soli terminali derivabili dal simbolo iniziale.
+
+## La forma di Backus
+
+Per le grammatiche dei linguaggi di programmazione si usa una scrittura più compatta, la **forma normale di Backus**, o BNF.
+
+- I non terminali si scrivono tra parentesi angolate: `<intero>`.
+- Al posto della freccia c'è `::=`.
+- Le produzioni con lo stesso lato sinistro si riuniscono, separate da una barra `|`, che si legge «oppure».
+
+La grammatica di prima, in BNF, è la risposta ufficiale all'esercizio 12:
+
+```text
+<σ> ::= b<σ> | a<A> | b
+<A> ::= a<σ> | b<A> | a
+```
+
+E l'esempio delle risposte di ripasso, un intero con il segno:
+
+```text
+<intero con segno> ::= +<intero senza segno> | -<intero senza segno>
+```
+
+Le simulazioni d'esame usano una via di mezzo: la freccia normale e la barra. La scrittura $S \to \lambda \mid aSb \mid SS$ riunisce tre produzioni: $S \to \lambda$, $S \to aSb$ e $S \to SS$.
+
+::: prova Scrivi per esteso le produzioni di $S \to \lambda \mid a \mid aSa$.
+Sono tre: $S \to \lambda$, $S \to a$, $S \to aSa$.
+:::
+
+> [!RICORDA]
+> - BNF: `<non terminale>`, `::=`, e `|` per «oppure».
+> - Una riga con le barre vale tante produzioni quante sono le alternative.
+
+## Tre tipi di grammatiche
+
+Le grammatiche si classificano guardando la forma delle produzioni. Più la forma è vincolata, più il linguaggio è facile da riconoscere con una macchina.
+
+> [!DEF] Tipi di grammatiche (libro, §12.3, domande di ripasso 8–10)
+> Con $A$ e $B$ non terminali, $a$ terminale, e $\alpha$, $\beta$, $\delta$ stringhe di terminali e non terminali:
+>
+> - **dipendente dal contesto** (*context-sensitive*): ogni produzione ha la forma $\alpha A \beta \to \alpha \delta \beta$, con $\delta$ non vuota;
+> - **libera dal contesto** (*context-free*): ogni produzione ha la forma $A \to \delta$;
+> - **regolare**: ogni produzione ha la forma $A \to a$, oppure $A \to aB$, oppure $A \to \lambda$.
+
+**Come si legge.**
+
+- *Libera dal contesto*: a sinistra c'è **un solo** non terminale, e si può riscrivere dovunque si trovi, senza guardare che cosa ha intorno.
+- *Dipendente dal contesto*: il non terminale $A$ si riscrive in $\delta$ solo quando ha $\alpha$ a sinistra e $\beta$ a destra, che restano dove sono.
+- *Regolare*: a sinistra un solo non terminale, a destra **un terminale seguito al più da un non terminale**, oppure la stringa vuota. È la forma più povera: la stringa cresce da sinistra a destra, un terminale per passo, come nell'esempio svolto.
+
+Un linguaggio prende il nome dalla grammatica più vincolata che lo genera: è **regolare** se esiste una grammatica regolare che lo genera, **libero dal contesto** se ne esiste una libera dal contesto, **dipendente dal contesto** se ne esiste una dipendente dal contesto.
+
+```grafico
+titolo: I tre tipi, uno dentro l'altro. Una grammatica regolare è anche libera dal contesto, e una libera dal contesto senza produzioni verso la stringa vuota è anche dipendente dal contesto. Per i linguaggi: ogni linguaggio regolare è libero dal contesto
+x: 0 10
+y: 0.3 6.9
+assi: no
+griglia: no
+poligono: 0.4 0.8 9.6 0.8 9.6 6.5 0.4 6.5 | viola
+testo: 5 5.95 | viola | "dipendenti dal contesto"
+poligono: 1.2 1.2 8.8 1.2 8.8 5.3 1.2 5.3 | ambra
+testo: 5 4.75 | ambra | "libere dal contesto"
+testo: 5 4.1 | ambra | "A → δ"
+poligono: 2.2 1.6 7.8 1.6 7.8 3.5 2.2 3.5 | verde | pieno
+testo: 5 2.95 | verde | "regolari"
+testo: 5 2.25 | verde | "A → a, A → aB, A → λ"
+```
+
+Tre esempi.
+
+- La grammatica con $\sigma$ e $A$ dell'esempio svolto è **regolare**: ogni produzione è un terminale, o un terminale seguito da un non terminale. Per questo è anche libera dal contesto e dipendente dal contesto, ed è la risposta ufficiale all'esercizio 1: «regolare, libera dal contesto, dipendente dal contesto».
+- La grammatica $S \to aSb$, $S \to ab$ è **libera dal contesto** ma non regolare: in $aSb$ dopo il non terminale c'è ancora un terminale. Genera `ab`, `aabb`, `aaabbb`…, cioè $a^n b^n$: tante `a` seguite da altrettante `b`.
+- Una produzione come $AB \to BA$ ha due simboli a sinistra: la grammatica che la contiene non è libera dal contesto.
+
+Attenzione alla differenza tra grammatica e linguaggio. Una grammatica non regolare può generare un linguaggio regolare: basta che **un'altra** grammatica, regolare, generi le stesse stringhe.
+
+::: prova Di che tipo è la grammatica con le produzioni $S \to aA$, $A \to bS$, $A \to b$? E quella con $S \to aSa$, $S \to b$?
+La prima è regolare. La seconda è libera dal contesto e non regolare: in $aSa$ il non terminale non è l'ultimo simbolo.
+:::
+
+> [!RICORDA]
+> - Regolare: $A \to a$, $A \to aB$, $A \to \lambda$.
+> - Libera dal contesto: a sinistra un solo non terminale.
+> - Ogni grammatica regolare è libera dal contesto. Il tipo di un linguaggio è quello della grammatica più vincolata che lo genera.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $A = (I, S, f, \mathcal{A}, \sigma)$ | «a» | un automa a stati finiti | l'automa con `P` e `D` |
+| $\mathcal{A}$ | «a corsivo» | l'insieme degli stati accettanti | $\{D\}$ |
+| $Ac(A)$ | «a ci di a» | le stringhe accettate da $A$ | le stringhe con un numero dispari di `a` |
+| $\lambda$ | «lambda» | la stringa vuota | $S \to \lambda$ |
+| $T^*$ | «ti star» | tutte le stringhe sui simboli di $T$ | $\{a, b\}^*$ |
+| $G = (N, T, P, \sigma)$ | «gi» | una grammatica | non terminali, terminali, produzioni, simbolo iniziale |
+| $\alpha \to \beta$ | «alfa si riscrive beta» | una produzione | $S \to aSb$ |
+| $\Rightarrow$ | «deriva» | un passo di derivazione | $S \Rightarrow aSb$ |
+| $L(G)$ | «elle di gi» | il linguaggio generato da $G$ | $\{ab, aabb, \dots\}$ |
+| $\mid$ | «oppure» | separa le alternative di una produzione | $S \to a \mid b$ |
+| $a^n b^n$ | «a alla enne, b alla enne» | $n$ volte `a` seguite da $n$ volte `b` | `aaabbb` per $n = 3$ |
+
+## Verso l'esame
+
+Nelle simulazioni del 2023/24 ci sono tre domande su questa lezione: una sull'automa, in cui si chiede se alcune stringhe sono accettate, e due sulle grammatiche, in cui si chiede quali stringhe si possono generare. Quello che serve:
+
+1. **eseguire un automa** su una stringa e guardare lo stato finale;
+2. **costruire una derivazione**, o spiegare perché non esiste;
+3. riconoscere il **tipo** di una grammatica dalla forma delle produzioni;
+4. capire **che linguaggio** descrive un automa o una grammatica, dandogli un nome a parole.
+
+### Una domanda d'esame, letta insieme
+
+*Simulazione d'esame 2 del 2023/24.* «Considera l'automa in Figura. La stringa 001011 è accettata dall'automa? La stringa 001101 è accettata dall'automa?» La domanda continua con tre voci sul tipo di linguaggio, che sono nella [lezione 32](32_automi_deterministici_non_deterministici.html).
+
+```grafico
+titolo: L'automa della simulazione d'esame, ridisegnato. Lo stato iniziale è $q_0$, l'unico stato accettante è $q_4$. Da $q_4$ lo 0 riporta in $q_2$, con la freccia che passa sotto. Da $q_0$ e da $q_1$ non parte nessuna freccia con l'etichetta 1
+x: 0 10
+y: 0.3 4.5
+assi: no
+griglia: no
+cerchio: 1.35 2.6 0.5 | blu
+testo: 1.35 2.6 | blu | "q0"
+cerchio: 3.25 2.6 0.5 | blu
+testo: 3.25 2.6 | blu | "q1"
+cerchio: 5.15 2.6 0.5 | blu
+testo: 5.15 2.6 | blu | "q2"
+cerchio: 7.05 2.6 0.5 | blu
+testo: 7.05 2.6 | blu | "q3"
+cerchio: 8.95 2.6 0.5 | blu
+cerchio: 8.95 2.6 0.37 | blu
+testo: 8.95 2.6 | blu | "q4"
+freccia: 0.1 2.6 0.81 2.6 | accento
+freccia: 1.85 2.6 2.71 2.6 | grigio
+testo: 2.28 3.06 | grigio | "0"
+freccia: 3.75 2.6 4.61 2.6 | grigio
+testo: 4.18 3.06 | grigio | "0"
+freccia: 5.61 2.8 6.55 2.8 | grigio
+testo: 6.08 3.2 | grigio | "1"
+freccia: 6.59 2.4 5.65 2.4 | grigio
+testo: 6.12 2 | grigio | "0"
+freccia: 7.55 2.6 8.41 2.6 | grigio
+testo: 7.98 3.06 | grigio | "1"
+arco: 5.15 3.34 0.36 -1.1 4.24 | grigio
+freccia: 4.85 3.14 4.99 3.02 | grigio
+testo: 5.15 4 | grigio | "0"
+arco: 8.95 3.34 0.36 -1.1 4.24 | grigio
+freccia: 8.65 3.14 8.79 3.02 | grigio
+testo: 8.95 4 | grigio | "1"
+segmento: 8.95 2.1 8.95 1.1 | grigio
+segmento: 8.95 1.1 5.15 1.1 | grigio
+freccia: 5.15 1.1 5.15 2.06 | grigio
+testo: 7.05 0.75 | grigio | "0"
+```
+
+**La stringa 001011.**
+
+| Passo | Stato | Simbolo | Stato successivo |
+|---|---|---|---|
+| 1 | $q_0$ | 0 | $q_1$ |
+| 2 | $q_1$ | 0 | $q_2$ |
+| 3 | $q_2$ | 1 | $q_3$ |
+| 4 | $q_3$ | 0 | $q_2$ |
+| 5 | $q_2$ | 1 | $q_3$ |
+| 6 | $q_3$ | 1 | $q_4$ |
+
+Finisce in $q_4$, lo stato accettante: **sì**.
+
+**La stringa 001101.** Il percorso è $q_0$, $q_1$, $q_2$, $q_3$, $q_4$, $q_2$, $q_3$. A metà passa da $q_4$, ma poi ne esce, e finisce in $q_3$: **no**.
+
+**Che linguaggio è.** I primi due simboli devono essere due 0, altrimenti non c'è una freccia da seguire. Poi si arriva in $q_4$ solo leggendo due 1 di fila, e ci si resta solo con altri 1. L'automa accetta le stringhe che **cominciano con 00 e finiscono con 11**. Controllato su tutte le stringhe fino a 12 simboli.
+
+Un dettaglio: da $q_0$ e da $q_1$ non parte nessuna freccia con l'etichetta 1. Per la definizione di questa lezione dovrebbe essercene una per ogni simbolo. Quando una freccia manca, la lettura si blocca e la stringa è rifiutata: `011` e `1100` non sono accettate. Come si sistema la cosa, in due modi, è nelle lezioni [31](31_grammatiche_regolari_automi_non_deterministici.html) e [32](32_automi_deterministici_non_deterministici.html).
+
+### Due domande sulle grammatiche
+
+*Simulazione d'esame 1 del 2023/24.* «Data la grammatica G: $S \to \lambda \mid a \mid d \mid n \mid r \mid aSa \mid nSn \mid rSr$, determinare quali delle seguenti stringhe permette di generare: radar, narra, anna, naran, rara, nanna, arna.»
+
+Le tre produzioni lunghe mettono **la stessa lettera** a sinistra e a destra di $S$. Le altre chiudono, con la stringa vuota o con una lettera sola al centro. Le stringhe generate si leggono quindi uguali nei due versi: sono le palindrome fatte con `a`, `n` e `r`, con al centro eventualmente una `d`.
+
+- `radar`: $S \Rightarrow rSr \Rightarrow raSar \Rightarrow radar$. **Sì.**
+- `anna`: $S \Rightarrow aSa \Rightarrow anSna \Rightarrow anna$, con $S \to \lambda$ all'ultimo passo. **Sì.**
+- `naran`: $S \Rightarrow nSn \Rightarrow naSan \Rightarrow naran$. **Sì.**
+- `narra`, `rara`, `nanna`, `arna`: non sono palindrome. **No.**
+
+*Simulazione d'esame 2 del 2023/24.* «Data la grammatica G: $S \to \lambda \mid aSb \mid SS$, determinare quale delle seguenti stringhe permette di generare: aabb, abab, baba, abba, aaaa.»
+
+- `aabb`: $S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aabb$. **Sì.**
+- `abab`: $S \Rightarrow SS \Rightarrow aSbS \Rightarrow abS \Rightarrow abaSb \Rightarrow abab$. **Sì.**
+- `baba` e `abba`: ogni `b` nasce dalla produzione $aSb$, insieme a una `a` che le sta **prima**. Una stringa generata comincia quindi con `a` e finisce con `b`. **No**, tutte e due.
+- `aaaa`: ogni produzione che aggiunge una `a` aggiunge anche una `b`. **No.**
+
+È la grammatica delle parentesi ben accoppiate, con `a` al posto della parentesi aperta e `b` al posto di quella chiusa.
+
+Le risposte coincidono con quelle segnate nelle copie svolte che ho, e le ho ricontrollate generando con un programma tutte le stringhe dei due linguaggi fino a 10 simboli. Le due grammatiche sono libere dal contesto e non regolari.
+
+> [!METODO] «Questa stringa si può generare?»
+> 1. Guarda le produzioni e cerca di dire a parole che forma hanno le stringhe generate: palindrome, tante `a` quante `b`, un numero pari di qualcosa.
+> 2. Se la stringa ha quella forma, scrivi una derivazione: parti dal simbolo iniziale e scegli le produzioni che fanno comparire i simboli giusti, dall'esterno verso l'interno.
+> 3. Se non ce l'ha, trova una proprietà che **tutte** le stringhe generate hanno e la tua no: comincia con `a`, ha tante `a` quante `b`, si legge uguale nei due versi.
+> 4. Ricorda la stringa vuota: se c'è la produzione $S \to \lambda$, serve per chiudere senza aggiungere simboli.
+
+### Errori da evitare
+
+- Dichiarare accettata una stringa perché a metà lettura si passa da uno stato accettante.
+- Dimenticare che la stringa vuota è accettata solo se lo stato iniziale è accettante.
+- Confondere $\to$, che sta in una produzione, con $\Rightarrow$, che è un passo di derivazione.
+- Lasciare un non terminale nella stringa finale: quella non è una stringa del linguaggio.
+- Chiamare regolare una grammatica con una produzione come $S \to aSb$.
+- Concludere che un linguaggio non è regolare perché la grammatica data non lo è.
+
+## Quiz
+
+```quiz
+D: Quando una macchina a stati finiti con simboli di uscita 0 e 1 è un automa a stati finiti?
++ quando, per ogni stato, tutte le frecce che vi entrano emettono lo stesso simbolo
+- sempre: basta che le uscite siano 0 e 1
+- quando ha esattamente uno stato accettante
+- quando non ha cappi
+- quando da ogni stato parte una sola freccia
+= L'uscita deve dipendere solo dallo stato in cui si arriva, così la si può spostare dalle frecce agli stati. La più insidiosa è «sempre: basta che le uscite siano 0 e 1»: è una condizione necessaria, ma se in uno stato si arriva a volte con 0 e a volte con 1 non si sa se dichiararlo accettante.
+
+D: L'automa con gli stati `P` e `D` di questa lezione, che cambia stato a ogni `a`, parte da `P` e ha `D` accettante. Quale di queste stringhe accetta?
++ `babbb`
+- `abab`
+- `bbbb`
+- `aa`
+- la stringa vuota
+= Accetta le stringhe con un numero dispari di `a`: `babbb` ne ha una. La più insidiosa è `abab`: passa due volte dallo stato accettante, ma ha due `a` e finisce in `P`.
+
+D: (Simulazione d'esame 2 del 2023/24.) L'automa con gli stati da $q_0$ a $q_4$ della sezione «Verso l'esame» accetta la stringa 001011?
++ sì: la lettura finisce nello stato accettante $q_4$
+- no: la lettura finisce in $q_3$
+- no: la lettura finisce in $q_2$
+- sì, perché la stringa contiene due zeri iniziali
+- no, perché la stringa non finisce con 0
+= Il percorso è $q_0$, $q_1$, $q_2$, $q_3$, $q_2$, $q_3$, $q_4$. La più insidiosa è «sì, perché la stringa contiene due zeri iniziali»: la risposta è sì, ma i due zeri non bastano, serve anche finire con due 1.
+
+D: (Simulazione d'esame 2 del 2023/24.) Lo stesso automa accetta la stringa 001101?
++ no: passa da $q_4$ ma finisce in $q_3$
+- sì: a un certo punto raggiunge $q_4$
+- sì: finisce in $q_4$
+- no: si blocca al terzo simbolo
+- no: finisce in $q_0$
+= Dopo `0011` l'automa è in $q_4$, ma lo 0 lo riporta in $q_2$ e l'ultimo 1 in $q_3$. La più insidiosa è «sì: a un certo punto raggiunge $q_4$»: conta solo lo stato alla fine della lettura.
+
+D: La grammatica con le produzioni $\sigma \to b\sigma$, $\sigma \to aA$, $\sigma \to b$, $A \to a\sigma$, $A \to bA$, $A \to a$ genera una di queste stringhe. Quale?
++ `aab`
+- `ab`
+- `a`
+- `bba`
+- `aaab`
+= Genera le stringhe non vuote con un numero pari di `a`: `aab` ne ha due. La più insidiosa è `ab`: comincia come una derivazione valida, $\sigma \Rightarrow aA$, ma da $A$ non si può chiudere con una `b`.
+
+D: (Simulazione d'esame 1 del 2023/24.) La grammatica $S \to \lambda \mid a \mid d \mid n \mid r \mid aSa \mid nSn \mid rSr$ genera una di queste stringhe. Quale?
++ `radar`
+- `narra`
+- `rara`
+- `nanna`
+- `arna`
+= Genera palindrome: $S \Rightarrow rSr \Rightarrow raSar \Rightarrow radar$. La più insidiosa è `nanna`: sembra simmetrica, ma letta al contrario è `annan`.
+
+D: (Simulazione d'esame 2 del 2023/24.) La grammatica $S \to \lambda \mid aSb \mid SS$ genera una di queste stringhe. Quale?
++ `abab`
+- `baba`
+- `abba`
+- `aaaa`
+- `bbaa`
+= $S \Rightarrow SS \Rightarrow aSbS \Rightarrow abS \Rightarrow abaSb \Rightarrow abab$. La più insidiosa è `abba`: ha tante `a` quante `b`, ma finisce con `a`, e ogni stringa generata non vuota finisce con `b`.
+
+D: Di che tipo è la grammatica con le sole produzioni $S \to aSb$ e $S \to ab$?
++ libera dal contesto, ma non regolare
+- regolare
+- dipendente dal contesto, ma non libera dal contesto
+- né regolare né libera dal contesto né dipendente dal contesto
+- non è una grammatica, perché ha un solo non terminale
+= A sinistra c'è un solo non terminale, quindi è libera dal contesto; in $aSb$ dopo il non terminale c'è un terminale, quindi non è regolare. La più insidiosa è «regolare»: le produzioni regolari hanno il non terminale, se c'è, in ultima posizione.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: eseguire un automa
+L'automa con gli stati `P` e `D` legge `bbaba`. Scrivi il percorso e di' se la stringa è accettata.
+::: soluzione
+`P`, `P`, `P`, `D`, `D`, `P`. Finisce in `P`: non è accettata. La stringa ha due `a`.
+:::
+
+::: esercizio base Riscaldamento: una derivazione
+Con la grammatica $S \to aSb$, $S \to ab$ scrivi una derivazione di `aaaabbbb`. Quante volte si usa ogni produzione?
+::: soluzione
+$S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aaaSbbb \Rightarrow aaaabbbb$. La prima produzione tre volte, la seconda una, all'ultimo passo.
+:::
+
+::: esercizio medio Dal linguaggio all'automa
+Disegna un automa a stati finiti su $\{a, b\}$ che accetta le stringhe che finiscono con `b`.
+::: soluzione
+Due stati: `no`, iniziale, per «l'ultimo simbolo letto non è `b`, o non ho letto niente»; `sì`, accettante, per «l'ultimo simbolo letto è `b`». Da tutti e due gli stati: con `b` si va in `sì`, con `a` si va in `no`. È la risposta ufficiale all'esercizio 18 del §12.2, scritta al contrario: lì dopo una `a` si va in uno stato accettante e dopo una `b` in uno non accettante, qualunque sia lo stato di partenza.
+:::
+
+::: esercizio medio Una grammatica regolare
+Scrivi una grammatica regolare che genera le stringhe su $\{a, b\}$ che finiscono con `b`.
+::: soluzione
+Un solo non terminale basta: $S \to aS$, $S \to bS$, $S \to b$. Le prime due aggiungono un simbolo qualsiasi e lasciano $S$ in fondo; l'ultima chiude con una `b`. Esempio: $S \Rightarrow aS \Rightarrow abS \Rightarrow abb$.
+:::
+
+::: esercizio esame Come nelle simulazioni
+«Data la grammatica G: $S \to \lambda \mid aSb \mid SS$, determinare quali delle seguenti stringhe permette di generare: ab, aababb, abb, ba, la stringa vuota.»
+::: soluzione
+`ab`: sì, $S \Rightarrow aSb \Rightarrow ab$. `aababb`: sì, $S \Rightarrow aSb \Rightarrow aSSb \Rightarrow aaSbSb \Rightarrow aabSb \Rightarrow aabaSbb \Rightarrow aababb$. `abb`: no, ha più `b` che `a`. `ba`: no, comincia con `b`. La stringa vuota: sì, con $S \to \lambda$.
+:::
+
+::: esercizio difficile Perché abba non si può generare
+Dimostra che la grammatica con le produzioni $S \to aSb$, $S \to bSa$, $S \to \lambda$ non genera la stringa `abba`. È il ragionamento della risposta ufficiale all'esercizio 25 del §12.3.
+::: soluzione
+Una derivazione comincia con una delle tre produzioni. Con $S \to \lambda$ si ottiene la stringa vuota. Se comincia con $S \Rightarrow aSb$, la stringa finale comincia con `a` e finisce con `b`. Se comincia con $S \Rightarrow bSa$, comincia con `b` e finisce con `a`. La stringa `abba` comincia e finisce con `a`: nessuno dei tre casi la produce.
+:::
+
+## Domande di ripasso
+
+::: domanda Da che cosa è fatto un automa a stati finiti?
+Da un insieme finito di simboli di ingresso, un insieme finito di stati, una funzione di stato successivo, un sottoinsieme di stati accettanti e uno stato iniziale.
+:::
+
+::: domanda Quando una stringa è accettata, e quando due automi sono equivalenti?
+Una stringa è accettata se, data in ingresso all'automa, l'ultimo stato raggiunto è accettante. Due automi sono equivalenti se accettano esattamente le stesse stringhe.
+:::
+
+::: domanda Da che cosa è fatta una grammatica a struttura di frase?
+Da un insieme finito di non terminali, uno di terminali, un insieme finito di produzioni e un simbolo iniziale, che è un non terminale. Il lato sinistro di ogni produzione contiene almeno un non terminale.
+:::
+
+::: domanda Che cos'è il linguaggio generato da una grammatica?
+L'insieme di tutte le stringhe di soli terminali che si possono derivare dal simbolo iniziale.
+:::
+
+::: domanda Che forma hanno le produzioni di una grammatica regolare? E di una libera dal contesto?
+Regolare: $A \to a$, $A \to aB$ oppure $A \to \lambda$. Libera dal contesto: $A \to \delta$, con un solo non terminale a sinistra e una stringa qualsiasi a destra.
+:::
+
+::: domanda Quando un linguaggio è regolare?
+Quando esiste una grammatica regolare che lo genera.
+:::
+
+## Glossario
+
+```glossario
+Automa a stati finiti | Macchina con stati, simboli di ingresso, funzione di stato successivo, stati accettanti e stato iniziale, che accetta o rifiuta le stringhe.
+Stato accettante | Stato in cui la lettura deve finire perché la stringa sia accettata; nel diagramma ha il doppio cerchio.
+Stringa accettata | Stringa che porta l'automa dallo stato iniziale a uno stato accettante.
+Automi equivalenti | Automi che accettano esattamente le stesse stringhe.
+Linguaggio | Insieme di stringhe su un alfabeto.
+Grammatica | Insieme di regole di riscrittura, con non terminali, terminali, produzioni e simbolo iniziale.
+Terminale | Simbolo dell'alfabeto del linguaggio: resta nella stringa finale.
+Non terminale | Simbolo di servizio, che va riscritto.
+Produzione | Regola α → β: la stringa α si può riscrivere come β.
+Derivazione | Catena di riscritture, ognuna con una produzione.
+Linguaggio generato | Le stringhe di soli terminali derivabili dal simbolo iniziale.
+BNF | Forma normale di Backus: scrittura delle produzioni con ::= e la barra per le alternative.
+Grammatica regolare | Grammatica con produzioni solo della forma A → a, A → aB, A → λ.
+Grammatica libera dal contesto | Grammatica in cui ogni produzione ha a sinistra un solo non terminale.
+Grammatica dipendente dal contesto | Grammatica in cui un non terminale si riscrive in base ai simboli che ha intorno.
+```
+
+## Checklist
+
+```checklist
+- So dire quando una macchina a stati finiti è un automa.
+- So eseguire un automa su una stringa e dire se è accettata.
+- So descrivere a parole il linguaggio riconosciuto da un automa con pochi stati.
+- So dire quando due automi sono equivalenti.
+- So elencare le quattro componenti di una grammatica.
+- So scrivere una derivazione passo per passo, con la produzione usata.
+- So spiegare perché una stringa non si può generare.
+- So leggere e scrivere produzioni con la barra e in BNF.
+- So riconoscere una grammatica regolare e una libera dal contesto.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 31 del docente: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §12.2 e §12.3. Il libro non l'ho: le definizioni sono quelle delle risposte ufficiali alle domande di ripasso; la grammatica d'esempio, la sua derivazione e la sua forma di Backus sono le risposte agli esercizi 1, 7 e 12 del §12.3, nell'appendice pubblicata sul Moodle del canale A.
+- Simulazioni d'esame 1 e 2 del 2023/24, dalle copie svolte a mano di uno studente: domanda sull'automa con cinque stati e le due domande sulle grammatiche. Le risposte sono ricontrollate con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/31_grammatiche_regolari_automi_non_deterministici.md -->
+> File: `contesto_ai/FDA/lezioni/31_grammatiche_regolari_automi_non_deterministici.md`
+
+```yaml
+corso: FDA
+lezione: "31"
+titolo: "Grammatiche regolari e automi non deterministici"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 31 · Libro, parte 2, §12.4
+derivazioni: si
+descrizione: >-
+  Appunti della lezione 31 di Fondamenti dell'Informatica (canale B): come si ricava una grammatica regolare da un
+  automa a stati finiti, perché il passaggio inverso porta agli automi non deterministici, la loro definizione, quando
+  accettano una stringa, come si segue l'insieme degli stati possibili, e la costruzione dell'automa non
+  deterministico a partire da una grammatica regolare.
+lede: >-
+  Un automa e una grammatica regolare sono lo stesso oggetto scritto in due modi: una freccia è una produzione, uno
+  stato è un non terminale. Passando dalla grammatica all'automa, però, capita che da uno stato partano due frecce con
+  la stessa etichetta. Per tenerne conto serve un automa che può scegliere.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §12.4
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: prevista per lunedì 14/12, 9–11
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 32 del docente); risposte ufficiali alle domande di ripasso del §12.4 e
+  all'esercizio 22 del §12.5 (appendice pubblicata sul Moodle del canale A); simulazione d'esame 2 del 2023/24, quiz
+  sull'automa
+appunti_html: appunti/FDA/31_grammatiche_regolari_automi_non_deterministici.html
+genera_html: true
+```
+
+## In breve
+
+- Da un automa a stati finiti si ricava una **grammatica regolare**: gli stati diventano non terminali, ogni freccia `x` da `S` a `S'` diventa la produzione $S \to xS'$, ogni stato accettante `S` dà $S \to \lambda$.
+- La grammatica genera esattamente le stringhe che l'automa accetta: una derivazione ricalca un percorso.
+- Nel verso opposto, da grammatica ad automa, da uno stato possono partire **più frecce con la stessa etichetta**, oppure nessuna.
+- Un **automa non deterministico** lo permette: la funzione di stato successivo dà un **insieme** di stati, anche vuoto.
+- Una stringa è accettata da un automa non deterministico se **esiste almeno un percorso** che la legge tutta e finisce in uno stato accettante.
+- Da ogni grammatica regolare si costruisce un automa non deterministico che accetta proprio le stringhe generate: basta aggiungere uno stato finale `F`.
+
+> [!CANALI]
+> **Canale B.** È la lezione 32 del docente, la 31 di questi appunti, prevista per lunedì 14/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della [lezione 30](30_automi_linguaggi_grammatiche.html).
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi.
+>
+> **Che cosa ho usato.** Il libro Pearson non ce l'ho. Le due costruzioni e le definizioni sono quelle delle risposte ufficiali alle domande di ripasso del §12.4, che le riportano per intero; i numeri dei teoremi del libro non li conosco. Gli esempi sono quelli della lezione 30, un automa scelto da me e la grammatica della risposta all'esercizio 22 del §12.5. Per ogni coppia automa-grammatica ho controllato con un programma che le stringhe accettate e quelle generate coincidano, fino a 8 o più simboli.
+
+## Dall'automa alla grammatica
+
+Nella [lezione 30](30_automi_linguaggi_grammatiche.html) c'erano un automa, quello delle stringhe con un numero dispari di `a`, e una grammatica regolare, e si somigliavano. A ogni passo l'automa legge un simbolo e cambia stato, la grammatica scrive un simbolo e cambia non terminale. Si può passare dall'uno all'altra con una regola meccanica.
+
+```grafico
+titolo: La stessa macchina vista come automa. Le uscite sono sparite dalle frecce; lo stato `D`, in cui si arrivava emettendo 1, è diventato accettante e ha il doppio cerchio. Ogni `a` fa cambiare stato, le `b` no
+x: 0 10
+y: 1.5 4.8
+assi: no
+griglia: no
+cerchio: 2.8 2.8 0.55 | blu
+testo: 2.8 2.8 | blu | "P"
+cerchio: 7.2 2.8 0.55 | blu
+cerchio: 7.2 2.8 0.42 | blu
+testo: 7.2 2.8 | blu | "D"
+freccia: 1.5 2.8 2.21 2.8 | accento
+freccia: 3.3 3.02 6.66 3.02 | grigio
+testo: 4.98 3.36 | grigio | "a"
+freccia: 6.7 2.58 3.34 2.58 | grigio
+testo: 5.02 2.24 | grigio | "a"
+arco: 2.8 3.59 0.36 -1.1 4.24 | grigio
+freccia: 2.5 3.39 2.64 3.27 | grigio
+testo: 2.8 4.25 | grigio | "b"
+arco: 7.2 3.59 0.36 -1.1 4.24 | grigio
+freccia: 6.9 3.39 7.04 3.27 | grigio
+testo: 7.2 4.25 | grigio | "b"
+```
+
+La regola, per un automa qualsiasi:
+
+> [!TEOREMA] Da un automa a una grammatica regolare (libro, §12.4, domanda di ripasso 1)
+> Sia $A$ un automa a stati finiti con stato iniziale $\sigma$. Si prende come insieme dei terminali $T$ l'insieme dei simboli di ingresso, e come insieme dei non terminali $N$ l'insieme degli stati. Le produzioni sono:
+>
+> - $S \to xS'$ per ogni freccia con etichetta $x$ dallo stato $S$ allo stato $S'$;
+> - $S \to \lambda$ per ogni stato accettante $S$.
+>
+> Allora la grammatica regolare $G = (N, T, P, \sigma)$ genera esattamente le stringhe accettate da $A$: $L(G) = Ac(A)$.
+
+**Come si legge.** Ogni freccia diventa una produzione che scrive il simbolo della freccia e passa al non terminale dello stato di arrivo. Gli stati accettanti sono quelli in cui ci si può fermare: lì il non terminale si può cancellare. Il simbolo iniziale è lo stato iniziale.
+
+Per l'automa del disegno, quattro frecce e uno stato accettante danno cinque produzioni:
+
+| Nel diagramma | Produzione |
+|---|---|
+| da `P` con `b` si resta in `P` | $P \to bP$ |
+| da `P` con `a` si va in `D` | $P \to aD$ |
+| da `D` con `b` si resta in `D` | $D \to bD$ |
+| da `D` con `a` si va in `P` | $D \to aP$ |
+| `D` è accettante | $D \to \lambda$ |
+
+La stringa `abb` è accettata con il percorso `P`, `D`, `D`, `D`. La derivazione fa gli stessi passi:
+
+$$P \Rightarrow aD \Rightarrow abD \Rightarrow abbD \Rightarrow abb$$
+
+A ogni passo la stringa è «quello che ho già letto» seguito da «lo stato in cui sono». L'ultimo passo, $D \to \lambda$, è possibile solo perché `D` è accettante. Una stringa che finisce in `P` non si riesce a chiudere: da $P$ non c'è nessuna produzione che toglie il non terminale.
+
+Ho controllato che la grammatica generi tutte e sole le stringhe con un numero dispari di `a`, fino a 9 simboli.
+
+::: prova Con la stessa grammatica, scrivi la derivazione di `bab`. Quale percorso dell'automa ricalca?
+$P \Rightarrow bP \Rightarrow baD \Rightarrow babD \Rightarrow bab$. Il percorso è `P`, `P`, `D`, `D`.
+:::
+
+> [!RICORDA]
+> - Stati → non terminali; simboli di ingresso → terminali; stato iniziale → simbolo iniziale.
+> - Freccia `x` da `S` a `S'` → $S \to xS'$. Stato accettante `S` → $S \to \lambda$.
+> - Una derivazione ricalca un percorso.
+
+## Il viaggio inverso si inceppa
+
+Proviamo il contrario con la grammatica regolare della lezione 30, quella dell'esercizio 1 del §12.3:
+
+$$\sigma \to b\sigma \qquad \sigma \to aA \qquad \sigma \to b \qquad A \to a\sigma \qquad A \to bA \qquad A \to a$$
+
+I non terminali $\sigma$ e $A$ diventano stati. La produzione $\sigma \to aA$ diventa una freccia `a` da $\sigma$ ad $A$, e fin qui va bene. I guai sono due.
+
+1. La produzione $\sigma \to b$ scrive una `b` e **finisce**: a destra non c'è un non terminale, quindi non c'è uno stato in cui andare. Serve uno stato nuovo, che chiamo `F` come «finale», accettante: la produzione diventa una freccia `b` da $\sigma$ a `F`.
+2. Ora da $\sigma$ partono **due frecce con l'etichetta `b`**: una verso $\sigma$, per $\sigma \to b\sigma$, e una verso `F`, per $\sigma \to b$. Leggendo una `b` nello stato $\sigma$, dove si va?
+
+La funzione di stato successivo di un automa deve dare **uno** stato per ogni coppia. Qui ne darebbe due. Lo stesso succede da $A$ con `a`. E da `F` non parte nessuna freccia: la funzione non darebbe nessuno stato.
+
+Quello che si ottiene non è un automa nel senso della lezione 30. È un oggetto più generale.
+
+::: prova Nella grammatica qui sopra, da quali produzioni vengono le due frecce `a` che partono da $A$? Dove vanno?
+Da $A \to a\sigma$, che va in $\sigma$, e da $A \to a$, che va nel nuovo stato `F`.
+:::
+
+> [!RICORDA]
+> - Una produzione $S \to x$, senza non terminale a destra, vuole uno stato finale in più.
+> - Due produzioni $S \to xS'$ e $S \to xS''$ danno due frecce uguali dallo stesso stato.
+
+## L'automa non deterministico
+
+Si cambia la definizione in un punto solo: la funzione di stato successivo non dà uno stato, ma un insieme di stati.
+
+> [!DEF] Automa non deterministico a stati finiti (libro, §12.4, domanda di ripasso 2)
+> Un **automa non deterministico a stati finiti** $A = (I, S, f, \mathcal{A}, \sigma)$ è fatto di un insieme finito $I$ di simboli di ingresso, un insieme finito $S$ di stati, una funzione di stato successivo $f$ da $S \times I$ in $\mathcal{P}(S)$, un sottoinsieme $\mathcal{A}$ di $S$ di stati accettanti e uno stato iniziale $\sigma$.
+
+**Come si legge.** $\mathcal{P}(S)$ è l'insieme delle parti di $S$: i suoi elementi sono i sottoinsiemi di $S$. Quindi $f(S_1, x)$ non è uno stato, è un **insieme di stati**: quelli in cui si può andare da $S_1$ leggendo $x$. Può contenere uno stato, più stati, o nessuno. Nel diagramma: da uno stato possono partire più frecce con la stessa etichetta, oppure nessuna. Gli automi della lezione 30, per distinguerli, si chiamano **deterministici**: sono il caso particolare in cui ogni insieme ha esattamente un elemento.
+
+Un esempio costruito apposta. Tre stati, `0`, `1` e `2`; stato iniziale `0`; accettante `2`.
+
+```grafico
+titolo: Un automa non deterministico. Dallo stato `0` partono due frecce con l'etichetta `a`: una torna in `0`, l'altra va in `1`. Dallo stato `1` non parte nessuna freccia `a`, e dallo stato `2` non parte niente
+x: 0 10
+y: 1.5 4.7
+assi: no
+griglia: no
+cerchio: 1.9 2.6 0.55 | blu
+testo: 1.9 2.6 | blu | "0"
+cerchio: 5 2.6 0.55 | blu
+testo: 5 2.6 | blu | "1"
+cerchio: 8.1 2.6 0.55 | blu
+cerchio: 8.1 2.6 0.42 | blu
+testo: 8.1 2.6 | blu | "2"
+freccia: 0.6 2.6 1.31 2.6 | accento
+freccia: 2.45 2.6 4.41 2.6 | grigio
+testo: 3.43 2.94 | grigio | "a"
+freccia: 5.55 2.6 7.51 2.6 | grigio
+testo: 6.53 2.94 | grigio | "b"
+arco: 1.9 3.39 0.36 -1.1 4.24 | grigio
+freccia: 1.6 3.19 1.74 3.07 | grigio
+testo: 1.9 4.05 | grigio | "a, b"
+```
+
+| Stato | con `a` | con `b` |
+|---|---|---|
+| `0` | $\{0, 1\}$ | $\{0\}$ |
+| `1` | $\emptyset$ | $\{2\}$ |
+| `2` | $\emptyset$ | $\emptyset$ |
+
+Dallo stato `0`, leggendo `a`, l'automa può restare in `0` oppure passare in `1`: è una scelta. Dallo stato `1`, leggendo `a`, non può andare da nessuna parte: quel tentativo si blocca.
+
+::: prova Nella tabella, quanto vale $f(1, b)$? E $f(2, a)$? Che cosa vuol dire l'insieme vuoto in un diagramma?
+$f(1, b) = \{2\}$ e $f(2, a) = \emptyset$. L'insieme vuoto vuol dire che da quello stato non parte nessuna freccia con quel simbolo.
+:::
+
+> [!RICORDA]
+> - Non deterministico: $f$ dà un insieme di stati, anche vuoto.
+> - Nel diagramma: più frecce uguali dallo stesso stato, o nessuna.
+> - Deterministico = ogni insieme ha esattamente un elemento.
+
+## Quando una stringa è accettata
+
+Con un automa deterministico una stringa ha un solo percorso. Con uno non deterministico può averne molti, alcuni che finiscono bene, altri male, altri che si bloccano a metà. Bisogna decidere quale conta.
+
+> [!DEF] Stringa accettata da un automa non deterministico (libro, §12.4, domanda di ripasso 3)
+> Una stringa $\alpha$ è **accettata** da un automa non deterministico $A$ se nel diagramma di transizione di $A$ c'è **qualche** percorso che rappresenta $\alpha$, comincia dallo stato iniziale e finisce in uno stato accettante.
+
+**Come si legge.** Basta un percorso buono. Non importa quanti altri falliscano. È un «esiste»: per mostrare che una stringa è accettata si esibisce un percorso; per mostrare che è rifiutata bisogna escluderli tutti. Due automi non deterministici sono **equivalenti**, come quelli deterministici, se accettano le stesse stringhe.
+
+**Esempio svolto.** L'automa di prima legge `abab`. I tentativi possibili sono tre:
+
+| Tentativo | Percorso | Esito |
+|---|---|---|
+| resta sempre in `0` | `0`, `0`, `0`, `0`, `0` | finisce in `0`: non accettante |
+| passa in `1` alla prima `a` | `0`, `1`, `2`, e poi? | bloccato: da `2` con `a` non si va da nessuna parte |
+| passa in `1` alla seconda `a` | `0`, `0`, `0`, `1`, `2` | finisce in `2`: accettante |
+
+Il terzo percorso va bene: `abab` è **accettata**.
+
+Provare i tentativi uno per uno diventa lungo. Il modo ordinato è tenere, dopo ogni simbolo, l'**insieme di tutti gli stati in cui l'automa potrebbe trovarsi**:
+
+| Dopo aver letto | Stati possibili |
+|---|---|
+| niente | $\{0\}$ |
+| `a` | $\{0, 1\}$ |
+| `ab` | $\{0, 2\}$ |
+| `aba` | $\{0, 1\}$ |
+| `abab` | $\{0, 2\}$ |
+
+A ogni passo, da ognuno degli stati possibili si seguono tutte le frecce con il simbolo letto, e si mettono insieme gli arrivi. La stringa è accettata se alla fine l'insieme **contiene almeno uno stato accettante**. Qui contiene `2`.
+
+Che linguaggio è? Lo stato `1` vuol dire «scommetto che la `a` appena letta è la penultima lettera», e la scommessa è vinta se dopo viene una `b` e poi la stringa finisce. L'automa accetta le stringhe che **finiscono con `ab`**. Controllato fino a 9 simboli.
+
+::: prova Con lo stesso automa, scrivi gli insiemi degli stati possibili leggendo `aba`. È accettata?
+$\{0\}$, poi $\{0, 1\}$, poi $\{0, 2\}$, poi $\{0, 1\}$. L'ultimo insieme non contiene `2`: rifiutata. Infatti `aba` non finisce con `ab`.
+:::
+
+> [!RICORDA]
+> - Accettata se esiste almeno un percorso completo che finisce in uno stato accettante.
+> - Metodo: l'insieme degli stati possibili dopo ogni simbolo.
+> - Alla fine basta che l'insieme contenga uno stato accettante.
+
+## Dalla grammatica regolare all'automa
+
+Con gli automi non deterministici il viaggio inverso non si inceppa più.
+
+> [!TEOREMA] Da una grammatica regolare a un automa non deterministico (libro, §12.4, domanda di ripasso 5)
+> Sia $G = (N, T, P, \sigma)$ una grammatica regolare. Si costruisce un automa non deterministico così:
+>
+> - i simboli di ingresso sono i terminali $T$;
+> - gli stati sono i non terminali $N$, più uno stato nuovo $F$;
+> - $f(S, x)$ contiene ogni $S'$ per cui $S \to xS'$ è una produzione, e contiene $F$ se $S \to x$ è una produzione;
+> - gli stati accettanti sono $F$ e tutti gli $S$ per cui $S \to \lambda$ è una produzione;
+> - lo stato iniziale è $\sigma$.
+>
+> Allora l'automa accetta esattamente le stringhe di $L(G)$.
+
+**Come si legge.** È la regola di prima al contrario, con le due toppe: lo stato `F` per le produzioni che finiscono con un terminale, e gli insiemi per le produzioni che dallo stesso non terminale scrivono lo stesso simbolo in modi diversi.
+
+Per la grammatica con $\sigma$ e $A$:
+
+| Produzione | Freccia |
+|---|---|
+| $\sigma \to b\sigma$ | `b` da $\sigma$ a $\sigma$ |
+| $\sigma \to aA$ | `a` da $\sigma$ ad $A$ |
+| $\sigma \to b$ | `b` da $\sigma$ a `F` |
+| $A \to a\sigma$ | `a` da $A$ a $\sigma$ |
+| $A \to bA$ | `b` da $A$ ad $A$ |
+| $A \to a$ | `a` da $A$ a `F` |
+
+Nessuna produzione va nella stringa vuota: l'unico stato accettante è `F`.
+
+```grafico
+titolo: L'automa non deterministico della grammatica con $\sigma$ e $A$. Da $\sigma$ partono due frecce `b`, una verso $\sigma$ stessa e una verso `F`; da $A$ due frecce `a`, verso $\sigma$ e verso `F`. Lo stato `F`, aggiunto dalla costruzione, è l'unico accettante
+x: 0 10
+y: 0.4 6.3
+assi: no
+griglia: no
+cerchio: 2.2 4.3 0.55 | blu
+testo: 2.2 4.3 | blu | "σ"
+cerchio: 7.8 4.3 0.55 | blu
+testo: 7.8 4.3 | blu | "A"
+cerchio: 5 1.3 0.55 | blu
+cerchio: 5 1.3 0.42 | blu
+testo: 5 1.3 | blu | "F"
+freccia: 0.9 4.3 1.61 4.3 | accento
+freccia: 2.7 4.52 7.26 4.52 | grigio
+testo: 4.98 4.86 | grigio | "a"
+freccia: 7.3 4.08 2.74 4.08 | grigio
+testo: 5.02 3.74 | grigio | "a"
+freccia: 2.57 3.89 4.59 1.72 | grigio
+testo: 3.33 2.58 | grigio | "b"
+freccia: 7.43 3.89 5.41 1.72 | grigio
+testo: 6.67 2.58 | grigio | "a"
+arco: 2.2 5.09 0.36 -1.1 4.24 | grigio
+freccia: 1.9 4.89 2.04 4.77 | grigio
+testo: 2.2 5.75 | grigio | "b"
+arco: 7.8 5.09 0.36 -1.1 4.24 | grigio
+freccia: 7.5 4.89 7.64 4.77 | grigio
+testo: 7.8 5.75 | grigio | "b"
+```
+
+La tabella: $f(\sigma, a) = \{A\}$, $f(\sigma, b) = \{\sigma, F\}$, $f(A, a) = \{\sigma, F\}$, $f(A, b) = \{A\}$, e da `F` sempre l'insieme vuoto.
+
+La stringa `bbabbab`, che nella lezione 30 aveva una derivazione in sette passi, letta dall'automa:
+
+| Dopo aver letto | Stati possibili |
+|---|---|
+| niente | $\{\sigma\}$ |
+| `b` | $\{\sigma, F\}$ |
+| `bb` | $\{\sigma, F\}$ |
+| `bba` | $\{A\}$ |
+| `bbab` | $\{A\}$ |
+| `bbabb` | $\{A\}$ |
+| `bbabba` | $\{\sigma, F\}$ |
+| `bbabbab` | $\{\sigma, F\}$ |
+
+L'ultimo insieme contiene `F`: accettata. Il percorso buono è $\sigma$, $\sigma$, $\sigma$, $A$, $A$, $A$, $\sigma$, `F`: gli stessi non terminali della derivazione, nello stesso ordine. Andare in `F` è la scommessa «questo è l'ultimo simbolo»: se dopo ne arriva un altro, quel tentativo si blocca.
+
+Automa e grammatica coincidono su tutte le stringhe fino a 8 simboli: sono le stringhe non vuote con un numero pari di `a`.
+
+::: prova Costruisci l'automa non deterministico della grammatica $S \to aS$, $S \to bS$, $S \to aB$, $B \to b$. Lo riconosci?
+Stati $S$, $B$ e `F`. Da $S$: con `a` in $\{S, B\}$, con `b` in $\{S\}$. Da $B$: con `b` in $\{F\}$. Accettante `F`. È l'automa che accetta le stringhe che finiscono con `ab`, con gli stati chiamati $S$, $B$, `F` al posto di `0`, `1`, `2`.
+:::
+
+> [!RICORDA]
+> - Non terminali più `F` → stati.
+> - $S \to xS'$ → freccia `x` verso $S'$; $S \to x$ → freccia `x` verso `F`; $S \to \lambda$ → $S$ accettante.
+> - L'automa che si ottiene è, in generale, non deterministico.
+
+## A che punto siamo
+
+Le due costruzioni di questa lezione collegano tre modi di descrivere un linguaggio:
+
+```grafico
+titolo: Il giro delle equivalenze. Le due frecce piene sono le costruzioni di questa lezione. Quella tratteggiata, da un automa non deterministico a uno deterministico equivalente, è l'argomento della lezione 32: con quella il giro si chiude
+x: 0 10
+y: 0.3 6.4
+assi: no
+griglia: no
+poligono: 2.1 4.9 7.9 4.9 7.9 6.0 2.1 6.0 | blu | pieno
+testo: 5 5.45 | blu | "automa deterministico"
+poligono: 0.1 1.0 4.75 1.0 4.75 2.1 0.1 2.1 | verde | pieno
+testo: 2.42 1.55 | verde | "grammatica regolare"
+poligono: 5.35 1.0 9.9 1.0 9.9 2.1 5.35 2.1 | ambra | pieno
+testo: 7.62 1.55 | ambra | "non deterministico"
+freccia: 3.9 4.85 2.6 2.15 | verde
+testo: 1.7 3.5 | verde | "produzioni"
+freccia: 4.8 1.55 5.3 1.55 | ambra
+testo: 5 0.6 | ambra | "si aggiunge F"
+freccia: 7.3 2.15 6.1 4.85 | grigio | tratteggio
+testo: 8.3 3.5 | grigio | "lezione 32"
+```
+
+- Ogni automa deterministico dà una grammatica regolare con lo stesso linguaggio.
+- Ogni grammatica regolare dà un automa non deterministico con lo stesso linguaggio.
+- Un automa deterministico è anche un automa non deterministico, in cui ogni insieme ha un solo elemento.
+
+Manca un pezzo: da un automa non deterministico tornare a uno deterministico. Senza quello, potrebbe esserci un linguaggio che ha una grammatica regolare ma nessun automa deterministico. La [lezione 32](32_automi_deterministici_non_deterministici.html) mostra che non succede.
+
+::: prova L'automa della simulazione d'esame con gli stati da $q_0$ a $q_4$, in cui da $q_0$ e da $q_1$ manca la freccia per il simbolo 1, è un automa deterministico secondo la definizione della lezione 30? E secondo quella di questa lezione?
+Secondo la definizione della lezione 30 no: la funzione di stato successivo non è definita per $(q_0, 1)$ e $(q_1, 1)$. È invece un automa non deterministico: basta porre $f(q_0, 1) = f(q_1, 1) = \emptyset$, e tutti gli altri valori sono insiemi con un solo stato.
+:::
+
+> [!RICORDA]
+> - Automa deterministico → grammatica regolare → automa non deterministico.
+> - Una freccia che manca = insieme vuoto: la lettura si blocca.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $S \to xS'$ | «esse si riscrive x esse primo» | la produzione di una freccia `x` da $S$ a $S'$ | $P \to aD$ |
+| $S \to \lambda$ | «esse si riscrive lambda» | lo stato $S$ è accettante | $D \to \lambda$ |
+| $\mathcal{P}(S)$ | «parti di esse» | l'insieme dei sottoinsiemi di $S$ | $\{0, 1\}$ è un suo elemento |
+| $f(S, x)$ | «effe di esse, x» | l'insieme degli stati raggiungibili da $S$ leggendo $x$ | $f(0, a) = \{0, 1\}$ |
+| $\emptyset$ | «insieme vuoto» | nessuna freccia: la lettura si blocca | $f(1, a) = \emptyset$ |
+| $F$ | «effe» | lo stato finale aggiunto nella costruzione | freccia `b` da $\sigma$ a $F$ |
+| $L(G) = Ac(A)$ | «elle di gi uguale a ci di a» | la grammatica genera le stringhe che l'automa accetta | il risultato delle due costruzioni |
+
+## Verso l'esame
+
+Nelle simulazioni del 2023/24 che ho, le due costruzioni non sono chieste direttamente: servono per rispondere alle domande sul **tipo di linguaggio** di un automa, che sono nella prossima lezione. Quello che conviene saper fare:
+
+1. scrivere la **grammatica regolare** di un automa disegnato;
+2. disegnare l'**automa non deterministico** di una grammatica regolare;
+3. decidere se un automa non deterministico **accetta** una stringa, con gli insiemi di stati possibili;
+4. riconoscere quando un diagramma **non è deterministico**: due frecce uguali da uno stato, o una freccia che manca.
+
+### Una domanda sul modello, letta insieme
+
+La simulazione d'esame 2 chiede, sull'automa con gli stati da $q_0$ a $q_4$: «Il linguaggio accettato dall'automa in Figura descrive un linguaggio regolare?». Per rispondere «sì» con una prova in mano basta scrivere una grammatica regolare che lo genera. La domanda, riformulata: **scrivi la grammatica regolare dell'automa**.
+
+```grafico
+titolo: L'automa della simulazione d'esame, ridisegnato. Lo stato iniziale è $q_0$, l'unico stato accettante è $q_4$. Da $q_4$ lo 0 riporta in $q_2$, con la freccia che passa sotto. Da $q_0$ e da $q_1$ non parte nessuna freccia con l'etichetta 1
+x: 0 10
+y: 0.3 4.5
+assi: no
+griglia: no
+cerchio: 1.35 2.6 0.5 | blu
+testo: 1.35 2.6 | blu | "q0"
+cerchio: 3.25 2.6 0.5 | blu
+testo: 3.25 2.6 | blu | "q1"
+cerchio: 5.15 2.6 0.5 | blu
+testo: 5.15 2.6 | blu | "q2"
+cerchio: 7.05 2.6 0.5 | blu
+testo: 7.05 2.6 | blu | "q3"
+cerchio: 8.95 2.6 0.5 | blu
+cerchio: 8.95 2.6 0.37 | blu
+testo: 8.95 2.6 | blu | "q4"
+freccia: 0.1 2.6 0.81 2.6 | accento
+freccia: 1.85 2.6 2.71 2.6 | grigio
+testo: 2.28 3.06 | grigio | "0"
+freccia: 3.75 2.6 4.61 2.6 | grigio
+testo: 4.18 3.06 | grigio | "0"
+freccia: 5.61 2.8 6.55 2.8 | grigio
+testo: 6.08 3.2 | grigio | "1"
+freccia: 6.59 2.4 5.65 2.4 | grigio
+testo: 6.12 2 | grigio | "0"
+freccia: 7.55 2.6 8.41 2.6 | grigio
+testo: 7.98 3.06 | grigio | "1"
+arco: 5.15 3.34 0.36 -1.1 4.24 | grigio
+freccia: 4.85 3.14 4.99 3.02 | grigio
+testo: 5.15 4 | grigio | "0"
+arco: 8.95 3.34 0.36 -1.1 4.24 | grigio
+freccia: 8.65 3.14 8.79 3.02 | grigio
+testo: 8.95 4 | grigio | "1"
+segmento: 8.95 2.1 8.95 1.1 | grigio
+segmento: 8.95 1.1 5.15 1.1 | grigio
+freccia: 5.15 1.1 5.15 2.06 | grigio
+testo: 7.05 0.75 | grigio | "0"
+```
+
+**Soluzione.** Una produzione per freccia, più una per lo stato accettante:
+
+| Stato | Produzioni |
+|---|---|
+| $q_0$ | $q_0 \to 0q_1$ |
+| $q_1$ | $q_1 \to 0q_2$ |
+| $q_2$ | $q_2 \to 0q_2$, $q_2 \to 1q_3$ |
+| $q_3$ | $q_3 \to 0q_2$, $q_3 \to 1q_4$ |
+| $q_4$ | $q_4 \to 1q_4$, $q_4 \to 0q_2$, $q_4 \to \lambda$ |
+
+Il simbolo iniziale è $q_0$. Le frecce che mancano non danno nessuna produzione: da $q_0$ non si può scrivere un 1.
+
+La derivazione di 001011 ricalca il percorso della lezione 30:
+
+$$q_0 \Rightarrow 0q_1 \Rightarrow 00q_2 \Rightarrow 001q_3 \Rightarrow 0010q_2 \Rightarrow 00101q_3 \Rightarrow 001011q_4 \Rightarrow 001011$$
+
+Ho controllato che questa grammatica generi esattamente le stringhe che cominciano con 00 e finiscono con 11, fino a 11 simboli. Ogni produzione ha una delle forme ammesse: la grammatica è regolare, e quindi lo è il linguaggio.
+
+> [!METODO] Le due traduzioni
+> **Dal diagramma alla grammatica.**
+> 1. Un non terminale per stato; il simbolo iniziale è lo stato iniziale.
+> 2. Per ogni freccia `x` da `S` a `S'` scrivi $S \to xS'$.
+> 3. Per ogni stato accettante `S` scrivi $S \to \lambda$.
+>
+> **Dalla grammatica al diagramma.**
+> 1. Uno stato per non terminale, più lo stato `F`, accettante.
+> 2. Per ogni $S \to xS'$ una freccia `x` da `S` a `S'`; per ogni $S \to x$ una freccia `x` da `S` a `F`.
+> 3. Per ogni $S \to \lambda$ rendi accettante `S`.
+> 4. Non stupirti se da uno stato partono due frecce uguali.
+
+### Errori da evitare
+
+- Dimenticare la produzione $S \to \lambda$ per gli stati accettanti: la grammatica non genererebbe niente.
+- Mettere $S \to \lambda$ anche per gli stati non accettanti.
+- Rifiutare una stringa perché **un** percorso dell'automa non deterministico fallisce: vanno esclusi tutti.
+- Accettarla perché un percorso passa da uno stato accettante prima della fine.
+- Confondere $f(S, x) = \emptyset$, che è un valore lecito, con una funzione «sbagliata».
+
+## Quiz
+
+```quiz
+D: Nella grammatica ricavata da un automa a stati finiti, quale produzione corrisponde a uno stato accettante `S`?
++ $S \to \lambda$
+- $S \to S$
+- $S \to xS$ per ogni simbolo $x$
+- $\sigma \to S$, dove $\sigma$ è lo stato iniziale
+- nessuna: gli stati accettanti non danno produzioni
+= In uno stato accettante la lettura può finire, quindi il non terminale si può cancellare. La più insidiosa è «nessuna: gli stati accettanti non danno produzioni»: senza quelle produzioni nessuna derivazione riuscirebbe a togliere l'ultimo non terminale.
+
+D: Un automa a stati finiti ha 6 frecce e 2 stati accettanti. Quante produzioni ha la grammatica regolare che se ne ricava?
+N: 8
+= Una produzione per freccia e una per stato accettante.
+
+D: Che cosa cambia nella definizione passando da un automa deterministico a uno non deterministico?
++ la funzione di stato successivo dà un insieme di stati invece di un solo stato
+- gli stati accettanti possono essere più di uno
+- gli stati possono essere infiniti
+- lo stato iniziale non è più unico
+- i simboli di ingresso possono avere più di un carattere
+= È l'unica differenza: $f$ va da $S \times I$ in $\mathcal{P}(S)$. La più insidiosa è «gli stati accettanti possono essere più di uno»: possono esserlo anche in un automa deterministico.
+
+D: Quando un automa non deterministico accetta una stringa?
++ quando esiste almeno un percorso che la legge tutta e finisce in uno stato accettante
+- quando tutti i percorsi che la leggono finiscono in uno stato accettante
+- quando almeno un percorso passa da uno stato accettante
+- quando nessun percorso si blocca
+- quando il numero di percorsi che finiscono bene supera quello dei percorsi che finiscono male
+= Basta un percorso buono. La più insidiosa è «quando tutti i percorsi che la leggono finiscono in uno stato accettante»: è la condizione sbagliata più naturale, ma con quella l'automa che accetta le stringhe che finiscono con `ab` non accetterebbe nemmeno `ab`.
+
+D: L'automa non deterministico con gli stati `0`, `1`, `2` di questa lezione legge `ab`. Qual è l'insieme degli stati possibili alla fine?
++ $\{0, 2\}$
+- $\{2\}$
+- $\{0, 1\}$
+- $\{0, 1, 2\}$
+- $\{0\}$
+= Dopo `a` gli stati possibili sono 0 e 1; con `b` da 0 si resta in 0 e da 1 si va in 2. La più insidiosa è $\{2\}$: è lo stato in cui finisce il percorso buono, ma c'è anche il percorso che resta sempre in 0.
+
+D: Nella costruzione dell'automa da una grammatica regolare, a che cosa serve lo stato `F`?
++ a dare una destinazione alle produzioni $S \to x$, che scrivono un terminale e finiscono
+- a raccogliere le stringhe rifiutate
+- a sostituire lo stato iniziale
+- a rendere l'automa deterministico
+- a rappresentare la stringa vuota
+= Una produzione senza non terminale a destra non ha uno stato in cui andare: va in `F`, che è accettante. La più insidiosa è «a rappresentare la stringa vuota»: la stringa vuota entra in gioco con le produzioni $S \to \lambda$, che rendono accettante `S`.
+
+D: La grammatica regolare ha le produzioni $S \to aS$, $S \to aB$, $B \to b$. Nell'automa che se ne costruisce, quanto vale $f(S, a)$?
++ $\{S, B\}$
+- $\{S\}$
+- $\{B\}$
+- $\{S, B, F\}$
+- $\emptyset$
+= Due produzioni partono da $S$ scrivendo `a`: una va in $S$, l'altra in $B$. La più insidiosa è $\{S, B, F\}$: `F` ci sarebbe solo con una produzione $S \to a$.
+
+D: (Sul modello della simulazione d'esame 2 del 2023/24.) Nella grammatica regolare dell'automa con gli stati da $q_0$ a $q_4$, quali sono le produzioni che hanno $q_4$ a sinistra?
++ $q_4 \to 1q_4$, $q_4 \to 0q_2$, $q_4 \to \lambda$
+- $q_4 \to 1q_4$, $q_4 \to 0q_2$
+- $q_4 \to \lambda$
+- $q_3 \to 1q_4$, $q_4 \to 1q_4$
+- $q_4 \to 1$, $q_4 \to 0$
+= Da $q_4$ partono il cappio con 1 e la freccia con 0 verso $q_2$; in più $q_4$ è accettante. La più insidiosa è «$q_4 \to 1q_4$, $q_4 \to 0q_2$»: sono le due frecce, ma senza $q_4 \to \lambda$ la grammatica non genera nessuna stringa.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: da automa a grammatica
+Un automa su $\{a, b\}$ ha due stati: `no`, iniziale, e `sì`, accettante. Da tutti e due, con `b` si va in `sì` e con `a` si va in `no`. Scrivi la grammatica regolare e una derivazione di `ab`.
+::: soluzione
+Chiamo $N$ e $Y$ i non terminali di `no` e `sì`. Produzioni: $N \to aN$, $N \to bY$, $Y \to aN$, $Y \to bY$, $Y \to \lambda$. Simbolo iniziale $N$. Derivazione: $N \Rightarrow aN \Rightarrow abY \Rightarrow ab$.
+:::
+
+::: esercizio base Riscaldamento: insiemi di stati
+Con l'automa non deterministico degli stati `0`, `1`, `2`, scrivi gli insiemi degli stati possibili leggendo `bab`. È accettata?
+::: soluzione
+$\{0\}$, poi con `b` $\{0\}$, poi con `a` $\{0, 1\}$, poi con `b` $\{0, 2\}$. Contiene `2`: accettata.
+:::
+
+::: esercizio medio Da grammatica ad automa
+Costruisci l'automa non deterministico della grammatica con le produzioni $S \to aA$, $S \to a$, $A \to bS$. Quali stringhe accetta?
+::: soluzione
+Stati $S$, $A$, `F`; iniziale $S$; accettante `F`. $f(S, a) = \{A, F\}$, $f(A, b) = \{S\}$, tutti gli altri valori sono vuoti. Accetta `a`, `aba`, `ababa`…: una `a`, preceduta da un numero qualsiasi di coppie `ab`.
+:::
+
+::: esercizio medio L'esercizio 22 del §12.5
+La risposta ufficiale all'esercizio 22 del §12.5 è una grammatica regolare: $\sigma_0 \to a\sigma_1$, $\sigma_0 \to b\sigma_2$, $\sigma_0 \to a$, $\sigma_1 \to a\sigma_0$, $\sigma_1 \to a\sigma_2$, $\sigma_1 \to b\sigma_1$, $\sigma_1 \to b$, $\sigma_2 \to b\sigma_0$. Scrivi la tabella dell'automa non deterministico corrispondente.
+::: soluzione
+Stati $\sigma_0$, $\sigma_1$, $\sigma_2$ e `F`; accettante `F`.
+
+| Stato | con `a` | con `b` |
+|---|---|---|
+| $\sigma_0$ | $\{\sigma_1, F\}$ | $\{\sigma_2\}$ |
+| $\sigma_1$ | $\{\sigma_0, \sigma_2\}$ | $\{\sigma_1, F\}$ |
+| $\sigma_2$ | $\emptyset$ | $\{\sigma_0\}$ |
+| `F` | $\emptyset$ | $\emptyset$ |
+
+Le stringhe più corte accettate sono `a`, `ab`, `aaa`, `abb`, `bba`. Ho controllato con un programma che automa e grammatica coincidano fino a 8 simboli.
+:::
+
+::: esercizio esame Accettata o no
+«Considera l'automa non deterministico con stati `0`, `1`, `2`, stato iniziale `0`, stato accettante `2`, e funzione: da `0` con `a` in $\{0, 1\}$, da `0` con `b` in $\{0\}$, da `1` con `b` in $\{2\}$, vuoto altrimenti. La stringa `abba` è accettata? La stringa `baab` è accettata?»
+::: soluzione
+`abba`: $\{0\}$, $\{0, 1\}$, $\{0, 2\}$, $\{0\}$, $\{0, 1\}$. Non contiene `2`: no. `baab`: $\{0\}$, $\{0\}$, $\{0, 1\}$, $\{0, 1\}$, $\{0, 2\}$. Contiene `2`: sì. Coerente con «finisce con `ab`».
+:::
+
+::: esercizio difficile Perché la costruzione funziona
+Spiega perché, nell'automa costruito da una grammatica regolare, a ogni derivazione di una stringa corrisponde un percorso che la accetta.
+::: soluzione
+In una grammatica regolare ogni stringa di una derivazione ha la forma «terminali già scritti, poi un non terminale». Un passo che usa $S \to xS'$ aggiunge $x$ e cambia il non terminale da $S$ a $S'$: nell'automa c'è la freccia $x$ da $S$ a $S'$. L'ultimo passo usa $S \to x$, e nell'automa c'è la freccia $x$ da $S$ a `F`, che è accettante; oppure usa $S \to \lambda$, e allora $S$ è accettante e il percorso si ferma lì. Mettendo in fila le frecce si ottiene un percorso dallo stato iniziale a uno stato accettante che legge proprio i terminali scritti. Il ragionamento si rovescia: un percorso che accetta dà una derivazione.
+:::
+
+## Domande di ripasso
+
+::: domanda Come si costruisce una grammatica regolare a partire da un automa a stati finiti?
+I terminali sono i simboli di ingresso, i non terminali gli stati, il simbolo iniziale lo stato iniziale. C'è una produzione $S \to xS'$ per ogni freccia `x` da `S` a `S'`, e una produzione $S \to \lambda$ per ogni stato accettante.
+:::
+
+::: domanda Da che cosa è fatto un automa non deterministico a stati finiti?
+Da simboli di ingresso, stati, una funzione di stato successivo che a ogni coppia stato-simbolo associa un insieme di stati, un insieme di stati accettanti e uno stato iniziale.
+:::
+
+::: domanda Quando una stringa è accettata da un automa non deterministico?
+Quando nel diagramma esiste qualche percorso che rappresenta la stringa, parte dallo stato iniziale e finisce in uno stato accettante.
+:::
+
+::: domanda Come si costruisce un automa non deterministico a partire da una grammatica regolare?
+Gli stati sono i non terminali più uno stato nuovo `F`. La funzione manda $(S, x)$ nell'insieme degli $S'$ con $S \to xS'$, più `F` se c'è $S \to x$. Sono accettanti `F` e gli $S$ con $S \to \lambda$.
+:::
+
+## Glossario
+
+```glossario
+Automa deterministico | Automa in cui per ogni stato e ogni simbolo c'è esattamente uno stato successivo.
+Automa non deterministico | Automa in cui la funzione di stato successivo dà un insieme di stati, anche vuoto.
+Insieme delle parti | L'insieme di tutti i sottoinsiemi di un insieme.
+Percorso | Sequenza di stati collegati da frecce le cui etichette, lette in ordine, formano la stringa.
+Stati possibili | L'insieme degli stati in cui un automa non deterministico può trovarsi dopo aver letto una parte della stringa.
+Stato finale F | Lo stato accettante aggiunto quando si costruisce un automa da una grammatica regolare.
+Automi equivalenti | Automi, deterministici o no, che accettano le stesse stringhe.
+```
+
+## Checklist
+
+```checklist
+- So scrivere la grammatica regolare di un automa disegnato.
+- So far corrispondere una derivazione a un percorso dell'automa.
+- So dire che cosa cambia tra automa deterministico e non deterministico.
+- So leggere una tabella in cui i valori sono insiemi di stati.
+- So decidere se un automa non deterministico accetta una stringa con gli insiemi di stati possibili.
+- So costruire l'automa non deterministico di una grammatica regolare, con lo stato F.
+- So riconoscere un diagramma non deterministico: frecce doppie o mancanti.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 32 del docente: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §12.4. Il libro non l'ho: le due costruzioni e le definizioni sono quelle delle risposte ufficiali alle domande di ripasso 1–5 del §12.4; la grammatica dell'ultimo esercizio medio è la risposta all'esercizio 22 del §12.5. Appendice pubblicata sul Moodle del canale A.
+- Simulazione d'esame 2 del 2023/24, dalla copia svolta a mano di uno studente: l'automa con cinque stati. La grammatica che ne ricavo è controllata con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/32_automi_deterministici_non_deterministici.md -->
+> File: `contesto_ai/FDA/lezioni/32_automi_deterministici_non_deterministici.md`
+
+```yaml
+corso: FDA
+lezione: "32"
+titolo: "Automi deterministici, non deterministici e linguaggi regolari"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 32 · Libro, parte 2, §12.5
+derivazioni: si
+descrizione: >-
+  Appunti della lezione 32 di Fondamenti dell'Informatica (canale B): la costruzione dei sottoinsiemi, che da un
+  automa non deterministico ricava un automa deterministico equivalente, lo stato pozzo per le frecce mancanti, il
+  teorema per cui un linguaggio è regolare esattamente quando è accettato da un automa a stati finiti, e le domande
+  delle simulazioni d'esame sul tipo di linguaggio di un automa.
+lede: >-
+  Un automa non deterministico sembra più potente di uno deterministico, perché può scegliere. Non lo è: basta far
+  seguire a un automa deterministico tutti i tentativi insieme. Con questo si chiude il giro, e grammatiche regolari,
+  automi deterministici e automi non deterministici descrivono gli stessi linguaggi.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §12.5
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: prevista per giovedì 17/12, 9–11
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 33 del docente); risposte ufficiali alle domande di ripasso e agli
+  esercizi del §12.5 e all'autoverifica del capitolo 12 (appendice pubblicata sul Moodle del canale A); simulazione
+  d'esame 2 del 2023/24, quiz sull'automa
+appunti_html: appunti/FDA/32_automi_deterministici_non_deterministici.html
+genera_html: true
+```
+
+## In breve
+
+- Da ogni automa **non deterministico** si costruisce un automa **deterministico equivalente**: i suoi stati sono **insiemi di stati** del primo.
+- Lo stato iniziale è l'insieme con il solo stato iniziale; da un insieme, leggendo un simbolo, si va nell'insieme di tutti gli stati raggiungibili; un insieme è accettante se contiene almeno uno stato accettante.
+- Gli insiemi possibili sono $2^n$ per $n$ stati, ma bastano quelli **raggiungibili** dallo stato iniziale.
+- L'**insieme vuoto** è uno stato come gli altri: è il «pozzo» in cui finisce una lettura che si è bloccata, e da cui non si esce.
+- **Teorema**: un linguaggio è regolare esattamente quando esiste un automa a stati finiti che lo accetta.
+- Grammatiche regolari, automi deterministici e automi non deterministici descrivono la stessa famiglia di linguaggi: i **linguaggi regolari**.
+
+> [!CANALI]
+> **Canale B.** È la lezione 33 del docente, la 32 di questi appunti, prevista per giovedì 17/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.5 Equivalenza tra Grammatiche Regolari, Automi deterministici e Automi non-deterministici sempre a stati finiti». Serve la [lezione 31](31_grammatiche_regolari_automi_non_deterministici.html).
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi.
+>
+> **Che cosa ho usato.** Il libro Pearson non ce l'ho. La costruzione e il teorema sono quelli delle risposte ufficiali alle domande di ripasso del §12.5; i numeri dei teoremi del libro non li conosco. Gli esempi sono gli automi della lezione 31. L'ultima sezione, su un linguaggio che non è regolare, non è nel diario: è in un riquadro chiuso, e all'esame non dovrebbe servire. Ogni automa deterministico di questa lezione l'ho confrontato con un programma con quello non deterministico da cui viene, su tutte le stringhe fino a 10 simboli.
+
+## Seguire tutti i tentativi insieme
+
+Nella [lezione 31](31_grammatiche_regolari_automi_non_deterministici.html), per decidere se un automa non deterministico accetta una stringa, non si provavano i percorsi uno per uno: si teneva l'**insieme degli stati possibili** dopo ogni simbolo. Quell'insieme, a ogni passo, è determinato: dipende solo dall'insieme di prima e dal simbolo letto. Non c'è nessuna scelta da fare.
+
+Ecco l'idea: un insieme di stati possibili è lo **stato** di un altro automa, deterministico.
+
+L'automa non deterministico che accetta le stringhe che finiscono con `ab`:
+
+```grafico
+titolo: Un automa non deterministico. Dallo stato `0` partono due frecce con l'etichetta `a`: una torna in `0`, l'altra va in `1`. Dallo stato `1` non parte nessuna freccia `a`, e dallo stato `2` non parte niente
+x: 0 10
+y: 1.5 4.7
+assi: no
+griglia: no
+cerchio: 1.9 2.6 0.55 | blu
+testo: 1.9 2.6 | blu | "0"
+cerchio: 5 2.6 0.55 | blu
+testo: 5 2.6 | blu | "1"
+cerchio: 8.1 2.6 0.55 | blu
+cerchio: 8.1 2.6 0.42 | blu
+testo: 8.1 2.6 | blu | "2"
+freccia: 0.6 2.6 1.31 2.6 | accento
+freccia: 2.45 2.6 4.41 2.6 | grigio
+testo: 3.43 2.94 | grigio | "a"
+freccia: 5.55 2.6 7.51 2.6 | grigio
+testo: 6.53 2.94 | grigio | "b"
+arco: 1.9 3.39 0.36 -1.1 4.24 | grigio
+freccia: 1.6 3.19 1.74 3.07 | grigio
+testo: 1.9 4.05 | grigio | "a, b"
+```
+
+Si parte dall'insieme $\{0\}$ e, per ogni insieme che si incontra, si calcola dove si va con `a` e dove con `b`.
+
+| Insieme | con `a` | con `b` | Contiene `2`? |
+|---|---|---|---|
+| $\{0\}$ | $\{0, 1\}$ | $\{0\}$ | no |
+| $\{0, 1\}$ | $\{0, 1\}$ | $\{0, 2\}$ | no |
+| $\{0, 2\}$ | $\{0, 1\}$ | $\{0\}$ | sì |
+
+Una casella si calcola così. Dall'insieme $\{0, 1\}$ con `b`: da `0` con `b` si va in $\{0\}$; da `1` con `b` si va in $\{2\}$; mettendoli insieme, $\{0, 2\}$.
+
+Dopo tre righe non compaiono insiemi nuovi: la tabella è chiusa. È la tabella di un automa **deterministico** con tre stati, in cui ogni casella contiene un solo stato, che per caso ha il nome di un insieme.
+
+```grafico
+titolo: L'automa deterministico ricavato da quello qui sopra. Ogni stato è un insieme di stati del primo. Da ogni cerchio parte una sola freccia `a` e una sola freccia `b`. È accettante $\{0, 2\}$, l'unico insieme che contiene lo stato accettante `2`
+x: 0 10
+y: 0.1 5
+assi: no
+griglia: no
+cerchio: 1.9 2.6 0.8 | blu
+testo: 1.9 2.6 | blu | "{0}"
+cerchio: 5 2.6 0.8 | blu
+testo: 5 2.6 | blu | "{0,1}"
+cerchio: 8.1 2.6 0.8 | blu
+cerchio: 8.1 2.6 0.67 | blu
+testo: 8.1 2.6 | blu | "{0,2}"
+freccia: 0.35 2.6 1.06 2.6 | accento
+freccia: 2.7 2.6 4.16 2.6 | grigio
+testo: 3.43 2.94 | grigio | "a"
+freccia: 5.77 2.82 7.29 2.82 | grigio
+testo: 6.53 3.16 | grigio | "b"
+freccia: 7.33 2.38 5.81 2.38 | grigio
+testo: 6.57 2.04 | grigio | "a"
+arco: 1.9 3.64 0.36 -1.1 4.24 | grigio
+freccia: 1.6 3.44 1.74 3.32 | grigio
+testo: 1.9 4.3 | grigio | "b"
+arco: 5 3.64 0.36 -1.1 4.24 | grigio
+freccia: 4.7 3.44 4.84 3.32 | grigio
+testo: 5 4.3 | grigio | "a"
+segmento: 8.1 1.8 8.1 0.85 | grigio
+segmento: 8.1 0.85 1.9 0.85 | grigio
+freccia: 1.9 0.85 1.9 1.76 | grigio
+testo: 5 0.5 | grigio | "b"
+```
+
+Ogni stato ha un significato. $\{0\}$: «la stringa letta finora non finisce né con `a` né con `ab`». $\{0, 1\}$: «finisce con `a`». $\{0, 2\}$: «finisce con `ab`». L'automa deterministico accetta le stesse stringhe di quello non deterministico: l'ho controllato fino a 10 simboli.
+
+::: prova Leggi `abab` con l'automa deterministico. Per quali stati passa?
+$\{0\}$, $\{0, 1\}$, $\{0, 2\}$, $\{0, 1\}$, $\{0, 2\}$. Finisce in $\{0, 2\}$, accettante. Sono gli stessi insiemi della tabella degli stati possibili della lezione 31.
+:::
+
+> [!RICORDA]
+> - L'insieme degli stati possibili è determinato dall'insieme precedente e dal simbolo letto.
+> - Quindi può fare da stato di un automa deterministico.
+
+## La costruzione dei sottoinsiemi
+
+Messa in regola, l'idea diventa una costruzione che vale per ogni automa non deterministico.
+
+> [!TEOREMA] Da non deterministico a deterministico (libro, §12.5, domanda di ripasso 1)
+> Sia $A = (I, S, f, \mathcal{A}, \sigma)$ un automa non deterministico a stati finiti. Un automa deterministico equivalente si costruisce così:
+>
+> - l'insieme degli stati è $\mathcal{P}(S)$, l'insieme delle parti di $S$;
+> - i simboli di ingresso sono gli stessi;
+> - lo stato iniziale è $\{\sigma\}$;
+> - gli stati accettanti sono i sottoinsiemi di $S$ che contengono almeno uno stato accettante di $A$;
+> - la funzione di stato successivo $f'$ è: $f'(\emptyset, x) = \emptyset$, e per $X$ non vuoto $f'(X, x)$ è l'unione degli insiemi $f(s, x)$ al variare di $s$ in $X$.
+
+**Come si legge.** Ogni stato del nuovo automa è un insieme di stati di quello vecchio: «i posti in cui potrei essere». Leggendo $x$ da un insieme $X$ si raccolgono tutti gli arrivi possibili partendo da ogni stato di $X$. Un insieme è accettante se **almeno uno** dei suoi stati lo è, perché a un automa non deterministico basta un percorso buono. Il risultato è deterministico: per ogni insieme e ogni simbolo c'è un insieme solo.
+
+Con $n$ stati i sottoinsiemi sono $2^n$: 8 per tre stati, 32 per cinque. Di solito ne servono molti meno, perché tanti non sono **raggiungibili** dallo stato iniziale. Nell'esempio di prima, su 8 sottoinsiemi ne sono serviti 3.
+
+> [!METODO] Costruire la tabella
+> 1. Scrivi una riga per l'insieme iniziale $\{\sigma\}$.
+> 2. Per ogni simbolo calcola l'insieme di arrivo: l'unione degli arrivi da ogni stato dell'insieme.
+> 3. Se un insieme di arrivo non ha ancora la sua riga, aggiungila.
+> 4. Ripeti finché non compaiono insiemi nuovi.
+> 5. Segna come accettanti gli insiemi che contengono uno stato accettante.
+
+::: prova Un automa non deterministico ha 4 stati. Quanti stati ha, al massimo, l'automa deterministico della costruzione? E quanti sono accettanti se l'unico stato accettante del primo è `3`?
+Al massimo $2^4 = 16$. Sono accettanti quelli che contengono `3`: gli altri tre stati possono esserci o no, quindi $2^3 = 8$.
+:::
+
+> [!RICORDA]
+> - Stati: sottoinsiemi. Iniziale: $\{\sigma\}$. Accettanti: quelli che contengono uno stato accettante.
+> - $f'(X, x)$: l'unione degli arrivi da tutti gli stati di $X$.
+> - Si calcolano solo gli insiemi raggiungibili.
+
+## Un secondo esempio
+
+Nella lezione 31 una grammatica regolare era diventata un automa non deterministico con tre stati: $\sigma$, $A$ e `F`. La sua funzione di stato successivo:
+
+- $f(\sigma, a) = \{A\}$ e $f(\sigma, b) = \{\sigma, F\}$;
+- $f(A, a) = \{\sigma, F\}$ e $f(A, b) = \{A\}$;
+- da `F` non parte niente.
+
+| Insieme | con `a` | con `b` | Accettante? |
+|---|---|---|---|
+| $\{\sigma\}$ | $\{A\}$ | $\{\sigma, F\}$ | no |
+| $\{A\}$ | $\{\sigma, F\}$ | $\{A\}$ | no |
+| $\{\sigma, F\}$ | $\{A\}$ | $\{\sigma, F\}$ | sì |
+
+La casella di $\{\sigma, F\}$ con `a`: da $\sigma$ si va in $\{A\}$, da `F` nell'insieme vuoto; l'unione è $\{A\}$. Lo stato `F`, da solo, non aggiunge niente: sta lì solo per dire «se la stringa finisse adesso, sarebbe accettata».
+
+```grafico
+titolo: L'automa deterministico della grammatica con $\sigma$ e $A$. Lo stato $\{\sigma, F\}$ è accettante perché contiene `F`. Ogni `a` fa passare da uno stato «pari» a quello «dispari» $\{A\}$ e viceversa; le `b` non cambiano la parità
+x: 0 10
+y: 0.1 5
+assi: no
+griglia: no
+cerchio: 1.9 2.6 0.8 | blu
+testo: 1.9 2.6 | blu | "{σ}"
+cerchio: 5 2.6 0.8 | blu
+cerchio: 5 2.6 0.67 | blu
+testo: 5 2.6 | blu | "{σ,F}"
+cerchio: 8.1 2.6 0.8 | blu
+testo: 8.1 2.6 | blu | "{A}"
+freccia: 0.35 2.6 1.06 2.6 | accento
+freccia: 2.7 2.6 4.16 2.6 | grigio
+testo: 3.43 2.94 | grigio | "b"
+freccia: 5.77 2.82 7.29 2.82 | grigio
+testo: 6.53 3.16 | grigio | "a"
+freccia: 7.33 2.38 5.81 2.38 | grigio
+testo: 6.57 2.04 | grigio | "a"
+arco: 5 3.64 0.36 -1.1 4.24 | grigio
+freccia: 4.7 3.44 4.84 3.32 | grigio
+testo: 5 4.3 | grigio | "b"
+arco: 8.1 3.64 0.36 -1.1 4.24 | grigio
+freccia: 7.8 3.44 7.94 3.32 | grigio
+testo: 8.1 4.3 | grigio | "b"
+segmento: 1.9 1.8 1.9 0.85 | grigio
+segmento: 1.9 0.85 8.1 0.85 | grigio
+freccia: 8.1 0.85 8.1 1.76 | grigio
+testo: 5 0.5 | grigio | "a"
+```
+
+Di nuovo tre stati su otto possibili. L'automa accetta le stringhe non vuote con un numero pari di `a`, come la grammatica da cui è partito tutto: controllato fino a 10 simboli.
+
+Il percorso completo, ora, è: grammatica regolare, poi automa non deterministico con la costruzione della lezione 31, poi automa deterministico con i sottoinsiemi.
+
+::: prova Nell'automa deterministico qui sopra, in quale stato si finisce leggendo `bab`? È accettata?
+$\{\sigma\}$, con `b` in $\{\sigma, F\}$, con `a` in $\{A\}$, con `b` in $\{A\}$. Non è accettante: rifiutata. La stringa ha una sola `a`.
+:::
+
+> [!RICORDA]
+> - Uno stato senza frecce uscenti, come `F`, contribuisce con l'insieme vuoto.
+> - Grammatica regolare → automa non deterministico → automa deterministico.
+
+## L'insieme vuoto: lo stato pozzo
+
+Quando da tutti gli stati di un insieme non parte nessuna freccia con il simbolo letto, l'insieme di arrivo è **vuoto**. Nella costruzione l'insieme vuoto è uno stato come gli altri: non è accettante, e da lì si resta lì, qualunque cosa arrivi. È un **pozzo**: ci cade la lettura che si è bloccata.
+
+L'esempio è l'automa della simulazione d'esame, quello con gli stati da $q_0$ a $q_4$, dove da $q_0$ e da $q_1$ manca la freccia con l'etichetta 1. Visto come automa non deterministico, $f(q_0, 1)$ e $f(q_1, 1)$ sono vuoti, e tutti gli altri valori sono insiemi di un solo stato. La costruzione dei sottoinsiemi dà sei stati: i cinque di prima, ciascuno dentro le graffe, più l'insieme vuoto.
+
+```grafico
+titolo: L'automa della simulazione d'esame con lo stato pozzo, in rosa. Le due frecce che mancavano, da $q_0$ e da $q_1$ con il simbolo 1, ora vanno nel pozzo, da cui non si esce. Adesso da ogni stato parte una freccia per ogni simbolo
+x: 0 10
+y: 0.3 6.5
+assi: no
+griglia: no
+cerchio: 1.35 2.6 0.5 | blu
+testo: 1.35 2.6 | blu | "q0"
+cerchio: 3.25 2.6 0.5 | blu
+testo: 3.25 2.6 | blu | "q1"
+cerchio: 5.15 2.6 0.5 | blu
+testo: 5.15 2.6 | blu | "q2"
+cerchio: 7.05 2.6 0.5 | blu
+testo: 7.05 2.6 | blu | "q3"
+cerchio: 8.95 2.6 0.5 | blu
+cerchio: 8.95 2.6 0.37 | blu
+testo: 8.95 2.6 | blu | "q4"
+cerchio: 2.3 4.7 0.5 | rosa
+testo: 2.3 4.7 | rosa | "∅"
+freccia: 0.1 2.6 0.81 2.6 | accento
+freccia: 1.85 2.6 2.71 2.6 | grigio
+testo: 2.28 2.3 | grigio | "0"
+freccia: 3.75 2.6 4.61 2.6 | grigio
+testo: 4.18 2.94 | grigio | "0"
+freccia: 5.61 2.8 6.55 2.8 | grigio
+testo: 6.08 3.14 | grigio | "1"
+freccia: 6.59 2.4 5.65 2.4 | grigio
+testo: 6.12 2.06 | grigio | "0"
+freccia: 7.55 2.6 8.41 2.6 | grigio
+testo: 7.98 2.94 | grigio | "1"
+freccia: 1.55 3.06 2.07 4.21 | grigio
+testo: 1.53 3.76 | grigio | "1"
+freccia: 3.05 3.06 2.53 4.21 | grigio
+testo: 3.07 3.76 | grigio | "1"
+arco: 5.15 3.34 0.36 -1.1 4.24 | grigio
+freccia: 4.85 3.14 4.99 3.02 | grigio
+testo: 5.15 4 | grigio | "0"
+arco: 8.95 3.34 0.36 -1.1 4.24 | grigio
+freccia: 8.65 3.14 8.79 3.02 | grigio
+testo: 8.95 4 | grigio | "1"
+arco: 2.3 5.44 0.36 -1.1 4.24 | grigio
+freccia: 2 5.24 2.14 5.12 | grigio
+testo: 2.3 6.1 | grigio | "0, 1"
+segmento: 8.95 2.1 8.95 1.1 | grigio
+segmento: 8.95 1.1 5.15 1.1 | grigio
+freccia: 5.15 1.1 5.15 2.06 | grigio
+testo: 7.05 0.75 | grigio | "0"
+```
+
+| Stato | con 0 | con 1 |
+|---|---|---|
+| $\{q_0\}$ | $\{q_1\}$ | $\emptyset$ |
+| $\{q_1\}$ | $\{q_2\}$ | $\emptyset$ |
+| $\{q_2\}$ | $\{q_2\}$ | $\{q_3\}$ |
+| $\{q_3\}$ | $\{q_2\}$ | $\{q_4\}$ |
+| $\{q_4\}$ | $\{q_2\}$ | $\{q_4\}$ |
+| $\emptyset$ | $\emptyset$ | $\emptyset$ |
+
+Adesso da ogni stato parte una freccia per ogni simbolo: è un automa deterministico nel senso pieno della [lezione 30](30_automi_linguaggi_grammatiche.html), e accetta le stesse stringhe. La stringa `011` finisce nel pozzo al secondo simbolo e ci resta.
+
+È il modo in cui vanno letti i diagrammi con le frecce mancanti: come se ci fosse uno stato pozzo non disegnato.
+
+::: prova Con l'automa completato, per quali stati passa la lettura di `0100`? È accettata?
+$\{q_0\}$, $\{q_1\}$, poi con 1 nel pozzo $\emptyset$, e lì resta per i due 0 seguenti. Rifiutata.
+:::
+
+> [!RICORDA]
+> - Insieme vuoto = stato pozzo: non accettante, senza uscita.
+> - Aggiungendo il pozzo, un diagramma con frecce mancanti diventa un automa deterministico completo.
+
+## Il teorema che chiude il giro
+
+Con la costruzione dei sottoinsiemi, le tre descrizioni si raggiungono l'una dall'altra.
+
+```grafico
+titolo: Il giro completo. Da un automa deterministico si ricava una grammatica regolare (lezione 31); da una grammatica regolare un automa non deterministico (lezione 31); da un automa non deterministico uno deterministico, con i sottoinsiemi (questa lezione). Partendo da uno qualunque dei tre si arriva agli altri due senza cambiare linguaggio
+x: 0 10
+y: 0.3 6.4
+assi: no
+griglia: no
+poligono: 2.1 4.9 7.9 4.9 7.9 6.0 2.1 6.0 | blu | pieno
+testo: 5 5.45 | blu | "automa deterministico"
+poligono: 0.1 1.0 4.75 1.0 4.75 2.1 0.1 2.1 | verde | pieno
+testo: 2.42 1.55 | verde | "grammatica regolare"
+poligono: 5.35 1.0 9.9 1.0 9.9 2.1 5.35 2.1 | ambra | pieno
+testo: 7.62 1.55 | ambra | "non deterministico"
+freccia: 3.9 4.85 2.6 2.15 | verde
+testo: 1.7 3.5 | verde | "produzioni"
+freccia: 4.8 1.55 5.3 1.55 | ambra
+testo: 5 0.6 | ambra | "si aggiunge F"
+freccia: 7.3 2.15 6.1 4.85 | blu
+testo: 8.3 3.5 | blu | "sottoinsiemi"
+```
+
+> [!TEOREMA] Linguaggi regolari e automi (libro, §12.5, domanda di ripasso 2)
+> Un linguaggio $L$ è regolare se e solo se esiste un automa a stati finiti che accetta esattamente le stringhe di $L$.
+
+**Come si legge.** «Regolare» era definito con le grammatiche: esiste una grammatica regolare che genera $L$. Il teorema dice che è lo stesso che avere un automa. Le due direzioni:
+
+- se $L$ è regolare, ha una grammatica regolare; la lezione 31 ne ricava un automa non deterministico, e i sottoinsiemi ne ricavano uno deterministico;
+- se un automa accetta $L$, la lezione 31 ne ricava una grammatica regolare che genera $L$.
+
+E l'automa del teorema può essere, a scelta, deterministico o non deterministico: i due tipi accettano gli stessi linguaggi. È la frase del diario: equivalenza tra grammatiche regolari, automi deterministici e automi non deterministici.
+
+Una conseguenza pratica: per mostrare che un linguaggio è regolare si sceglie la descrizione più comoda. Per «le stringhe che finiscono con `ab`» l'automa non deterministico a tre stati si scrive in un attimo; per «un numero pari di `a`» è più comodo quello deterministico.
+
+Un'altra, che compare negli esercizi del libro: se $L$ è regolare, lo è anche il suo **complemento**, le stringhe che non stanno in $L$. Si prende un automa deterministico completo per $L$ e si scambiano stati accettanti e non accettanti. Con un automa non deterministico lo scambio non funzionerebbe: per questo serve prima renderlo deterministico.
+
+> [!APPROFONDIMENTO] Un linguaggio che non è regolare: tante a seguite da altrettante b
+> Non è nel diario della lezione: serve a capire che cosa un automa a stati finiti **non** può fare.
+>
+> Il linguaggio delle stringhe $a^n b^n$, cioè `ab`, `aabb`, `aaabbb`…, ha una grammatica libera dal contesto: $S \to aSb$, $S \to ab$. Non ne ha una regolare. L'idea: per controllare che le `b` siano tante quante le `a`, bisogna **ricordare quante `a` sono passate**, e quel numero può essere grande quanto si vuole. Un automa ha un numero fisso di stati, quindi una memoria limitata.
+>
+> Più precisamente, supponiamo che un automa deterministico con $k$ stati accetti quel linguaggio. Leggendo $k$ volte `a`, l'automa attraversa $k + 1$ stati: per il principio dei piccioni, due coincidono. In mezzo c'è un ciclo, fatto di un certo numero $j$ di `a`, con $j$ almeno 1. Allora la stringa con $k$ volte `a` e $k$ volte `b` e quella con $k + j$ volte `a` e $k$ volte `b` portano l'automa nello stesso stato finale: basta fare un giro in più nel ciclo. La prima deve essere accettata, la seconda no: contraddizione.
+>
+> La risposta ufficiale all'esercizio 25 del §12.5 usa lo stesso argomento, «come nell'esempio 12.5.6», per un altro linguaggio.
+
+::: prova Il linguaggio delle stringhe su $\{a, b\}$ che **non** finiscono con `ab` è regolare? Come si ottiene un automa che lo accetta?
+Sì. Si prende l'automa deterministico con gli stati $\{0\}$, $\{0, 1\}$, $\{0, 2\}$ e si scambiano accettanti e non accettanti: diventano accettanti $\{0\}$ e $\{0, 1\}$.
+:::
+
+> [!RICORDA]
+> - $L$ è regolare esattamente quando esiste un automa a stati finiti che lo accetta.
+> - Deterministici e non deterministici accettano gli stessi linguaggi.
+> - Il complemento di un linguaggio regolare è regolare.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $\mathcal{P}(S)$ | «parti di esse» | l'insieme dei sottoinsiemi di $S$: gli stati del nuovo automa | 8 elementi se $S$ ne ha 3 |
+| $\{\sigma\}$ | «l'insieme con sigma» | lo stato iniziale del nuovo automa | $\{0\}$ |
+| $f'(X, x)$ | «effe primo di x grande, x» | l'unione degli arrivi da tutti gli stati di $X$ | $f'(\{0, 1\}, b) = \{0, 2\}$ |
+| $\emptyset$ | «insieme vuoto» | lo stato pozzo | $f'(\{q_0\}, 1) = \emptyset$ |
+| $2^n$ | «due alla enne» | quanti sottoinsiemi ha un insieme di $n$ elementi | 32 per 5 stati |
+| $a^n b^n$ | «a alla enne, b alla enne» | $n$ volte `a`, poi $n$ volte `b` | `aaabbb` |
+
+## Verso l'esame
+
+Nella simulazione d'esame 2 del 2023/24 la domanda sull'automa ha tre voci che riguardano questa lezione. Non chiedono di fare la costruzione: chiedono di sapere che cosa lega automi, macchine a stati finiti e tipi di linguaggio.
+
+### Una domanda d'esame, letta insieme
+
+*Simulazione d'esame 2 del 2023/24.* «Considera l'automa in Figura. […] Il linguaggio accettato dall'automa in Figura è un linguaggio context-sensitive? L'automa a stati finiti sopra disegnato è equivalente ad una macchina a stati finiti? Il linguaggio accettato dall'automa in Figura descrive un linguaggio regolare?» L'automa è quello con gli stati da $q_0$ a $q_4$.
+
+**È un linguaggio regolare?** **Sì.** È accettato da un automa a stati finiti, e il teorema di questa lezione dice che allora è regolare. Vale per qualunque automa a stati finiti, senza guardare com'è fatto. Chi vuole la grammatica la trova nella [lezione 31](31_grammatiche_regolari_automi_non_deterministici.html).
+
+**È un linguaggio context-sensitive?** **Sì.** I tipi stanno uno dentro l'altro: una grammatica regolare è anche libera dal contesto, e quindi il linguaggio è anche libero dal contesto e dipendente dal contesto. La domanda controlla che «regolare» non venga letto come «solo regolare».
+
+Un dettaglio per chi vuole essere preciso: nella definizione di grammatica dipendente dal contesto il lato destro non può essere vuoto, mentre la grammatica ricavata dall'automa contiene $q_4 \to \lambda$. Si sistema togliendo quella produzione e aggiungendo $q_3 \to 1$ e $q_4 \to 1$: il linguaggio generato è lo stesso, perché questo linguaggio non contiene la stringa vuota.
+
+**È equivalente a una macchina a stati finiti?** Nella copia svolta che ho la risposta segnata, dopo una correzione, è **sì**. Un automa a stati finiti è un tipo particolare di macchina a stati finiti: quella che emette 1 sulle frecce che entrano in uno stato accettante e 0 sulle altre, come nella lezione 30. Per l'automa del disegno, dopo aver aggiunto lo stato pozzo, la macchina c'è. Il verso opposto è falso: la macchina con quattro stati della [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) non è un automa.
+
+> [!METODO] Le domande sul tipo
+> 1. C'è un automa a stati finiti che accetta il linguaggio, deterministico o no? Allora il linguaggio è **regolare**.
+> 2. Regolare vuol dire anche **libero dal contesto** e **dipendente dal contesto**.
+> 3. Non vale il contrario: un linguaggio libero dal contesto può non essere regolare.
+> 4. Ogni automa è una macchina a stati finiti; non ogni macchina a stati finiti è un automa.
+> 5. Un diagramma con frecce mancanti si legge con uno stato pozzo.
+
+### Errori da evitare
+
+- Nella costruzione, dimenticare di aggiungere la riga di un insieme appena comparso.
+- Dichiarare accettante solo l'insieme che contiene **soltanto** stati accettanti: ne basta uno.
+- Dimenticare lo stato pozzo, o renderlo accettante.
+- Scrivere tutte le $2^n$ righe quando ne bastano poche.
+- Rispondere «no» a «è context-sensitive?» perché il linguaggio è regolare.
+- Scambiare accettanti e non accettanti in un automa non deterministico per avere il complemento.
+
+## Quiz
+
+```quiz
+D: Nella costruzione dei sottoinsiemi, qual è lo stato iniziale dell'automa deterministico?
++ $\{\sigma\}$, l'insieme che contiene solo lo stato iniziale
+- $\sigma$
+- l'insieme di tutti gli stati
+- l'insieme vuoto
+- l'insieme degli stati accettanti
+= All'inizio l'automa non deterministico può trovarsi solo nel suo stato iniziale. La più insidiosa è $\sigma$: è lo stesso stato, ma nel nuovo automa gli stati sono insiemi, e quello giusto è l'insieme $\{\sigma\}$.
+
+D: Un automa non deterministico ha 5 stati. Quanti stati ha, al massimo, l'automa deterministico della costruzione dei sottoinsiemi?
+N: 32
+= Tanti quanti i sottoinsiemi di un insieme di 5 elementi: $2^5$.
+
+D: Nell'automa non deterministico con gli stati `0`, `1`, `2`, dove $f(0, a) = \{0, 1\}$, $f(0, b) = \{0\}$ e $f(1, b) = \{2\}$, quanto vale $f'(\{0, 1\}, b)$?
++ $\{0, 2\}$
+- $\{2\}$
+- $\{0\}$
+- $\{0, 1, 2\}$
+- $\emptyset$
+= Da `0` con `b` si va in `0`, da `1` con `b` si va in `2`: l'unione è $\{0, 2\}$. La più insidiosa è $\{2\}$: tiene conto solo dello stato `1`, e dimentica che anche da `0` si continua.
+
+D: Quando un insieme di stati è accettante nell'automa deterministico costruito?
++ quando contiene almeno uno stato accettante dell'automa di partenza
+- quando contiene solo stati accettanti
+- quando contiene lo stato iniziale
+- quando non è vuoto
+- quando contiene tutti gli stati
+= A un automa non deterministico basta un percorso buono, quindi basta uno stato accettante tra quelli possibili. La più insidiosa è «quando contiene solo stati accettanti»: con quella regola $\{0, 2\}$ non sarebbe accettante, e la stringa `ab` verrebbe rifiutata.
+
+D: Che cosa rappresenta l'insieme vuoto, come stato dell'automa deterministico?
++ uno stato pozzo: tutti i tentativi si sono bloccati, e la stringa sarà rifiutata comunque continui
+- lo stato iniziale
+- uno stato accettante per la stringa vuota
+- un errore nella costruzione
+- lo stato in cui la stringa è finita
+= Dall'insieme vuoto si va nell'insieme vuoto con ogni simbolo, e non è accettante. La più insidiosa è «un errore nella costruzione»: non è un errore, è uno stato a tutti gli effetti, quello che rende completo l'automa.
+
+D: (Simulazione d'esame 2 del 2023/24.) Il linguaggio accettato dall'automa con gli stati da $q_0$ a $q_4$ è un linguaggio regolare?
++ sì: ogni linguaggio accettato da un automa a stati finiti è regolare
+- no: l'automa ha delle frecce mancanti
+- no: l'automa ha più di due stati
+- sì, ma solo perché ha un unico stato accettante
+- dipende dalla stringa in ingresso
+= È il teorema della lezione: regolare equivale ad «accettato da un automa a stati finiti». La più insidiosa è «no: l'automa ha delle frecce mancanti»: le frecce mancanti si leggono con uno stato pozzo, e l'automa resta un automa a stati finiti.
+
+D: (Simulazione d'esame 2 del 2023/24.) Lo stesso linguaggio è un linguaggio context-sensitive?
++ sì: un linguaggio regolare è anche libero dal contesto e dipendente dal contesto
+- no: è regolare, e i tre tipi si escludono a vicenda
+- no: per essere context-sensitive servono produzioni con più simboli a sinistra
+- sì, ma non è regolare
+- non si può dire senza conoscere una grammatica
+= I tre tipi sono uno dentro l'altro. La più insidiosa è «no: è regolare, e i tre tipi si escludono a vicenda»: è l'idea che la domanda vuole smontare.
+
+D: Perché, per ottenere il complemento di un linguaggio regolare, si parte da un automa deterministico completo?
++ perché scambiando accettanti e non accettanti in un automa non deterministico non si ottiene, in generale, il complemento
+- perché gli automi non deterministici non hanno stati accettanti
+- perché un automa non deterministico non accetta un linguaggio regolare
+- perché il complemento di un linguaggio regolare non è regolare
+- non serve: va bene qualunque automa
+= In un automa non deterministico una stringa può avere un percorso buono e uno cattivo: dopo lo scambio avrebbe ancora un percorso buono, e resterebbe accettata. La più insidiosa è «non serve: va bene qualunque automa», per lo stesso motivo.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: una casella
+Nell'automa non deterministico della grammatica con $\sigma$ e $A$, calcola $f'(\{\sigma, F\}, b)$ e $f'(\{A\}, a)$.
+::: soluzione
+Da $\sigma$ con `b` si va in $\{\sigma, F\}$, da `F` in niente: $f'(\{\sigma, F\}, b) = \{\sigma, F\}$. Da $A$ con `a` si va in $\{\sigma, F\}$: $f'(\{A\}, a) = \{\sigma, F\}$.
+:::
+
+::: esercizio base Riscaldamento: quanti sottoinsiemi
+Un automa non deterministico ha gli stati `0`, `1`, `2`. Elenca tutti gli stati dell'automa deterministico della costruzione, prima di togliere quelli non raggiungibili.
+::: soluzione
+Sono 8: $\emptyset$, $\{0\}$, $\{1\}$, $\{2\}$, $\{0, 1\}$, $\{0, 2\}$, $\{1, 2\}$, $\{0, 1, 2\}$.
+:::
+
+::: esercizio medio La costruzione da capo
+L'automa non deterministico ha stati `0`, `1`, `2`, iniziale `0`, accettante `2`. Da `0`: con `a` in $\{0\}$, con `b` in $\{0, 1\}$. Da `1`: con `b` in $\{2\}$. Tutto il resto è vuoto. Costruisci l'automa deterministico. Che linguaggio accetta?
+::: soluzione
+| Insieme | con `a` | con `b` | Accettante? |
+|---|---|---|---|
+| $\{0\}$ | $\{0\}$ | $\{0, 1\}$ | no |
+| $\{0, 1\}$ | $\{0\}$ | $\{0, 1, 2\}$ | no |
+| $\{0, 1, 2\}$ | $\{0\}$ | $\{0, 1, 2\}$ | sì |
+
+Tre stati raggiungibili. Accetta le stringhe che finiscono con `bb`.
+:::
+
+::: esercizio medio Completare un diagramma
+Un automa su $\{a, b\}$ ha due stati: `X`, iniziale, e `Y`, accettante. Le frecce sono: `a` da `X` a `Y`, `b` da `Y` a `Y`. Aggiungi lo stato pozzo e scrivi la tabella completa. Che linguaggio accetta?
+::: soluzione
+| Stato | con `a` | con `b` |
+|---|---|---|
+| `X` | `Y` | pozzo |
+| `Y` | pozzo | `Y` |
+| pozzo | pozzo | pozzo |
+
+Accetta le stringhe fatte da una `a` seguita da un numero qualsiasi di `b`: `a`, `ab`, `abb`…
+:::
+
+::: esercizio esame Come nella simulazione
+«Un automa a stati finiti accetta le stringhe su $\{0, 1\}$ che contengono almeno un 1. Il linguaggio accettato è regolare? È libero dal contesto? Il complemento, cioè le stringhe senza nessun 1, è regolare?»
+::: soluzione
+Regolare: sì, perché è accettato da un automa a stati finiti. Libero dal contesto: sì, ogni linguaggio regolare lo è. Il complemento: sì, basta scambiare accettanti e non accettanti nell'automa deterministico con due stati, «nessun 1 finora» e «almeno un 1».
+:::
+
+::: esercizio difficile Dalla grammatica all'automa deterministico
+Parti dalla grammatica regolare $S \to aS$, $S \to bS$, $S \to aB$, $B \to b$. Costruisci l'automa non deterministico, poi quello deterministico, e infine scrivi la grammatica regolare dell'automa deterministico.
+::: soluzione
+Automa non deterministico: stati $S$, $B$, `F`; $f(S, a) = \{S, B\}$, $f(S, b) = \{S\}$, $f(B, b) = \{F\}$; accettante `F`. Deterministico: da $\{S\}$ con `a` in $\{S, B\}$, con `b` in $\{S\}$; da $\{S, B\}$ con `a` in $\{S, B\}$, con `b` in $\{S, F\}$; da $\{S, F\}$ con `a` in $\{S, B\}$, con `b` in $\{S\}$; accettante $\{S, F\}$. Chiamando $X$, $Y$, $Z$ i tre stati, la grammatica è: $X \to aY$, $X \to bX$, $Y \to aY$, $Y \to bZ$, $Z \to aY$, $Z \to bX$, $Z \to \lambda$. Genera le stringhe che finiscono con `ab`, come quella di partenza: controllato fino a 9 simboli. Le due grammatiche sono diverse e generano lo stesso linguaggio.
+:::
+
+## Domande di ripasso
+
+::: domanda Come si costruisce un automa deterministico equivalente a un automa non deterministico?
+Gli stati sono i sottoinsiemi dell'insieme degli stati, lo stato iniziale è l'insieme con il solo stato iniziale, sono accettanti i sottoinsiemi che contengono almeno uno stato accettante, e da un insieme con un simbolo si va nell'unione degli arrivi da tutti i suoi stati; dall'insieme vuoto si resta nell'insieme vuoto.
+:::
+
+::: domanda Quando un linguaggio è regolare, secondo il teorema di questa lezione?
+Quando esiste un automa a stati finiti che accetta esattamente le sue stringhe; e viceversa.
+:::
+
+::: domanda Perché automi deterministici e non deterministici accettano gli stessi linguaggi?
+Un automa deterministico è un caso particolare di automa non deterministico; e da ogni automa non deterministico la costruzione dei sottoinsiemi ricava un automa deterministico equivalente.
+:::
+
+::: domanda Che cos'è lo stato pozzo?
+L'insieme vuoto visto come stato: non è accettante e ogni simbolo lo lascia dov'è. Ci finiscono le letture per cui manca una freccia.
+:::
+
+## Glossario
+
+```glossario
+Costruzione dei sottoinsiemi | Metodo che da un automa non deterministico ricava un automa deterministico equivalente, i cui stati sono insiemi di stati.
+Stato raggiungibile | Stato in cui si può arrivare dallo stato iniziale leggendo qualche stringa.
+Stato pozzo | Stato non accettante da cui non si esce: nella costruzione è l'insieme vuoto.
+Automa completo | Automa deterministico in cui da ogni stato parte una freccia per ogni simbolo.
+Linguaggio regolare | Linguaggio generato da una grammatica regolare, o, che è lo stesso, accettato da un automa a stati finiti.
+Complemento di un linguaggio | L'insieme delle stringhe sullo stesso alfabeto che non stanno nel linguaggio.
+```
+
+## Checklist
+
+```checklist
+- So calcolare l'insieme di arrivo da un insieme di stati con un simbolo.
+- So costruire la tabella dei sottoinsiemi raggiungibili e fermarmi al momento giusto.
+- So dire quali insiemi sono accettanti.
+- So aggiungere lo stato pozzo a un diagramma con frecce mancanti.
+- So enunciare il teorema che lega linguaggi regolari e automi.
+- So spiegare perché grammatiche regolari, automi deterministici e non deterministici si equivalgono.
+- So rispondere alle domande d'esame sul tipo di linguaggio di un automa.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 33 del docente: «Sezione 12.5 Equivalenza tra Grammatiche Regolari, Automi deterministici e Automi non-deterministici sempre a stati finiti».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §12.5. Il libro non l'ho: la costruzione e il teorema sono quelli delle risposte ufficiali alle domande di ripasso 1 e 2 del §12.5, nell'appendice pubblicata sul Moodle del canale A; da lì viene anche il rimando all'esempio 12.5.6 nel riquadro di approfondimento.
+- Simulazione d'esame 2 del 2023/24, dalla copia svolta a mano di uno studente: le tre voci sul tipo di linguaggio e le risposte segnate.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/33_principio_minimo_ripasso_induzione_invarianti.md -->
+> File: `contesto_ai/FDA/lezioni/33_principio_minimo_ripasso_induzione_invarianti.md`
+
+```yaml
+corso: FDA
+lezione: "33"
+titolo: "Principio del minimo; ripasso di induzione e invarianti"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 33 · Libro, parte 2, §2.5 e ripasso dei §2.4–2.5
+descrizione: >-
+  Appunti della lezione 33 di Fondamenti dell'Informatica (canale B): il principio del minimo, o del buon
+  ordinamento, il teorema di quoziente e resto dimostrato con il minimo, il metodo del minimo controesempio, il legame
+  con l'induzione, e un ripasso di induzione, induzione forte e invarianti di ciclo con il quiz delle simulazioni
+  d'esame letto voce per voce.
+lede: >-
+  Ogni insieme non vuoto di numeri naturali ha un elemento più piccolo di tutti. Sembra una cosa da niente, ed è un
+  modo di dimostrare potente quanto l'induzione. Il resto della lezione rimette in fila induzione, induzione forte e
+  invarianti, che all'esame valgono almeno un quiz su nove.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §2.5 (principio del buon ordinamento) e ripasso dei §2.4 e §2.5
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: prevista per venerdì 18/12, 11–13
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 34 del docente); risposte ufficiali alle domande di ripasso e
+  all'esercizio 36 del §2.5 (appendice pubblicata sul Moodle del canale A); simulazioni d'esame 1 e 2 del 2023/24,
+  quiz sull'induzione forte e sugli invarianti di ciclo
+appunti_html: appunti/FDA/33_principio_minimo_ripasso_induzione_invarianti.html
+genera_html: true
+```
+
+## In breve
+
+- **Principio del minimo**: ogni insieme non vuoto di interi non negativi ha un elemento minimo. Il libro lo chiama principio del buon ordinamento.
+- Non vale per gli interi con il segno, né per le frazioni positive: lì un insieme può scendere senza fermarsi.
+- Con il minimo si dimostra il **teorema di quoziente e resto**: dividendo un intero per un intero positivo, quoziente e resto esistono, sono unici, e il resto è più piccolo del divisore.
+- Il **minimo controesempio**: per dimostrare che una proprietà vale per tutti i naturali, si suppone che fallisca, si prende il più piccolo numero per cui fallisce e si arriva a una contraddizione.
+- Principio del minimo, induzione e induzione forte sono tre forme della stessa idea.
+- **Ripasso**: induzione in tre mosse (base, ipotesi, passo); induzione forte quando serve più del caso precedente; invariante di ciclo in tre controlli (prima del ciclo, dopo un giro, all'uscita).
+
+> [!CANALI]
+> **Canale B.** È la lezione 34 del docente, la 33 di questi appunti, prevista per venerdì 18/12, dalle 11 alle 13: l'ultima prima delle vacanze. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Principio del Minimo. Ripasso sulle Lezioni 19-22, ovvero: prove per induzione e invarianti. Esempio di un quiz su tali argomenti». Le lezioni 19–22 del docente sono, in questi appunti, la [18](18_induzione.html), la [19](19_induzione_forte.html), la [20](20_invarianti_potenza_veloce.html) e la [21](21_invarianti_vettori_somma_zeri.html): il ripasso rimanda lì per i dettagli.
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi.
+>
+> **Che cosa ho usato.** Il libro Pearson non ce l'ho. L'enunciato del principio e quello del teorema di quoziente e resto sono le risposte ufficiali alle domande di ripasso 2 e 3 del §2.5; la dimostrazione che il principio segue dall'induzione è la risposta all'esercizio 36. Quale quiz il docente userà come esempio non lo so: ho messo quello delle simulazioni del 2023/24. I cicli di questa lezione li ho provati in C, con le asserzioni.
+
+## Il principio del minimo (libro, §2.5)
+
+Prendi un sacchetto di tessere con sopra dei numeri naturali: 0, 1, 2, 3… Se nel sacchetto c'è almeno una tessera, tra tutte ce n'è una con il numero più piccolo. Vale anche se le tessere sono infinite: cerchi lo 0, se non c'è cerchi l'1, poi il 2, e prima o poi ne trovi una, perché almeno una c'è.
+
+> [!PROP] Principio del minimo, o del buon ordinamento (libro, §2.5, domanda di ripasso 2)
+> Ogni insieme non vuoto di interi non negativi ha un elemento minimo.
+
+**Come si legge.** «Elemento minimo» vuol dire: un elemento dell'insieme che è minore o uguale a tutti gli altri elementi dell'insieme. Le due condizioni dell'enunciato servono tutte e due.
+
+- *Non vuoto*: l'insieme vuoto non ha nessun elemento, quindi nemmeno un minimo.
+- *Interi non negativi*: con altri numeri il principio è falso. L'insieme di tutti gli interi non ha un minimo, perché sotto ogni intero ce n'è un altro. L'insieme delle frazioni positive non ha un minimo, perché la metà di una frazione positiva è una frazione positiva più piccola.
+
+Per i naturali, invece, sotto un numero dato c'è solo un numero **finito** di candidati: è questo che impedisce di scendere per sempre.
+
+```grafico
+titolo: L'insieme dei numeri della forma $23 - 5k$ che non sono negativi: 23, 18, 13, 8 e 3. È un insieme non vuoto di naturali, quindi ha un minimo: è 3, in ambra. Togliendo ancora 5 si andrebbe sotto zero
+x: 0 10
+y: 0.4 4.3
+assi: no
+griglia: no
+poligono: 0.6 2.1 2.2 2.1 2.2 3.1 0.6 3.1 | ambra | pieno
+testo: 1.4 2.6 | ambra | "3"
+poligono: 2.4 2.1 4.0 2.1 4.0 3.1 2.4 3.1 | blu
+testo: 3.2 2.6 | blu | "8"
+poligono: 4.2 2.1 5.8 2.1 5.8 3.1 4.2 3.1 | blu
+testo: 5.0 2.6 | blu | "13"
+poligono: 6.0 2.1 7.6 2.1 7.6 3.1 6.0 3.1 | blu
+testo: 6.8 2.6 | blu | "18"
+poligono: 7.8 2.1 9.4 2.1 9.4 3.1 7.8 3.1 | blu
+testo: 8.6 2.6 | blu | "23"
+freccia: 1.4 1.2 1.4 2.0 | accento
+testo: 1.6 0.8 | accento | "minimo"
+testo: 5.9 3.7 | grigio | "si scende di 5 alla volta ←"
+```
+
+::: prova Quali di questi insiemi hanno un minimo, per il principio? Gli interi pari maggiori di 100; gli interi negativi; i numeri naturali $n$ per cui $n^2 > 50$.
+Il primo sì, ed è 102. Il secondo non è un insieme di interi non negativi, e infatti non ha minimo. Il terzo sì: non è vuoto, perché contiene 8, e il minimo è proprio 8, dato che $7^2 = 49$.
+:::
+
+> [!RICORDA]
+> - Ogni insieme non vuoto di naturali ha un minimo.
+> - Falso per gli interi con segno e per le frazioni positive.
+> - Per usarlo: controlla che l'insieme sia non vuoto e fatto di naturali.
+
+## Il minimo al lavoro: quoziente e resto
+
+Dividendo 23 per 5 si ottiene 4 con il resto di 3. Che un quoziente e un resto esistano sempre, e che siano unici, è un teorema, e si dimostra con il minimo.
+
+> [!TEOREMA] Quoziente e resto (libro, §2.5, domanda di ripasso 3)
+> Se $d$ e $n$ sono interi, con $d > 0$, esistono e sono unici due interi $q$ (quoziente) e $r$ (resto) con $n = dq + r$ e $0 \le r < d$.
+
+**Come si legge.** Qualunque intero $n$ si scrive come un multiplo di $d$ più un avanzo, e l'avanzo è un numero da 0 a $d - 1$. Per $n = 23$ e $d = 5$: $23 = 5 \cdot 4 + 3$.
+
+**L'idea della dimostrazione**, per $n$ non negativo. Da $n$ si toglie $d$ più volte, finché si può senza andare sotto zero: $n$, $n - d$, $n - 2d$… I numeri non negativi di questa lista formano un insieme di naturali, che non è vuoto perché contiene $n$. Per il principio del minimo ha un elemento minimo: lo si chiama $r$, e $r = n - dq$ per un certo $q$.
+
+Resta da vedere che $r < d$. Se fosse $r \ge d$, allora $r - d$ sarebbe ancora non negativo e ancora nella lista, perché $r - d = n - d(q + 1)$. Ma è più piccolo di $r$, che era il minimo: impossibile. Quindi $0 \le r < d$.
+
+Nel disegno di prima c'è proprio questo conto: la lista è 23, 18, 13, 8, 3, il minimo è 3, e togliere ancora 5 non si può.
+
+Il principio qui dà l'**esistenza** di un numero senza che lo si calcoli: «il più piccolo che…» esiste, e tanto basta per ragionarci sopra.
+
+::: prova Scrivi la lista dei numeri non negativi della forma $17 - 6k$. Quali sono il minimo, il quoziente e il resto della divisione di 17 per 6?
+17, 11, 5. Il minimo è 5, ottenuto con $k = 2$: quoziente 2, resto 5. Infatti $17 = 6 \cdot 2 + 5$.
+:::
+
+> [!RICORDA]
+> - $n = dq + r$ con $0 \le r < d$: $q$ e $r$ esistono e sono unici.
+> - Il resto è il minimo dei numeri non negativi $n - dk$.
+
+## Il minimo controesempio
+
+Il principio diventa un metodo di dimostrazione, parente stretto della prova per assurdo della [lezione 16](16_dimostrazioni_per_assurdo.html).
+
+> [!METODO] Dimostrare con il minimo controesempio
+> Per dimostrare che una proprietà vale per tutti i naturali da un certo punto in poi:
+>
+> 1. supponi, per assurdo, che ci sia almeno un numero per cui **non** vale;
+> 2. l'insieme dei numeri per cui non vale è allora non vuoto: per il principio del minimo ha un elemento più piccolo, $m$. È il **minimo controesempio**;
+> 3. usa il fatto che per tutti i numeri più piccoli di $m$ la proprietà **vale**;
+> 4. ricava che allora vale anche per $m$, oppure che esiste un controesempio ancora più piccolo: in tutti e due i casi è una contraddizione.
+
+**Esempio svolto.** Ogni intero maggiore o uguale a 2 è primo oppure è un prodotto di primi.
+
+1. Supponiamo che non sia così: c'è qualche intero da 2 in su che non è primo e non è un prodotto di primi.
+2. Sia $m$ il più piccolo.
+3. $m$ non è primo, quindi si scrive $m = a \cdot b$ con $a$ e $b$ tutti e due compresi tra 2 e $m - 1$.
+4. $a$ e $b$ sono più piccoli di $m$, che era il minimo controesempio: per loro la proprietà vale. Ognuno dei due è primo o prodotto di primi.
+5. Allora $m = a \cdot b$ è un prodotto di primi. Contraddizione con la scelta di $m$.
+
+È la stessa dimostrazione che nella [lezione 19](19_induzione_forte.html) si farebbe con l'induzione forte: al passo 4, al posto di «sono più piccoli del minimo controesempio», si direbbe «per l'ipotesi induttiva».
+
+::: prova In una dimostrazione con il minimo controesempio $m$, che cosa si sa dei numeri minori di $m$? E di quelli maggiori?
+Per quelli minori, dal punto di partenza fino a $m - 1$, la proprietà vale: altrimenti $m$ non sarebbe il minimo. Di quelli maggiori non si sa niente.
+:::
+
+> [!RICORDA]
+> - Minimo controesempio: il più piccolo numero per cui la proprietà fallisce.
+> - Sotto di lui la proprietà vale: è l'equivalente dell'ipotesi induttiva forte.
+> - Si chiude con una contraddizione.
+
+## Minimo e induzione: la stessa idea
+
+Il principio del minimo, il principio di induzione e l'induzione forte si ricavano l'uno dall'altro: chi ne accetta uno ha anche gli altri due.
+
+| | Che cosa si assume | Che cosa si conclude |
+|---|---|---|
+| Induzione | vale per il primo; se vale per $n$, vale per $n + 1$ | vale per tutti |
+| Induzione forte | vale per il primo; se vale per tutti quelli prima di $n$, vale per $n$ | vale per tutti |
+| Principio del minimo | un insieme di naturali non è vuoto | ha un elemento minimo |
+
+Dal minimo all'induzione il ragionamento è quello appena visto: se la proprietà non valesse per tutti, ci sarebbe un minimo controesempio; non può essere il primo numero, per il caso base; e non può essere un altro, perché il passo induttivo lo ricaverebbe dal precedente.
+
+> [!DIM] Dall'induzione al principio del minimo (libro, §2.5, esercizio 36)
+> Sia $X$ un insieme non vuoto di interi non negativi. Si dimostra per induzione su $n$ questa frase: «se $X$ contiene un elemento minore o uguale a $n$, allora $X$ ha un minimo».
+>
+> *Caso base*, $n = 0$. Se $X$ contiene un elemento minore o uguale a 0, quell'elemento è 0, perché $X$ è fatto di interi non negativi. E 0 è il minimo di $X$.
+>
+> *Passo induttivo.* Supponiamo la frase vera per $n$, e che $X$ contenga un elemento minore o uguale a $n + 1$. Due casi. Se $X$ contiene anche un elemento minore o uguale a $n$, ha un minimo per l'ipotesi induttiva. Se non ne contiene, tutti i suoi elementi sono almeno $n + 1$, e uno è minore o uguale a $n + 1$: quindi $n + 1$ sta in $X$ ed è il minimo.
+>
+> Siccome $X$ non è vuoto, contiene qualche numero $n$, e la frase per quell'$n$ dice che $X$ ha un minimo.
+
+All'esame non viene chiesto di rifare queste dimostrazioni. Serve sapere che cosa dice il principio, per quali insiemi vale, e riconoscere una dimostrazione che lo usa.
+
+::: prova Vero o falso: «Il principio del minimo permette di dimostrare cose che con l'induzione non si possono dimostrare»?
+Falso: i due principi si ricavano l'uno dall'altro. Quello che si dimostra con uno si dimostra anche con l'altro; cambia solo la forma del ragionamento.
+:::
+
+> [!RICORDA]
+> - Induzione, induzione forte e principio del minimo sono equivalenti.
+> - Minimo controesempio = induzione forte scritta per assurdo.
+
+## Ripasso: l'induzione in tre mosse
+
+È lo schema della [lezione 18](18_induzione.html), in una pagina.
+
+> [!METODO] Una dimostrazione per induzione
+> 1. **Caso base**: controlla la proprietà per il primo valore, facendo il conto.
+> 2. **Ipotesi induttiva**: supponi la proprietà vera per un $n$ generico, e scrivila.
+> 3. **Passo induttivo**: scrivi la proprietà per $n + 1$, e ricavala usando l'ipotesi.
+
+**Esempio svolto.** La somma dei primi $n$ numeri dispari è $n^2$: $1 + 3 + 5 + \dots + (2n - 1) = n^2$, per ogni $n \ge 1$.
+
+1. *Caso base*, $n = 1$: a sinistra c'è solo 1, a destra $1^2 = 1$.
+2. *Ipotesi induttiva*: $1 + 3 + \dots + (2n - 1) = n^2$.
+3. *Passo*: il dispari successivo è $2n + 1$. Allora
+   $$1 + 3 + \dots + (2n - 1) + (2n + 1) = n^2 + (2n + 1) = (n + 1)^2$$
+   Il primo uguale usa l'ipotesi induttiva; il secondo è il quadrato di un binomio.
+
+I tre punti in cui si sbaglia di più: dimenticare il caso base; nel passo, non usare mai l'ipotesi; scrivere come ipotesi «vale per ogni $n$», che è la tesi.
+
+::: prova Nel passo induttivo qui sopra, in quale punto viene usata l'ipotesi induttiva?
+Nel primo uguale: la somma fino a $2n - 1$ viene sostituita con $n^2$.
+:::
+
+> [!RICORDA]
+> - Base, ipotesi, passo.
+> - Nel passo l'ipotesi va usata, e va detto dove.
+
+## Ripasso: l'induzione forte
+
+Nella [lezione 19](19_induzione_forte.html) l'ipotesi è più ricca: la proprietà è supposta vera non solo per il numero precedente, ma per **tutti** quelli prima.
+
+**Quando serve.** Quando il caso $n$ si riconduce a un caso più piccolo che non è $n - 1$: a $n - 4$, a $n / 2$, a due fattori qualsiasi.
+
+**Esempio svolto.** Ogni importo da 12 centesimi in su si paga con monete da 4 e da 5.
+
+- *Casi base*: $12 = 4 + 4 + 4$, $13 = 4 + 4 + 5$, $14 = 4 + 5 + 5$, $15 = 5 + 5 + 5$.
+- *Passo*, per $n \ge 16$: supponiamo che tutti gli importi da 12 a $n - 1$ si possano pagare. L'importo $n - 4$ è almeno 12 ed è minore di $n$: si può pagare. Aggiungendo una moneta da 4 si paga $n$.
+
+I casi base sono quattro perché il passo torna indietro di 4: i primi quattro importi non hanno un «quattro prima» da cui partire. Gli importi che non si pagano sono 1, 2, 3, 6, 7 e 11: controllato con un programma fino a 60.
+
+Sull'induzione forte le simulazioni del 2023/24 hanno una domanda di teoria, svolta nella lezione 19: delle quattro affermazioni proposte sono vere «può essere sempre usato in sostituzione dell'induzione semplice» e «può essere usato quando è necessario usare l'ipotesi induttiva non solo per il caso immediatamente precedente quello considerato».
+
+::: prova Per dimostrare che ogni importo da 8 in su si paga con monete da 3 e da 5, tornando indietro di 3, quanti casi base servono, e quali?
+Tre: 8, 9 e 10. $8 = 3 + 5$, $9 = 3 + 3 + 3$, $10 = 5 + 5$.
+:::
+
+> [!RICORDA]
+> - Induzione forte: l'ipotesi vale per tutti i valori prima di $n$.
+> - Tanti casi base quanto è lungo il salto all'indietro.
+> - Può sempre sostituire l'induzione semplice.
+
+## Ripasso: gli invarianti di ciclo
+
+Un **invariante** di un ciclo è un'affermazione sulle variabili che è vera prima del ciclo e resta vera dopo ogni giro. Le lezioni [20](20_invarianti_potenza_veloce.html) e [21](21_invarianti_vettori_somma_zeri.html) lo usano per dimostrare che un programma calcola quello che deve.
+
+```grafico
+titolo: I momenti in cui un invariante deve essere vero: prima del ciclo, cioè dopo zero giri, e dopo ogni giro, compreso l'ultimo. All'uscita si sa una cosa in più: la condizione del ciclo è falsa. Invariante e condizione falsa, insieme, danno il risultato
+x: 0 10
+y: 0.4 4.2
+assi: no
+griglia: no
+poligono: 0.3 2.0 2.3 2.0 2.3 3.0 0.3 3.0 | blu | pieno
+testo: 1.3 2.5 | blu | "0 giri"
+freccia: 2.35 2.5 2.85 2.5 | grigio
+poligono: 2.9 2.0 4.9 2.0 4.9 3.0 2.9 3.0 | blu | pieno
+testo: 3.9 2.5 | blu | "1 giro"
+freccia: 4.95 2.5 5.45 2.5 | grigio
+poligono: 5.5 2.0 7.5 2.0 7.5 3.0 5.5 3.0 | blu | pieno
+testo: 6.5 2.5 | blu | "2 giri"
+testo: 8.0 2.5 | grigio | "…"
+poligono: 8.5 2.0 9.8 2.0 9.8 3.0 8.5 3.0 | verde | pieno
+testo: 9.15 2.5 | verde | "fine"
+testo: 3.9 3.6 | blu | "l'invariante vale in ogni riquadro"
+testo: 5.6 1.2 | verde | "alla fine: anche condizione falsa"
+```
+
+> [!METODO] Verificare un invariante
+> 1. **Prima del ciclo**: sostituisci i valori iniziali e controlla che l'invariante sia vero.
+> 2. **Dopo un giro**: supponi l'invariante vero e la condizione del ciclo vera; esegui il corpo; controlla che l'invariante sia vero con i valori nuovi.
+> 3. **All'uscita**: metti insieme l'invariante e la negazione della condizione, e ricava il risultato.
+> 4. **Terminazione**: trova una quantità naturale che diminuisce a ogni giro.
+
+**Esempio svolto.** Il ciclo che calcola $2^n$, per $n \ge 0$:
+
+```text
+i = 0; p = 1;
+while (i < n) {
+    p = p * 2;
+    i = i + 1;
+}
+```
+
+Invariante: $p = 2^i$ e $i \le n$.
+
+1. *Prima*: $i = 0$ e $p = 1 = 2^0$; $0 \le n$. Vero.
+2. *Dopo un giro*: se $p = 2^i$ e $i < n$, il corpo raddoppia $p$ e aumenta $i$ di uno. Il nuovo $p$ è $2 \cdot 2^i = 2^{i+1}$, cioè 2 elevato al nuovo $i$. E il nuovo $i$ è al più $n$, perché quello vecchio era minore di $n$.
+3. *All'uscita*: $i \le n$ per l'invariante e $i \ge n$ perché la condizione è falsa. Quindi $i = n$, e $p = 2^n$.
+4. *Terminazione*: $n - i$ è un naturale e cala di uno a ogni giro.
+
+Un punto a cui stare attenti: i punti 1 e 2 sono il caso base e il passo di un'induzione **sul numero di giri**. E un'affermazione può essere vera alla fine senza essere un invariante: $i = n$ è vera all'uscita, ma non prima del ciclo.
+
+::: prova Nel ciclo qui sopra, «$p$ è pari» è un invariante? E «$p \ge 1$»?
+«$p$ è pari» no: prima del ciclo $p$ vale 1. «$p \ge 1$» sì: vale all'inizio, e raddoppiare un numero che è almeno 1 dà un numero che è almeno 1.
+:::
+
+> [!RICORDA]
+> - Invariante: vero dopo zero giri, e dopo ogni giro.
+> - Uscita = invariante più condizione falsa.
+> - Vero alla fine non vuol dire invariante.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $\min X$ | «minimo di x» | l'elemento di $X$ minore o uguale a tutti gli altri | il minimo di $\{23, 18, 13, 8, 3\}$ è 3 |
+| $n = dq + r$ | «enne uguale di per cu più erre» | divisione con quoziente $q$ e resto $r$ | $23 = 5 \cdot 4 + 3$ |
+| $0 \le r < d$ | «erre tra zero e di, di escluso» | il resto è più piccolo del divisore | $0 \le 3 < 5$ |
+| $m$ | «emme» | il minimo controesempio | il più piccolo numero per cui la proprietà fallisce |
+| $1 + \dots + (i - 1)$ | «uno più… più i meno uno» | la somma dei naturali da 1 a $i - 1$; vale 0 se $i = 1$ | per $i = 4$: 6 |
+
+## Verso l'esame
+
+Nelle simulazioni del 2023/24 l'induzione e gli invarianti occupano due domande su nove: una di teoria sull'induzione forte e una, più lunga, in cui si deve dire quali affermazioni sono invarianti di un ciclo. Il principio del minimo, nelle simulazioni che ho, non compare; se compare, è come domanda di teoria: per quali insiemi vale.
+
+### Un quiz d'esame, letto insieme
+
+*Simulazione d'esame 2 del 2023/24.* «Sia n>=0 un intero. Considera il seguente frammento di programma:
+
+```text
+i=1
+s=0
+
+while(i < n){
+   s=s+i
+   i++
+}
+
+s=s+i
+```
+
+Seleziona gli invarianti (= "loop invariant"), cioè le affermazioni vere dopo ogni numero di esecuzioni del corpo del while.» Le voci sono sei: `s==1+...+i`, `i==n`, `s==1+...+n`, `i>=1`, `i<n`, `s==1+...+(i-1)`.
+
+**In pratica chiede**: per ogni affermazione, è vera dopo 0 giri, dopo 1 giro, dopo 2 giri, e così via, per **ogni** $n$? Basta un momento in cui è falsa per scartarla.
+
+Conviene fare una tabella con un valore di $n$, per esempio 4, e guardare le variabili dopo ogni numero di giri:
+
+| Giri fatti | `i` | `s` |
+|---|---|---|
+| 0 | 1 | 0 |
+| 1 | 2 | 1 |
+| 2 | 3 | 3 |
+| 3 | 4 | 6 |
+
+Dopo il ciclo, l'ultima riga del programma porta `s` a 10.
+
+| Affermazione | Invariante? | Perché |
+|---|---|---|
+| `s==1+...+i` | **no** | dopo 0 giri `s` vale 0 e la somma fino a `i` vale 1 |
+| `i==n` | **no** | dopo 0 giri `i` vale 1, e `n` è 4 |
+| `s==1+...+n` | **no** | diventa vera solo dopo l'ultima riga, fuori dal ciclo |
+| `i>=1` | **sì** | `i` parte da 1 e può solo crescere |
+| `i<n` | **no** | dopo l'ultimo giro `i` vale `n`: è per questo che il ciclo si ferma |
+| `s==1+...+(i-1)` | **sì** | dopo 0 giri la somma è vuota e vale 0; ogni giro aggiunge `i` e poi lo aumenta |
+
+Sono le risposte segnate nella copia svolta che ho. Le ho ricontrollate con un programma, per tutti gli $n$ da 0 a 30.
+
+Le due trappole della domanda:
+
+- `s==1+...+i` e `s==1+...+(i-1)` differiscono di un termine. Nel corpo prima si somma `i` e poi lo si aumenta: `s` resta sempre **un passo indietro** rispetto a `i`. È l'istruzione dopo il ciclo, `s=s+i`, a recuperare l'ultimo termine;
+- `i<n` è la condizione del ciclo. È vera **dentro** il corpo, ma un invariante deve valere anche dopo l'ultimo giro, quando la condizione è diventata falsa.
+
+Con $n = 0$ il ciclo non parte e il programma finisce con `s` uguale a 1, non a 0: il risultato $1 + \dots + n$ è giusto solo per $n \ge 1$. Le due affermazioni invarianti restano vere anche in quel caso.
+
+> [!METODO] «Quali sono invarianti?»
+> 1. Fai la tabella delle variabili dopo 0, 1, 2 giri, per un valore piccolo dei dati.
+> 2. Controlla ogni affermazione sulla riga «0 giri»: molte cadono subito.
+> 3. Controlla quelle rimaste sull'ultima riga, quella dopo l'ultimo giro: lì cade la condizione del ciclo.
+> 4. Per quelle che sopravvivono, ragiona sul corpo: se è vera prima di un giro, lo è dopo?
+> 5. Prova anche un caso limite, come il ciclo che non parte mai.
+
+### Errori da evitare
+
+- Applicare il principio del minimo a un insieme che può essere vuoto, o che contiene numeri negativi.
+- Scambiare «vero alla fine» con «invariante».
+- Considerare invariante la condizione del ciclo.
+- Controllare un invariante solo dopo il primo giro, e non prima del ciclo.
+- Nell'induzione forte, mettere un solo caso base quando il passo salta indietro di più di uno.
+
+## Quiz
+
+```quiz
+D: Che cosa afferma il principio del minimo?
++ ogni insieme non vuoto di interi non negativi ha un elemento minimo
+- ogni insieme di interi ha un elemento minimo
+- ogni insieme non vuoto di numeri reali positivi ha un elemento minimo
+- ogni insieme finito di interi ha un elemento minimo e uno massimo
+- ogni insieme di interi non negativi ha un elemento minimo
+= Servono tutte e due le condizioni: non vuoto, e fatto di interi non negativi. La più insidiosa è «ogni insieme di interi non negativi ha un elemento minimo»: manca «non vuoto», e l'insieme vuoto non ha un minimo.
+
+D: Quale di questi insiemi non ha un elemento minimo?
++ le frazioni positive
+- i numeri naturali dispari
+- i multipli positivi di 7
+- i numeri naturali maggiori di un milione
+- i quadrati dei numeri naturali
+= Sotto ogni frazione positiva ce n'è un'altra, per esempio la sua metà. La più insidiosa è «i numeri naturali maggiori di un milione»: è un insieme infinito, ma di naturali e non vuoto, e il suo minimo è 1 000 001.
+
+D: Dividendo 47 per 6 secondo il teorema di quoziente e resto, quanto vale il resto?
+N: 5
+= $47 = 6 \cdot 7 + 5$, e 5 è compreso tra 0 e 5.
+
+D: In una dimostrazione con il minimo controesempio $m$, che cosa si usa dei numeri più piccoli di $m$?
++ che per loro la proprietà vale
+- che per loro la proprietà non vale
+- che sono tutti primi
+- niente: si ragiona solo su $m$
+- che sono in numero infinito
+= $m$ è il più piccolo numero per cui la proprietà fallisce, quindi sotto di lui vale. La più insidiosa è «niente: si ragiona solo su $m$»: senza usare i numeri più piccoli non si arriva alla contraddizione.
+
+D: Per dimostrare con l'induzione forte che ogni importo da 12 in su si paga con monete da 4 e da 5, tornando indietro di 4, quanti casi base servono?
+N: 4
+= 12, 13, 14 e 15: il passo riconduce $n$ a $n - 4$, che deve essere almeno 12.
+
+D: (Simulazione d'esame 2 del 2023/24.) Nel programma con `i=1`, `s=0`, il ciclo `while(i < n){ s=s+i; i++ }` e poi `s=s+i`, quale di queste affermazioni è un invariante del ciclo?
++ `s==1+...+(i-1)`
+- `s==1+...+i`
+- `s==1+...+n`
+- `i==n`
+- `i<n`
+= Dopo ogni giro `s` contiene la somma dei numeri da 1 a `i-1`: il corpo somma `i` e poi lo aumenta. La più insidiosa è `s==1+...+i`: differisce di un solo termine, ma è falsa già prima del ciclo, quando `s` vale 0 e `i` vale 1.
+
+D: (Simulazione d'esame 2 del 2023/24.) Nello stesso programma, perché `i<n` non è un invariante?
++ perché dopo l'ultimo giro `i` è uguale a `n`
+- perché prima del ciclo `i` vale 1
+- perché `i` diminuisce a ogni giro
+- perché `n` cambia durante il ciclo
+- è un invariante: è la condizione del ciclo
+= Un invariante deve valere anche all'uscita, e il ciclo esce proprio quando `i<n` diventa falsa. La più insidiosa è «è un invariante: è la condizione del ciclo»: la condizione è vera all'inizio di ogni giro, non dopo l'ultimo.
+
+D: (Simulazione d'esame 1 del 2023/24.) Quale di queste affermazioni sul principio di induzione forte è vera?
++ può essere sempre usato in sostituzione dell'induzione semplice
+- serve nei casi in cui l'enunciato non riguarda i numeri interi
+- può essere usato per svolgere dimostrazioni sui numeri reali
+- richiede sempre più casi base dell'induzione semplice
+- vale solo per le proprietà dei numeri primi
+= L'ipotesi dell'induzione forte contiene quella dell'induzione semplice: chi può usare la seconda può usare la prima. La più insidiosa è «può essere usato per svolgere dimostrazioni sui numeri reali»: l'induzione, semplice o forte, lavora sugli interi da un certo punto in poi.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: trovare il minimo
+Per ognuno di questi insiemi di' se il principio del minimo si applica e, se sì, qual è il minimo: i naturali $n$ con $n^2 \ge 30$; i numeri non negativi della forma $40 - 9k$; gli interi minori di 5.
+::: soluzione
+Il primo: sì, minimo 6, perché $5^2 = 25$ e $6^2 = 36$. Il secondo: sì, la lista è 40, 31, 22, 13, 4 e il minimo è 4. Il terzo: no, contiene numeri negativi, e non ha un minimo.
+:::
+
+::: esercizio base Riscaldamento: quoziente e resto
+Trova quoziente e resto di 100 diviso 7 e di 6 diviso 9, controllando la condizione sul resto.
+::: soluzione
+$100 = 7 \cdot 14 + 2$, con $0 \le 2 < 7$. $6 = 9 \cdot 0 + 6$, con $0 \le 6 < 9$: quando il dividendo è più piccolo del divisore il quoziente è 0.
+:::
+
+::: esercizio medio Un'induzione da capo
+Dimostra per induzione che $n^3 - n$ è divisibile per 3 per ogni $n \ge 0$.
+::: soluzione
+*Base*, $n = 0$: $0 - 0 = 0$, che è divisibile per 3. *Ipotesi*: $n^3 - n = 3k$ per un intero $k$. *Passo*: $(n + 1)^3 - (n + 1) = n^3 + 3n^2 + 3n + 1 - n - 1 = (n^3 - n) + 3n^2 + 3n = 3k + 3(n^2 + n)$, che è un multiplo di 3. Controllato con un programma fino a 200.
+:::
+
+::: esercizio medio Un invariante da verificare
+Il ciclo `i = 0; p = 0; while (i != n) { p = p + a; i = i + 1; }` calcola un prodotto, per $n \ge 0$. Trova l'invariante, verificalo nei tre momenti e di' che cosa vale `p` all'uscita.
+::: soluzione
+Invariante: $p = a \cdot i$. *Prima*: $0 = a \cdot 0$. *Dopo un giro*: il nuovo `p` è $a \cdot i + a = a \cdot (i + 1)$, cioè $a$ per il nuovo `i`. *All'uscita*: la condizione è falsa, quindi $i = n$, e $p = a \cdot n$. Termina perché $n - i$ cala di uno a ogni giro e parte da un valore non negativo. Provato in C con le asserzioni.
+:::
+
+::: esercizio esame Come nella simulazione
+«Sia n>=0 un intero. Considera il frammento: `i=0`, `p=1`, `while(i < n){ p=p*2; i++ }`. Seleziona gli invarianti: `p==2^i`, `i<n`, `p==2^n`, `i<=n`, `p>=1`, `i==n`.»
+::: soluzione
+`p==2^i`: sì. `i<n`: no, è falsa dopo l'ultimo giro. `p==2^n`: no, prima del ciclo `p` vale 1. `i<=n`: sì. `p>=1`: sì. `i==n`: no, prima del ciclo `i` vale 0. Con $n = 0$ alcune di quelle scartate sono vere, ma un invariante deve valere per ogni $n$.
+:::
+
+::: esercizio difficile Minimo controesempio
+Dimostra con il minimo controesempio che ogni importo da 8 centesimi in su si paga con monete da 3 e da 5.
+::: soluzione
+Supponiamo che esista un importo da 8 in su che non si può pagare, e sia $m$ il più piccolo. Non è 8, 9 o 10: $8 = 3 + 5$, $9 = 3 + 3 + 3$, $10 = 5 + 5$. Quindi $m \ge 11$, e $m - 3 \ge 8$. Siccome $m - 3$ è più piccolo di $m$ ed è almeno 8, si può pagare. Aggiungendo una moneta da 3 si paga $m$: contraddizione.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cosa dice il principio del minimo, e per quali insiemi non vale?
+Ogni insieme non vuoto di interi non negativi ha un elemento minimo. Non vale per l'insieme vuoto, per gli insiemi che contengono interi negativi senza un limite inferiore, e per le frazioni o i reali positivi.
+:::
+
+::: domanda Che cosa dice il teorema di quoziente e resto?
+Per $n$ e $d$ interi, con $d$ positivo, esistono e sono unici due interi $q$ e $r$ con $n = dq + r$ e $0 \le r < d$.
+:::
+
+::: domanda Come funziona una dimostrazione con il minimo controesempio?
+Si suppone che la proprietà fallisca per qualche numero, si prende il più piccolo, si usa che per i numeri sotto di lui la proprietà vale, e si arriva a una contraddizione.
+:::
+
+::: domanda Quali sono le tre mosse di una dimostrazione per induzione?
+Il caso base, l'ipotesi induttiva scritta per un $n$ generico, e il passo induttivo, in cui si ricava il caso $n + 1$ usando l'ipotesi.
+:::
+
+::: domanda Quando un'affermazione è un invariante di un ciclo?
+Quando è vera prima del ciclo e, se è vera prima di un giro insieme alla condizione del ciclo, è vera anche dopo. Quindi è vera dopo ogni numero di giri, compreso l'ultimo.
+:::
+
+## Glossario
+
+```glossario
+Principio del minimo | Ogni insieme non vuoto di interi non negativi ha un elemento minimo. Detto anche principio del buon ordinamento.
+Elemento minimo | Elemento di un insieme minore o uguale a tutti gli altri elementi dell'insieme.
+Quoziente e resto | I due interi q e r con n = dq + r e 0 ≤ r < d.
+Minimo controesempio | Il più piccolo numero per cui una proprietà fallisce; si usa nelle dimostrazioni per assurdo sui naturali.
+Induzione | Metodo di dimostrazione: caso base più passo da n a n + 1.
+Induzione forte | Induzione in cui l'ipotesi vale per tutti i valori prima di n.
+Invariante di ciclo | Affermazione sulle variabili vera prima del ciclo e dopo ogni giro.
+Terminazione | Il fatto che un ciclo finisce; si dimostra con una quantità naturale che diminuisce a ogni giro.
+```
+
+## Checklist
+
+```checklist
+- So enunciare il principio del minimo con le sue due condizioni.
+- So dare un esempio di insieme senza minimo.
+- So enunciare il teorema di quoziente e resto e trovare q e r.
+- So seguire una dimostrazione con il minimo controesempio.
+- So scrivere una dimostrazione per induzione in tre mosse.
+- So dire quando serve l'induzione forte e quanti casi base mettere.
+- So verificare un invariante prima del ciclo, dopo un giro e all'uscita.
+- So scartare le affermazioni che non sono invarianti con una tabella dei giri.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 34 del docente: «Principio del Minimo. Ripasso sulle Lezioni 19-22, ovvero: prove per induzione e invarianti. Esempio di un quiz su tali argomenti».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §2.5. Il libro non l'ho: l'enunciato del principio e quello del teorema di quoziente e resto sono le risposte ufficiali alle domande di ripasso 2 e 3, e la dimostrazione nel riquadro chiuso è la risposta all'esercizio 36, nell'appendice pubblicata sul Moodle del canale A.
+- Simulazioni d'esame 1 e 2 del 2023/24, dalle copie svolte a mano di uno studente: quiz sugli invarianti di ciclo (testo completo e risposte) e domanda sull'induzione forte. Le risposte del quiz sugli invarianti sono ricontrollate con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/34_ripasso_relazioni_ordine_equivalenza.md -->
+> File: `contesto_ai/FDA/lezioni/34_ripasso_relazioni_ordine_equivalenza.md`
+
+```yaml
+corso: FDA
+lezione: "34"
+titolo: "Relazioni transitive, ordini parziali e totali, equivalenze"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 34 · Libro, parte 2, §3.3 dalla 3.3.15
+descrizione: >-
+  Appunti della lezione 34 di Fondamenti dell'Informatica (canale B): ripasso delle relazioni riflessive, simmetriche e
+  antisimmetriche, le relazioni transitive, gli ordini parziali e totali, l'intersezione e l'unione di relazioni
+  transitive, le relazioni di equivalenza, e il quiz sulle proprietà di una relazione delle simulazioni d'esame,
+  svolto in tutte le sue voci.
+lede: >-
+  Alle tre proprietà delle relazioni della lezione 23 se ne aggiunge una quarta, la transitiva. Con quattro proprietà
+  si definiscono i due tipi di relazione che contano: gli ordini e le equivalenze. All'esame è un quiz fisso: una
+  lista di coppie e una serie di domande sì/no.
+materiale: libro
+scheda:
+  Libro: Johnsonbaugh, parte 2, §3.3 dalla 3.3.15 alla fine
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: recupero previsto per venerdì 08/01/2027, 11–13
+  Tempo di studio: 2 ore
+fonte: >-
+  Diario delle lezioni del canale B (lezione 35 del docente); risposte ufficiali alle domande di ripasso dei §3.3 e
+  §3.4 e ad alcuni esercizi del §3.3 (appendice pubblicata sul Moodle del canale A); simulazioni d'esame 1 e 2 del
+  2023/24, quiz sulle proprietà di una relazione
+appunti_html: appunti/FDA/34_ripasso_relazioni_ordine_equivalenza.html
+genera_html: true
+```
+
+## In breve
+
+- Una relazione è **transitiva** se, ogni volta che due frecce sono in fila, c'è anche la freccia diretta dal primo punto all'ultimo.
+- **Ordine parziale**: riflessiva, antisimmetrica e transitiva. Esempi: «minore o uguale», «divide», «è sottoinsieme di».
+- **Ordine totale**: un ordine parziale in cui due elementi qualsiasi sono sempre confrontabili. «Minore o uguale» lo è, «divide» no.
+- L'**intersezione** di due relazioni transitive è transitiva. L'**unione**, in generale, no.
+- **Relazione di equivalenza**: riflessiva, simmetrica e transitiva. Divide l'insieme in gruppi di elementi «uguali sotto un certo aspetto».
+- Per dire «no» a una proprietà basta un **testimone**: l'elemento o le coppie che la violano.
+
+> [!CANALI]
+> **Canale B.** È la lezione 35 del docente, la 34 di questi appunti: un recupero previsto per venerdì 08/01/2027, dalle 11 alle 13. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Ripasso sul capitolo 3.3 da 3.3.15 fino alla fine: relazioni transitive, di ordine parziale e di ordine totale. Esempio 3.3.27 sull'intersezione e unione di relazioni transitive. Relazioni di equivalenza. Due Quiz sulle proprietà delle relazioni. Omesse sezioni 3.4, 3.5, 3.6 e il capitolo 5». Riprende la [lezione 23](23_stringhe_concatenazione_relazioni.html), che si era fermata all'esempio 3.3.15.
+>
+> **Canali A e C.** Il libro e l'esame sono gli stessi.
+>
+> **Che cosa ho usato.** Il libro Pearson non ce l'ho. Le definizioni sono quelle delle risposte ufficiali alle domande di ripasso dei §3.3 e §3.4, tradotte; gli esempi sono miei, salvo dove dico il contrario. L'esempio 3.3.27 lo conosco solo dalla descrizione del diario. I due quiz del docente sono sul Moodle degli esami, che chiede il login: al loro posto c'è il quiz delle simulazioni del 2023/24, che è dello stesso tipo. Delle relazioni di equivalenza il diario nomina solo la definizione, e omette il §3.4: classi e partizioni sono in un riquadro chiuso. Tutte le risposte sulle relazioni di questa lezione sono controllate con un programma.
+
+## Tre proprietà già viste
+
+Una relazione su un insieme è un insieme di coppie di suoi elementi; si disegna con un punto per elemento e una freccia per coppia. La [lezione 23](23_stringhe_concatenazione_relazioni.html) aveva tre proprietà:
+
+| Proprietà | Che cosa chiede | Sul grafo | Basta per dire «no» |
+|---|---|---|---|
+| Riflessiva | $(x, x)$ c'è per ogni $x$ di $X$ | un cappio su **ogni** punto | un punto senza cappio |
+| Simmetrica | se c'è $(x, y)$, c'è anche $(y, x)$ | ogni freccia ha il ritorno | una freccia senza ritorno |
+| Antisimmetrica | se ci sono $(x, y)$ e $(y, x)$, allora $x = y$ | mai andata e ritorno tra due punti diversi | due punti diversi con andata e ritorno |
+
+Due cose da tenere a mente. La riflessività dipende dall'insieme dichiarato: bisogna guardare **tutti** i suoi elementi, anche quelli che non compaiono in nessuna coppia. E simmetrica e antisimmetrica non sono opposte: una relazione può essere tutte e due le cose, o nessuna delle due.
+
+::: prova La relazione $\{(1,1), (2,2), (1,2)\}$ sull'insieme $\{1, 2, 3\}$ è riflessiva? È simmetrica? È antisimmetrica?
+Riflessiva no: manca $(3, 3)$. Simmetrica no: c'è $(1, 2)$ e manca $(2, 1)$. Antisimmetrica sì: non ci sono due elementi diversi con andata e ritorno.
+:::
+
+> [!RICORDA]
+> - Riflessiva: tutti i cappi. Simmetrica: tutti i ritorni. Antisimmetrica: nessun ritorno tra punti diversi.
+> - Un «no» si prova con un testimone.
+
+## Transitiva: la scorciatoia c'è sempre
+
+«È più alto di» ha una proprietà che usiamo senza pensarci: se Anna è più alta di Bruno e Bruno è più alto di Carla, Anna è più alta di Carla. Non tutte le relazioni ce l'hanno: «è amico di» no, perché l'amico di un amico può essere uno sconosciuto.
+
+```grafico
+titolo: La proprietà transitiva sul grafo. Ogni volta che ci sono due frecce in fila, da x a y e da y a z, deve esserci anche la freccia diretta da x a z, in ambra. Se per una sola coppia di frecce in fila la scorciatoia manca, la relazione non è transitiva
+x: 0 10
+y: 0.2 4.6
+assi: no
+griglia: no
+cerchio: 1.5 1.2 0.38 | blu | spesso
+testo: 1.5 1.2 | blu | "x"
+cerchio: 5 3.7 0.38 | blu | spesso
+testo: 5 3.7 | blu | "y"
+cerchio: 8.5 1.2 0.38 | blu | spesso
+testo: 8.5 1.2 | blu | "z"
+freccia: 1.85 1.45 4.65 3.45 | blu
+freccia: 5.35 3.45 8.15 1.45 | blu
+freccia: 1.95 1.2 8.05 1.2 | ambra
+testo: 5 0.65 | ambra | "la scorciatoia deve esserci"
+```
+
+> [!DEF] Relazione transitiva (libro, §3.3, domanda di ripasso 6)
+> Una relazione $R$ su un insieme $X$ è **transitiva** se per ogni $x$, $y$, $z$ in $X$: se $(x, y)$ e $(y, z)$ sono in $R$, allora $(x, z)$ è in $R$.
+
+**Come si legge.** Si cercano due coppie «in fila»: la seconda comincia dove finisce la prima. Per ognuna di queste file deve esserci la coppia che va dal primo all'ultimo elemento. Gli esempi della risposta ufficiale:
+
+- $\{(1,2), (2,3), (1,3)\}$ è transitiva: l'unica fila è $(1,2)$, $(2,3)$, e la scorciatoia $(1,3)$ c'è;
+- $\{(1,2), (2,1)\}$ **non** è transitiva: da $(1,2)$ e $(2,1)$ dovrebbe venire $(1,1)$, che manca.
+
+Il secondo esempio mostra il punto in cui si sbaglia più spesso: $x$, $y$ e $z$ **non devono essere diversi**. Andata e ritorno tra due punti formano una fila che torna al punto di partenza, e chiedono il cappio.
+
+Altri due casi limite. Una relazione senza nessuna fila di due coppie, come $\{(1,2)\}$ o la relazione vuota, è transitiva: non c'è niente da controllare, quindi niente che possa fallire. E una fila con un cappio, come $(1,1)$ seguita da $(1,2)$, chiede $(1,2)$, che c'è già: i cappi non creano mai obblighi nuovi.
+
+> [!METODO] Controllare la transitività
+> 1. Per ogni coppia $(x, y)$ con $x$ diverso da $y$, cerca tutte le coppie che cominciano con $y$.
+> 2. Per ognuna, $(y, z)$, controlla che ci sia $(x, z)$.
+> 3. Alla prima che manca, fermati: la relazione non è transitiva, e hai il testimone.
+> 4. Non dimenticare le file che tornano indietro: $(x, y)$ e $(y, x)$ chiedono $(x, x)$ e $(y, y)$.
+
+::: prova La relazione $\{(1,1), (2,2), (3,3), (1,2), (2,1), (2,3), (3,2)\}$ su $\{1, 2, 3\}$ è transitiva?
+No. Da $(1,2)$ e $(2,3)$ dovrebbe venire $(1,3)$, che manca. È riflessiva e simmetrica, ma non transitiva.
+:::
+
+> [!RICORDA]
+> - Transitiva: per ogni fila $(x, y)$, $(y, z)$ c'è la scorciatoia $(x, z)$.
+> - $x$, $y$, $z$ possono coincidere: andata e ritorno chiedono i cappi.
+> - Nessuna fila, nessun obbligo: la relazione è transitiva.
+
+## Ordini parziali
+
+Mettere in ordine vuol dire poter dire «questo viene prima di quello». Le relazioni che lo permettono hanno tre proprietà insieme.
+
+> [!DEF] Ordine parziale (libro, §3.3, domanda di ripasso 7)
+> Una relazione $R$ su un insieme $X$ è un **ordine parziale** se è riflessiva, antisimmetrica e transitiva.
+
+**Come si legge.** Riflessiva: ogni elemento è «minore o uguale» a sé stesso. Antisimmetrica: due elementi diversi non possono stare ognuno prima dell'altro. Transitiva: se $x$ viene prima di $y$ e $y$ prima di $z$, allora $x$ viene prima di $z$. L'esempio della risposta ufficiale è $\{(1,1), (2,2), (3,3), (1,2), (2,3), (1,3)\}$ su $\{1, 2, 3\}$: è «minore o uguale».
+
+Tre ordini parziali da conoscere:
+
+- «minore o uguale» sui numeri;
+- «divide» sugli interi positivi;
+- «è sottoinsieme di» sugli insiemi.
+
+**Esempio svolto.** «Divide» sull'insieme $\{1, 2, 3, 4, 6, 12\}$: la coppia $(a, b)$ c'è quando $b$ è un multiplo di $a$. Sono 18 coppie.
+
+- *Riflessiva*: ogni numero divide sé stesso.
+- *Antisimmetrica*: se $a$ divide $b$ e $b$ divide $a$, sono lo stesso numero.
+- *Transitiva*: se $a$ divide $b$ e $b$ divide $c$, allora $a$ divide $c$. Per esempio 2 divide 6 e 6 divide 12, e 2 divide 12.
+
+```grafico
+titolo: L'ordine «divide» su 1, 2, 3, 4, 6, 12. Sono disegnate solo le frecce dirette: i cappi e le scorciatoie, come quella da 1 a 12, ci sono ma si sottintendono. Chi sta più in basso divide chi sta più in alto lungo le frecce. Tra 4 e 6, in ambra, non c'è nessun percorso: non sono confrontabili
+x: 0 10
+y: 0 5.2
+assi: no
+griglia: no
+cerchio: 5 0.6 0.36 | blu | spesso
+testo: 5 0.6 | blu | "1"
+cerchio: 3.2 1.9 0.36 | blu | spesso
+testo: 3.2 1.9 | blu | "2"
+cerchio: 6.8 1.9 0.36 | blu | spesso
+testo: 6.8 1.9 | blu | "3"
+cerchio: 3.2 3.3 0.36 | ambra | spesso
+testo: 3.2 3.3 | ambra | "4"
+cerchio: 6.8 3.3 0.36 | ambra | spesso
+testo: 6.8 3.3 | ambra | "6"
+cerchio: 5 4.6 0.36 | blu | spesso
+testo: 5 4.6 | blu | "12"
+freccia: 4.7 0.82 3.5 1.68 | grigio
+freccia: 5.3 0.82 6.5 1.68 | grigio
+freccia: 3.2 2.28 3.2 2.92 | grigio
+freccia: 3.52 2.03 6.48 3.17 | grigio
+freccia: 6.8 2.28 6.8 2.92 | grigio
+freccia: 3.5 3.52 4.7 4.38 | grigio
+freccia: 6.5 3.52 5.3 4.38 | grigio
+```
+
+Un ordine è «parziale» perché può lasciare delle coppie senza risposta: 4 non divide 6 e 6 non divide 4. Lo stesso vale per 2 e 3, e per 3 e 4.
+
+> [!TRAPPOLA] «Minore» senza l'uguale non è un ordine parziale
+> La relazione «minore stretto» su $\{1, 2, 3, 4\}$ è antisimmetrica e transitiva, ma **non è riflessiva**: nessun numero è minore di sé stesso. Secondo la definizione del libro non è un ordine parziale. «Minore o uguale» sì.
+
+::: prova «È sottoinsieme di», sull'insieme dei quattro sottoinsiemi di $\{a, b\}$, è un ordine parziale? Ci sono due elementi non confrontabili?
+Sì: ogni insieme è sottoinsieme di sé stesso; due insiemi contenuti l'uno nell'altro sono uguali; l'inclusione è transitiva. Non confrontabili: $\{a\}$ e $\{b\}$, nessuno dei due contiene l'altro.
+:::
+
+> [!RICORDA]
+> - Ordine parziale = riflessiva + antisimmetrica + transitiva.
+> - «Minore o uguale», «divide», «è sottoinsieme di».
+> - Parziale: possono esserci elementi non confrontabili.
+
+## Ordini totali
+
+In una classifica senza pari merito due concorrenti qualsiasi si confrontano sempre: uno dei due sta davanti. È la proprietà in più degli ordini totali.
+
+> [!DEF] Elementi confrontabili e ordine totale (libro, §3.3)
+> Sia $R$ un ordine parziale su $X$. Due elementi $x$ e $y$ sono **confrontabili** se $(x, y)$ è in $R$ oppure $(y, x)$ è in $R$. Se due elementi qualsiasi di $X$ sono confrontabili, $R$ è un **ordine totale**.
+
+**Come si legge.** Un ordine totale mette tutti gli elementi in fila, uno dopo l'altro. Un ordine parziale che non è totale ha delle diramazioni, come il disegno di «divide».
+
+| Relazione | Ordine parziale | Ordine totale | Perché |
+|---|---|---|---|
+| «minore o uguale» su $\{1, 2, 3, 4\}$ | sì | sì | dati due numeri, uno è minore o uguale all'altro |
+| «divide» su $\{1, 2, 3, 4, 6, 12\}$ | sì | no | 4 e 6 non sono confrontabili |
+| «divide» su $\{1, 2, 4, 8\}$ | sì | sì | ognuno divide i successivi |
+| «è sottoinsieme di» sui sottoinsiemi di $\{a, b\}$ | sì | no | $\{a\}$ e $\{b\}$ non sono confrontabili |
+
+La terza riga dice che «totale» dipende dall'insieme, non solo dalla regola: la stessa relazione «divide» è totale su un insieme e non su un altro.
+
+> [!NOTA] Due usi della parola «totale»
+> Nel quiz d'esame «la relazione è **totale**?» vuol dire un'altra cosa: da ogni elemento parte almeno una coppia. È la proprietà della [lezione 22](22_funzioni_sequenze_stringhe.html), che serve per le funzioni. «Ordine totale» è la proprietà di questa sezione. La relazione del quiz non è totale in nessuno dei due sensi, ma sono due domande diverse.
+
+::: prova «Divide» sull'insieme $\{2, 3, 6\}$ è un ordine totale?
+No. È un ordine parziale, ma 2 e 3 non sono confrontabili: nessuno dei due divide l'altro.
+:::
+
+> [!RICORDA]
+> - Confrontabili: $(x, y)$ oppure $(y, x)$ sta nella relazione.
+> - Ordine totale: ordine parziale in cui tutti sono confrontabili.
+> - Per dire «non è totale» basta una coppia di elementi non confrontabili.
+
+## Intersezione e unione di relazioni transitive
+
+Due relazioni sullo stesso insieme sono due insiemi di coppie, e come tutti gli insiemi si possono intersecare e unire. La domanda dell'esempio 3.3.27 del diario: se tutte e due sono transitive, lo sono anche l'intersezione e l'unione?
+
+**L'intersezione sì.**
+
+> [!PROP] L'intersezione di due relazioni transitive è transitiva
+> Se $R$ e $S$ sono relazioni transitive su $X$, anche $R \cap S$ è transitiva.
+
+**Come si legge.** $R \cap S$ contiene le coppie che stanno in tutte e due. La dimostrazione è una dimostrazione diretta, come quelle della [lezione 13](13_dimostrazioni_dirette_controesempi.html):
+
+1. prendo due coppie in fila di $R \cap S$: $(x, y)$ e $(y, z)$;
+2. tutte e due stanno in $R$, che è transitiva: quindi $(x, z)$ sta in $R$;
+3. tutte e due stanno in $S$, che è transitiva: quindi $(x, z)$ sta in $S$;
+4. allora $(x, z)$ sta in $R \cap S$.
+
+**L'unione no.** Basta un controesempio. Su $\{1, 2, 3\}$:
+
+- $R$ ha la sola coppia $(1, 2)$;
+- $S$ ha la sola coppia $(2, 3)$;
+- l'unione $R \cup S$ le ha tutte e due: $(1, 2)$ e $(2, 3)$.
+
+$R$ e $S$ sono transitive, perché nessuna delle due ha due coppie in fila. Nell'unione la fila c'è, $(1,2)$ e $(2,3)$, e la scorciatoia $(1,3)$ manca. Unendo, si creano file nuove fatte di una coppia dell'una e una dell'altra, e niente garantisce la scorciatoia.
+
+```grafico
+titolo: Due relazioni transitive la cui unione non lo è. A sinistra R ha una sola freccia, in blu; al centro S ne ha una sola, in verde. A destra l'unione ha le due frecce in fila, e la scorciatoia da 1 a 3, tratteggiata in rosa, manca
+x: 0 12
+y: 0.2 4.2
+assi: no
+griglia: no
+testo: 1.6 3.7 | blu | "R"
+cerchio: 0.7 1.2 0.3 | blu | spesso
+testo: 0.7 1.2 | blu | "1"
+cerchio: 1.9 2.7 0.3 | blu | spesso
+testo: 1.9 2.7 | blu | "2"
+cerchio: 3.1 1.2 0.3 | blu | spesso
+testo: 3.1 1.2 | blu | "3"
+freccia: 0.9 1.45 1.7 2.45 | blu
+testo: 5.8 3.7 | verde | "S"
+cerchio: 4.9 1.2 0.3 | verde | spesso
+testo: 4.9 1.2 | verde | "1"
+cerchio: 6.1 2.7 0.3 | verde | spesso
+testo: 6.1 2.7 | verde | "2"
+cerchio: 7.3 1.2 0.3 | verde | spesso
+testo: 7.3 1.2 | verde | "3"
+freccia: 6.3 2.45 7.1 1.45 | verde
+testo: 10.2 3.7 | ambra | "R ∪ S"
+cerchio: 9.1 1.2 0.3 | ambra | spesso
+testo: 9.1 1.2 | ambra | "1"
+cerchio: 10.3 2.7 0.3 | ambra | spesso
+testo: 10.3 2.7 | ambra | "2"
+cerchio: 11.5 1.2 0.3 | ambra | spesso
+testo: 11.5 1.2 | ambra | "3"
+freccia: 9.3 1.45 10.1 2.45 | blu
+freccia: 10.5 2.45 11.3 1.45 | verde
+freccia: 9.45 1.2 11.15 1.2 | rosa | tratteggio
+testo: 10.3 0.65 | rosa | "manca"
+```
+
+Ho controllato con un programma tutte le relazioni su un insieme di tre elementi: sono 512, di cui 171 transitive. L'intersezione di due transitive è transitiva in tutti i 29 241 casi; l'unione non lo è in 10 596.
+
+È lo schema di tutte le domande di questo tipo: per un «sì» serve una dimostrazione che valga per tutte le relazioni, per un «no» basta un controesempio piccolo.
+
+::: prova Le relazioni $R = \{(1,2)\}$ e $S = \{(2,1)\}$ sono transitive? Lo è la loro unione?
+Tutte e due sì: nessuna ha due coppie in fila. L'unione $\{(1,2), (2,1)\}$ no: mancano $(1,1)$ e $(2,2)$.
+:::
+
+> [!RICORDA]
+> - $R$ e $S$ transitive: $R \cap S$ è transitiva, sempre.
+> - $R \cup S$ può non esserlo: $\{(1,2)\}$ e $\{(2,3)\}$.
+> - «Sì» vuole una dimostrazione, «no» un controesempio.
+
+## Relazioni di equivalenza
+
+«Ha lo stesso resto nella divisione per 3», «è nato nello stesso anno di», «ha la stessa lunghezza di»: sono relazioni che dicono «uguale sotto un certo aspetto». Hanno tutte le stesse tre proprietà.
+
+> [!DEF] Relazione di equivalenza (libro, §3.4, domanda di ripasso 1)
+> Una **relazione di equivalenza** è una relazione riflessiva, simmetrica e transitiva.
+
+**Come si legge.** Sono le tre proprietà dell'uguaglianza: ogni cosa è uguale a sé stessa; se $x$ è uguale a $y$, $y$ è uguale a $x$; due cose uguali a una terza sono uguali tra loro. Gli esempi della risposta ufficiale, su $\{1, 2, 3\}$:
+
+- $\{(1,1), (2,2), (3,3), (1,2), (2,1)\}$ è una relazione di equivalenza;
+- $\{(1,1), (3,3), (1,2), (2,1)\}$ non lo è: manca $(2,2)$, quindi non è riflessiva. Per lo stesso motivo non è nemmeno transitiva: $(2,1)$ e $(1,2)$ chiedono $(2,2)$.
+
+Ordine parziale ed equivalenza differiscono per una parola:
+
+| | Riflessiva | Simmetrica | Antisimmetrica | Transitiva |
+|---|---|---|---|---|
+| Ordine parziale | sì | | sì | sì |
+| Relazione di equivalenza | sì | sì | | sì |
+
+L'uguaglianza, cioè la relazione fatta dei soli cappi, è tutte e due le cose.
+
+> [!APPROFONDIMENTO] Classi di equivalenza e partizioni (libro, §3.4: omesso dal docente)
+> Una relazione di equivalenza divide l'insieme in gruppi: in ogni gruppo ci sono elementi tutti in relazione tra loro, e nessuna coppia collega due gruppi diversi. I gruppi si chiamano **classi di equivalenza**, e insieme formano una **partizione** dell'insieme: ogni elemento sta in una classe e in una sola.
+>
+> Per «stesso resto nella divisione per 3» sui numeri da 0 a 8 le classi sono tre: $\{0, 3, 6\}$, $\{1, 4, 7\}$, $\{2, 5, 8\}$. Per il primo esempio qui sopra sono $\{1, 2\}$ e $\{3\}$.
+>
+> Vale anche il contrario: ogni modo di dividere un insieme in gruppi dà una relazione di equivalenza, «stare nello stesso gruppo». Il diario omette il §3.4, quindi all'esame non dovrebbe essere chiesto; le classi sono trattate per esteso in Matematica Discreta.
+
+::: prova La relazione «ha lo stesso numero di lettere» sull'insieme delle parole *casa*, *sole*, *re*, *tu*, *mare* è una relazione di equivalenza? È un ordine parziale?
+È una relazione di equivalenza: ogni parola ha tante lettere quante sé stessa; se una ne ha quante un'altra vale anche il contrario; e la proprietà passa da una coppia all'altra. Non è un ordine parziale: *casa* e *sole* sono in relazione nei due versi e sono diverse, quindi non è antisimmetrica.
+:::
+
+> [!RICORDA]
+> - Equivalenza = riflessiva + simmetrica + transitiva.
+> - Ordine parziale = riflessiva + antisimmetrica + transitiva.
+> - Cambia una proprietà sola: simmetrica al posto di antisimmetrica.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $(x, y) \in R$ | «la coppia x, y sta in erre» | $x$ è in relazione con $y$: c'è la freccia da $x$ a $y$ | $(2, 6)$ sta in «divide» |
+| $x\,R\,y$ | «x erre y» | un altro modo di scrivere la stessa cosa | $2 \mid 6$ |
+| $R \cap S$ | «erre intersecato esse» | le coppie che stanno in tutte e due le relazioni | transitiva se lo sono $R$ e $S$ |
+| $R \cup S$ | «erre unito esse» | le coppie che stanno in almeno una delle due | può non essere transitiva |
+| $a \mid b$ | «a divide b» | $b$ è un multiplo di $a$ | $3 \mid 12$ |
+
+## Verso l'esame
+
+Il quiz sulle proprietà di una relazione c'era in tutte e due le simulazioni del 2023/24, con la stessa relazione, e il docente dedica a questo tipo di domanda due quiz di ripasso. Si risponde voce per voce, ognuna con un menù sì/no.
+
+### Una domanda d'esame, letta insieme
+
+*Simulazioni d'esame 1 e 2 del 2023/24.* «Considera la relazione R con dominio e codominio {1,2,3,4,5} definita come segue: R = {(1,1), (1,2), (1,3), (3,1), (3,3), (4,4), (5,5)}.» Le sette voci: è totale? È riflessiva? È una biiezione? Individua una funzione? È simmetrica? È antisimmetrica? È suriettiva?
+
+Le lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html) ne avevano svolte tre ciascuna. Qui ci sono tutte, più la transitività, che è l'argomento di oggi.
+
+```grafico
+titolo: Il grafo della relazione del quiz. In ambra le due frecce in fila, da 3 a 1 e da 1 a 2. La scorciatoia da 3 a 2, tratteggiata in rosa, manca: la relazione non è transitiva. Il punto 2 non ha il cappio e non ha frecce in uscita
+x: 0 12
+y: 0 4.4
+assi: no
+griglia: no
+cerchio: 1.6 3.2 0.1 | blu | spesso
+cerchio: 6 3.2 0.1 | blu | spesso
+cerchio: 3.8 1.3 0.1 | rosa | spesso
+cerchio: 8.9 2.4 0.1 | blu | spesso
+cerchio: 10.9 2.4 0.1 | blu | spesso
+testo: 1.6 3.85 | blu | "1"
+testo: 6.0 3.85 | blu | "3"
+testo: 3.3 1.3 | rosa | "2"
+testo: 8.9 1.8 | blu | "4"
+testo: 10.9 1.8 | blu | "5"
+arco: 1.100 3.200 0.5 6.946 11.903 | blu
+freccia: 1.494 2.892 1.558 3.077 | blu
+arco: 6.500 3.200 0.5 3.805 8.762 | blu
+freccia: 6.106 3.508 6.042 3.323 | blu
+arco: 8.900 2.900 0.5 5.376 10.332 | blu
+freccia: 8.592 2.506 8.777 2.442 | blu
+arco: 10.900 2.900 0.5 5.376 10.332 | blu
+freccia: 10.592 2.506 10.777 2.442 | blu
+freccia: 1.75 3.07 3.65 1.43 | ambra
+freccia: 1.80 3.37 5.80 3.37 | blu
+freccia: 5.80 3.03 1.80 3.03 | ambra
+freccia: 5.85 3.07 3.95 1.43 | rosa | tratteggio
+testo: 6.2 1.9 | rosa | "manca (3,2)"
+```
+
+| Voce | Risposta | Testimone |
+|---|---|---|
+| È totale? | **no** | dal 2 non parte nessuna coppia |
+| È riflessiva? | **no** | manca $(2, 2)$ |
+| Individua una funzione? | **no** | il 2 non ha immagine, e l'1 ne ha tre |
+| È una biiezione? | **no** | non è nemmeno una funzione |
+| È simmetrica? | **no** | c'è $(1, 2)$ e manca $(2, 1)$ |
+| È antisimmetrica? | **no** | ci sono $(1, 3)$ e $(3, 1)$, con 1 diverso da 3 |
+| È suriettiva? | **sì**, come relazione | ogni numero da 1 a 5 compare come secondo elemento di qualche coppia |
+
+Sulle prime sei voci le due copie svolte che ho sono d'accordo, e le risposte tornano con le definizioni. Sull'ultima no: in una c'è scritto «sì», nell'altra «non è una funzione». Con la definizione della lezione 22, «in ogni elemento del codominio arriva almeno una freccia», la risposta è sì: in 1 arrivano frecce da 1 e da 3, in 2 da 1, in 3 da 1 e da 3, in 4 da 4, in 5 da 5. Chi ha risposto no ha letto «suriettiva» come proprietà delle sole funzioni. Quale delle due il sistema considerasse giusta non lo so: se il docente fa questo quiz in aula, è la voce da chiedergli.
+
+**E la transitività?** Nel quiz del 2023/24 non c'era, ma è la domanda naturale dopo questa lezione. Si cercano le file:
+
+- $(1,1)$ seguita da $(1,2)$ o $(1,3)$: i cappi non creano obblighi;
+- $(1,3)$ e $(3,1)$: chiedono $(1,1)$, che c'è;
+- $(3,1)$ e $(1,3)$: chiedono $(3,3)$, che c'è;
+- $(3,1)$ e $(1,2)$: chiedono $(3,2)$, che **manca**.
+
+**Non è transitiva.** Di conseguenza non è un ordine parziale e non è una relazione di equivalenza; lo si vedeva già dalla riflessività.
+
+> [!METODO] Il quiz sulle proprietà, voce per voce
+> 1. Disegna il grafo, con un punto per **ogni** elemento dell'insieme dichiarato.
+> 2. **Riflessiva**: un cappio su ogni punto?
+> 3. **Simmetrica**: ogni freccia tra punti diversi ha il ritorno?
+> 4. **Antisimmetrica**: nessuna andata e ritorno tra punti diversi?
+> 5. **Transitiva**: per ogni fila di due frecce c'è la scorciatoia? Ricorda le file che tornano indietro.
+> 6. **Totale** e **funzione**: conta le frecce che partono da ogni punto. **Suriettiva**: conta quelle che arrivano.
+> 7. **Ordine parziale**: voci 2, 4 e 5. **Equivalenza**: voci 2, 3 e 5. **Ordine totale**: ordine parziale, e in più tutti confrontabili.
+> 8. A ogni «no» abbina il suo testimone.
+
+### Errori da evitare
+
+- Controllare la transitività solo su tre elementi diversi, dimenticando che andata e ritorno chiedono i cappi.
+- Dire che una relazione senza file di due coppie «non è transitiva»: lo è.
+- Dimenticare gli elementi dell'insieme che non compaiono in nessuna coppia, quando si controlla la riflessività.
+- Considerare «minore stretto» un ordine parziale.
+- Confondere «relazione totale» con «ordine totale».
+- Credere che l'unione di due relazioni transitive sia transitiva.
+- Pensare che «non simmetrica» voglia dire «antisimmetrica».
+
+## Quiz
+
+```quiz
+D: Quando una relazione $R$ su un insieme $X$ è transitiva?
++ quando per ogni $x$, $y$, $z$: se $(x, y)$ e $(y, z)$ sono in $R$, allora $(x, z)$ è in $R$
+- quando per ogni $x$, $y$: se $(x, y)$ è in $R$, allora $(y, x)$ è in $R$
+- quando per ogni $x$, $y$, $z$ ci sono in $R$ le coppie $(x, y)$, $(y, z)$ e $(x, z)$
+- quando per ogni $x$ la coppia $(x, x)$ è in $R$
+- quando per ogni $x$, $y$, $z$ diversi tra loro: se $(x, y)$ e $(y, z)$ sono in $R$, allora $(x, z)$ è in $R$
+= È la definizione. La più insidiosa è quella con «diversi tra loro»: i tre elementi possono coincidere, ed è per questo che $\{(1,2), (2,1)\}$ non è transitiva.
+
+D: (Sul modello delle simulazioni d'esame del 2023/24.) La relazione $R = \{(1,1), (1,2), (1,3), (3,1), (3,3), (4,4), (5,5)\}$ su $\{1, 2, 3, 4, 5\}$ è transitiva?
++ no: ci sono $(3,1)$ e $(1,2)$, ma manca $(3,2)$
+- sì: tutte le file di due coppie hanno la scorciatoia
+- no: ci sono $(1,3)$ e $(3,1)$, ma manca $(1,1)$
+- no: manca $(2,2)$
+- sì: è riflessiva
+= La fila $(3,1)$, $(1,2)$ chiede $(3,2)$, che non c'è. La più insidiosa è «no: manca $(2,2)$»: è vero che manca, ma quello prova che non è riflessiva; nessuna fila di due coppie chiede $(2,2)$.
+
+D: Quali proprietà deve avere una relazione per essere un ordine parziale?
++ riflessiva, antisimmetrica e transitiva
+- riflessiva, simmetrica e transitiva
+- antisimmetrica e transitiva
+- riflessiva e transitiva
+- simmetrica, antisimmetrica e transitiva
+= È la definizione del libro. La più insidiosa è «riflessiva, simmetrica e transitiva»: cambia una parola sola, ed è la definizione di relazione di equivalenza.
+
+D: Quale di queste relazioni è un ordine parziale ma non un ordine totale?
++ «divide» su $\{1, 2, 3, 4, 6, 12\}$
+- «minore o uguale» su $\{1, 2, 3, 4\}$
+- «minore» su $\{1, 2, 3, 4\}$
+- «divide» su $\{1, 2, 4, 8\}$
+- «ha lo stesso resto nella divisione per 3» su $\{0, 1, 2, 3, 4, 5\}$
+= Con «divide» su quell'insieme 4 e 6 non sono confrontabili. La più insidiosa è «divide» su $\{1, 2, 4, 8\}$: è la stessa regola, ma lì ogni numero divide i successivi, e l'ordine è totale.
+
+D: Siano $R$ e $S$ due relazioni transitive sullo stesso insieme. Quale affermazione è vera?
++ $R \cap S$ è sempre transitiva; $R \cup S$ può non esserlo
+- $R \cup S$ è sempre transitiva; $R \cap S$ può non esserlo
+- sono sempre transitive tutte e due
+- nessuna delle due è mai transitiva
+- $R \cup S$ è transitiva solo se $R$ e $S$ non hanno coppie in comune
+= Per l'intersezione c'è la dimostrazione; per l'unione il controesempio $\{(1,2)\}$ e $\{(2,3)\}$. La più insidiosa è «sono sempre transitive tutte e due»: unendo si creano file nuove, fatte di una coppia per relazione.
+
+D: La relazione $\{(1,1), (2,2), (3,3), (4,4), (1,2), (2,3), (1,3)\}$ sull'insieme $\{1, 2, 3, 4\}$ è:
++ un ordine parziale ma non totale
+- un ordine totale
+- una relazione di equivalenza
+- riflessiva ma non transitiva
+- né un ordine parziale né una relazione di equivalenza
+= È riflessiva, antisimmetrica e transitiva; ma 4 non è confrontabile con 1, 2 e 3. La più insidiosa è «un ordine totale»: su 1, 2 e 3 è proprio «minore o uguale», ma l'insieme dichiarato contiene anche 4.
+
+D: Quante coppie bisogna aggiungere, come minimo, a $\{(1,1), (3,3), (1,2), (2,1)\}$ perché diventi una relazione di equivalenza su $\{1, 2, 3\}$?
+N: 1
+= Manca solo $(2, 2)$: con quella la relazione è riflessiva, simmetrica e transitiva.
+
+D: (Simulazioni d'esame del 2023/24.) La relazione $R = \{(1,1), (1,2), (1,3), (3,1), (3,3), (4,4), (5,5)\}$ su $\{1, 2, 3, 4, 5\}$ è antisimmetrica?
++ no: ci sono $(1,3)$ e $(3,1)$, e 1 è diverso da 3
+- sì: non è simmetrica
+- sì: c'è $(1,2)$ e manca $(2,1)$
+- no: ci sono i cappi $(1,1)$ e $(3,3)$
+- no: manca $(2,2)$
+= Due elementi diversi con andata e ritorno bastano. La più insidiosa è «sì: non è simmetrica»: le due proprietà non sono opposte, e questa relazione non ha né l'una né l'altra.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: cercare le file
+Per la relazione $\{(1,2), (2,3), (1,3), (3,3)\}$ su $\{1, 2, 3\}$ elenca le file di due coppie e di' se è transitiva.
+::: soluzione
+$(1,2)$, $(2,3)$ chiede $(1,3)$: c'è. $(2,3)$, $(3,3)$ chiede $(2,3)$: c'è. $(1,3)$, $(3,3)$ chiede $(1,3)$: c'è. $(3,3)$, $(3,3)$ chiede $(3,3)$: c'è. È transitiva.
+:::
+
+::: esercizio base Riscaldamento: confrontabili o no
+In «divide» sull'insieme $\{1, 2, 3, 4, 6, 12\}$, quali coppie di numeri diversi non sono confrontabili?
+::: soluzione
+Tre: 2 e 3, 3 e 4, 4 e 6. Tutte le altre coppie sono confrontabili: 1 divide tutti, tutti dividono 12, 2 divide 4 e 6, 3 divide 6.
+:::
+
+::: esercizio medio Tutte le proprietà
+Per la relazione $\{(1,1), (2,2), (3,3), (4,4), (1,3), (3,1), (2,4), (4,2)\}$ su $\{1, 2, 3, 4\}$ di' se è riflessiva, simmetrica, antisimmetrica, transitiva, un ordine parziale, una relazione di equivalenza.
+::: soluzione
+Riflessiva: sì, quattro cappi. Simmetrica: sì, $(1,3)$ con $(3,1)$ e $(2,4)$ con $(4,2)$. Antisimmetrica: no, per $(1,3)$ e $(3,1)$. Transitiva: sì; le file che tornano indietro chiedono i cappi, che ci sono. Ordine parziale: no. Relazione di equivalenza: sì. Mette insieme 1 con 3 e 2 con 4: è «avere la stessa parità».
+:::
+
+::: esercizio medio Vero o falso, con prova
+«Se $R$ è transitiva, anche la relazione inversa, ottenuta scambiando i due elementi di ogni coppia, è transitiva.» Vero o falso?
+::: soluzione
+Vero; è la risposta ufficiale all'esercizio 45 del §3.3. Prendo due coppie in fila dell'inversa, $(x, y)$ e $(y, z)$. Allora $(z, y)$ e $(y, x)$ stanno in $R$, e sono in fila. $R$ è transitiva, quindi $(z, x)$ sta in $R$, cioè $(x, z)$ sta nell'inversa.
+:::
+
+::: esercizio esame Come nel quiz
+«Considera la relazione S con dominio e codominio {1,2,3,4} definita come segue: S = {(1,1), (2,2), (3,3), (4,4), (1,2), (2,1), (3,4)}. È riflessiva? È simmetrica? È antisimmetrica? È transitiva? È totale? Individua una funzione?»
+::: soluzione
+Riflessiva: sì. Simmetrica: no, c'è $(3,4)$ e manca $(4,3)$. Antisimmetrica: no, per $(1,2)$ e $(2,1)$. Transitiva: sì; le file $(1,2)$, $(2,1)$ e $(2,1)$, $(1,2)$ chiedono i cappi, $(3,4)$ con $(4,4)$ e $(3,3)$ con $(3,4)$ chiedono $(3,4)$. Totale: sì, da ogni elemento parte almeno una coppia. Funzione: no, da 1 ne partono due.
+:::
+
+::: esercizio difficile Unione di equivalenze
+Trova due relazioni di equivalenza su $\{1, 2, 3\}$ la cui unione non è una relazione di equivalenza. E l'intersezione?
+::: soluzione
+$R$: i tre cappi più $(1,2)$ e $(2,1)$. $S$: i tre cappi più $(2,3)$ e $(3,2)$. L'unione è riflessiva e simmetrica ma non transitiva: da $(1,2)$ e $(2,3)$ dovrebbe venire $(1,3)$. L'intersezione di due relazioni di equivalenza è sempre una relazione di equivalenza: le tre proprietà passano all'intersezione con lo stesso ragionamento fatto per la transitiva. Qui l'intersezione è fatta dei soli cappi.
+:::
+
+## Domande di ripasso
+
+::: domanda Quando una relazione è transitiva? Dai un esempio di relazione non transitiva.
+Quando per ogni fila di due coppie $(x, y)$, $(y, z)$ c'è anche $(x, z)$. Non è transitiva $\{(1,2), (2,1)\}$: mancano $(1,1)$ e $(2,2)$.
+:::
+
+::: domanda Che cos'è un ordine parziale? E un ordine totale?
+Un ordine parziale è una relazione riflessiva, antisimmetrica e transitiva. È totale se due elementi qualsiasi sono confrontabili, cioè uno dei due è in relazione con l'altro.
+:::
+
+::: domanda L'intersezione e l'unione di due relazioni transitive sono transitive?
+L'intersezione sì, sempre. L'unione no in generale: $\{(1,2)\}$ e $\{(2,3)\}$ sono transitive, la loro unione no.
+:::
+
+::: domanda Che cos'è una relazione di equivalenza?
+Una relazione riflessiva, simmetrica e transitiva.
+:::
+
+::: domanda Che differenza c'è tra «relazione totale» e «ordine totale»?
+Una relazione è totale se da ogni elemento parte almeno una coppia. Un ordine è totale se è un ordine parziale e due elementi qualsiasi sono confrontabili.
+:::
+
+## Glossario
+
+```glossario
+Relazione transitiva | Relazione in cui, se ci sono (x, y) e (y, z), c'è anche (x, z).
+Ordine parziale | Relazione riflessiva, antisimmetrica e transitiva.
+Elementi confrontabili | Due elementi x e y di un ordine parziale per cui vale (x, y) oppure (y, x).
+Ordine totale | Ordine parziale in cui due elementi qualsiasi sono confrontabili.
+Relazione di equivalenza | Relazione riflessiva, simmetrica e transitiva.
+Classe di equivalenza | L'insieme degli elementi in relazione con un elemento dato, in una relazione di equivalenza.
+Testimone | L'elemento o le coppie che provano che una proprietà non vale.
+Relazione totale | Relazione in cui da ogni elemento dell'insieme parte almeno una coppia.
+```
+
+## Checklist
+
+```checklist
+- So controllare se una relazione è riflessiva, simmetrica, antisimmetrica.
+- So controllare la transitività cercando le file di due coppie, comprese quelle che tornano indietro.
+- So dire quando una relazione è un ordine parziale e dare tre esempi.
+- So distinguere un ordine parziale da un ordine totale con una coppia non confrontabile.
+- So dimostrare che l'intersezione di due relazioni transitive è transitiva.
+- So dare un controesempio per l'unione.
+- So dire quando una relazione è di equivalenza.
+- So rispondere a tutte le voci del quiz d'esame, con il testimone per ogni «no».
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 35 del docente (recupero): «Ripasso sul capitolo 3.3 da 3.3.15 fino alla fine: relazioni transitive, di ordine parziale e di ordine totale. Esempio 3.3.27 sull'intersezione e unione di relazioni transitive. Relazioni di equivalenza. Due Quiz sulle proprietà delle relazioni. Omesse sezioni 3.4, 3.5, 3.6 e il capitolo 5».
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §3.3 e §3.4. Il libro non l'ho: le definizioni sono le risposte ufficiali alle domande di ripasso 6 e 7 del §3.3 e 1–3 del §3.4, e la dimostrazione sull'inversa è la risposta all'esercizio 45 del §3.3, nell'appendice pubblicata sul Moodle del canale A.
+- Simulazioni d'esame 1 e 2 del 2023/24, dalle copie svolte a mano di uno studente: il quiz sulle proprietà di una relazione, con le risposte segnate. La voce sulla transitività è aggiunta da me.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/lezioni/35_simulazione_esame.md -->
+> File: `contesto_ai/FDA/lezioni/35_simulazione_esame.md`
+
+```yaml
+corso: FDA
+lezione: "35"
+titolo: "Simulazione d'esame: come è fatta e come usarla"
+docenti: Stefano Berardi
+sopratitolo: Canale B · Lezione 35 · Simulazioni d'esame
+derivazioni: si
+descrizione: >-
+  Appunti della lezione 35 di Fondamenti dell'Informatica (canale B): come è fatta la prova d'esame, come usare le
+  simulazioni, la mappa delle due simulazioni del 2023/24 domanda per domanda con il rimando alla lezione in cui
+  ognuna è svolta, gli argomenti che le simulazioni non coprono, e dodici domande vere per allenarsi.
+lede: >-
+  L'ultima lezione è una simulazione d'esame fatta in aula. Qui c'è quello che serve per arrivarci e per usarla bene:
+  il formato della prova, le due simulazioni che ho, domanda per domanda, con il punto degli appunti in cui ognuna è
+  risolta, e una serie di domande vere da fare con l'orologio.
+materiale: libro
+scheda:
+  Materiale: le due simulazioni sulla pagina d'esame di Moodle (serve il login di Ateneo)
+  Docente: Stefano Berardi · canale B · A.A. 2026/27
+  Lezione: recupero previsto per lunedì 11/01/2027, 9–11
+  Tempo di studio: 45 minuti per simulazione, più la correzione
+fonte: >-
+  Diario delle lezioni del canale B (lezione 36 del docente); regole della pagina d'esame comune ai tre canali;
+  simulazioni d'esame 1 e 2 del 2023/24, dalle copie svolte a mano di uno studente
+appunti_html: appunti/FDA/35_simulazione_esame.html
+genera_html: true
+```
+
+## In breve
+
+- L'esame è al computer, uguale per i tre canali: **9 quiz in 45 minuti**, 3 punti l'uno, almeno 18 per passare. Chi arriva a 24 può fare una domanda aperta facoltativa.
+- Ogni quiz ha di solito **più voci**, ognuna con un menù sì/no o una scelta: in media cinque minuti per quiz.
+- Le simulazioni del docente sono sulla pagina d'esame di Moodle. Io ho le due del **2023/24**: diciotto domande, tutte svolte in queste lezioni.
+- Gli argomenti tornano: il numero 3,625 in virgola mobile e la relazione sulle cinque cifre sono in **tutte e due** le simulazioni.
+- Le simulazioni non coprono tutto il programma. Il docente lo scrive nel diario: non ci si prepara facendo solo simulazioni e vecchi compiti.
+- Il modo utile di usarle: una prova intera con il tempo, poi la correzione voce per voce, poi lo studio di quello che è andato male.
+
+> [!CANALI]
+> **Canale B.** È la lezione 36 del docente, la 35 di questi appunti: un recupero previsto per lunedì 11/01/2027, dalle 9 alle 11, l'ultima del corso. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Simulazione di esame (sono le stesse raggiungibili dal sito di esame di Fondamenti)», con i collegamenti alla [simulazione 1](https://esami.i-learn.unito.it/mod/quiz/view.php?id=36602) e alla [simulazione 2](https://esami.i-learn.unito.it/mod/quiz/view.php?id=44075), e la frase: «Ricordiamo però che non è possibile prepararsi a un esame svolgendo esclusivamente simulazioni e vecchi compiti».
+>
+> **Canali A e C.** L'esame è lo stesso, e le simulazioni sono sulla pagina d'esame comune.
+>
+> **Che cosa ho usato.** Le due simulazioni su Moodle chiedono il login di Ateneo, e non le ho lette lì. Quelle che descrivo sono le simulazioni 1 e 2 del **2023/24**, nelle copie svolte a mano da uno studente che circolano nella guida degli studenti. Se quelle di quest'anno sono le stesse non lo so: può darsi che le domande siano cambiate. Le risposte segnate a mano le ho ricontrollate una per una, molte con un programma; dove la copia sbaglia o esita lo dico.
+
+## Com'è fatta la prova
+
+La prova si fa in laboratorio, su Moodle, dentro Safe Exam Browser: un programma che blocca il computer sulla pagina dell'esame. Una volta entrati non si può cambiare pagina.
+
+| | Prima parte | Seconda parte, facoltativa |
+|---|---|---|
+| Che cosa | 9 quiz a risposta chiusa | 1 domanda a risposta libera |
+| Tempo | 45 minuti | 30 minuti |
+| Punti | 3 per quiz, al massimo 27 | da −1 a 6 |
+| Soglia | almeno 18 per passare | si accede con almeno 24 nei quiz |
+
+Tre conseguenze pratiche.
+
+- **Cinque minuti per quiz.** Un quiz non è una crocetta sola: quasi tutti hanno da quattro a sette voci, e ogni voce ha il suo menù. Nella domanda sulla relazione le voci sono sette.
+- **Sei quiz giusti su nove bastano** per passare. Con i punteggi parziali delle voci il conto è meno netto, ma l'ordine di grandezza è quello: si può sbagliare, non si può restare fermi.
+- **Niente carta degli appunti, niente telefono.** Le regole su che cosa si può tenere sul banco sono nella pagina d'esame: leggile lì prima dell'appello.
+
+Come vengono contate le voci sbagliate dentro un quiz, cioè se tolgono punti o no, non lo so: è scritto nelle istruzioni della prova, e vale la pena leggerlo prima di decidere se tirare a indovinare.
+
+Tutte le regole, con arrotondamenti, lode, rifiuto del voto e date degli appelli, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+
+::: prova Hai risposto bene a tutte le voci di sette quiz e a nessuna voce degli altri due. Quanti punti hai? Passi? Puoi fare la domanda aperta?
+21 punti: passi, perché servono 18. Per la domanda aperta ne servono 24, quindi no.
+:::
+
+> [!RICORDA]
+> - 9 quiz, 45 minuti, 3 punti l'uno; 18 per passare, 24 per la domanda aperta.
+> - Ogni quiz ha più voci: circa cinque minuti in tutto.
+> - Si lavora dentro Safe Exam Browser, senza cambiare pagina.
+
+## Come usare una simulazione
+
+Una simulazione serve a due cose che lo studio normale non dà: misurare il **tempo** e scoprire **che cosa non sai** senza saperlo. Guardarla con le soluzioni accanto non dà nessuna delle due.
+
+> [!METODO] Una simulazione fatta bene
+> 1. **Con l'orologio.** 45 minuti, senza appunti, senza interruzioni. Se hai Moodle, falla lì: ci si abitua anche ai menù.
+> 2. **Senza tornare indietro troppo.** Se un quiz non parte in un minuto, segnalo e passa al successivo.
+> 3. **Correzione voce per voce.** Per ogni voce sbagliata scrivi perché: non sapevo la definizione, ho sbagliato il conto, ho letto male la domanda.
+> 4. **Studio mirato.** Per ogni voce sbagliata apri la lezione indicata nelle tabelle qui sotto e rifai l'esempio, non solo la risposta.
+> 5. **La seconda simulazione qualche giorno dopo**, non subito: altrimenti misuri la memoria della prima.
+
+Il limite è quello che scrive il docente: diciotto domande coprono una parte del programma, e all'esame le domande sono altre. Chi ha imparato che «la risposta alla domanda sull'automa è sì, sì, sì, no, sì» non sa rispondere a un automa diverso. Quello che resta di una simulazione è il **metodo** di ogni tipo di domanda, e l'elenco dei buchi.
+
+::: prova Hai finito la simulazione in 30 minuti con 5 quiz giusti su 9. Qual è il problema, il tempo o la preparazione? Che cosa fai?
+La preparazione: il tempo avanzava. Si guarda quali quattro quiz sono andati male e si ristudiano quegli argomenti dalle lezioni, prima di fare un'altra simulazione.
+:::
+
+> [!RICORDA]
+> - Con l'orologio e senza appunti, altrimenti non misura niente.
+> - La correzione vale più della prova: una riga di «perché» per ogni errore.
+> - Le simulazioni non coprono tutto il programma.
+
+## La simulazione 1, domanda per domanda
+
+È la simulazione 1 del 2023/24, nell'ordine della copia che ho.
+
+| N. | Che cosa chiede | Dove è svolta |
+|---|---|---|
+| 1 | la distanza di Hamming di quattro coppie di sequenze di 8 bit | [lezione 04](04_compressione_errori_comunicazione.html) |
+| 2 | il numero 3,625 in virgola fissa e in virgola mobile a 8 bit; in quale delle due c'è troncamento | [lezione 03](03_interi_con_segno_virgola_mobile.html) |
+| 3 | il valore di una formula con due frecce, riga per riga | [lezione 07](07_condizionali_equivalenza_logica.html) |
+| 4 | sette proprietà di una relazione su cinque elementi | lezioni [22](22_funzioni_sequenze_stringhe.html), [23](23_stringhe_concatenazione_relazioni.html), [34](34_ripasso_relazioni_ordine_equivalenza.html) |
+| 5 | quali formule hanno una tabella di verità data | [lezione 05](05_esercizi_circuiti_rappresentazioni.html) |
+| 6 | un circuito: è combinatorio? Quali formule lo descrivono? | lezioni [05](05_esercizi_circuiti_rappresentazioni.html) e [12](12_esercizi_logica.html) |
+| 7 | una macchina a stati finiti con quattro stati: uscite, e se è un automa | [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) |
+| 8 | quali stringhe genera una grammatica di parole palindrome | [lezione 30](30_automi_linguaggi_grammatiche.html) |
+| 9 | quali affermazioni valgono per l'induzione forte | lezioni [19](19_induzione_forte.html) e [33](33_principio_minimo_ripasso_induzione_invarianti.html) |
+
+Le risposte, in breve, per controllare la propria prova:
+
+- **1.** Si contano i posti in cui le due sequenze differiscono. Per 01011101 e 00101101 sono 3.
+- **2.** Virgola fissa 11.101; virgola mobile 01101110; il troncamento c'è solo nella virgola mobile, che perde l'ultimo 1.
+- **3.** $(A \to B) \leftrightarrow (B \to A)$ è vera quando $A$ e $B$ hanno lo stesso valore, falsa nelle altre due righe.
+- **4.** Totale no, riflessiva no, biiezione no, funzione no, simmetrica no, antisimmetrica no; suriettiva sì come relazione, con il dubbio spiegato nella lezione 34.
+- **7.** Con ingresso `aabbcca` l'uscita è `2102201`. L'uscita `0001` si può ottenere, per esempio con `bcba`; `0101` no. Non è un automa: ha tre simboli di uscita.
+- **8.** Generate: `radar`, `anna`, `naran`. Non generate: `narra`, `rara`, `nanna`, `arna`.
+- **9.** Vere: può sempre sostituire l'induzione semplice; serve quando l'ipotesi va usata non solo per il caso precedente.
+
+Le risposte ai quiz 5 e 6 dipendono dalle formule proposte, e sono nella lezione 05 con tutti i passaggi.
+
+::: prova Nella domanda 8 la grammatica è $S \to \lambda \mid a \mid d \mid n \mid r \mid aSa \mid nSn \mid rSr$. Perché `radar` è generata e `rara` no?
+`radar`: $S \Rightarrow rSr \Rightarrow raSar \Rightarrow radar$, usando alla fine $S \to d$. `rara` non è palindroma: la grammatica mette sempre la stessa lettera all'inizio e alla fine, quindi genera solo stringhe uguali lette nei due versi.
+:::
+
+> [!RICORDA]
+> - Parte 1 del libro: domande 1, 2, 5, 6. Logica e dimostrazioni: 3, 9. Relazioni: 4. Capitolo 12: 7, 8.
+> - Ogni risposta va saputa rifare, non ricordare.
+
+## La simulazione 2, domanda per domanda
+
+È la simulazione 2 del 2023/24, nell'ordine della copia che ho.
+
+| N. | Che cosa chiede | Dove è svolta |
+|---|---|---|
+| 1 | lo stesso quiz su 3,625 | [lezione 03](03_interi_con_segno_virgola_mobile.html) |
+| 2 | quali affermazioni valgono per le algebre booleane | [lezione 12](12_esercizi_logica.html); la teoria è nelle lezioni [24](24_circuiti_combinatori_algebre_boole.html) e [25](25_algebre_boole_deduzioni_equazionali.html) |
+| 3 | un circuito con due porte che si richiamano: combinatorio o sequenziale, e su che valore si stabilizza l'uscita | [lezione 05](05_esercizi_circuiti_rappresentazioni.html); il flip-flop come macchina è nella [29](29_circuiti_sequenziali_macchine_stati_finiti.html) |
+| 4 | quali stringhe genera la grammatica $S \to \lambda \mid aSb \mid SS$ | [lezione 30](30_automi_linguaggi_grammatiche.html) |
+| 5 | un automa con cinque stati: stringhe accettate e tipo di linguaggio | lezioni [30](30_automi_linguaggi_grammatiche.html) e [32](32_automi_deterministici_non_deterministici.html) |
+| 6 | la negazione di quattro frasi con due quantificatori | [lezione 11](11_quantificatori_annidati.html) |
+| 7 | quali affermazioni sono invarianti di un ciclo | lezioni [18](18_induzione.html) e [33](33_principio_minimo_ripasso_induzione_invarianti.html) |
+| 8 | quattro numeri in complemento a 2 su 8 bit, da convertire in base 10 | [lezione 03](03_interi_con_segno_virgola_mobile.html) |
+| 9 | la stessa relazione della simulazione 1 | lezioni [22](22_funzioni_sequenze_stringhe.html), [23](23_stringhe_concatenazione_relazioni.html), [34](34_ripasso_relazioni_ordine_equivalenza.html) |
+
+Le risposte, in breve:
+
+- **2.** «Sono definite solo su insiemi con due elementi»: no. $x + (y \cdot z) = (x \cdot y) + (x \cdot z)$: no. $x + (y \cdot z) = (y + x) \cdot (z + x)$: sì. $x + x = x$: sì. $x + x' = 1$ e $x \cdot x' = 0$: sì.
+- **3.** Non è combinatorio, è sequenziale. Sui valori dell'uscita le note a mano della copia sono sbagliate: i conti giusti sono nella lezione 05.
+- **4.** Generate: `aabb`, `abab`. Non generate: `baba`, `abba`, `aaaa`.
+- **5.** 001011 accettata; 001101 no; linguaggio regolare sì; context-sensitive sì; equivalente a una macchina a stati finiti sì.
+- **6.** Si scambiano «ogni» e «qualche» e si nega il verbo: la negazione di «Una donna ha ballato con ogni uomo» è «Per ogni donna c'è un uomo con cui non ha ballato».
+- **7.** Invarianti: `i>=1` e `s==1+...+(i-1)`. Le altre quattro no.
+- **8.** 11111111 vale −1; 01010101 vale 85; 00001111 vale 15; 10000001 vale −127.
+
+::: prova Nella domanda 8, perché 10000001 non vale 129?
+In complemento a 2 su 8 bit il primo bit pesa −128, non 128. Quindi $-128 + 1 = -127$. 129 è il valore della stessa sequenza letta come numero senza segno.
+:::
+
+> [!RICORDA]
+> - Due domande su nove sono le stesse della simulazione 1: 3,625 e la relazione.
+> - Parte 1 del libro: domande 1, 3, 8. Logica: 2, 6, 7. Relazioni: 9. Capitolo 12: 4, 5.
+
+## Che cosa le simulazioni non coprono
+
+Messe insieme, le diciotto domande toccano questi argomenti: Hamming, virgola mobile, complemento a 2, tavole di verità, formule e circuiti, flip-flop, algebre booleane, negazione con i quantificatori, induzione forte, invarianti, relazioni, macchine a stati finiti, grammatiche, automi.
+
+Nel programma di quest'anno ci sono argomenti che in quelle diciotto domande non compaiono mai. All'esame possono esserci:
+
+| Argomento | Lezione |
+|---|---|
+| compressione dei dati, bit di parità | [04](04_compressione_errori_comunicazione.html) |
+| notazione in eccesso, somme in complemento a 2 e overflow | [03](03_interi_con_segno_virgola_mobile.html) |
+| argomentazioni valide e regole di inferenza | [08](08_argomentazioni_regole_inferenza.html) |
+| tradurre una frase in una formula con i quantificatori | [09](09_quantificatori.html) |
+| metodi di dimostrazione: diretta, per assurdo, per contrapposizione, per casi | lezioni 13–17 |
+| induzione semplice e casi base | [18](18_induzione.html) |
+| funzioni iniettive e suriettive sulle stringhe, sequenze, sommatorie | lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html) |
+| transitività, ordini parziali e totali | [34](34_ripasso_relazioni_ordine_equivalenza.html) |
+| deduzioni nelle algebre di Boole | [25](25_algebre_boole_deduzioni_equazionali.html) |
+| da automa a grammatica, automi non deterministici, costruzione dei sottoinsiemi | lezioni [31](31_grammatiche_regolari_automi_non_deterministici.html) e [32](32_automi_deterministici_non_deterministici.html) |
+| principio del minimo | [33](33_principio_minimo_ripasso_induzione_invarianti.html) |
+
+Per ognuno di questi il modello di domanda è nella sezione «Verso l'esame» della lezione, e sulla pagina d'esame di Moodle ci sono i quiz di ripasso divisi per lezione, che il docente indica come la preparazione vera.
+
+Mancano anche, in questi appunti, le lezioni 27, 28 e 29 del docente, quelle tra le algebre di Boole e i circuiti sequenziali: non ne ho il diario e non le ho scritte.
+
+::: prova All'esame trovi: «L'unione di due relazioni transitive è sempre transitiva?». Nelle simulazioni non c'era. In quale lezione è la risposta, e qual è?
+Nella lezione 34. No: $\{(1,2)\}$ e $\{(2,3)\}$ sono transitive, la loro unione no, perché manca $(1,3)$.
+:::
+
+> [!RICORDA]
+> - Diciotto domande non sono il programma.
+> - Gli argomenti mai usciti nelle simulazioni si preparano dai «Verso l'esame» delle lezioni e dai quiz di ripasso su Moodle.
+
+## I simboli di questa lezione
+
+Le scritture che compaiono nei testi dei quiz, e che conviene riconoscere al volo.
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| `x+y`, `x·y`, `x'` | «x o y», «x e y», «non x» | le operazioni delle algebre booleane ([lezione 24](24_circuiti_combinatori_algebre_boole.html)) | `x+x'=1` |
+| $S \to \lambda \mid aSb$ | «esse si riscrive lambda oppure a esse b» | più produzioni con lo stesso lato sinistro; $\lambda$ è la stringa vuota ([lezione 30](30_automi_linguaggi_grammatiche.html)) | $S \Rightarrow aSb \Rightarrow ab$ |
+| `a/1` | «a barra uno» | su una freccia: con ingresso `a` la macchina emette 1 ([lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html)) | da `A` a `B` con a/1 |
+| doppio cerchio | «stato accettante» | la stringa è accettata se la lettura finisce lì ([lezione 30](30_automi_linguaggi_grammatiche.html)) | $q_4$ |
+| `s==1+...+(i-1)` | «esse uguale a uno più… più i meno uno» | la somma dei numeri da 1 a `i-1`; vale 0 se `i` è 1 ([lezione 33](33_principio_minimo_ripasso_induzione_invarianti.html)) | con `i` uguale a 4: 6 |
+| *3-bit Excess Notation* | «notazione in eccesso su tre bit» | l'esponente si scrive aggiungendo 4 ([lezione 03](03_interi_con_segno_virgola_mobile.html)) | esponente 2 → 110 |
+
+## Verso l'esame
+
+Un quiz con cinque voci è cinque domande piccole sullo stesso oggetto. Si risponde bene se si prepara l'oggetto una volta sola, e poi si leggono le voci.
+
+### Una domanda d'esame, letta insieme
+
+*Simulazione d'esame 2 del 2023/24, domanda 5.* «Considera l'automa in Figura. La stringa 001011 è accettata dall'automa? Il linguaggio accettato dall'automa in Figura è un linguaggio context-sensitive? L'automa a stati finiti sopra disegnato è equivalente ad una macchina a stati finiti? La stringa 001101 è accettata dall'automa? Il linguaggio accettato dall'automa in Figura descrive un linguaggio regolare?»
+
+```grafico
+titolo: L'automa della simulazione d'esame, ridisegnato. Lo stato iniziale è $q_0$, l'unico stato accettante è $q_4$. Da $q_4$ lo 0 riporta in $q_2$, con la freccia che passa sotto. Da $q_0$ e da $q_1$ non parte nessuna freccia con l'etichetta 1
+x: 0 10
+y: 0.3 4.5
+assi: no
+griglia: no
+cerchio: 1.35 2.6 0.5 | blu
+testo: 1.35 2.6 | blu | "q0"
+cerchio: 3.25 2.6 0.5 | blu
+testo: 3.25 2.6 | blu | "q1"
+cerchio: 5.15 2.6 0.5 | blu
+testo: 5.15 2.6 | blu | "q2"
+cerchio: 7.05 2.6 0.5 | blu
+testo: 7.05 2.6 | blu | "q3"
+cerchio: 8.95 2.6 0.5 | blu
+cerchio: 8.95 2.6 0.37 | blu
+testo: 8.95 2.6 | blu | "q4"
+freccia: 0.1 2.6 0.81 2.6 | accento
+freccia: 1.85 2.6 2.71 2.6 | grigio
+testo: 2.28 3.06 | grigio | "0"
+freccia: 3.75 2.6 4.61 2.6 | grigio
+testo: 4.18 3.06 | grigio | "0"
+freccia: 5.61 2.8 6.55 2.8 | grigio
+testo: 6.08 3.2 | grigio | "1"
+freccia: 6.59 2.4 5.65 2.4 | grigio
+testo: 6.12 2 | grigio | "0"
+freccia: 7.55 2.6 8.41 2.6 | grigio
+testo: 7.98 3.06 | grigio | "1"
+arco: 5.15 3.34 0.36 -1.1 4.24 | grigio
+freccia: 4.85 3.14 4.99 3.02 | grigio
+testo: 5.15 4 | grigio | "0"
+arco: 8.95 3.34 0.36 -1.1 4.24 | grigio
+freccia: 8.65 3.14 8.79 3.02 | grigio
+testo: 8.95 4 | grigio | "1"
+segmento: 8.95 2.1 8.95 1.1 | grigio
+segmento: 8.95 1.1 5.15 1.1 | grigio
+freccia: 5.15 1.1 5.15 2.06 | grigio
+testo: 7.05 0.75 | grigio | "0"
+```
+
+**Primo minuto: preparare l'oggetto.** Stato iniziale $q_0$, accettante $q_4$. I primi due simboli devono essere due 0, altrimenti la lettura si blocca. Da $q_2$ in poi, ogni 0 riporta in $q_2$; due 1 di seguito portano in $q_4$, e altri 1 ci restano.
+
+**Le due stringhe.** Si segue il percorso con il dito.
+
+| Stringa | Percorso | Finisce in | Accettata |
+|---|---|---|---|
+| 001011 | $q_0, q_1, q_2, q_3, q_2, q_3, q_4$ | $q_4$ | **sì** |
+| 001101 | $q_0, q_1, q_2, q_3, q_4, q_2, q_3$ | $q_3$ | **no** |
+
+**Le tre voci di teoria.** Non serve guardare il disegno: valgono per ogni automa a stati finiti.
+
+- *Regolare?* **Sì**: un linguaggio è regolare esattamente quando un automa a stati finiti lo accetta ([lezione 32](32_automi_deterministici_non_deterministici.html)).
+- *Context-sensitive?* **Sì**: ogni linguaggio regolare è anche libero dal contesto e dipendente dal contesto.
+- *Equivalente a una macchina a stati finiti?* **Sì**: un automa è una macchina a stati finiti con uscite 0 e 1, in cui l'uscita dice se lo stato di arrivo è accettante. Nella copia che ho lo studente aveva scritto «no», corretto poi in «sì».
+
+Cinque voci in tre minuti: due percorsi e tre fatti da sapere. È il rapporto tipico tra conti e teoria in questi quiz.
+
+> [!METODO] Il giorno della prova
+> 1. Leggi tutti e nove i titoli prima di cominciare: bastano trenta secondi.
+> 2. Parti dai quiz di conto che sai fare a occhi chiusi: Hamming, complemento a 2, stringhe su un automa.
+> 3. Nei quiz con più voci, prepara l'oggetto una volta: il grafo della relazione, la tabella dei giri del ciclo, il percorso sull'automa.
+> 4. A ogni «no» abbina il testimone, anche solo a mente: se non lo trovi, forse la risposta è «sì».
+> 5. Lascia per ultimi i quiz lunghi, come gli invarianti, ma non lasciarli vuoti senza averli letti.
+> 6. Negli ultimi cinque minuti ricontrolla i menù: una voce lasciata su «Scegli…» è una voce persa.
+
+### Errori da evitare
+
+- Prepararsi solo sulle simulazioni: lo dice il docente, e lo dice l'elenco degli argomenti mai usciti.
+- Imparare a memoria la sequenza di sì e no di una domanda.
+- Fare le simulazioni con le soluzioni aperte accanto.
+- Fidarsi delle soluzioni a mano che circolano: in almeno due punti sbagliano o esitano.
+- Fermarsi dieci minuti su un quiz: gli altri otto valgono quanto quello.
+- Rispondere alle voci di teoria guardando il disegno, o alle voci di conto a memoria.
+
+## Quiz
+
+Dodici domande vere delle due simulazioni del 2023/24, una per tipo, riscritte come scelta tra cinque risposte. Per farle come all'esame: quindici minuti in tutto.
+
+```quiz
+D: (Simulazione 1, domanda 1.) Qual è la distanza di Hamming tra 01011101 e 00101101?
+N: 3
+= Le due sequenze differiscono nel secondo, nel terzo e nel quarto bit; gli altri cinque sono uguali.
+
+D: (Simulazioni 1 e 2.) Qual è la rappresentazione di 3,625 in virgola mobile a 8 bit, con un bit di segno, tre di esponente in eccesso 4 e quattro di mantissa?
++ 01101110
+- 11101110
+- 01101101
+- 01011101
+- 01101111
+= In binario 3,625 è 11,101, cioè 0,11101 per $2^2$: segno 0, esponente $2 + 4 = 6$, cioè 110, mantissa 1110 con l'ultimo 1 troncato. La più insidiosa è 01101111: è il risultato di chi arrotonda invece di troncare.
+
+D: (Simulazione 1, domanda 3.) Quanto vale $(A \to B) \leftrightarrow (B \to A)$ quando $A$ è falsa e $B$ è vera?
++ falsa: $A \to B$ è vera e $B \to A$ è falsa
+- vera: tutte e due le frecce sono vere
+- vera: tutte e due le frecce sono false
+- falsa: $A \to B$ è falsa e $B \to A$ è vera
+- non si può dire senza conoscere $A$ e $B$
+= Una freccia con la premessa falsa è vera; una con la premessa vera e la conclusione falsa è falsa. La più insidiosa è «falsa: $A \to B$ è falsa e $B \to A$ è vera»: il risultato è lo stesso, ma le due frecce sono scambiate, e in un'altra formula l'errore costerebbe.
+
+D: (Simulazione 2, domanda 2.) Quale di queste affermazioni vale in tutte le algebre booleane?
++ $x + (y \cdot z) = (y + x) \cdot (z + x)$
+- $x + (y \cdot z) = (x \cdot y) + (x \cdot z)$
+- le algebre booleane sono definite solo su insiemi con esattamente due elementi
+- $x + x = 1$
+- $x \cdot x' = 1$
+= È la distributiva della somma sul prodotto, che nelle algebre di Boole vale, a differenza che nei numeri. La più insidiosa è $x + (y \cdot z) = (x \cdot y) + (x \cdot z)$: somiglia a una distributiva, ma con $x = 1$ e $y = z = 0$ dà 1 a sinistra e 0 a destra.
+
+D: (Simulazione 1, domanda 7.) Una macchina a stati finiti ha stato iniziale `B` e queste transizioni, scritte come ingresso/uscita e stato di arrivo. Da `A`: a/1 in `B`, b/0 in `A`, c/2 in `C`. Da `B`: a/2 in `A`, b/0 in `D`, c/0 in `D`. Da `C`: a/0 in `A`, b/1 in `C`, c/2 in `D`. Da `D`: a/2 in `D`, b/2 in `C`, c/0 in `A`. Qual è l'uscita con ingresso `aabbcca`?
++ `2102201`
+- `1202201`
+- `2102210`
+- `2100201`
+- `2102202`
+= Gli stati attraversati sono B, A, B, D, C, D, A, B, e le uscite 2, 1, 0, 2, 2, 0, 1. La più insidiosa è `1202201`: ha il 2 e l'1 iniziali scambiati. Da `B` la prima `a` emette 2; è da `A`, al secondo passo, che la `a` emette 1.
+
+D: (Simulazione 1, domanda 8.) La grammatica ha le produzioni $S \to \lambda \mid a \mid d \mid n \mid r \mid aSa \mid nSn \mid rSr$. Quale di queste stringhe è generata?
++ `naran`
+- `narra`
+- `rara`
+- `nanna`
+- `arna`
+= $S \Rightarrow nSn \Rightarrow naSan \Rightarrow naran$. La grammatica genera solo palindrome, e le altre quattro non lo sono. La più insidiosa è `nanna`: sembra simmetrica, ma letta al contrario è `annan`.
+
+D: (Simulazione 2, domanda 4.) La grammatica ha le produzioni $S \to \lambda \mid aSb \mid SS$. Quale di queste stringhe è generata?
++ `abab`
+- `baba`
+- `abba`
+- `aaaa`
+- `aab`
+= $S \Rightarrow SS \Rightarrow aSbS \Rightarrow abS \Rightarrow abaSb \Rightarrow abab$. Ogni stringa generata ha tante `a` quante `b`, e in ogni suo inizio le `a` non sono meno delle `b`. La più insidiosa è `abba`: ha due `a` e due `b`, ma finisce con una `a`, e le produzioni non mettono mai una `a` dopo l'ultima `b`.
+
+D: (Simulazione 2, domanda 5.) Un automa ha stato iniziale $q_0$ e stato accettante $q_4$. Con 0: da $q_0$ in $q_1$, da $q_1$ in $q_2$, da $q_2$, $q_3$ e $q_4$ in $q_2$. Con 1: da $q_2$ in $q_3$, da $q_3$ in $q_4$, da $q_4$ in $q_4$. La stringa 001101 è accettata?
++ no: la lettura finisce in $q_3$
+- sì: la lettura passa da $q_4$
+- sì: la stringa comincia con 00 e contiene 11
+- no: la lettura si blocca al terzo simbolo
+- no: la lettura finisce in $q_2$
+= Il percorso è $q_0, q_1, q_2, q_3, q_4, q_2, q_3$: conta solo lo stato finale. La più insidiosa è «sì: la lettura passa da $q_4$»: passare da uno stato accettante non basta, bisogna finirci.
+
+D: (Simulazione 2, domanda 6.) Qual è la negazione di «Una donna ha ballato con ogni uomo»?
++ per ogni donna c'è un uomo con cui non ha ballato
+- nessuna donna ha ballato con nessun uomo
+- una donna non ha ballato con nessun uomo
+- una donna non ha ballato con qualche uomo
+- ogni donna ha ballato con ogni uomo
+= «Esiste una donna tale che per ogni uomo…» si nega scambiando i due quantificatori e negando il verbo. La più insidiosa è «una donna non ha ballato con qualche uomo»: nega il verbo ma lascia «una donna», e può essere vera insieme alla frase di partenza.
+
+D: (Simulazione 2, domanda 7.) Nel programma `i=1; s=0; while(i < n){ s=s+i; i++ }`, quale di queste affermazioni è vera dopo ogni numero di esecuzioni del corpo del ciclo?
++ `i>=1`
+- `i<n`
+- `i==n`
+- `s==1+...+n`
+- `s==1+...+i`
+= `i` parte da 1 e cresce. La più insidiosa è `i<n`: è la condizione del ciclo, vera all'inizio di ogni giro ma falsa dopo l'ultimo.
+
+D: (Simulazione 2, domanda 8.) Quanto vale in base 10 il numero 10000001, in complemento a 2 su 8 bit?
++ −127
+- −1
+- 129
+- −129
+- 127
+= Il primo bit pesa −128: $-128 + 1 = -127$. La più insidiosa è −1: è il valore di chi legge il primo bit come un segno e il resto come 0000001, ma il complemento a 2 non funziona così; −1 si scrive 11111111.
+
+D: (Simulazioni 1 e 2.) La relazione $R = \{(1,1), (1,2), (1,3), (3,1), (3,3), (4,4), (5,5)\}$ su $\{1, 2, 3, 4, 5\}$ è riflessiva?
++ no: manca $(2,2)$
+- sì: ci sono $(1,1)$, $(3,3)$, $(4,4)$ e $(5,5)$
+- no: c'è $(1,2)$ e manca $(2,1)$
+- sì: ogni elemento che compare a sinistra ha il suo cappio
+- no: ci sono $(1,3)$ e $(3,1)$
+= Il 2 fa parte dell'insieme e non ha il cappio. La più insidiosa è «sì: ogni elemento che compare a sinistra ha il suo cappio»: è vero, ma la riflessività riguarda tutti gli elementi dell'insieme dichiarato, anche il 2 che a sinistra non compare.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: Hamming
+Calcola la distanza di Hamming tra 01101100 e 01101110, e tra 01011100 e 00101100.
+::: soluzione
+La prima coppia differisce solo nel settimo bit: distanza 1. La seconda nel secondo, terzo e quarto: distanza 3.
+:::
+
+::: esercizio base Riscaldamento: complemento a 2
+Converti in base 10 i numeri 11111111, 01010101 e 00001111, in complemento a 2 su 8 bit (simulazione 2, domanda 8).
+::: soluzione
+11111111: $-128 + 127 = -1$. 01010101: $64 + 16 + 4 + 1 = 85$. 00001111: $8 + 4 + 2 + 1 = 15$. I due che cominciano con 0 si leggono come numeri senza segno.
+:::
+
+::: esercizio medio La tavola intera
+Scrivi la tavola di verità completa di $(A \to B) \leftrightarrow (B \to A)$ (simulazione 1, domanda 3). A quale connettivo equivale?
+::: soluzione
+| $A$ | $B$ | $A \to B$ | $B \to A$ | formula |
+|---|---|---|---|---|
+| V | V | V | V | V |
+| V | F | F | V | F |
+| F | V | V | F | F |
+| F | F | V | V | V |
+
+È vera quando $A$ e $B$ hanno lo stesso valore: equivale ad $A \leftrightarrow B$.
+:::
+
+::: esercizio medio Un'uscita da ottenere
+Nella macchina della domanda sulla macchina a stati finiti qui sopra, con stato iniziale `B`, trova una stringa di ingresso che dà l'uscita `0001` (simulazione 1, domanda 7).
+::: soluzione
+`bcba`: da `B` con `b` si emette 0 e si va in `D`; con `c` si emette 0 e si va in `A`; con `b` si emette 0 e si resta in `A`; con `a` si emette 1. Va bene anche `ccba`. Con un programma ho controllato che siano le uniche due stringhe di quattro simboli che la danno, e che `0101` non si ottenga con nessuna.
+:::
+
+::: esercizio esame Dalla tabella alla formula
+«La tabella di verità ha $y = 1$ solo nelle righe $x_1 x_2 x_3$ = 010, 011, 101 e 110. Scrivi una formula per $y$.» (Sul modello della simulazione 1, domanda 5.)
+::: soluzione
+Un termine per ogni riga con $y = 1$: $x_1' x_2 x_3' + x_1' x_2 x_3 + x_1 x_2' x_3 + x_1 x_2 x_3'$. I primi due si accorciano, perché differiscono solo per $x_3$: insieme fanno $x_1' x_2$. Quindi $y = x_1' x_2 + x_1 x_2' x_3 + x_1 x_2 x_3'$. Controllata su tutte le otto righe con un programma.
+:::
+
+::: esercizio difficile Una simulazione tua
+Prendi la relazione $\{(1,2), (2,1), (3,3)\}$ su $\{1, 2, 3\}$ e rispondi alle sette voci del quiz d'esame, più la transitività. Tempo: cinque minuti.
+::: soluzione
+Totale: sì, da ogni elemento parte una coppia. Riflessiva: no, manca $(1,1)$. Funzione: sì, da ogni elemento ne parte esattamente una. Biiezione: sì, in ogni elemento ne arriva esattamente una. Simmetrica: sì. Antisimmetrica: no, per $(1,2)$ e $(2,1)$. Suriettiva: sì. Transitiva: no, $(1,2)$ e $(2,1)$ chiedono $(1,1)$.
+:::
+
+## Domande di ripasso
+
+::: domanda Com'è fatta la prima parte dell'esame, e qual è la soglia?
+Nove quiz a risposta chiusa in 45 minuti, 3 punti l'uno. Servono almeno 18 punti per passare e almeno 24 per accedere alla domanda aperta facoltativa.
+:::
+
+::: domanda Quali argomenti compaiono in tutte e due le simulazioni del 2023/24?
+Il numero 3,625 in virgola fissa e mobile con il troncamento, e le proprietà della stessa relazione su cinque elementi.
+:::
+
+::: domanda Perché non basta prepararsi sulle simulazioni?
+Perché coprono una parte del programma, e perché all'esame le domande sono diverse: serve il metodo di ogni tipo di domanda, non la sequenza delle risposte.
+:::
+
+::: domanda Come si affronta un quiz con più voci?
+Si prepara una volta l'oggetto della domanda, per esempio il grafo, la tabella o il percorso, e poi si risponde alle voci una per una, con un testimone per ogni «no».
+:::
+
+## Glossario
+
+```glossario
+Simulazione d'esame | Prova con lo stesso formato dell'esame, da fare con il tempo, pubblicata dal docente sulla pagina d'esame.
+Safe Exam Browser | Il programma in cui si svolge l'esame: blocca il computer sulla pagina della prova.
+Voce | Una delle domande piccole di cui è fatto un quiz, ognuna con il suo menù.
+Domanda aperta | La seconda parte, facoltativa, della prova: una domanda a risposta libera, da −1 a 6 punti.
+Testimone | L'elemento, la coppia o la riga che prova un «no».
+Quiz di ripasso | I quiz divisi per lezione sulla pagina d'esame di Moodle.
+```
+
+## Checklist
+
+```checklist
+- So com'è fatta la prova: quiz, tempo, punti, soglie.
+- Ho fatto almeno una simulazione intera in 45 minuti, senza appunti.
+- Per ogni voce sbagliata ho scritto il perché e ho riaperto la lezione.
+- So rifare da capo tutte le diciotto domande delle due simulazioni.
+- Ho guardato l'elenco degli argomenti che le simulazioni non coprono.
+- Ho letto le regole della pagina d'esame per il giorno della prova.
+```
+
+## Fonti
+
+- Diario delle lezioni del canale B, lezione 36 del docente (recupero): «Simulazione di esame (sono le stesse raggiungibili dal sito di esame di Fondamenti)», con i collegamenti alle due simulazioni su Moodle Esami e l'avvertenza citata nel riquadro iniziale.
+- Pagina d'esame di Fondamenti dell'Informatica su Moodle Esami, comune ai tre canali: regole della prova, riportate nella scheda del corso.
+- Simulazioni d'esame 1 e 2 del 2023/24, dalle copie svolte a mano di uno studente. Testi e risposte sono ricontrollati; le risposte su macchine, automi, grammatiche, relazioni, invarianti e conversioni anche con un programma.
 
 
 ---

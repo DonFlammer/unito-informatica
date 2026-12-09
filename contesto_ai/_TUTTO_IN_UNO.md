@@ -28246,6 +28246,604 @@ N: 2
 
 ---
 
+<!-- FILE: contesto_ai/PROG1/riassunti/settimana_09.md -->
+> File: `contesto_ai/PROG1/riassunti/settimana_09.md`
+
+```yaml
+corso: PROG1
+lezione: S9
+tipo: riassunto
+titolo: "Settimana 9: operazioni su array e matrici"
+data: 2026-11-25
+docenti: Elvio Amparore
+sopratitolo: Riassunto settimanale · Programmazione I · Canale B · 23/11 – 27/11/2026
+descrizione: >-
+  Riassunto della settimana 9 di Programmazione I (canale B): il laboratorio 07 sulle operazioni su array, con il
+  modello dimensione-capacità e i quattro schemi, e la lezione 09A sulle matrici, dalla memoria ai cicli annidati, ai
+  parametri e alle proprietà con «per ogni» ed «esiste».
+lede: >-
+  Due argomenti che all'esame stanno nello stesso esercizio, quello iterativo. Il laboratorio mette ordine nelle
+  operazioni su un array che cambia lunghezza; la lezione passa alle tabelle con righe e colonne, dove ogni indice ha
+  il suo ciclo e ogni quantificatore la sua sentinella.
+materiale: slide
+scheda:
+  Lezioni: "[Lab07](Lab07_operazioni_su_array.html) lun 23/11 (turno B2) · [09A](09A_matrici.html) mar 24/11 e mer 25/11"
+  Tempo di ripasso: 35 minuti
+fonte: >-
+  Gli appunti del laboratorio 07 e della lezione 09A di Programmazione I (canale B), scritti sulle slide di E. G.
+  Amparore
+appunti_html: appunti/PROG1/riassunto_settimana_09.html
+genera_html: true
+```
+
+## In breve
+
+- Un array con spazio di riserva ha due numeri: la **dimensione**, quanti elementi sono in uso, e la **capacità**, quanti ce ne stanno. Una funzione che cambia la dimensione la riceve con un puntatore.
+- Quattro schemi sugli array: **trasformazione**, **filtro** in un secondo array, **riduzione sul posto**, **duplicazione** selettiva. Nella riduzione un indice legge e uno scrive.
+- Un pezzo di array si indica con un **intervallo semiaperto**: `[left, right)` ha `right - left` elementi.
+- Una **matrice** `int m[ROWS][COLS]` è una tabella: `m[i][j]` è riga `i`, colonna `j`. In memoria è una fila sola, riga dopo riga: `m[i][j]` sta al posto `i * COLS + j`.
+- Si scorre con **due cicli annidati**, e si passa a una funzione mettendo **prima le dimensioni**: `(size_t rows, size_t cols, const int m[rows][cols])`.
+- Una proprietà come «esiste una riga di soli zeri» è un «esiste» con dentro un «per ogni»: **due sentinelle**, quella interna dichiarata dentro il ciclo esterno.
+
+> [!NOTA] Le lezioni della settimana
+> Il laboratorio 07 del turno B2 è di lunedì 23/11. Le due lezioni di teoria, martedì 24/11 e mercoledì 25/11, sono tutte e due sulle slide 09A: sul Moodle del corso la settimana si intitola «Matrici». Dove sia finita la prima lezione non lo so, quindi il riassunto è diviso per argomento.
+
+## Lab07 · Operazioni su array (lun 23/11)
+
+**Dimensione e capacità.** Un array dichiarato con 10 posti può averne in uso 6. La capacità è fissa; la dimensione cambia quando si aggiungono o si tolgono elementi. Per questo una funzione che la modifica riceve `size_t *pLen`, e una che la legge soltanto riceve `size_t len`.
+
+**I quattro schemi.**
+
+| Schema | Che cosa fa | Indici |
+|---|---|---|
+| Trasformazione | cambia ogni elemento sul posto | uno |
+| Filtro | copia in un secondo array gli elementi che passano un test | uno per leggere, uno per scrivere |
+| Riduzione sul posto | tiene nello stesso array solo quelli che passano il test | uno per leggere, uno per scrivere |
+| Duplicazione | copia in un secondo array raddoppiando alcuni elementi | due, e il secondo può avanzare di 2 |
+
+Quando si scrive in un array con capacità limitata, la condizione del ciclo controlla anche il posto rimasto.
+
+La riduzione sul posto, con il criterio «maggiore o uguale alla soglia»:
+
+```c
+void riduci(int a[], size_t *pLen, int soglia) {
+    size_t w = 0;
+    for (size_t r = 0; r < *pLen; r++) {
+        if (a[r] >= soglia) {
+            a[w] = a[r];
+            w++;
+        }
+    }
+    *pLen = w;
+}
+```
+
+Su `{5, 1, 4, 2, 7}` con soglia 3 lascia `{5, 4, 7}` e porta la dimensione a 3. L'indice `w` non supera mai `r`, quindi non si sovrascrive niente che debba ancora essere letto.
+
+**Stringhe.** Lo stesso schema con due puntatori toglie caratteri da una stringa: uno legge fino al terminatore, l'altro scrive, e alla fine si rimette `'\0'`. Togliendo le vocali, «informazione» diventa «nfrmzn».
+
+**Con lo heap** il risultato ha la misura esatta: conta, alloca, copia, come nella settimana 8.
+
+::: prova Un array ha capacità 8 e dimensione 5. Quanti elementi si possono ancora aggiungere? Quali sono gli indici validi?
+Tre. Gli indici validi sono quelli degli elementi in uso, da 0 a 4: le caselle da 5 a 7 esistono, ma non contengono dati.
+:::
+
+> [!RICORDA]
+> - Dimensione con puntatore se la funzione la cambia.
+> - Riduzione sul posto: un indice legge, uno scrive, alla fine `*pLen = w`.
+> - `[left, right)`: sinistro compreso, destro escluso, `right - left` elementi.
+
+## 09A · Matrici: memoria, cicli, parametri
+
+Una matrice è una tabella con righe e colonne, ma la memoria è una fila di celle. Il disegno mostra come il C mette l'una nell'altra.
+
+```grafico
+titolo: Una matrice con 2 righe e 3 colonne e, sotto, come sta in memoria: una fila sola, prima tutta la riga 0, in blu, poi tutta la riga 1, in ambra. L'elemento della riga 1 e della colonna 2 è il sesto della fila, al posto 1 · 3 + 2 = 5
+x: 0 10
+y: 0.2 5.4
+assi: no
+griglia: no
+poligono: 3.2 4.0 4.4 4.0 4.4 4.8 3.2 4.8 | blu
+testo: 3.8 4.4 | blu | "1"
+poligono: 4.4 4.0 5.6 4.0 5.6 4.8 4.4 4.8 | blu
+testo: 5.0 4.4 | blu | "2"
+poligono: 5.6 4.0 6.8 4.0 6.8 4.8 5.6 4.8 | blu
+testo: 6.2 4.4 | blu | "3"
+poligono: 3.2 3.2 4.4 3.2 4.4 4.0 3.2 4.0 | ambra
+testo: 3.8 3.6 | ambra | "4"
+poligono: 4.4 3.2 5.6 3.2 5.6 4.0 4.4 4.0 | ambra
+testo: 5.0 3.6 | ambra | "5"
+poligono: 5.6 3.2 6.8 3.2 6.8 4.0 5.6 4.0 | ambra
+testo: 6.2 3.6 | ambra | "6"
+testo: 2.1 4.4 | blu | "riga 0"
+testo: 2.1 3.6 | ambra | "riga 1"
+poligono: 1.4 1.3 2.6 1.3 2.6 2.1 1.4 2.1 | blu
+testo: 2.0 1.7 | blu | "1"
+poligono: 2.6 1.3 3.8 1.3 3.8 2.1 2.6 2.1 | blu
+testo: 3.2 1.7 | blu | "2"
+poligono: 3.8 1.3 5.0 1.3 5.0 2.1 3.8 2.1 | blu
+testo: 4.4 1.7 | blu | "3"
+poligono: 5.0 1.3 6.2 1.3 6.2 2.1 5.0 2.1 | ambra
+testo: 5.6 1.7 | ambra | "4"
+poligono: 6.2 1.3 7.4 1.3 7.4 2.1 6.2 2.1 | ambra
+testo: 6.8 1.7 | ambra | "5"
+poligono: 7.4 1.3 8.6 1.3 8.6 2.1 7.4 2.1 | ambra | pieno
+testo: 8.0 1.7 | ambra | "6"
+testo: 5.0 0.7 | grigio | "posti 0, 1, 2, 3, 4, 5"
+freccia: 6.2 3.15 7.9 2.2 | grigio
+```
+
+**Dichiarazione e accesso.** `int m[ROWS][COLS];`, prima le righe e poi le colonne; gli indici partono da 0. La dichiarazione dice quante righe e colonne ci sono, l'accesso quale elemento si vuole.
+
+**In memoria** la matrice è una fila contigua, una riga dopo l'altra. Nella formula `i * COLS + j` compare `COLS` e non `ROWS`: per trovare un elemento serve sapere quanto è lunga una riga. È il motivo per cui nei parametri il numero di colonne è obbligatorio. `int m[][]` non compila: gcc risponde `array type has incomplete element type 'int[]'`.
+
+**Due cicli annidati.** Quello esterno sulle righe, quello interno sulle colonne. Scambiandoli si visita per colonne: gli stessi elementi, in un altro ordine.
+
+**Come parametro**: `(size_t rows, size_t cols, const int m[rows][cols])`, con le dimensioni **prima** della matrice, perché servono a dichiararla. `const` quando la funzione legge soltanto.
+
+**Una riga è un array**: `m[i]` si può passare a qualunque funzione che lavora su un array di `cols` elementi. Per una colonna non c'è la stessa scorciatoia: si scorre con un ciclo su `r`, tenendo fermo `c`.
+
+::: prova In `int a[4][5]`, a quale posto della fila in memoria sta `a[2][3]`? E quale elemento sta al posto 7?
+`a[2][3]` sta al posto $2 \cdot 5 + 3 = 13$. Il posto 7 è $1 \cdot 5 + 2$: l'elemento `a[1][2]`.
+:::
+
+> [!RICORDA]
+> - `m[i][j]`: riga, poi colonna. Posto nella fila: `i * COLS + j`.
+> - Parametri: dimensioni prima, matrice dopo.
+> - gcc non controlla gli indici: uscire da una riga vuol dire leggere la riga dopo, o fuori dalla matrice.
+
+## 09A · Proprietà con due sentinelle
+
+Gli schemi sono quelli degli array, uno per ciclo: accumulatore per la somma, sentinella per «per ogni» ed «esiste», parametro puntatore per restituire una posizione.
+
+Una frase con due quantificatori si traduce da fuori a dentro. «**Esiste** una riga in cui **tutti** gli elementi sono zero»:
+
+```c
+bool esisteRigaZeri(size_t rows, size_t cols, const int m[rows][cols]) {
+    bool trovata = false;
+    for (size_t i = 0; i < rows && !trovata; i++) {
+        bool tuttiZero = true;
+        for (size_t j = 0; j < cols && tuttiZero; j++) {
+            if (m[i][j] != 0) {
+                tuttiZero = false;
+            }
+        }
+        if (tuttiZero) {
+            trovata = true;
+        }
+    }
+    return trovata;
+}
+```
+
+- La sentinella dell'«esiste» parte da `false` e il ciclo si ferma quando diventa `true`.
+- La sentinella del «per ogni» parte da `true`, si ferma quando diventa `false`, e va **dichiarata dentro il ciclo esterno**: ogni riga ricomincia da capo.
+- Niente `break`, una sola `return`: le condizioni dei cicli fanno tutto.
+
+Per «**ogni** riga contiene **almeno uno** zero» le due sentinelle si scambiano i ruoli: fuori «per ogni», dentro «esiste».
+
+::: prova In `esisteRigaZeri`, che cosa succede se `tuttiZero` viene dichiarata prima del ciclo esterno, una volta sola?
+Dopo la prima riga che contiene un numero diverso da zero resta `false` per sempre: il ciclo interno non parte più, e la funzione ritorna `false` anche se più sotto c'è una riga di soli zeri.
+:::
+
+> [!RICORDA]
+> - Un quantificatore, una sentinella, un ciclo.
+> - «Esiste»: parte `false`. «Per ogni»: parte `true`.
+> - La sentinella interna si azzera a ogni giro del ciclo esterno.
+
+## Verso l'esame
+
+- **Programmazione iterativa**: l'esercizio più frequente è una funzione su una matrice o su un array con una proprietà fatta di «per ogni» ed «esiste». Una sola `return`, niente `break`, `-Wall -Werror`.
+- **Operazioni su array con dimensione e capacità**: filtro e riduzione, con la dimensione restituita in un parametro puntatore.
+- **Stato della memoria**: dove sta `m[i][j]`, che cosa si legge uscendo da una riga.
+- **Correttezza**: un prototipo con le dimensioni dopo la matrice, o senza il numero di colonne, non compila.
+- Appelli 2026/27: lunedì 25/01/2027 e giovedì 11/02/2027, alle 9:00.
+
+## Domande di ripasso
+
+::: domanda Che differenza c'è tra dimensione e capacità di un array?
+La capacità è quanti elementi ci stanno, ed è fissa. La dimensione è quanti sono in uso, e cambia.
+:::
+
+::: domanda Nella riduzione sul posto, perché non si perde nessun elemento?
+Perché l'indice che scrive non supera mai quello che legge: si sovrascrivono solo posti già letti.
+:::
+
+::: domanda Dove sta in memoria l'elemento `m[i][j]` di una matrice con `COLS` colonne?
+Al posto `i * COLS + j` della fila contigua in cui sono messe le righe, una dopo l'altra.
+:::
+
+::: domanda Perché nei parametri di una funzione le dimensioni vengono prima della matrice?
+Perché il tipo della matrice, `m[rows][cols]`, usa quei due nomi, che devono essere già dichiarati.
+:::
+
+::: domanda Come si traduce in C «esiste una riga con tutti gli elementi pari»?
+Con due cicli annidati e due sentinelle: fuori quella dell'«esiste», che parte da `false`; dentro quella del «per ogni», che parte da `true` ed è dichiarata dentro il ciclo esterno.
+:::
+
+## Quiz d'esame
+
+L'esame di Programmazione I non ha domande a crocette. Ha due esercizi di teoria su CodeRunner, «correttezza» e «stato della memoria», e tre di programmazione. Le domande qui sotto sono **sul modello** di questi esercizi, con gli argomenti della settimana. Ho compilato e provato tutto il codice con gcc 16.1 e `-Wall -Werror`.
+
+```quiz
+D: Sul modello dello stato della memoria. In `int m[3][3] = {{1,2,3},{4,5,6},{7,8,9}};`, a quale posto della fila in memoria sta `m[2][1]`, contando da 0?
+N: 7
+= $2 \cdot 3 + 1 = 7$: due righe intere prima, poi un elemento. Lì c'è il valore 8.
+
+D: Sul modello della correttezza. Quale prototipo compila e permette di passare una matrice di qualunque dimensione?
++ `void fn(size_t rows, size_t cols, const int m[rows][cols]);`
+- `void fn(const int m[rows][cols], size_t rows, size_t cols);`
+- `void fn(const int m[][], size_t rows, size_t cols);`
+- `void fn(size_t rows, size_t cols, const int m[rows][]);`
+- `void fn(size_t rows, size_t cols, const int m);`
+= Le dimensioni vanno dichiarate prima di essere usate nel tipo della matrice. La più insidiosa è `void fn(const int m[rows][cols], size_t rows, size_t cols);`: ha tutto, ma nell'ordine sbagliato, e `rows` non è ancora dichiarato quando serve.
+
+D: Sul modello della programmazione iterativa. La funzione `esisteRigaZeri` del riassunto riceve la matrice con le righe `{1, 0}`, `{0, 0}`, `{3, 4}`. Che cosa ritorna, e dopo aver guardato quante righe?
++ `true`, dopo due righe
+- `true`, dopo tre righe
+- `false`, dopo tre righe
+- `true`, dopo una riga
+- `false`, dopo due righe
+= La riga di indice 1 è di soli zeri: `trovata` diventa `true` e la condizione `!trovata` ferma il ciclo esterno. La più insidiosa è «`true`, dopo tre righe»: senza `&& !trovata` nella condizione il risultato sarebbe lo stesso, ma la funzione guarderebbe anche la terza riga.
+
+D: Sul modello della programmazione iterativa. Nella matrice `{{1,2,3},{4,5,6},{7,8,9}}`, quanto vale la somma degli elementi `m[i][i]`?
+N: 15
+= Sono 1, 5 e 9: la diagonale. Basta un ciclo solo, perché i due indici sono uguali.
+
+D: Sul modello della programmazione iterativa. La funzione `riduci` del riassunto riceve `{5, 1, 4, 2, 7}` con dimensione 5 e soglia 3. Quanto vale la dimensione alla fine?
+N: 3
+= Restano 5, 4 e 7, nei primi tre posti. Provato.
+
+D: Sul modello della correttezza. In `riduci`, perché la dimensione è un parametro `size_t *pLen` e non `size_t len`?
++ perché la funzione la cambia, e il chiamante deve vedere il valore nuovo
+- perché `size_t` non si può passare per valore
+- perché l'array è passato per valore e la dimensione no
+- perché così la funzione può cambiare la capacità
+- perché un puntatore occupa meno memoria
+= Un parametro passato per valore è una copia: cambiarlo non avrebbe effetto fuori. La più insidiosa è «perché così la funzione può cambiare la capacità»: la capacità è fissata dalla dichiarazione dell'array e nessuna funzione la cambia.
+
+D: Sul modello dello stato della memoria. Quanti elementi ha l'intervallo semiaperto di indici `[2, 6)`?
+N: 4
+= Gli indici 2, 3, 4 e 5: $6 - 2 = 4$. Il destro è escluso.
+
+D: Sul modello della programmazione iterativa. Una funzione toglie sul posto le vocali da una stringa, con un puntatore che legge e uno che scrive. Che cosa resta di `"informazione"`?
++ `"nfrmzn"`
+- `"nfrmzne"`
+- `"infrmzn"`
+- `"nfrmzn"` seguito dalle vecchie lettere, perché il terminatore non si sposta
+- `"ioaioe"`
+= Restano le sei consonanti, e la funzione scrive `'\0'` dopo l'ultima. La più insidiosa è quella con le vecchie lettere in coda: succede davvero se ci si dimentica di rimettere il terminatore.
+```
+
+## Fonti
+
+- Le lezioni complete: [Laboratorio 07 · Operazioni su array](Lab07_operazioni_su_array.html) e [09A · Matrici](09A_matrici.html), con gli esempi, i disegni e gli esercizi.
+- Slide di E. G. Amparore «Lab07 - Operazioni su array» e «09A Matrici», canale B, A.A. 2026/27; pagina Moodle del corso per le date.
+- Le domande del quiz sono di questi appunti, sul modello degli esercizi d'esame; il codice è compilato con gcc 16.1 e `-Wall -Werror` ed eseguito.
+
+
+---
+
+<!-- FILE: contesto_ai/PROG1/riassunti/settimana_10.md -->
+> File: `contesto_ai/PROG1/riassunti/settimana_10.md`
+
+```yaml
+corso: PROG1
+lezione: S10
+tipo: riassunto
+titolo: "Settimana 10: matrici in laboratorio, ricorsione, ricerca binaria"
+data: 2026-12-04
+docenti: Elvio Amparore
+sopratitolo: Riassunto settimanale · Programmazione I · Canale B · 30/11 – 04/12/2026
+descrizione: >-
+  Riassunto della settimana 10 di Programmazione I (canale B): il laboratorio 08 sulle matrici, le lezioni 10A e 10B
+  sulla ricorsione, prima sui numeri e poi sugli array, e la lezione 11A sulla ricerca binaria.
+lede: >-
+  La settimana più densa del corso. La ricorsione arriva in due lezioni: una funzione che chiama sé stessa su un
+  problema più piccolo, prima con i numeri e poi con gli array. Venerdì la ricerca binaria, che in un array ordinato
+  trova un elemento in una ventina di passi anche su un milione.
+materiale: slide
+scheda:
+  Lezioni: "[Lab08](Lab08_matrici.html) lun 30/11 (turno B2) · [10A](10A_ricorsione.html) mar 01/12 · [10B](10B_ricorsione_array.html) mer 02/12 · [11A](11A_ricerca_binaria.html) ven 04/12"
+  Tempo di ripasso: 45 minuti
+fonte: >-
+  Gli appunti del laboratorio 08 e delle lezioni 10A, 10B e 11A di Programmazione I (canale B), scritti sulle slide di
+  E. G. Amparore
+appunti_html: appunti/PROG1/riassunto_settimana_10.html
+genera_html: true
+```
+
+## In breve
+
+- In laboratorio le matrici: `mat[i]` è l'array della riga `i`; una colonna si scorre con un ciclo; una **sotto-matrice** si visita con `mat[r0 + i][c0 + j]`.
+- Una funzione **ricorsiva** ha un **caso base**, che risponde subito, e un **passo induttivo**, che richiama sé stessa su un problema più piccolo e completa il risultato.
+- Ogni chiamata ha il **suo frame** nello stack. Il codice prima della chiamata ricorsiva (**prologo**) si esegue scendendo, quello dopo (**epilogo**) risalendo.
+- Su un array: caso base `i == aLen`, passo su `a[i]`, chiamata con `i + 1`, e una **funzione involucro** che parte da 0. Il valore del caso base è l'**elemento neutro**: 0 per la somma, `true` per «per ogni», `false` per «esiste».
+- «Per ogni» è un `&&` tra il test su `a[i]` e la chiamata ricorsiva, «esiste» un `||`: il cortocircuito ferma la discesa.
+- La **ricerca binaria** su un array ordinato dimezza l'intervallo `[left, right)` a ogni passo: se `a[m] < key` allora `left = m + 1`, altrimenti `right = m`. Circa $\log_2 n$ passi.
+- Nelle funzioni ricorsive dell'esame **non ci sono cicli**.
+
+> [!NOTA] Le lezioni della settimana
+> Laboratorio 08 del turno B2 lunedì 30/11; 10A martedì 01/12, 10B mercoledì 02/12; 11A venerdì 04/12, nel recupero della lezione saltata l'11/11. Le date vengono dal Moodle del corso.
+
+## Lab08 · Matrici in laboratorio (lun 30/11)
+
+Gli esercizi sono frasi con «per ogni» ed «esiste» su righe, colonne e riquadri: lo schema delle due sentinelle della settimana 9.
+
+- **Una riga è un array**: `mat[i]` si passa a una funzione che lavora su un array. Così il test «la riga contiene tutti i numeri da 1 a 9» del sudoku si scrive una volta sola.
+- **Una colonna** non ha la stessa scorciatoia: ciclo su `r`, con `c` fermo.
+- **Una sotto-matrice** con angolo in alto a sinistra `(r0, c0)`: due indici `i` e `j` che partono da 0, e l'elemento è `mat[r0 + i][c0 + j]`. Per cercarla dentro una matrice più grande, l'angolo si fa scorrere solo dove il riquadro ci sta ancora.
+- **Collegamenti**: in una matrice quadrata di 0 e 1, `mat[i][j] == 1` vuol dire che da `i` si arriva a `j`. «Da `a` si arriva a `b` con un cambio» è un «esiste»: una stazione `k` con `mat[a][k] == 1` e `mat[k][b] == 1`.
+
+::: prova In una matrice 9 per 9, quali sono gli angoli `(r0, c0)` dei nove riquadri 3 per 3 del sudoku?
+Le coppie con `r0` e `c0` scelti tra 0, 3 e 6. Dentro ogni riquadro `i` e `j` vanno da 0 a 2, e l'elemento è `mat[r0 + i][c0 + j]`.
+:::
+
+> [!RICORDA]
+> - Riga: `mat[i]`. Colonna: ciclo con `c` fermo. Riquadro: `mat[r0 + i][c0 + j]`.
+> - Ogni frase dell'esercizio si traduce quantificatore per quantificatore.
+
+## 10A · Ricorsione (mar 01/12)
+
+**I due pezzi.** Il fattoriale: $0! = 1$, e $n! = n \cdot (n-1)!$. Il codice ricopia la definizione.
+
+```c
+int fattoriale(int n) {
+    int ris;
+    if (n == 0) {
+        ris = 1;
+    } else {
+        ris = n * fattoriale(n - 1);
+    }
+    return ris;
+}
+```
+
+- **Caso base**: `n == 0`, si risponde senza richiamarsi.
+- **Passo induttivo**: la chiamata su `n - 1` (la **riduzione**), poi il prodotto per `n` (la **combinazione**).
+
+È l'induzione di Fondamenti: il caso base è il caso base, e la chiamata ricorsiva usa il risultato «per il numero prima» come l'ipotesi induttiva.
+
+**Nello stack.** `fattoriale(5)` apre sei frame, da `n = 5` a `n = 0`, ognuno con la sua copia di `n`. Poi i frame si chiudono uno alla volta, e i prodotti si fanno **risalendo**.
+
+**Prologo ed epilogo.**
+
+```c
+void stampa(int n) {
+    if (n > 0) {
+        printf("%d ", n);
+        stampa(n - 1);
+        printf("%d ", n);
+    }
+}
+```
+
+`stampa(3)` scrive `3 2 1 1 2 3`: la prima `printf` lavora scendendo, la seconda risalendo.
+
+**«Per ogni» ed «esiste».** «Nessun `d` tra 2 e `m - 1` divide `m`» diventa un `&&` tra il test su un `d` e la chiamata sugli altri. Il parametro in più, `d`, lo nasconde una **funzione involucro**, che fa anche i controlli iniziali.
+
+**Ricorsione non lineare.** `fib(n)` chiama `fib(n - 1)` e `fib(n - 2)`: le chiamate formano un albero. Per `fib(5)` sono 15, per `fib(30)` più di due milioni e mezzo.
+
+::: prova Che cosa scrive `stampa(2)`? E se si toglie la seconda `printf`?
+`2 1 1 2`. Senza la seconda `printf` resta solo il lavoro fatto scendendo: `2 1`.
+:::
+
+> [!RICORDA]
+> - Caso base + passo induttivo; la chiamata ricorsiva deve avvicinarsi al caso base.
+> - Un frame per chiamata aperta.
+> - Prima della chiamata: ordine di discesa. Dopo: ordine di risalita.
+
+## 10B · Ricorsione su array (mer 02/12)
+
+Un array non vuoto è una **testa** seguita da una **coda**, che è un array più corto. In C la coda non si copia: si passa lo stesso array con un indice.
+
+```c
+int sommaR(const size_t aLen, const int a[], size_t i) {
+    int ris;
+    if (i == aLen) {
+        ris = 0;
+    } else {
+        ris = a[i] + sommaR(aLen, a, i + 1);
+    }
+    return ris;
+}
+
+int somma(const size_t aLen, const int a[]) {
+    return sommaR(aLen, a, 0);
+}
+```
+
+Tutte le funzioni della lezione hanno questa forma. Cambiano due cose: il valore del caso base e come si combina `a[i]` con il risultato della chiamata.
+
+| Funzione | Caso base | Combinazione |
+|---|---|---|
+| somma | 0 | `a[i] + ...` |
+| conteggio | 0 | `(test ? 1 : 0) + ...` |
+| «per ogni» | `true` | `test && ...` |
+| «esiste» | `false` | `test \|\| ...` |
+| primo indice | `aLen` | se `a[i]` va bene `i`, altrimenti la chiamata |
+
+Per il minimo e il massimo il risultato della chiamata si salva in una variabile: scrivere la chiamata due volte nella stessa espressione raddoppia il lavoro a ogni livello.
+
+Lo schema più generale lavora su un **intervallo semiaperto** `[left, right)`, che si può stringere da sinistra, da destra o dai due lati: così si controlla se una stringa è palindroma.
+
+::: prova Come cambia `sommaR` per contare gli elementi positivi dell'array?
+Il caso base resta 0. Nel passo, al posto di `a[i]` si somma 1 se `a[i] > 0` e 0 altrimenti: `(a[i] > 0 ? 1 : 0) + contaR(aLen, a, i + 1)`.
+:::
+
+> [!RICORDA]
+> - `i == aLen`: la parte da guardare è vuota.
+> - Il caso base vale l'elemento neutro.
+> - Chi usa la funzione chiama l'involucro.
+
+## 11A · Ricerca binaria (ven 04/12)
+
+Cercare un numero in un array guardando gli elementi uno per uno costa, nel caso peggiore, tanti confronti quanti sono gli elementi. Se l'array è ordinato si può fare molto meglio.
+
+```grafico
+titolo: La ricerca di 5 in un array ordinato di 7 elementi. In blu gli elementi minori di 5, in ambra quelli maggiori o uguali. Si cerca il primo ambra, che è al posto 2. Il primo confronto è con l'elemento di mezzo, al posto 3: non è minore di 5, quindi tutto quello che sta alla sua destra si scarta
+x: 0 10
+y: 0.3 4.4
+assi: no
+griglia: no
+poligono: 0.8 2.0 2.0 2.0 2.0 2.8 0.8 2.8 | blu
+testo: 1.4 2.4 | blu | "1"
+poligono: 2.0 2.0 3.2 2.0 3.2 2.8 2.0 2.8 | blu
+testo: 2.6 2.4 | blu | "3"
+poligono: 3.2 2.0 4.4 2.0 4.4 2.8 3.2 2.8 | ambra | pieno
+testo: 3.8 2.4 | ambra | "5"
+poligono: 4.4 2.0 5.6 2.0 5.6 2.8 4.4 2.8 | ambra
+testo: 5.0 2.4 | ambra | "5"
+poligono: 5.6 2.0 6.8 2.0 6.8 2.8 5.6 2.8 | ambra
+testo: 6.2 2.4 | ambra | "5"
+poligono: 6.8 2.0 8.0 2.0 8.0 2.8 6.8 2.8 | ambra
+testo: 7.4 2.4 | ambra | "7"
+poligono: 8.0 2.0 9.2 2.0 9.2 2.8 8.0 2.8 | ambra
+testo: 8.6 2.4 | ambra | "9"
+testo: 1.4 1.5 | grigio | "0"
+testo: 2.6 1.5 | grigio | "1"
+testo: 3.8 1.5 | grigio | "2"
+testo: 5.0 1.5 | grigio | "3"
+testo: 6.2 1.5 | grigio | "4"
+testo: 7.4 1.5 | grigio | "5"
+testo: 8.6 1.5 | grigio | "6"
+freccia: 5.0 3.7 5.0 2.9 | accento
+testo: 5.0 4.0 | accento | "m = 3"
+testo: 3.8 0.8 | ambra | "k = 2"
+```
+
+In un array **ordinato** la domanda «`a[i] >= key`?» ha risposta no per un tratto iniziale e sì da un certo indice `k` in poi. La ricerca binaria trova `k`: se `a[k]` è uguale alla chiave, quella è la sua prima occorrenza; altrimenti la chiave non c'è.
+
+```c
+size_t lowerBound(const size_t aLen, const int a[], int key) {
+    size_t left = 0;
+    size_t right = aLen;
+    while (left < right) {
+        size_t m = left + (right - left) / 2;
+        if (a[m] < key) {
+            left = m + 1;
+        } else {
+            right = m;
+        }
+    }
+    return left;
+}
+```
+
+**L'invariante di separazione**, vero prima del ciclo e dopo ogni giro: gli elementi prima di `left` sono minori della chiave, quelli da `right` in poi maggiori o uguali. All'uscita `left == right`, e quel valore è `k`.
+
+**Le due decisioni** non sono simmetriche: `left = m + 1`, perché `a[m]` è già stato scartato; `right = m`, perché `a[m]` potrebbe essere proprio `k`. Scrivere `left = m` fa girare il ciclo all'infinito quando l'intervallo ha un solo elemento.
+
+**Il costo.** A ogni giro l'intervallo si dimezza: al massimo 7 giri per 100 elementi, 10 per mille, 20 per un milione. La ricerca lineare, nel caso peggiore, li guarda tutti.
+
+**La versione ricorsiva** ha come caso base l'intervallo vuoto e fa una sola chiamata, sulla metà giusta.
+
+::: prova Con `left = 0` e `right = 7` sull'array del disegno e chiave 5, quali valori prendono `left` e `right` giro per giro?
+`m = 3`, `a[3]` non è minore di 5: `right = 3`. `m = 1`, `a[1] = 3` è minore: `left = 2`. `m = 2`, `a[2] = 5` non è minore: `right = 2`. Ora `left == right == 2`: tre giri.
+:::
+
+> [!RICORDA]
+> - Serve un array ordinato.
+> - `a[m] < key`: `left = m + 1`. Altrimenti: `right = m`.
+> - Alla fine resta da controllare se `a[left]` è la chiave, dopo aver controllato che `left` sia un indice valido.
+
+## Verso l'esame
+
+- **Programmazione ricorsiva**: uno dei tre esercizi di programmazione è una funzione ricorsiva, quasi sempre su un array o su una stringa, con la sua funzione involucro. **Niente cicli** nella funzione ricorsiva, una sola `return` in quelle iterative.
+- **Stato della memoria**: quanti frame ci sono nello stack in un certo momento, che cosa stampa una funzione con prologo ed epilogo.
+- **Ricorsione dicotomica**: nel pre-esame 2023/24 la funzione ricorsiva lavorava su due metà dell'array, con i casi base «un elemento» e «due elementi».
+- **Matrici**: l'esercizio iterativo, con due quantificatori.
+- Appelli 2026/27: lunedì 25/01/2027 e giovedì 11/02/2027, alle 9:00.
+
+## Domande di ripasso
+
+::: domanda Quali sono i due pezzi di una funzione ricorsiva?
+Il caso base, che risponde senza richiamarsi, e il passo induttivo, che richiama la funzione su un problema più piccolo e completa il risultato.
+:::
+
+::: domanda Che differenza c'è tra prologo ed epilogo?
+Il prologo è il codice prima della chiamata ricorsiva, eseguito scendendo; l'epilogo è quello dopo, eseguito risalendo, quindi in ordine inverso.
+:::
+
+::: domanda A che cosa serve una funzione involucro?
+A far partire la ricorsione con i valori iniziali dei parametri in più, e a trattare i casi speciali. Chi usa la funzione chiama l'involucro.
+:::
+
+::: domanda Perché «per ogni» su un array vuoto vale `true` ed «esiste» vale `false`?
+Perché sono gli elementi neutri di `&&` e di `||`: non cambiano il risultato quando vengono combinati con i test sugli elementi.
+:::
+
+::: domanda Che cosa dice l'invariante di separazione della ricerca binaria?
+Che gli elementi prima di `left` sono minori della chiave, e quelli da `right` in poi sono maggiori o uguali.
+:::
+
+::: domanda Perché nella ricerca binaria si scrive `left = m + 1` ma `right = m`?
+Perché `a[m]`, quando è minore della chiave, è scartato di sicuro; quando è maggiore o uguale potrebbe essere proprio il punto cercato, e deve restare candidato.
+:::
+
+## Quiz d'esame
+
+L'esame di Programmazione I non ha domande a crocette. Le domande qui sotto sono **sul modello** degli esercizi di teoria e di programmazione, con gli argomenti della settimana. Ho compilato e provato tutto il codice con gcc 16.1 e `-Wall -Werror`.
+
+```quiz
+D: Sul modello dello stato della memoria. Con la funzione `fattoriale` del riassunto, quante volte viene chiamata `fattoriale` in tutto per calcolare `fattoriale(5)`?
+N: 6
+= Con `n` uguale a 5, 4, 3, 2, 1 e 0. Sono anche i frame aperti nello stack nel momento in cui si tocca il caso base.
+
+D: Sul modello dello stato della memoria. Che cosa scrive `stampa(3)`, con la funzione `stampa` del riassunto?
++ `3 2 1 1 2 3`
+- `3 2 1 3 2 1`
+- `1 2 3 3 2 1`
+- `3 2 1`
+- `3 3 2 2 1 1`
+= La `printf` prima della chiamata lavora scendendo, quella dopo risalendo. La più insidiosa è `3 3 2 2 1 1`: sarebbe giusta se la chiamata ricorsiva venisse dopo tutte e due le `printf`.
+
+D: Sul modello della correttezza. Con `int fib(int n)` che vale `n` per `n <= 1` e altrimenti `fib(n - 1) + fib(n - 2)`, quante chiamate servono in tutto per `fib(5)`?
+N: 15
+= Una per ogni nodo dell'albero delle chiamate. Per `fib(6)` sono 25: quelle di `fib(5)`, quelle di `fib(4)`, più una.
+
+D: Sul modello della programmazione ricorsiva. Con `sommaR` e `somma` del riassunto, quante chiamate di `sommaR` servono per `somma(3, a)`, con `a = {3, 7, 4}`?
+N: 4
+= Con `i` uguale a 0, 1, 2 e 3: l'ultima è il caso base, che ritorna 0. Il risultato è 14.
+
+D: Sul modello della programmazione ricorsiva. Una funzione ricorsiva `tuttiPositiviR` ritorna `true` nel caso base `i == aLen` e altrimenti `a[i] > 0 && tuttiPositiviR(aLen, a, i + 1)`. Sull'array `{2, 5, -1, 8}`, partendo da `i = 0`, quante volte viene chiamata?
++ 3 volte: si ferma a `-1`
+- 4 volte: guarda tutti gli elementi
+- 5 volte: arriva al caso base
+- 1 volta
+- 2 volte
+= Con `a[2] > 0` falso, `&&` non valuta la parte destra, e la chiamata successiva non parte. La più insidiosa è «5 volte: arriva al caso base»: succederebbe se tutti gli elementi fossero positivi.
+
+D: Sul modello della programmazione ricorsiva. La stessa funzione, su un array vuoto, che cosa ritorna?
++ `true`
+- `false`
+- non termina
+- un valore non definito
+- `aLen`
+= Con `aLen` uguale a 0 si è subito nel caso base. La più insidiosa è `false`: «tutti gli elementi di un array vuoto sono positivi» è vero, perché non c'è nessun elemento che lo smentisca.
+
+D: Sul modello della programmazione iterativa. `lowerBound` del riassunto riceve `{1, 3, 5, 5, 5, 7, 9}` e la chiave 6. Che cosa ritorna?
+N: 5
+= Il primo elemento maggiore o uguale a 6 è il 7, al posto 5. La chiave non c'è: `a[5]` è diverso da 6. Provato: tre giri.
+
+D: Sul modello della correttezza. Quanti giri fa al massimo il ciclo di `lowerBound` su un array ordinato di 1000 elementi?
++ 10
+- 1000
+- 500
+- 3
+- 32
+= L'intervallo passa da 1000 a 500, 250, 125, 62, 31, 15, 7, 3, 1, 0: dieci dimezzamenti. Provato su tutte le chiavi. La più insidiosa è 500: è la lunghezza dopo il primo giro, non il numero di giri.
+```
+
+## Fonti
+
+- Le lezioni complete: [Laboratorio 08 · Matrici](Lab08_matrici.html), [10A · Ricorsione](10A_ricorsione.html), [10B · Ricorsione su array](10B_ricorsione_array.html), [11A · Ricerca binaria](11A_ricerca_binaria.html), con gli esempi, i disegni e gli esercizi.
+- Slide di E. G. Amparore «Lab08 - Matrici», «10A Ricorsione», «10B Ricorsione su array» e «11A Ricerca binaria», canale B, A.A. 2026/27; pagina Moodle del corso per le date.
+- Le domande del quiz sono di questi appunti, sul modello degli esercizi d'esame; il codice è compilato con gcc 16.1 e `-Wall -Werror` ed eseguito.
+
+
+---
+
 <!-- FILE: contesto_ai/FDA/corso.md -->
 > File: `contesto_ai/FDA/corso.md`
 
@@ -52141,6 +52739,298 @@ N: 8
 - Le lezioni complete: [20 · Esercizi sugli invarianti](20_invarianti_potenza_veloce.html), [21 · Invarianti sui vettori](21_invarianti_vettori_somma_zeri.html) e [22 · Funzioni, sequenze e stringhe](22_funzioni_sequenze_stringhe.html), con gli esempi, i disegni e gli esercizi.
 - Diario delle lezioni del canale B (Berardi), lezioni 21, 22 e 23 del docente; lucidi di F. Cardone (canale A) su invarianti e induzione; risposte ufficiali agli esercizi dei §3.1 e §3.2 del libro di testo.
 - Simulazioni d'esame 2023/24, quiz 4, dalla trascrizione delle schermate con le risposte segnate da uno studente; quiz 7 della simulazione 2 come modello.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/riassunti/settimana_09.md -->
+> File: `contesto_ai/FDA/riassunti/settimana_09.md`
+
+```yaml
+corso: FDA
+lezione: S9
+tipo: riassunto
+titolo: "Settimana 9: stringhe, relazioni, circuiti e algebre di Boole"
+data: 2026-11-27
+docenti: Stefano Berardi
+sopratitolo: Riassunto settimanale · Fondamenti dell'Informatica · Canale B · 23/11 – 27/11/2026
+descrizione: >-
+  Riassunto della settimana 9 di Fondamenti dell'Informatica (canale B): concatenazione e sottostringhe, le proprietà
+  riflessiva, simmetrica e antisimmetrica delle relazioni, i circuiti combinatori con le loro leggi, le algebre di
+  Boole e le deduzioni equazionali.
+lede: >-
+  Le tre lezioni della settimana in poche pagine: la fine del capitolo sulle stringhe e l'inizio delle relazioni, poi
+  il salto al capitolo 11, dove le porte della prima lezione diventano formule con le loro leggi, e le leggi
+  diventano la definizione di algebra di Boole.
+materiale: libro
+simboli_logici: si
+scheda:
+  Lezioni: "[23](23_stringhe_concatenazione_relazioni.html) lun 23/11, §3.2 e §3.3 · [24](24_circuiti_combinatori_algebre_boole.html) gio 26/11, §11.1–11.3 · [25](25_algebre_boole_deduzioni_equazionali.html) ven 27/11, §11.3"
+  Tempo di ripasso: 40 minuti
+fonte: >-
+  Gli appunti delle lezioni 23, 24 e 25 di Fondamenti dell'Informatica (canale B), scritti sul diario del docente e
+  sulle risposte ufficiali alle domande del libro; simulazioni d'esame 1 e 2 del 2023/24
+appunti_html: appunti/FDA/riassunto_settimana_09.html
+genera_html: true
+```
+
+## In breve
+
+- **Concatenare** due stringhe è scriverle una dopo l'altra: le lunghezze si sommano e l'ordine conta. Una **sottostringa** è un pezzo di simboli consecutivi.
+- Rovesciare una stringa è una funzione **biiettiva**. La concatenazione, come funzione di una coppia di stringhe, è **suriettiva ma non iniettiva**.
+- Una **relazione** su un insieme è un insieme di coppie. **Riflessiva**: tutti i cappi. **Simmetrica**: ogni freccia ha il ritorno. **Antisimmetrica**: mai andata e ritorno tra due punti diversi.
+- Un **circuito combinatorio** non ha memoria: la sua uscita dipende solo dagli ingressi, e si descrive con una tabella logica o con un'**espressione booleana**.
+- Cinque coppie di leggi: **associativa, commutativa, distributiva, identità, complemento**. Un insieme con operazioni che le rispettano è un'**algebra di Boole**.
+- Dalle dieci leggi se ne **deducono** altre, un passo alla volta: idempotenza, assorbimento, De Morgan. Per dire che un'uguaglianza non vale basta un caso con i bit.
+
+> [!NOTA] Le lezioni della settimana
+> Lunedì 23/11 la lezione 23, che chiude il §3.2 e comincia il §3.3. Giovedì 26/11 la 24 e venerdì 27/11 la 25, sul capitolo 11. Il docente salta il resto del capitolo 3: le relazioni transitive e gli ordini tornano nella [lezione 34](34_ripasso_relazioni_ordine_equivalenza.html), a gennaio.
+
+## 23 · Stringhe e relazioni (lun 23/11)
+
+La lezione ha due parti: la fine del capitolo sulle stringhe, con due operazioni viste come funzioni, e le prime tre proprietà delle relazioni.
+
+```grafico
+titolo: La concatenazione di aab, in blu, e cabd, in ambra. I simboli della prima restano nel loro ordine, seguiti da quelli della seconda: la lunghezza è 3 + 4 = 7
+x: 0 10
+y: 0.3 3.7
+assi: no
+griglia: no
+poligono: 1.2 1.6 2.3 1.6 2.3 2.5 1.2 2.5 | blu
+testo: 1.75 2.05 | blu | "a"
+poligono: 2.3 1.6 3.4 1.6 3.4 2.5 2.3 2.5 | blu
+testo: 2.85 2.05 | blu | "a"
+poligono: 3.4 1.6 4.5 1.6 4.5 2.5 3.4 2.5 | blu
+testo: 3.95 2.05 | blu | "b"
+poligono: 4.5 1.6 5.6 1.6 5.6 2.5 4.5 2.5 | ambra
+testo: 5.05 2.05 | ambra | "c"
+poligono: 5.6 1.6 6.7 1.6 6.7 2.5 5.6 2.5 | ambra
+testo: 6.15 2.05 | ambra | "a"
+poligono: 6.7 1.6 7.8 1.6 7.8 2.5 6.7 2.5 | ambra
+testo: 7.25 2.05 | ambra | "b"
+poligono: 7.8 1.6 8.9 1.6 8.9 2.5 7.8 2.5 | ambra
+testo: 8.35 2.05 | ambra | "d"
+testo: 2.85 3.0 | blu | "prima stringa"
+testo: 6.7 3.0 | ambra | "seconda stringa"
+testo: 5.05 1.0 | grigio | "7 simboli"
+```
+
+**Concatenazione.** $\alpha\beta$ è $\alpha$ seguita da $\beta$. La lunghezza è la somma delle lunghezze, la stringa vuota $\lambda$ non cambia niente, e in generale $\alpha\beta \ne \beta\alpha$.
+
+**Sottostringa.** $\beta$ è una sottostringa di $\alpha$ se $\alpha = \gamma\beta\delta$ per due stringhe $\gamma$ e $\delta$, anche vuote: i simboli di $\beta$ compaiono in $\alpha$ tutti di seguito. «forma» è una sottostringa di «informatica», «forca» no.
+
+**Due funzioni sulle stringhe.**
+
+| Funzione | Iniettiva | Suriettiva | Perché |
+|---|---|---|---|
+| rovesciare, $\alpha \mapsto \alpha^R$ | sì | sì | rovesciando due volte si torna alla partenza |
+| concatenare, $(\alpha, \beta) \mapsto \alpha\beta$ | no | sì | $\gamma = \gamma\lambda$; ma `abc` viene da 4 coppie diverse |
+
+Una stringa lunga $n$ si ottiene da $n + 1$ coppie: una per ogni punto in cui si può tagliare.
+
+**Relazioni.** Una relazione su $X$ è un insieme di coppie di elementi di $X$; si disegna con un punto per elemento e una freccia per coppia.
+
+| Proprietà | Sul grafo | Per dire «no» basta |
+|---|---|---|
+| riflessiva | un cappio su **ogni** punto | un punto senza cappio |
+| simmetrica | ogni freccia ha il ritorno | una freccia senza ritorno |
+| antisimmetrica | nessuna andata e ritorno tra punti diversi | due punti diversi con andata e ritorno |
+
+Simmetrica e antisimmetrica non sono opposte. La relazione fatta di soli cappi è tutte e due le cose; quella del quiz d'esame, qui sotto, nessuna delle due.
+
+::: prova La relazione $\{(1,1), (2,2), (1,2)\}$ su $\{1, 2, 3\}$ è riflessiva? Simmetrica? Antisimmetrica?
+Riflessiva no: manca $(3,3)$. Simmetrica no: c'è $(1,2)$ senza $(2,1)$. Antisimmetrica sì: nessuna andata e ritorno tra elementi diversi.
+:::
+
+> [!RICORDA]
+> - $|\alpha\beta| = |\alpha| + |\beta|$. Sottostringa: simboli consecutivi.
+> - Rovesciare: biiettiva. Concatenare: suriettiva, non iniettiva.
+> - La riflessività guarda tutti gli elementi dell'insieme, anche quelli senza coppie.
+
+## 24 · Circuiti combinatori e leggi (gio 26/11)
+
+Un circuito è **combinatorio** quando l'uscita è decisa solo dagli ingressi di quel momento: nessun filo torna indietro. Si descrive tutto con la **tabella logica**, che ha $2^n$ righe per $n$ ingressi.
+
+Un'**espressione booleana** è la formula del circuito, un'operazione per porta. La AND si fa prima della OR; la barra fa da parentesi per quello che copre.
+
+Le leggi delle operazioni sui bit, in cinque coppie:
+
+| Legge | Per la OR | Per la AND |
+|---|---|---|
+| associativa | $(a \vee b) \vee c = a \vee (b \vee c)$ | $(a \wedge b) \wedge c = a \wedge (b \wedge c)$ |
+| commutativa | $a \vee b = b \vee a$ | $a \wedge b = b \wedge a$ |
+| distributiva | $a \vee (b \wedge c) = (a \vee b) \wedge (a \vee c)$ | $a \wedge (b \vee c) = (a \wedge b) \vee (a \wedge c)$ |
+| identità | $a \vee 0 = a$ | $a \wedge 1 = a$ |
+| complemento | $a \vee \overline{a} = 1$ | $a \wedge \overline{a} = 0$ |
+
+La distributiva della OR sulla AND è quella che con i numeri non vale: $2 + 3 \cdot 4$ non è $(2 + 3) \cdot (2 + 4)$.
+
+Due espressioni sono **uguali** se hanno la stessa tabella; due circuiti sono **equivalenti** se a ingressi uguali danno uscite uguali. Per un «sì» serve la tabella intera o una catena di leggi; per un «no» basta una riga.
+
+**Algebra di Boole.** Un insieme con due operazioni $+$ e $\cdot$, un complemento $'$, uno 0 e un 1 che rispettano le dieci leggi. I bit sono un esempio. I sottoinsiemi di un insieme, con unione, intersezione e complementare, sono un altro: per $\{a, b\}$ gli elementi sono quattro, quindi un'algebra di Boole **può avere più di due elementi**.
+
+::: prova Le espressioni $x \wedge (y \vee z)$ e $(x \wedge y) \vee z$ sono uguali?
+No: con i valori 0, 0, 1 la prima dà 0 e la seconda dà 1. Basta una riga.
+:::
+
+> [!RICORDA]
+> - Dieci leggi: associativa, commutativa, distributiva, identità, complemento, ognuna in due versioni.
+> - Le distributive sono due.
+> - Nei bit $1 + 1 = 1$: il più è la OR.
+
+## 25 · Deduzioni equazionali (ven 27/11)
+
+Una **deduzione** è una catena di uguaglianze in cui ogni passo usa una delle dieci leggi, scritta accanto. Niente tabelle: così il risultato vale in ogni algebra di Boole.
+
+La deduzione di $x + x = x$:
+
+| Passo | Legge |
+|---|---|
+| $x + x = (x + x) \cdot 1$ | identità |
+| $= (x + x)(x + x')$ | complemento |
+| $= x + x x'$ | distributiva |
+| $= x + 0$ | complemento |
+| $= x$ | identità |
+
+Il trucco che torna sempre: scrivere 1 come $x + x'$, o 0 come $x x'$, per far comparire quello che serve, e poi raccogliere.
+
+**Le leggi che si ricavano.**
+
+| Legge | Per $+$ | Per $\cdot$ |
+|---|---|---|
+| idempotenza | $x + x = x$ | $xx = x$ |
+| limite | $x + 1 = 1$ | $x \cdot 0 = 0$ |
+| assorbimento | $x + xy = x$ | $x(x + y) = x$ |
+| De Morgan | $(x + y)' = x'y'$ | $(xy)' = x' + y'$ |
+| complementi di 0 e 1 | $0' = 1$ | $1' = 0$ |
+
+In più l'involuzione: il complemento del complemento di $x$ è $x$.
+
+**Il complemento è unico**: se $x + y = 1$ e $xy = 0$, allora $y = x'$. Bastano quei due controlli.
+
+**Dualità.** Scambiando $+$ con $\cdot$ e 0 con 1 in una legge vera se ne ottiene un'altra vera. Il duale di $x + x'y = x + y$ è $x(x' + y) = xy$.
+
+::: prova In un'algebra di Boole si sa che $a + b = 1$ e $ab = 0$. Che cosa si può dire di $b$?
+Che è il complemento di $a$: $b = a'$. Sono proprio i due controlli che lo riconoscono, e il complemento è unico.
+:::
+
+> [!RICORDA]
+> - Un passo, una legge.
+> - Complemento: due controlli, somma 1 e prodotto 0.
+> - Duale: scambia $+$ con $\cdot$ e 0 con 1; lettere e apici restano.
+
+## Verso l'esame
+
+- **Il quiz sulle proprietà di una relazione**, in tutte e due le simulazioni del 2023/24: tre delle sue voci sono di questa settimana. Si disegna il grafo e a ogni «no» si abbina il suo testimone.
+- **Formule e circuiti**: quali formule hanno una tabella data, e quali formule descrivono un circuito. Si confrontano le tabelle, o si cerca la riga che distingue.
+- **Affermazioni sulle algebre booleane**: quali uguaglianze valgono in tutte, e se un'algebra può avere più di due elementi.
+- **Stringhe**: lunghezza, concatenazione e sottostringhe sono il vocabolario dei quiz su automi e grammatiche del capitolo 12.
+
+## Domande di ripasso
+
+::: domanda Quante coppie di stringhe, concatenate, danno una stringa lunga 5?
+Sei: una per ogni punto di taglio, compresi i due estremi, dove una delle due stringhe è vuota.
+:::
+
+::: domanda Quando una relazione è antisimmetrica? È il contrario di simmetrica?
+Quando non ci sono due elementi diversi collegati nei due versi. Non è il contrario: una relazione può essere tutte e due le cose, o nessuna.
+:::
+
+::: domanda Quando due espressioni booleane sono uguali?
+Quando danno lo stesso valore per ogni scelta dei valori delle variabili, cioè hanno la stessa tabella.
+:::
+
+::: domanda Che cos'è un'algebra di Boole?
+Un insieme con due elementi distinti 0 e 1, due operazioni binarie e un complemento, per cui valgono le leggi associativa, commutativa, distributiva, di identità e del complemento.
+:::
+
+::: domanda Come si mostra che un'uguaglianza non vale in tutte le algebre di Boole?
+Con un caso in cui fallisce, di solito scegliendo valori 0 e 1 per le variabili nell'algebra dei bit.
+:::
+
+::: domanda Come si ottiene il duale di un'uguaglianza?
+Scambiando il più con il punto e lo 0 con l'1, e lasciando dove sono le lettere e i complementi.
+:::
+
+## Quiz d'esame
+
+Le domande con la data sono vere: vengono dalle simulazioni d'esame 1 e 2 del 2023/24, dove ogni voce ha un menù sì/no; qui sono riscritte come scelta tra cinque risposte. Le altre sono sul modello. Tutte le risposte sono ricontrollate con un programma.
+
+```quiz
+D: Simulazioni 2023/24, quiz sulle proprietà di una relazione. La relazione $R = \{(1,1), (1,2), (1,3), (3,1), (3,3), (4,4), (5,5)\}$, con dominio e codominio $\{1, 2, 3, 4, 5\}$, è simmetrica?
++ no: c'è $(1,2)$ e manca $(2,1)$
+- sì: ci sono $(1,3)$ e $(3,1)$
+- no: manca $(2,2)$
+- sì: ogni coppia con due elementi uguali è il ritorno di sé stessa
+- no: ci sono $(1,3)$ e $(3,1)$
+= Tutte le frecce devono avere il ritorno, e quella da 1 a 2 non ce l'ha. La più insidiosa è «sì: ci sono $(1,3)$ e $(3,1)$»: una coppia con il suo ritorno non basta.
+
+D: Dallo stesso quiz. La relazione $R$ è antisimmetrica?
++ no: ci sono $(1,3)$ e $(3,1)$, con 1 diverso da 3
+- sì: non è simmetrica
+- sì: c'è $(1,2)$ e manca $(2,1)$
+- no: manca $(2,2)$
+- no: ci sono dei cappi
+= Due elementi diversi collegati nei due versi bastano. La più insidiosa è «sì: non è simmetrica»: le due proprietà non sono opposte, e $R$ non ha né l'una né l'altra.
+
+D: Dallo stesso quiz. La relazione $R$ è riflessiva?
++ no: manca $(2,2)$
+- sì: ci sono quattro cappi
+- sì: ogni elemento che compare in una coppia ha il suo cappio
+- no: manca $(2,1)$
+- no: c'è $(1,2)$
+= Il 2 è un elemento dell'insieme e non ha il cappio. La più insidiosa è «sì: ogni elemento che compare in una coppia ha il suo cappio»: non è nemmeno vero, perché il 2 compare in $(1,2)$.
+
+D: Simulazione 1 del 2023/24, domanda 6. Un circuito calcola (A AND NOT C) OR (NOT C AND B). Quale formula **non** descrive il circuito?
++ $(\neg C \vee A) \wedge (\neg C \vee B)$
+- $(\neg C \wedge A) \vee (\neg C \wedge B)$
+- $\neg((C \vee \neg A) \wedge (C \vee \neg B))$
+- $\neg C \wedge (A \vee B)$
+- $(A \wedge \neg C) \vee (B \wedge \neg C)$
+= Con $A$, $B$ e $C$ tutti a 0 il circuito dà 0, mentre $(\neg C \vee A) \wedge (\neg C \vee B)$ dà 1. Le altre quattro hanno la stessa tabella del circuito. La più insidiosa è $\neg((C \vee \neg A) \wedge (C \vee \neg B))$: sembra un'altra cosa, ma con De Morgan torna alla formula del circuito.
+
+D: Simulazione 1 del 2023/24, domanda 5. Una tabella di verità ha $y = 1$ solo nelle righe $x_1 x_2 x_3$ = 010, 011, 101 e 110. Quale formula è giusta?
++ $\overline{x_1}\,x_2\,\overline{x_3} + \overline{x_1}\,x_2\,x_3 + x_1\,\overline{x_2}\,x_3 + x_1\,x_2\,\overline{x_3}$
+- $\overline{x_1}\,x_2 + x_1\,x_2\,x_3$
+- $x_1\,x_2 + \overline{x_2}\,x_3$
+- $x_1\,x_2\,x_3$
+- $\overline{x_1}\,\overline{x_2}\,\overline{x_3} + x_1\,x_2\,x_3$
+= Un prodotto per ogni riga con $y = 1$, con la barra sugli ingressi che in quella riga valgono 0. La più insidiosa è $\overline{x_1}\,x_2 + x_1\,x_2\,x_3$: il primo pezzo è giusto, perché copre le righe 010 e 011, ma il secondo vale 1 nella riga 111, dove $y$ è 0.
+
+D: Simulazione 2 del 2023/24, domanda 2. «$x + (y \cdot z) = (x \cdot y) + (x \cdot z)$ è una proprietà valida per tutte le algebre booleane?»
++ no: con $x = 1$, $y = 0$, $z = 0$ il primo membro vale 1 e il secondo 0
+- sì: è la legge distributiva
+- sì: vale per i numeri, quindi vale per i bit
+- no: nelle algebre booleane non c'è nessuna legge distributiva
+- sì, ma solo nelle algebre con due elementi
+= La distributiva del più sul punto è $x + (y \cdot z) = (x + y) \cdot (x + z)$. La più insidiosa è «sì: è la legge distributiva»: a destra ci sono i pezzi dell'altra distributiva, quella del punto sul più.
+
+D: Simulazione 2 del 2023/24, domanda 2. «Le algebre booleane sono definite solo su insiemi che contengono esattamente due elementi (come vero e falso)?»
++ no: i sottoinsiemi di $\{a, b\}$, con unione, intersezione e complementare, sono un'algebra di Boole con quattro elementi
+- sì: gli elementi sono 0 e 1
+- sì: un bit ha due valori
+- no: possono avere un elemento solo
+- no: possono avere un numero qualsiasi di elementi, anche tre
+= La definizione chiede due elementi distinti 0 e 1, non che siano gli unici. La più insidiosa è «no: possono avere un numero qualsiasi di elementi, anche tre»: la conclusione «no» è giusta, ma un elemento solo o tre non vanno bene; le algebre di Boole finite hanno 2, 4, 8… elementi.
+
+D: Sul modello degli esercizi del §3.2. Quante sono le coppie di stringhe $(\alpha, \beta)$ con $\alpha\beta$ uguale a `abc`?
+N: 4
+= Una per ogni punto di taglio: $(\lambda, abc)$, $(a, bc)$, $(ab, c)$, $(abc, \lambda)$.
+
+D: Sul modello degli esercizi del §11.3. Qual è il duale di $x + x'y = x + y$?
++ $x(x' + y) = xy$
+- $x' + xy' = x' + y'$
+- $x \cdot x'y = x \cdot y$
+- $x(x' + y) = x + y$
+- $x' (x + y') = x'y'$
+= Si scambiano più e punto, e basta: lettere e apici restano dove sono. La più insidiosa è $x' + xy' = x' + y'$: lì sono stati scambiati i complementi, che è un'altra operazione.
+```
+
+## Fonti
+
+- Le lezioni complete: [23 · Concatenazione, sottostringhe e proprietà delle relazioni](23_stringhe_concatenazione_relazioni.html), [24 · Circuiti combinatori, espressioni booleane e algebre di Boole](24_circuiti_combinatori_algebre_boole.html), [25 · Algebre di Boole: deduzioni equazionali](25_algebre_boole_deduzioni_equazionali.html).
+- R. Johnsonbaugh, *Discrete Mathematics*, nella seconda parte del libro del corso (Pearson, 2026), §3.2, §3.3, §11.1–11.3, attraverso le risposte ufficiali pubblicate sul Moodle del canale A.
+- Simulazioni d'esame 1 e 2 del 2023/24 della pagina d'esame comune, dalle copie svolte a mano di uno studente; le risposte sono ricontrollate con un programma.
 
 
 ---
@@ -104111,6 +105001,487 @@ N: 61
 - Le lezioni complete: [D17 · Congruenze e classi resto](D17_congruenze_classi_resto.html) e [D18 · Classi invertibili, divisori dello zero e funzione di Eulero](D18_invertibili_divisori_zero_eulero.html), con le dimostrazioni, i disegni e gli esercizi.
 - A. Mori, *Lezioni di Matematica Discreta*, cap. 7, pp. 131–143; diario delle lezioni del canale B 2025/26, lezioni 17 e 18.
 - Appelli di Matematica Discreta del 14/01/2025, del 13/01/2026, dell'08/06/2026 e del 10/09/2026, e quiz 2021–25, con le soluzioni ufficiali.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/riassunti/settimana_09_AG.md -->
+> File: `contesto_ai/MDAG/riassunti/settimana_09_AG.md`
+
+```yaml
+corso: MDAG
+modulo: AG
+lezione: S9
+tipo: riassunto
+titolo: "Settimana 9: norme, angoli, ortogonalità e proiezioni"
+data: 2026-11-26
+docenti: Reto Buzano e Marco Radeschi
+sopratitolo: Riassunto settimanale · Algebra lineare e Geometria · Canale B · 23/11 – 27/11/2026
+descrizione: >-
+  Riassunto della settimana 9 di Algebra lineare e Geometria (canale B): cambiamento di base per un prodotto scalare,
+  forme quadratiche, norma, Cauchy–Schwarz, distanza e angolo, poi vettori ortogonali, complemento ortogonale,
+  proiezione, basi ortogonali, Gram–Schmidt e minimi quadrati.
+lede: >-
+  Le due lezioni della settimana in poche pagine: con un prodotto scalare si misurano lunghezze e angoli, e con
+  l'ortogonalità si spezza un vettore in un pezzo dentro un sottospazio e uno perpendicolare. È il problema 12 di
+  quasi tutti gli appelli.
+materiale: dispense
+scheda:
+  Lezioni: "[L20](L20_prodotti_scalari_2.html) mar 24/11 · [L21](L21_prodotti_scalari_3.html) gio 26/11, nel canale B"
+  Dispense: Buzano e Radeschi 2026, pp. 100–110
+  Tempo di ripasso: 40 minuti
+fonte: >-
+  Gli appunti delle lezioni L20 e L21 di Algebra lineare e Geometria, scritti sulle dispense 2026 di Buzano e
+  Radeschi; appelli dell'08/02/2024, del 10/06/2024, del 07/02/2025 e del 07/09/2026
+appunti_html: appunti/MDAG/riassunto_settimana_09_AG.html
+genera_html: true
+```
+
+## In breve
+
+- Cambiando base, la matrice di un prodotto scalare si moltiplica a destra per la matrice di cambiamento di base e a sinistra per la sua **trasposta**, non per l'inversa.
+- Una **forma quadratica** viene da una sola matrice simmetrica: sulla diagonale i numeri dei quadrati, fuori **metà** dei numeri dei prodotti misti.
+- Con un prodotto scalare definito positivo si misurano la **norma** di un vettore, che è la radice del prodotto con sé stesso, la **distanza** tra due punti e l'**angolo** tra due vettori.
+- **Cauchy–Schwarz**: il prodotto scalare di due vettori non supera, in valore assoluto, il prodotto delle loro norme. È quello che garantisce che il coseno stia tra −1 e 1.
+- Due vettori sono **ortogonali** se il loro prodotto scalare è zero. Il **complemento ortogonale** di un sottospazio si trova con un sistema: basta essere ortogonali ai generatori.
+- La **proiezione** di un vettore su una retta è la sua ombra sulla retta. Su un sottospazio con una **base ortogonale** è la somma delle proiezioni sui vettori della base.
+- **Gram–Schmidt** rende ortogonale una base: a ogni vettore si tolgono le proiezioni su quelli già sistemati.
+
+> [!NOTA] Le lezioni della settimana
+> Martedì 24/11 la L20 e giovedì 26/11 la L21, una lezione delle dispense per incontro, dal calendario del canale B. Non ho controllato in aula che il ritmo sia rimasto quello.
+
+## L20 · Norme, distanze, angoli (mar 24/11)
+
+La lezione comincia con due cose lasciate in sospeso dalla L19, il cambiamento di base e le forme quadratiche, e poi usa il prodotto scalare per misurare.
+
+**Cambiamento di base.** Se $S$ è la matrice del prodotto scalare in una base e $M$ è la matrice di cambiamento di base, nella base nuova la matrice è ${}^t\!M\,S\,M$. Per le applicazioni lineari era $M^{-1}AM$: qui c'è la trasposta, perché i due vettori del prodotto vanno trasformati tutti e due allo stesso modo.
+
+**Forme quadratiche.** $q(x) = {}^t\!x\,S\,x$ è un polinomio in cui ogni pezzo ha grado 2. Per risalire alla matrice simmetrica:
+
+- il numero davanti a $x_i^2$ va sulla diagonale, al posto $(i, i)$;
+- il numero davanti a $x_i x_j$ si **divide per due** e va nei due posti $(i, j)$ e $(j, i)$.
+
+Per $q(x) = 2x_1^2 + 2x_1x_2 + 2x_3^2$: sulla diagonale 2, 0, 2, e al posto del prodotto misto $x_1 x_2$ va 1, da tutte e due le parti.
+
+**Norma, distanza, angolo.** Da qui in poi il prodotto scalare è definito positivo.
+
+| Che cosa | Formula | Con il prodotto standard |
+|---|---|---|
+| norma | $\|v\| = \sqrt{\langle v, v \rangle}$ | $\|(3, 4)\| = 5$ |
+| distanza | $d(P, Q) = \|Q - P\|$ | da $(1, 2)$ a $(4, 6)$: 5 |
+| angolo | $\cos\vartheta = \dfrac{\langle v, w \rangle}{\|v\|\,\|w\|}$ | tra $(1, 1)$ e $(1, 0)$: $\dfrac{\pi}{4}$ |
+
+Il segno del prodotto scalare dice subito il tipo di angolo: positivo acuto, zero retto, negativo ottuso.
+
+**Con un prodotto scalare diverso** le formule sono le stesse, ma i prodotti si calcolano con la sua matrice, o con la sua definizione. Su $\R_2[x]$ con $\langle p, q \rangle = p(0)q(0) + p(1)q(1) + p(-1)q(-1)$:
+
+- $\langle x, x \rangle = 0 + 1 + 1 = 2$, quindi $\|x\| = \sqrt 2$;
+- $\langle x, x^2 \rangle = 0 + 1 \cdot 1 + (-1) \cdot 1 = 0$, quindi $x$ e $x^2$ sono ortogonali.
+
+**Due disuguaglianze.** Cauchy–Schwarz: $|\langle v, w \rangle| \le \|v\|\,\|w\|$, con l'uguale solo quando i due vettori sono uno multiplo dell'altro. Triangolare: $\|v + w\| \le \|v\| + \|w\|$.
+
+::: prova Con il prodotto standard di $\R^3$, calcola la norma di $(1, 2, 2)$ e di' che angolo forma con $(2, 1, -2)$.
+$\|(1, 2, 2)\| = \sqrt{1 + 4 + 4} = 3$. Il prodotto scalare con $(2, 1, -2)$ è $2 + 2 - 4 = 0$: l'angolo è retto.
+:::
+
+> [!TRAPPOLA] La radice si dimentica
+> $\langle v, v \rangle$ è il **quadrato** della norma. In una domanda a risposta chiusa c'è quasi sempre, tra le risposte sbagliate, il valore senza la radice.
+
+> [!RICORDA]
+> - Base nuova: ${}^t\!M\,S\,M$.
+> - Forma quadratica: i prodotti misti si dividono per due.
+> - Prodotto scalare zero vuol dire angolo retto.
+
+## L21 · Ortogonalità e proiezioni (gio 26/11)
+
+Con gli angoli si può dire quando due vettori sono perpendicolari, e spezzare un vettore in un pezzo lungo una direzione e un pezzo perpendicolare a quella.
+
+```grafico
+titolo: La proiezione di v = (1, 3) sulla retta di w = (2, 1). L'ombra di v sulla retta è il vettore (2, 1), in verde. Quello che resta, in ambra, è (−1, 2), perpendicolare alla retta. I due pezzi, sommati, ridanno v
+x: -1.6 3.4
+y: -0.4 3.6
+assi: si
+griglia: si
+segmento: -0.8 -0.4 3.4 1.7 | grigio | tratteggio
+freccia: 0 0 1 3 | blu
+freccia: 0 0 2 1 | verde
+freccia: 2 1 1 3 | ambra
+testo: 0.3 2.6 | blu | "v"
+testo: 1.3 0.35 | verde | "proiezione"
+testo: 2.15 2.3 | ambra | "(−1, 2)"
+```
+
+**Ortogonali.** $v \perp w$ quando $\langle v, w \rangle = 0$. Il **complemento ortogonale** $W^\perp$ raccoglie i vettori ortogonali a tutti quelli di $W$: è un sottospazio, e per trovarlo basta imporre l'ortogonalità ai generatori di $W$. In $\R^3$ con il prodotto standard, per $W = \Span((1, 1, 0), (0, 1, 1))$ il sistema $x + y = 0$, $y + z = 0$ dà $W^\perp = \Span((1, -1, 1))$. Le dimensioni si sommano: $\dim W + \dim W^\perp = \dim V$.
+
+**Proiezione su una retta.**
+
+$$p_w(v) = \frac{\langle v, w \rangle}{\langle w, w \rangle}\,w$$
+
+Per $v = (1, 3)$ e $w = (2, 1)$: $\langle v, w \rangle = 5$ e $\langle w, w \rangle = 5$, quindi $p_w(v) = (2, 1)$. Il resto $v - p_w(v) = (-1, 2)$ è ortogonale a $w$.
+
+**Base ortogonale.** Se $w_1, \dots, w_k$ sono a due a due ortogonali, la proiezione su $W = \Span(w_1, \dots, w_k)$ è la somma delle proiezioni sui singoli vettori. Con una base qualsiasi **non** vale: prima si rende ortogonale.
+
+**Gram–Schmidt**, per due vettori $v_1$, $v_2$:
+
+1. $w_1 = v_1$;
+2. $w_2 = v_2 - \dfrac{\langle v_2, w_1 \rangle}{\langle w_1, w_1 \rangle}\,w_1$;
+3. per una base **ortonormale**, si divide ogni vettore per la sua norma.
+
+Con un terzo vettore si tolgono due proiezioni, su $w_1$ e su $w_2$.
+
+**Il punto più vicino.** La proiezione di $v$ su $W$ è il vettore di $W$ a distanza minima da $v$. Da qui i **minimi quadrati**: quando $Ax = b$ non ha soluzioni, si risolve ${}^t\!A A\,x = {}^t\!A\,b$, e si ottiene la scelta che sbaglia meno.
+
+::: prova Rendi ortogonale la base $v_1 = (1, 1, 0)$, $v_2 = (1, 0, 1)$ di un piano di $\R^3$.
+$w_1 = v_1$. $\langle v_2, w_1 \rangle = 1$ e $\langle w_1, w_1 \rangle = 2$, quindi $w_2 = v_2 - \frac12 w_1 = \left(\frac12, -\frac12, 1\right)$. Controllo: $\frac12 - \frac12 + 0 = 0$.
+:::
+
+> [!RICORDA]
+> - $W^\perp$: un sistema con i generatori di $W$.
+> - Proiezione su un sottospazio: serve una base **ortogonale**.
+> - Gram–Schmidt: al vettore nuovo si tolgono le proiezioni su quelli già fatti.
+
+## Verso l'esame
+
+- **Il problema 12** di molti appelli: base ortogonale o ortonormale di un piano, poi proiezione di un vettore sul piano. Si fa con Gram–Schmidt e la formula della proiezione, controllando alla fine che il resto sia ortogonale ai due generatori.
+- **Domande a risposta chiusa**: la norma o l'angolo rispetto a un prodotto scalare dato da una matrice o da una formula; la matrice di una forma quadratica.
+- Senza calcolatrice: servono i coseni degli angoli notevoli, e le radici vanno lasciate indicate.
+- All'esame sono ammesse quattro facciate scritte a mano: le formule di proiezione e Gram–Schmidt ci stanno.
+
+## Domande di ripasso
+
+::: domanda Come cambia la matrice di un prodotto scalare quando si cambia base?
+Diventa ${}^t\!M\,S\,M$, dove $M$ è la matrice di cambiamento di base: a sinistra c'è la trasposta, non l'inversa.
+:::
+
+::: domanda Come si scrive la matrice simmetrica di una forma quadratica?
+Sulla diagonale i coefficienti dei quadrati; fuori dalla diagonale, in tutti e due i posti, metà del coefficiente del prodotto misto.
+:::
+
+::: domanda Come si calcola l'angolo tra due vettori?
+Dal coseno: il prodotto scalare diviso per il prodotto delle due norme.
+:::
+
+::: domanda Come si trova il complemento ortogonale di un sottospazio?
+Imponendo che il vettore incognito abbia prodotto scalare zero con ognuno dei generatori: è un sistema lineare omogeneo.
+:::
+
+::: domanda Perché per proiettare su un piano serve una base ortogonale?
+Perché solo con vettori ortogonali la proiezione sul piano è la somma delle proiezioni sui due vettori; altrimenti le due proiezioni contano due volte la parte in comune.
+:::
+
+## Quiz d'esame
+
+Tutte le domande con la data sono vere. Quelle «domanda N» sono a risposta chiusa anche nell'appello; quelle «problema 12» sono a risposta aperta, e qui sono riscritte come scelta tra cinque risposte. Dove il foglio d'esame non si legge per intero, le risposte sbagliate sono mie. Ho ricontrollato tutti i risultati con sympy.
+
+```quiz
+D: Appello dell'08/02/2024, domanda 7. La forma quadratica $q(x) = 2x_1^2 + 2x_1x_2 + 2x_3^2$ si può scrivere come $q_S(x)$ con matrice simmetrica $S$ uguale a:
++ $\begin{pmatrix} 2 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+- $\begin{pmatrix} 2 & 2 & 0 \\ 2 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+- $\begin{pmatrix} 2 & 2 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+- $\begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 0 \\ 0 & 0 & 0 \end{pmatrix}$
+- $\begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{pmatrix}$
+= Il coefficiente 2 del prodotto misto si divide per due e va nei posti $(1,2)$ e $(2,1)$; non c'è $x_2^2$, quindi al posto $(2,2)$ va 0. La più insidiosa è quella con il 2 al posto $(1,2)$ e lo 0 al posto $(2,1)$: dà lo stesso polinomio, ma non è simmetrica.
+
+D: Appello dell'08/02/2024, domanda 8. In $\R_2[x]$ sia dato il prodotto $\langle p(x), q(x) \rangle = p(0)q(0) + p(1)q(1) + p(-1)q(-1)$. Rispetto a questo prodotto, l'angolo tra $p(x) = x$ e $q(x) = x^2$ è:
++ $\dfrac{\pi}{2}$
+- $\dfrac{\pi}{4}$
+- $0$
+- $1$
+- $\dfrac{\pi}{3}$
+= $\langle x, x^2 \rangle = 0 \cdot 0 + 1 \cdot 1 + (-1) \cdot 1 = 0$: i due polinomi sono ortogonali, e non serve calcolare le norme. La più insidiosa è 0: è il valore del prodotto scalare, non dell'angolo.
+
+D: Appello del 07/02/2025, problema 12, punto (2). Su $\R_2[x]$ con $g(p, q) = p(1)q(1) + p(-1)q(-1) + p(1)q(0) + p(0)q(1) + 2p(0)q(0)$, quanto vale la norma $\|x\|$?
++ $\sqrt 2$
+- $2$
+- $1$
+- $\sqrt 6$
+- $0$
+= $g(x, x) = 1 \cdot 1 + (-1)(-1) + 0 + 0 + 0 = 2$, e la norma è la radice. La più insidiosa è 2: è $g(x, x)$, cioè il quadrato della norma.
+
+D: Appello del 10/06/2024, problema 12, punto (1). Siano $v_1 = (1, 0, -1)$ e $v_2 = (5, 3, 1)$ in $\R^3$. Applicando Gram–Schmidt, qual è il secondo vettore della base ortogonale di $V = \Span(v_1, v_2)$?
++ $(3, 3, 3)$
+- $(5, 3, 1)$
+- $(4, 3, 2)$
+- $(7, 3, -1)$
+- $(1, 0, -1)$
+= $\langle v_2, v_1 \rangle = 4$ e $\langle v_1, v_1 \rangle = 2$, quindi $v_2 - 2v_1 = (3, 3, 3)$. Normalizzando si ottiene $\frac{1}{\sqrt 3}(1, 1, 1)$, come nella soluzione ufficiale. La più insidiosa è $(4, 3, 2)$: è $v_2 - v_1$, cioè la proiezione tolta senza dividere per $\langle v_1, v_1 \rangle$.
+
+D: Appello del 10/06/2024, problema 12, punto (2). Con gli stessi vettori, qual è la proiezione ortogonale di $w = (2, 4, 0)$ su $V$?
++ $(3, 2, 1)$
+- $(2, 4, 0)$
+- $(-1, 2, -1)$
+- $(1, 0, -1)$
+- $(6, 3, 0)$
+= Con la base ortonormale $w_1 = \frac{1}{\sqrt 2}(1, 0, -1)$, $w_2 = \frac{1}{\sqrt 3}(1, 1, 1)$: $\langle w, w_1 \rangle w_1 + \langle w, w_2 \rangle w_2 = (1, 0, -1) + 2\,(1, 1, 1)$. La più insidiosa è $(-1, 2, -1)$: è il resto $w - (3, 2, 1)$, la parte di $w$ ortogonale al piano.
+
+D: Appello del 07/09/2026, problema 12, punto (1). Siano $u = (1, 0, 1)$ e $v = (3, 2, 1)$ in $\R^3$. Una base ortogonale di $\pi = \Span(u, v)$ è:
++ $(1, 0, 1)$ e $(1, 2, -1)$
+- $(1, 0, 1)$ e $(3, 2, 1)$
+- $(1, 0, 1)$ e $(2, 2, 0)$
+- $(1, 0, 1)$ e $(-1, 2, 1)$
+- $(1, 0, 1)$ e $(1, 2, 1)$
+= $\langle v, u \rangle = 4$ e $\langle u, u \rangle = 2$: $v - 2u = (1, 2, -1)$, e infatti $1 + 0 - 1 = 0$. La più insidiosa è $(1, 0, 1)$ con $(2, 2, 0)$: è $v - u$, senza la divisione per $\langle u, u \rangle$, e il prodotto scalare con $u$ fa 2.
+
+D: Appello del 07/09/2026, problema 12, punto (2). Con la base ortogonale della domanda precedente, qual è la proiezione ortogonale di $w = (2, 5, 0)$ su $\pi$?
++ $(3, 4, -1)$
+- $(2, 5, 0)$
+- $(-1, 1, 1)$
+- $(14, 24, -10)$
+- $(1, 0, 1)$
+= $\frac{\langle w, u \rangle}{2}\,u + \frac{\langle w, (1, 2, -1) \rangle}{6}\,(1, 2, -1) = 1 \cdot (1, 0, 1) + 2 \cdot (1, 2, -1)$. Il resto $(-1, 1, 1)$ è ortogonale a $u$ e a $v$. La più insidiosa è $(14, 24, -10)$: è $2 \cdot u + 12 \cdot (1, 2, -1)$, cioè i due prodotti scalari usati senza dividerli per $\langle u, u \rangle = 2$ e per 6.
+
+D: Sul modello delle domande a risposta chiusa. Con il prodotto scalare standard di $\R^2$, l'angolo tra $(1, 1)$ e $(1, 0)$ è:
++ $\dfrac{\pi}{4}$
+- $\dfrac{\pi}{2}$
+- $\dfrac{\pi}{3}$
+- $\dfrac{\pi}{6}$
+- $0$
+= $\cos\vartheta = \dfrac{1}{\sqrt 2 \cdot 1} = \dfrac{\sqrt 2}{2}$. La più insidiosa è $\dfrac{\pi}{3}$: ha coseno $\dfrac12$, che è quello che si ottiene dimenticando la radice nella norma di $(1, 1)$.
+```
+
+## Fonti
+
+- Le lezioni complete: [L20 · Prodotti scalari II](L20_prodotti_scalari_2.html) e [L21 · Prodotti scalari III](L21_prodotti_scalari_3.html), con gli esempi svolti, i disegni e gli esercizi.
+- Dispense 2026 del corso (R. Buzano, M. Radeschi), lezioni 20 e 21, pp. 100–110.
+- Appelli dell'08/02/2024 (domande 7 e 8), del 10/06/2024 (problema 12, con la soluzione ufficiale), del 07/02/2025 (problema 12, con la soluzione ufficiale) e del 07/09/2026 (problema 12).
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/riassunti/settimana_09_MD.md -->
+> File: `contesto_ai/MDAG/riassunti/settimana_09_MD.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: S9
+tipo: riassunto
+titolo: "Settimana 9 (MD): operazioni, gruppi e sottogruppi"
+data: 2026-11-25
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Riassunto settimanale · Matematica Discreta · Canali A, B e C · 23/11 – 27/11/2026
+descrizione: >-
+  Riassunto della settimana 9 di Matematica Discreta: operazioni e loro proprietà, elemento neutro e inversi,
+  semigruppi, monoidi e gruppi, le prime proprietà dei gruppi, i sottogruppi con i tre controlli e il criterio,
+  intersezione e unione di sottogruppi.
+lede: >-
+  Le due lezioni della settimana in poche pagine: che cosa serve a un insieme con un'operazione per essere un gruppo,
+  e quando un suo pezzo è a sua volta un gruppo. Sono le parole dei problemi d'esame sulle permutazioni e sulle classi
+  resto.
+materiale: libro
+scheda:
+  Lezioni: "[D19](D19_operazioni_gruppi.html) lun 23/11 · [D20](D20_sottogruppi.html) mer 25/11"
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 2, pp. 29–34, e cap. 6, pp. 107–114
+  Tempo di ripasso: 35 minuti
+fonte: >-
+  Gli appunti delle lezioni D19 e D20 di Matematica Discreta, scritti sul libro di A. Mori; appelli del 04/02/2025,
+  del 13/01/2026 e del 01/07/2026
+appunti_html: appunti/MDAG/riassunto_settimana_09_MD.html
+genera_html: true
+```
+
+## In breve
+
+- Un'**operazione** su un insieme prende due suoi elementi e ne restituisce uno **dello stesso insieme**. Può essere **associativa**, **commutativa**, avere un **elemento neutro**.
+- Un elemento è **invertibile** se ce n'è un altro che, operato con lui, dà il neutro. Neutro e inverso, quando ci sono, sono unici.
+- **Semigruppo**: operazione associativa. **Monoide**: in più il neutro. **Gruppo**: in più ogni elemento è invertibile.
+- In un gruppo l'inverso di un prodotto è il prodotto degli inversi **in ordine rovesciato**, e vale la **legge di cancellazione**.
+- Un **sottogruppo** è un sottoinsieme che con la stessa operazione è un gruppo. Tre controlli: **chiuso**, contiene il **neutro**, contiene gli **inversi**.
+- Il **criterio**: un sottoinsieme non vuoto è un sottogruppo quando, presi due suoi elementi, il primo per l'inverso del secondo sta ancora dentro.
+- L'**intersezione** di due sottogruppi è un sottogruppo. L'**unione**, di solito, no.
+
+> [!NOTA] Le lezioni della settimana
+> Lunedì 23/11 la D19, mercoledì 25/11 la D20. Gli argomenti sono ricostruiti dal libro e dal diario dell'anno scorso, come per le lezioni precedenti. La lezione successiva, sui sottogruppi degli interi, i laterali e il teorema di Lagrange, in questi appunti non c'è ancora.
+
+## D19 · Operazioni e gruppi (lun 23/11)
+
+**Operazione.** Una regola che a ogni coppia di elementi di un insieme fa corrispondere un elemento dello stesso insieme. La sottrazione sui naturali non è un'operazione: 2 meno 5 non è un naturale.
+
+**Le proprietà**, per un'operazione $*$ su $X$:
+
+| Proprietà | Che cosa chiede | Esempio che non ce l'ha |
+|---|---|---|
+| associativa | $(a * b) * c = a * (b * c)$ | la sottrazione sugli interi |
+| commutativa | $a * b = b * a$ | la composizione di permutazioni |
+| neutro $e$ | $e * a = a * e = a$ per ogni $a$ | i naturali positivi con la somma |
+| inverso di $a$ | un $b$ con $a * b = b * a = e$ | il 2 negli interi con il prodotto |
+
+**Le tre strutture**, una dentro l'altra:
+
+- **semigruppo**: l'operazione è associativa;
+- **monoide**: in più c'è il neutro. $(\mathbb{N}, +)$ e $(\mathbb{Z}, \cdot)$ sono monoidi;
+- **gruppo**: in più ogni elemento ha l'inverso.
+
+I gruppi da avere in testa: $(\mathbb{Z}, +)$; le classi resto $(\mathbb{Z}_N, +)$; le classi invertibili $(\mathbb{Z}_N^\times, \cdot)$; le permutazioni $(S_n, \circ)$. I primi tre sono **commutativi**, o abeliani; $S_n$, da $n = 3$ in su, no.
+
+**Due modi di scrivere.** Con il prodotto: neutro 1, inverso $a^{-1}$, potenze $a^n$. Con la somma, solo per i gruppi commutativi: neutro 0, opposto $-a$, multipli $na$.
+
+**Proprietà di ogni gruppo.**
+
+- Il neutro è unico, e l'inverso di ogni elemento è unico.
+- $(g * h)^{-1} = h^{-1} * g^{-1}$: **l'ordine si rovescia**, come quando ci si toglie scarpe e calze.
+- Cancellazione: da $g * a = g * b$ viene $a = b$. Si moltiplicano i due membri, a sinistra, per l'inverso di $g$.
+
+**Gruppo prodotto.** Con due gruppi se ne costruisce un terzo: le coppie fatte di un elemento del primo e uno del secondo, con l'operazione fatta componente per componente. Non ogni operazione su un insieme di coppie è di questo tipo: quella del problema del 04/02/2025, $(a, b) * (c, d) = (ac, ad + b)$, mescola le componenti, e il gruppo che ne esce non è commutativo.
+
+::: prova I naturali con il prodotto sono un semigruppo, un monoide o un gruppo?
+Un monoide: il prodotto è associativo e il neutro è 1. Non un gruppo: l'unico elemento invertibile è 1, perché l'inverso di 2 sarebbe un mezzo, che non è un naturale.
+:::
+
+> [!RICORDA]
+> - Gruppo: associativa, neutro, inversi. La commutativa **non** è richiesta.
+> - $(g * h)^{-1} = h^{-1} * g^{-1}$.
+> - Per dire «non è un gruppo» basta la proprietà che manca, con un esempio.
+
+## D20 · Sottogruppi (mer 25/11)
+
+Un **sottogruppo** di un gruppo è un suo sottoinsieme che, con la stessa operazione, è a sua volta un gruppo. I controlli sono tre:
+
+1. **chiuso**: operando due elementi del sottoinsieme si resta nel sottoinsieme;
+2. **neutro**: il neutro del gruppo sta nel sottoinsieme;
+3. **inversi**: l'inverso di ogni elemento del sottoinsieme sta nel sottoinsieme.
+
+L'associativa non va ricontrollata: vale in tutto il gruppo, quindi anche nel sottoinsieme. In un gruppo **finito** basta il primo controllo, più il fatto che il sottoinsieme non sia vuoto: le potenze di un elemento prima o poi tornano al neutro e passano dall'inverso.
+
+**Il controllo più veloce per un «no»**: il neutro. Un sottoinsieme che non contiene l'identità non è un sottogruppo, senza altri conti.
+
+**Esempi.** I sottogruppi che ci sono sempre: quello fatto dal solo neutro, e tutto il gruppo. I multipli di $n$ in $(\mathbb{Z}, +)$, che si scrivono $n\mathbb{Z}$. Le permutazioni pari $A_n$ in $S_n$. Le potenze di una permutazione $\sigma$, cioè $\langle \sigma \rangle$, che sono tante quante il periodo di $\sigma$.
+
+**Il criterio**: un sottoinsieme non vuoto $H$ è un sottogruppo esattamente quando, presi due suoi elementi, il primo per l'inverso del secondo sta ancora in $H$. In simboli: $h_1 * h_2^{-1} \in H$. Un controllo solo al posto di tre. In notazione additiva diventa: la differenza di due elementi di $H$ sta in $H$.
+
+```grafico
+titolo: Gli interi da 0 a 12. In blu i multipli di 2, in verde i multipli di 3; il 6 e il 12 sono di tutti e due. L'unione non è chiusa per la somma: 2 e 3 ci stanno, la loro somma 5, in rosa, no
+x: -0.6 12.6
+y: -0.2 4.0
+assi: no
+griglia: no
+segmento: -0.3 2 12.3 2 | grigio
+cerchio: 0 2 0.16 | ambra | spesso
+cerchio: 2 2 0.16 | blu | spesso
+cerchio: 3 2 0.16 | verde | spesso
+cerchio: 4 2 0.16 | blu | spesso
+cerchio: 5 2 0.16 | rosa | spesso
+cerchio: 6 2 0.16 | ambra | spesso
+cerchio: 8 2 0.16 | blu | spesso
+cerchio: 9 2 0.16 | verde | spesso
+cerchio: 10 2 0.16 | blu | spesso
+cerchio: 12 2 0.16 | ambra | spesso
+testo: 0 1.4 | ambra | "0"
+testo: 2 1.4 | blu | "2"
+testo: 3 1.4 | verde | "3"
+testo: 4 1.4 | blu | "4"
+testo: 5 1.4 | rosa | "5"
+testo: 6 1.4 | ambra | "6"
+testo: 8 1.4 | blu | "8"
+testo: 9 1.4 | verde | "9"
+testo: 10 1.4 | blu | "10"
+testo: 12 1.4 | ambra | "12"
+testo: 5 2.8 | rosa | "2 + 3 = 5: fuori"
+```
+
+**Intersezione e unione.** L'intersezione di due sottogruppi è un sottogruppo: i tre controlli passano perché passano in tutti e due. Negli interi, l'intersezione dei multipli di $a$ e dei multipli di $b$ è fatta dai multipli comuni, cioè dai multipli del minimo comune multiplo. L'unione dei multipli di 2 e dei multipli di 3 invece non è chiusa: contiene 2 e 3, non 5.
+
+::: prova L'insieme dei numeri dispari è un sottogruppo degli interi con la somma? E l'insieme $\{0\}$?
+I dispari no: non contengono lo 0, e la somma di due dispari è pari. $\{0\}$ sì: è il sottogruppo fatto dal solo neutro.
+:::
+
+> [!RICORDA]
+> - Chiuso, neutro, inversi; oppure il criterio $h_1 * h_2^{-1} \in H$.
+> - Niente identità, niente sottogruppo.
+> - Intersezione sì; unione no, salvo quando uno dei due contiene l'altro.
+
+## Verso l'esame
+
+- **Nei problemi sulle permutazioni** l'ultimo punto chiede spesso se un certo insieme è un sottogruppo di $S_n$: si scrivono i suoi elementi e si fanno i controlli, cominciando dall'identità.
+- **Il più piccolo sottogruppo che contiene un elemento** $\tau$ è l'insieme delle sue potenze, $\langle \tau \rangle$, che ha tanti elementi quanto il periodo di $\tau$.
+- **Un'operazione nuova su un insieme di coppie** (04/02/2025): calcolare un prodotto, trovare neutro e inversi, dire se è commutativa, decidere quali sottoinsiemi sono sottogruppi.
+- All'esame di Matematica Discreta si possono tenere libro e appunti: serve saper fare i conti in fretta, non ricordare le definizioni a memoria.
+
+## Domande di ripasso
+
+::: domanda Che differenza c'è tra un monoide e un gruppo?
+In un monoide l'operazione è associativa e c'è il neutro; in un gruppo, in più, ogni elemento ha l'inverso.
+:::
+
+::: domanda Quanto vale l'inverso di un prodotto in un gruppo?
+Il prodotto degli inversi in ordine rovesciato: $(g * h)^{-1} = h^{-1} * g^{-1}$.
+:::
+
+::: domanda Quali sono i tre controlli per un sottogruppo?
+Il sottoinsieme è chiuso per l'operazione, contiene il neutro, e contiene l'inverso di ogni suo elemento.
+:::
+
+::: domanda Che cosa dice il criterio per i sottogruppi?
+Un sottoinsieme non vuoto $H$ è un sottogruppo esattamente quando $h_1 * h_2^{-1}$ sta in $H$ per ogni $h_1$ e $h_2$ di $H$.
+:::
+
+::: domanda L'unione di due sottogruppi è un sottogruppo?
+In generale no: $2\mathbb{Z} \cup 3\mathbb{Z}$ contiene 2 e 3 ma non 5. L'intersezione invece lo è sempre.
+:::
+
+## Quiz d'esame
+
+Le domande con la data vengono dai problemi degli appelli, che sono a risposta aperta: qui sono riscritte come scelta tra cinque risposte. Ho preso versioni diverse da quelle svolte nelle lezioni. I conti sulle permutazioni li ho rifatti con un programma, dopo aver controllato sulla soluzione ufficiale di un altro appello che i cicli si compongono da destra a sinistra.
+
+```quiz
+D: Appello del 13/01/2026, problema 1, versione B, punto c). In $S_{10}$ la permutazione del problema è $\sigma = (1\ 2\ 3\ 4\ 5)(6\ 7\ 8)$, e $\sigma^{10} = (6\ 7\ 8)$. L'insieme $H = \{\mathrm{id}, \sigma^{10}\}$ è un sottogruppo di $S_{10}$?
++ no: contiene $(6\ 7\ 8)$ ma non il suo quadrato $(6\ 8\ 7)$
+- sì: contiene l'identità
+- sì: ha due elementi, e ogni insieme con l'identità e un altro elemento è un sottogruppo
+- no: non contiene l'identità
+- no: $\sigma^{10}$ è l'identità, quindi $H$ ha un elemento solo
+= Un ciclo di lunghezza 3 composto con sé stesso dà il ciclo inverso, che in $H$ non c'è: $H$ non è chiuso. La più insidiosa è «sì: ha due elementi, e ogni insieme con l'identità e un altro elemento è un sottogruppo»: vale solo quando l'altro elemento ha periodo 2.
+
+D: Dallo stesso punto. Quanti elementi ha il più piccolo sottogruppo di $S_{10}$ che contiene $H$?
+N: 3
+= È $\langle (6\ 7\ 8) \rangle = \{\mathrm{id}, (6\ 7\ 8), (6\ 8\ 7)\}$: le potenze di un ciclo di periodo 3.
+
+D: Appello del 13/01/2026, problema 1, versione D, punto c). Qui $\sigma = (1\ 2\ 3\ 4\ 5)(6\ 7\ 8\ 9)$ e $\sigma^{15} = (6\ 9\ 8\ 7)$. Quanti elementi ha il più piccolo sottogruppo di $S_{10}$ che contiene $\{\mathrm{id}, \sigma^{15}\}$?
+N: 4
+= $\sigma^{15}$ è un ciclo di lunghezza 4, quindi ha periodo 4: le sue potenze sono l'identità, $(6\ 9\ 8\ 7)$, $(6\ 8)(7\ 9)$ e $(6\ 7\ 8\ 9)$.
+
+D: Appello del 01/07/2026, problema 2, versione B, punto c). $\sigma = (1\ 3\ 5\ 4\ 6\ 2\ 7\ 8)$ è un ciclo di lunghezza 8 in $S_8$. L'insieme $H = \{\tau \in \langle \sigma \rangle : \tau^2(7) = 7\}$ è:
++ $\{\mathrm{id}, \sigma^4\}$, un sottogruppo ciclico con due elementi
+- $\{\mathrm{id}\}$
+- $\{\sigma^4\}$, che non è un sottogruppo
+- tutto $\langle \sigma \rangle$
+- $\{\mathrm{id}, \sigma^2, \sigma^4, \sigma^6\}$
+= $\tau = \sigma^j$ e $\tau^2 = \sigma^{2j}$ fissa 7 solo quando $2j$ è multiplo di 8, cioè per $j = 0$ e $j = 4$. $\sigma^4$ ha periodo 2, quindi $H$ è chiuso. La più insidiosa è $\{\mathrm{id}, \sigma^2, \sigma^4, \sigma^6\}$: quelle sono le potenze pari di $\sigma$, ma la condizione riguarda il quadrato di $\tau$.
+
+D: Dallo stesso punto. L'insieme $K = \{\tau \in \langle \sigma \rangle : \tau^2(7) = 1\}$ è un sottogruppo di $S_8$?
++ no: non contiene l'identità
+- sì: è $\{\sigma, \sigma^5\}$, che è chiuso
+- sì: è un sottoinsieme di $\langle \sigma \rangle$, che è un gruppo
+- no: è vuoto
+- sì: contiene l'inverso di ogni suo elemento
+= L'identità manda 7 in 7, non in 1, quindi non sta in $K$. $K$ è $\{\sigma, \sigma^5\}$, ma non serve nemmeno calcolarlo. La più insidiosa è «sì: è un sottoinsieme di $\langle \sigma \rangle$, che è un gruppo»: un sottoinsieme di un gruppo non è per forza un sottogruppo.
+
+D: Appello del 04/02/2025, problema 2, versione A. In $X = \mathbb{Z}_5^\times \times \mathbb{Z}_5$ con $(a, b) * (c, d) = (ac, ad + b)$, quanto vale $(1, 4) * (2, 3)$? Nella lezione D19 c'è il prodotto nell'altro ordine, $(2, 3) * (1, 4) = (2, 1)$.
++ $(2, 2)$: il gruppo non è commutativo
+- $(2, 1)$: il gruppo è commutativo
+- $(2, 7)$
+- $(3, 2)$
+- $(2, 4)$
+= $ac = 1 \cdot 2 = 2$ e $ad + b = 1 \cdot 3 + 4 = 7$, che in $\mathbb{Z}_5$ è 2. I due prodotti sono diversi. La più insidiosa è $(2, 7)$: il conto è giusto, ma la seconda componente va ridotta modulo 5.
+
+D: Sul modello degli esempi del libro. $6\mathbb{Z} \cap 15\mathbb{Z} = n\mathbb{Z}$. Quanto vale $n$, positivo?
+N: 30
+= I numeri multipli sia di 6 sia di 15 sono i multipli del loro minimo comune multiplo.
+
+D: Sul modello degli esempi del libro. Quale di questi sottoinsiemi è un sottogruppo di $(\mathbb{Z}_{12}, +)$?
++ $\{\overline{0}, \overline{4}, \overline{8}\}$
+- $\{\overline{0}, \overline{5}, \overline{10}\}$
+- $\{\overline{1}, \overline{5}, \overline{7}, \overline{11}\}$
+- $\{\overline{4}, \overline{8}\}$
+- $\{\overline{0}, \overline{1}, \overline{2}, \overline{3}\}$
+= Sommando due elementi di $\{\overline{0}, \overline{4}, \overline{8}\}$ si resta dentro: $\overline{4} + \overline{8} = \overline{0}$, $\overline{8} + \overline{8} = \overline{4}$. La più insidiosa è $\{\overline{1}, \overline{5}, \overline{7}, \overline{11}\}$: sono le classi invertibili, che formano un gruppo con il **prodotto**; con la somma non contengono nemmeno lo zero.
+```
+
+## Fonti
+
+- Le lezioni complete: [D19 · Operazioni e gruppi](D19_operazioni_gruppi.html) e [D20 · Sottogruppi](D20_sottogruppi.html), con le dimostrazioni, gli esempi e gli esercizi.
+- A. Mori, *Lezioni di Matematica Discreta*, cap. 2, pp. 29–34, e cap. 6, pp. 107–114.
+- Appelli del 04/02/2025 (problema 2, versione A), del 13/01/2026 (problema 1, versioni B e D) e del 01/07/2026 (problema 2, versione B): testi dal Moodle del corso 2025/26. Delle versioni B e D non ho la soluzione ufficiale: i conti sono miei, fatti con un programma.
 
 
 ---

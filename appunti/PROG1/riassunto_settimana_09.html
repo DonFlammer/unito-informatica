@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S9 · Settimana 9: operazioni su array e matrici</title>
+<meta name="lezione" content="S9">
+<meta name="data" content="2026-11-25">
+<meta name="tipo" content="riassunto">
+<meta name="description" content="Riassunto della settimana 9 di Programmazione I (canale B): il laboratorio 07 sulle operazioni su array, con il modello dimensione-capacità e i quattro schemi, e la lezione 09A sulle matrici, dalla memoria ai cicli annidati, ai parametri e alle proprietà con «per ogni» ed «esiste».">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/riassunti/settimana_09.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#lab07-operazioni-su-array-lun-23-11"><span class="n">§1</span><span>Lab07 · Operazioni su array (lun 23/11)</span></a></li>
+<li><a href="#09a-matrici-memoria-cicli-parametri"><span class="n">§2</span><span>09A · Matrici: memoria, cicli, parametri</span></a></li>
+<li><a href="#09a-proprieta-con-due-sentinelle"><span class="n">§3</span><span>09A · Proprietà con due sentinelle</span></a></li>
+<li><a href="#esame"><span class="n">§4</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#domande"><span class="n">§5</span><span>Domande di ripasso</span></a></li>
+<li><a href="#quiz"><span class="n">§6</span><span>Quiz d&#39;esame</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Riassunti vicini">
+  <a class="vicina prec" href="riassunto_settimana_08.html" rel="prev" title="Settimana 8: la memoria dinamica"><span class="dir">← Riassunto precedente</span><span class="vt">Settimana 8: la memoria dinamica</span></a>
+  <a class="vicina succ" href="riassunto_settimana_10.html" rel="next" title="Settimana 10: matrici in laboratorio, ricorsione, ricerca binaria"><span class="dir">Riassunto successivo →</span><span class="vt">Settimana 10: matrici in laboratorio, ricorsione, ricerca binaria</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Riassunto settimanale</nav>
+      <p class="eyebrow">Riassunto settimanale · Programmazione I · Canale B · 23/11 – 27/11/2026</p>
+      <h1>Settimana 9: operazioni su array e matrici</h1>
+      <p class="lede">Due argomenti che all&#39;esame stanno nello stesso esercizio, quello iterativo. Il laboratorio mette ordine nelle operazioni su un array che cambia lunghezza; la lezione passa alle tabelle con righe e colonne, dove ogni indice ha il suo ciclo e ogni quantificatore la sua sentinella.</p>
+      <dl class="meta"><div><dt>Lezioni</dt><dd><a href="Lab07_operazioni_su_array.html">Lab07</a> lun 23/11 (turno B2) · <a href="09A_matrici.html">09A</a> mar 24/11 e mer 25/11</dd></div><div><dt>Tempo di ripasso</dt><dd>35 minuti</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:620px">
+<h2 id="tldr-title">La settimana in 6 punti</h2>
+<ul>
+<li>Un array con spazio di riserva ha due numeri: la <strong>dimensione</strong>, quanti elementi sono in uso, e la <strong>capacità</strong>, quanti ce ne stanno. Una funzione che cambia la dimensione la riceve con un puntatore.</li>
+<li>Quattro schemi sugli array: <strong>trasformazione</strong>, <strong>filtro</strong> in un secondo array, <strong>riduzione sul posto</strong>, <strong>duplicazione</strong> selettiva. Nella riduzione un indice legge e uno scrive.</li>
+<li>Un pezzo di array si indica con un <strong>intervallo semiaperto</strong>: <code>[left, right)</code> ha <code>right - left</code> elementi.</li>
+<li>Una <strong>matrice</strong> <code>int m[ROWS][COLS]</code> è una tabella: <code>m[i][j]</code> è riga <code>i</code>, colonna <code>j</code>. In memoria è una fila sola, riga dopo riga: <code>m[i][j]</code> sta al posto <code>i * COLS + j</code>.</li>
+<li>Si scorre con <strong>due cicli annidati</strong>, e si passa a una funzione mettendo <strong>prima le dimensioni</strong>: <code>(size_t rows, size_t cols, const int m[rows][cols])</code>.</li>
+<li>Una proprietà come «esiste una riga di soli zeri» è un «esiste» con dentro un «per ogni»: <strong>due sentinelle</strong>, quella interna dichiarata dentro il ciclo esterno.</li>
+</ul>
+</section>
+
+<div class="box neutro"><p class="box-label"><span>Nota · Le lezioni della settimana</span></p><p>Il laboratorio 07 del turno B2 è di lunedì 23/11. Le due lezioni di teoria, martedì 24/11 e mercoledì 25/11, sono tutte e due sulle slide 09A: sul Moodle del corso la settimana si intitola «Matrici». Dove sia finita la prima lezione non lo so, quindi il riassunto è diviso per argomento.</p>
+</div>
+
+
+<section id="lab07-operazioni-su-array-lun-23-11" aria-labelledby="h-lab07-operazioni-su-array-lun-23-11" style="--h:1420px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-lab07-operazioni-su-array-lun-23-11">Lab07 · Operazioni su array (lun 23/11)</h2></div>
+<p><strong>Dimensione e capacità.</strong> Un array dichiarato con 10 posti può averne in uso 6. La capacità è fissa; la dimensione cambia quando si aggiungono o si tolgono elementi. Per questo una funzione che la modifica riceve <code>size_t *pLen</code>, e una che la legge soltanto riceve <code>size_t len</code>.</p>
+<p><strong>I quattro schemi.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Schema</th><th>Che cosa fa</th><th>Indici</th></tr></thead><tbody><tr><td>Trasformazione</td><td>cambia ogni elemento sul posto</td><td>uno</td></tr>
+<tr><td>Filtro</td><td>copia in un secondo array gli elementi che passano un test</td><td>uno per leggere, uno per scrivere</td></tr>
+<tr><td>Riduzione sul posto</td><td>tiene nello stesso array solo quelli che passano il test</td><td>uno per leggere, uno per scrivere</td></tr>
+<tr><td>Duplicazione</td><td>copia in un secondo array raddoppiando alcuni elementi</td><td>due, e il secondo può avanzare di 2</td></tr></tbody></table></div>
+<p>Quando si scrive in un array con capacità limitata, la condizione del ciclo controlla anche il posto rimasto.</p>
+<p>La riduzione sul posto, con il criterio «maggiore o uguale alla soglia»:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> riduci(<span class="kw">int</span> a[], <span class="kw">size_t</span> *pLen, <span class="kw">int</span> soglia) {
+    <span class="kw">size_t</span> w = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> r = 0; r &lt; *pLen; r++) {
+        <span class="kw">if</span> (a[r] &gt;= soglia) {
+            a[w] = a[r];
+            w++;
+        }
+    }
+    *pLen = w;
+}</code></pre>
+<p>Su <code>{5, 1, 4, 2, 7}</code> con soglia 3 lascia <code>{5, 4, 7}</code> e porta la dimensione a 3. L&#39;indice <code>w</code> non supera mai <code>r</code>, quindi non si sovrascrive niente che debba ancora essere letto.</p>
+<p><strong>Stringhe.</strong> Lo stesso schema con due puntatori toglie caratteri da una stringa: uno legge fino al terminatore, l&#39;altro scrive, e alla fine si rimette <code>'\0'</code>. Togliendo le vocali, «informazione» diventa «nfrmzn».</p>
+<p><strong>Con lo heap</strong> il risultato ha la misura esatta: conta, alloca, copia, come nella settimana 8.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Un array ha capacità 8 e dimensione 5. Quanti elementi si possono ancora aggiungere? Quali sono gli indici validi?</span></summary><div class="ans"><p>Tre. Gli indici validi sono quelli degli elementi in uso, da 0 a 4: le caselle da 5 a 7 esistono, ma non contengono dati.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Dimensione con puntatore se la funzione la cambia.</li>
+<li>Riduzione sul posto: un indice legge, uno scrive, alla fine <code>*pLen = w</code>.</li>
+<li><code>[left, right)</code>: sinistro compreso, destro escluso, <code>right - left</code> elementi.</li>
+</ul>
+</div>
+</section>
+
+<section id="09a-matrici-memoria-cicli-parametri" aria-labelledby="h-09a-matrici-memoria-cicli-parametri" style="--h:1560px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-09a-matrici-memoria-cicli-parametri">09A · Matrici: memoria, cicli, parametri</h2></div>
+<p>Una matrice è una tabella con righe e colonne, ma la memoria è una fila di celle. Il disegno mostra come il C mette l&#39;una nell&#39;altra.</p>
+<figure class="grafico" id="grafico-1"><div class="g-quadro" style="aspect-ratio:560/291"><svg viewBox="0 0 560 291" role="img" aria-label="Una matrice con 2 righe e 3 colonne e, sotto, come sta in memoria: una fila sola, prima tutta la riga 0, in blu, poi tutta la riga 1, in ambra. L'elemento della riga 1 e della colonna 2 è il sesto della fila, al posto 1 · 3 + 2 = 5" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-1-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-1-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-1-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-1-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-1-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-1-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-1-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-1-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu" d="M179.2 78.35L246.4 78.35L246.4 33.58L179.2 33.58Z"/><path class="g-poligono g-blu" d="M246.4 78.35L313.6 78.35L313.6 33.58L246.4 33.58Z"/><path class="g-poligono g-blu" d="M313.6 78.35L380.8 78.35L380.8 33.58L313.6 33.58Z"/><path class="g-poligono g-ambra" d="M179.2 123.12L246.4 123.12L246.4 78.35L179.2 78.35Z"/><path class="g-poligono g-ambra" d="M246.4 123.12L313.6 123.12L313.6 78.35L246.4 78.35Z"/><path class="g-poligono g-ambra" d="M313.6 123.12L380.8 123.12L380.8 78.35L313.6 78.35Z"/><path class="g-poligono g-blu" d="M78.4 229.44L145.6 229.44L145.6 184.67L78.4 184.67Z"/><path class="g-poligono g-blu" d="M145.6 229.44L212.8 229.44L212.8 184.67L145.6 184.67Z"/><path class="g-poligono g-blu" d="M212.8 229.44L280 229.44L280 184.67L212.8 184.67Z"/><path class="g-poligono g-ambra" d="M280 229.44L347.2 229.44L347.2 184.67L280 184.67Z"/><path class="g-poligono g-ambra" d="M347.2 229.44L414.4 229.44L414.4 184.67L347.2 184.67Z"/><path class="g-poligono g-ambra g-pieno" d="M414.4 229.44L481.6 229.44L481.6 184.67L414.4 184.67Z"/><path class="g-linea g-grigio" d="M347.2 125.91L442.4 179.08" marker-end="url(#g-freccia-1-grigio)"/></svg><span class="g-et g-c g-testo g-blu" style="left:38.00%;top:19.23%">1</span><span class="g-et g-c g-testo g-blu" style="left:50.00%;top:19.23%">2</span><span class="g-et g-c g-testo g-blu" style="left:62.00%;top:19.23%">3</span><span class="g-et g-c g-testo g-ambra" style="left:38.00%;top:34.62%">4</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:34.62%">5</span><span class="g-et g-c g-testo g-ambra" style="left:62.00%;top:34.62%">6</span><span class="g-et g-c g-testo g-blu" style="left:21.00%;top:19.23%">riga 0</span><span class="g-et g-c g-testo g-ambra" style="left:21.00%;top:34.62%">riga 1</span><span class="g-et g-c g-testo g-blu" style="left:20.00%;top:71.15%">1</span><span class="g-et g-c g-testo g-blu" style="left:32.00%;top:71.15%">2</span><span class="g-et g-c g-testo g-blu" style="left:44.00%;top:71.15%">3</span><span class="g-et g-c g-testo g-ambra" style="left:56.00%;top:71.15%">4</span><span class="g-et g-c g-testo g-ambra" style="left:68.00%;top:71.15%">5</span><span class="g-et g-c g-testo g-ambra" style="left:80.00%;top:71.15%">6</span><span class="g-et g-c g-testo g-grigio" style="left:50.00%;top:90.38%">posti 0, 1, 2, 3, 4, 5</span></div><figcaption>Una matrice con 2 righe e 3 colonne e, sotto, come sta in memoria: una fila sola, prima tutta la riga 0, in blu, poi tutta la riga 1, in ambra. L&#39;elemento della riga 1 e della colonna 2 è il sesto della fila, al posto 1 · 3 + 2 = 5</figcaption></figure>
+<p><strong>Dichiarazione e accesso.</strong> <code>int m[ROWS][COLS];</code>, prima le righe e poi le colonne; gli indici partono da 0. La dichiarazione dice quante righe e colonne ci sono, l&#39;accesso quale elemento si vuole.</p>
+<p><strong>In memoria</strong> la matrice è una fila contigua, una riga dopo l&#39;altra. Nella formula <code>i * COLS + j</code> compare <code>COLS</code> e non <code>ROWS</code>: per trovare un elemento serve sapere quanto è lunga una riga. È il motivo per cui nei parametri il numero di colonne è obbligatorio. <code>int m[][]</code> non compila: gcc risponde <code>array type has incomplete element type 'int[]'</code>.</p>
+<p><strong>Due cicli annidati.</strong> Quello esterno sulle righe, quello interno sulle colonne. Scambiandoli si visita per colonne: gli stessi elementi, in un altro ordine.</p>
+<p><strong>Come parametro</strong>: <code>(size_t rows, size_t cols, const int m[rows][cols])</code>, con le dimensioni <strong>prima</strong> della matrice, perché servono a dichiararla. <code>const</code> quando la funzione legge soltanto.</p>
+<p><strong>Una riga è un array</strong>: <code>m[i]</code> si può passare a qualunque funzione che lavora su un array di <code>cols</code> elementi. Per una colonna non c&#39;è la stessa scorciatoia: si scorre con un ciclo su <code>r</code>, tenendo fermo <code>c</code>.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In <code>int a[4][5]</code>, a quale posto della fila in memoria sta <code>a[2][3]</code>? E quale elemento sta al posto 7?</span></summary><div class="ans"><p><code>a[2][3]</code> sta al posto <span class="katex" role="math" aria-label="2 \cdot 5 + 3 = 13"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">13</span></span></span></span>. Il posto 7 è <span class="katex" role="math" aria-label="1 \cdot 5 + 2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>: l&#39;elemento <code>a[1][2]</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>m[i][j]</code>: riga, poi colonna. Posto nella fila: <code>i * COLS + j</code>.</li>
+<li>Parametri: dimensioni prima, matrice dopo.</li>
+<li>gcc non controlla gli indici: uscire da una riga vuol dire leggere la riga dopo, o fuori dalla matrice.</li>
+</ul>
+</div>
+</section>
+
+<section id="09a-proprieta-con-due-sentinelle" aria-labelledby="h-09a-proprieta-con-due-sentinelle" style="--h:970px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-09a-proprieta-con-due-sentinelle">09A · Proprietà con due sentinelle</h2></div>
+<p>Gli schemi sono quelli degli array, uno per ciclo: accumulatore per la somma, sentinella per «per ogni» ed «esiste», parametro puntatore per restituire una posizione.</p>
+<p>Una frase con due quantificatori si traduce da fuori a dentro. «<strong>Esiste</strong> una riga in cui <strong>tutti</strong> gli elementi sono zero»:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> esisteRigaZeri(<span class="kw">size_t</span> rows, <span class="kw">size_t</span> cols, <span class="kw">const</span> <span class="kw">int</span> m[rows][cols]) {
+    <span class="kw">bool</span> trovata = <span class="kw">false</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; rows &amp;&amp; !trovata; i++) {
+        <span class="kw">bool</span> tuttiZero = <span class="kw">true</span>;
+        <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; cols &amp;&amp; tuttiZero; j++) {
+            <span class="kw">if</span> (m[i][j] != 0) {
+                tuttiZero = <span class="kw">false</span>;
+            }
+        }
+        <span class="kw">if</span> (tuttiZero) {
+            trovata = <span class="kw">true</span>;
+        }
+    }
+    <span class="kw">return</span> trovata;
+}</code></pre>
+<ul>
+<li>La sentinella dell&#39;«esiste» parte da <code>false</code> e il ciclo si ferma quando diventa <code>true</code>.</li>
+<li>La sentinella del «per ogni» parte da <code>true</code>, si ferma quando diventa <code>false</code>, e va <strong>dichiarata dentro il ciclo esterno</strong>: ogni riga ricomincia da capo.</li>
+<li>Niente <code>break</code>, una sola <code>return</code>: le condizioni dei cicli fanno tutto.</li>
+</ul>
+<p>Per «<strong>ogni</strong> riga contiene <strong>almeno uno</strong> zero» le due sentinelle si scambiano i ruoli: fuori «per ogni», dentro «esiste».</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In <code>esisteRigaZeri</code>, che cosa succede se <code>tuttiZero</code> viene dichiarata prima del ciclo esterno, una volta sola?</span></summary><div class="ans"><p>Dopo la prima riga che contiene un numero diverso da zero resta <code>false</code> per sempre: il ciclo interno non parte più, e la funzione ritorna <code>false</code> anche se più sotto c&#39;è una riga di soli zeri.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Un quantificatore, una sentinella, un ciclo.</li>
+<li>«Esiste»: parte <code>false</code>. «Per ogni»: parte <code>true</code>.</li>
+<li>La sentinella interna si azzera a ogni giro del ciclo esterno.</li>
+</ul>
+</div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:420px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<ul>
+<li><strong>Programmazione iterativa</strong>: l&#39;esercizio più frequente è una funzione su una matrice o su un array con una proprietà fatta di «per ogni» ed «esiste». Una sola <code>return</code>, niente <code>break</code>, <code>-Wall -Werror</code>.</li>
+<li><strong>Operazioni su array con dimensione e capacità</strong>: filtro e riduzione, con la dimensione restituita in un parametro puntatore.</li>
+<li><strong>Stato della memoria</strong>: dove sta <code>m[i][j]</code>, che cosa si legge uscendo da una riga.</li>
+<li><strong>Correttezza</strong>: un prototipo con le dimensioni dopo la matrice, o senza il numero di colonne, non compila.</li>
+<li>Appelli 2026/27: lunedì 25/01/2027 e giovedì 11/02/2027, alle 9:00.</li>
+</ul>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:560px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>Che differenza c&#39;è tra dimensione e capacità di un array?</span></summary><div class="ans"><p>La capacità è quanti elementi ci stanno, ed è fissa. La dimensione è quanti sono in uso, e cambia.</p>
+</div></details>
+<details class="qa"><summary><span>Nella riduzione sul posto, perché non si perde nessun elemento?</span></summary><div class="ans"><p>Perché l&#39;indice che scrive non supera mai quello che legge: si sovrascrivono solo posti già letti.</p>
+</div></details>
+<details class="qa"><summary><span>Dove sta in memoria l&#39;elemento <code>m[i][j]</code> di una matrice con <code>COLS</code> colonne?</span></summary><div class="ans"><p>Al posto <code>i * COLS + j</code> della fila contigua in cui sono messe le righe, una dopo l&#39;altra.</p>
+</div></details>
+<details class="qa"><summary><span>Perché nei parametri di una funzione le dimensioni vengono prima della matrice?</span></summary><div class="ans"><p>Perché il tipo della matrice, <code>m[rows][cols]</code>, usa quei due nomi, che devono essere già dichiarati.</p>
+</div></details>
+<details class="qa"><summary><span>Come si traduce in C «esiste una riga con tutti gli elementi pari»?</span></summary><div class="ans"><p>Con due cicli annidati e due sentinelle: fuori quella dell&#39;«esiste», che parte da <code>false</code>; dentro quella del «per ogni», che parte da <code>true</code> ed è dichiarata dentro il ciclo esterno.</p>
+</div></details></div>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:2400px">
+<div class="sec-head"><span class="sec-num">§6</span><h2 id="h-quiz">Quiz d&#39;esame</h2><span class="slides">come all'esame</span></div>
+<p>L&#39;esame di Programmazione I non ha domande a crocette. Ha due esercizi di teoria su CodeRunner, «correttezza» e «stato della memoria», e tre di programmazione. Le domande qui sotto sono <strong>sul modello</strong> di questi esercizi, con gli argomenti della settimana. Ho compilato e provato tutto il codice con gcc 16.1 e <code>-Wall -Werror</code>.</p>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="numerica"><div class="q-testo">Sul modello dello stato della memoria. In <code>int m[3][3] = {{1,2,3},{4,5,6},{7,8,9}};</code>, a quale posto della fila in memoria sta <code>m[2][1]</code>, contando da 0?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="7" data-toll="1e-9"><span class="q-giusto" hidden>7</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><span class="katex" role="math" aria-label="2 \cdot 3 + 1 = 7"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">7</span></span></span></span>: due righe intere prima, poi un elemento. Lì c&#39;è il valore 8.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della correttezza. Quale prototipo compila e permette di passare una matrice di qualunque dimensione?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(const int m[rows][cols], size_t rows, size_t cols);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(const int m[][], size_t rows, size_t cols);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(size_t rows, size_t cols, const int m);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(size_t rows, size_t cols, const int m[rows][cols]);</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>void fn(size_t rows, size_t cols, const int m[rows][]);</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Le dimensioni vanno dichiarate prima di essere usate nel tipo della matrice. La più insidiosa è <code>void fn(const int m[rows][cols], size_t rows, size_t cols);</code>: ha tutto, ma nell&#39;ordine sbagliato, e <code>rows</code> non è ancora dichiarato quando serve.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della programmazione iterativa. La funzione <code>esisteRigaZeri</code> del riassunto riceve la matrice con le righe <code>{1, 0}</code>, <code>{0, 0}</code>, <code>{3, 4}</code>. Che cosa ritorna, e dopo aver guardato quante righe?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>true</code>, dopo una riga</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>false</code>, dopo due righe</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>true</code>, dopo due righe</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>true</code>, dopo tre righe</span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>false</code>, dopo tre righe</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La riga di indice 1 è di soli zeri: <code>trovata</code> diventa <code>true</code> e la condizione <code>!trovata</code> ferma il ciclo esterno. La più insidiosa è «<code>true</code>, dopo tre righe»: senza <code>&amp;&amp; !trovata</code> nella condizione il risultato sarebbe lo stesso, ma la funzione guarderebbe anche la terza riga.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Sul modello della programmazione iterativa. Nella matrice <code>{{1,2,3},{4,5,6},{7,8,9}}</code>, quanto vale la somma degli elementi <code>m[i][i]</code>?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="15" data-toll="1e-9"><span class="q-giusto" hidden>15</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Sono 1, 5 e 9: la diagonale. Basta un ciclo solo, perché i due indici sono uguali.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Sul modello della programmazione iterativa. La funzione <code>riduci</code> del riassunto riceve <code>{5, 1, 4, 2, 7}</code> con dimensione 5 e soglia 3. Quanto vale la dimensione alla fine?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="3" data-toll="1e-9"><span class="q-giusto" hidden>3</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Restano 5, 4 e 7, nei primi tre posti. Provato.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della correttezza. In <code>riduci</code>, perché la dimensione è un parametro <code>size_t *pLen</code> e non <code>size_t len</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-5" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché la funzione la cambia, e il chiamante deve vedere il valore nuovo</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché così la funzione può cambiare la capacità</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché un puntatore occupa meno memoria</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché <code>size_t</code> non si può passare per valore</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">perché l&#39;array è passato per valore e la dimensione no</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Un parametro passato per valore è una copia: cambiarlo non avrebbe effetto fuori. La più insidiosa è «perché così la funzione può cambiare la capacità»: la capacità è fissata dalla dichiarazione dell&#39;array e nessuna funzione la cambia.</div></li>
+<li class="q" data-tipo="numerica"><div class="q-testo">Sul modello dello stato della memoria. Quanti elementi ha l&#39;intervallo semiaperto di indici <code>[2, 6)</code>?</div><div class="q-numero"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="La tua risposta" aria-label="Risposta numerica" data-valore="4" data-toll="1e-9"><span class="q-giusto" hidden>4</span></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Gli indici 2, 3, 4 e 5: <span class="katex" role="math" aria-label="6 - 2 = 4"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>. Il destro è escluso.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della programmazione iterativa. Una funzione toglie sul posto le vocali da una stringa, con un puntatore che legge e uno che scrive. Che cosa resta di <code>&quot;informazione&quot;</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;nfrmzn&quot;</code> seguito dalle vecchie lettere, perché il terminatore non si sposta</span></label><label class="opz"><input type="radio" name="q1-7" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;nfrmzn&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;nfrmzne&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;ioaioe&quot;</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>&quot;infrmzn&quot;</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Restano le sei consonanti, e la funzione scrive <code>'\0'</code> dopo l&#39;ultima. La più insidiosa è quella con le vecchie lettere in coda: succede davvero se ci si dimentica di rimettere il terminatore.</div></li></ol></div>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Le lezioni complete: <a href="Lab07_operazioni_su_array.html">Laboratorio 07 · Operazioni su array</a> e <a href="09A_matrici.html">09A · Matrici</a>, con gli esempi, i disegni e gli esercizi.</li>
+<li>Slide di E. G. Amparore «Lab07 - Operazioni su array» e «09A Matrici», canale B, A.A. 2026/27; pagina Moodle del corso per le date.</li>
+<li>Le domande del quiz sono di questi appunti, sul modello degli esercizi d&#39;esame; il codice è compilato con gcc 16.1 e <code>-Wall -Werror</code> ed eseguito.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

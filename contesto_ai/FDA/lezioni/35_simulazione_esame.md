@@ -104,7 +104,7 @@ La preparazione: il tempo avanzava. Si guarda quali quattro quiz sono andati mal
 | 2 | il numero 3,625 in virgola fissa e in virgola mobile a 8 bit; in quale delle due c'è troncamento | [lezione 03](03_interi_con_segno_virgola_mobile.html) |
 | 3 | il valore di una formula con due frecce, riga per riga | [lezione 07](07_condizionali_equivalenza_logica.html) |
 | 4 | sette proprietà di una relazione su cinque elementi | lezioni [22](22_funzioni_sequenze_stringhe.html), [23](23_stringhe_concatenazione_relazioni.html), [34](34_ripasso_relazioni_ordine_equivalenza.html) |
-| 5 | quali formule hanno una tabella di verità data | [lezione 05](05_esercizi_circuiti_rappresentazioni.html) |
+| 5 | quali formule hanno una tabella di verità data | lezioni [05](05_esercizi_circuiti_rappresentazioni.html) e [26](26_forme_normali_porte_complete.html) |
 | 6 | un circuito: è combinatorio? Quali formule lo descrivono? | lezioni [05](05_esercizi_circuiti_rappresentazioni.html) e [12](12_esercizi_logica.html) |
 | 7 | una macchina a stati finiti con quattro stati: uscite, e se è un automa | [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) |
 | 8 | quali stringhe genera una grammatica di parole palindrome | [lezione 30](30_automi_linguaggi_grammatiche.html) |
@@ -181,12 +181,12 @@ Nel programma di quest'anno ci sono argomenti che in quelle diciotto domande non
 | funzioni iniettive e suriettive sulle stringhe, sequenze, sommatorie | lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html) |
 | transitività, ordini parziali e totali | [34](34_ripasso_relazioni_ordine_equivalenza.html) |
 | deduzioni nelle algebre di Boole | [25](25_algebre_boole_deduzioni_equazionali.html) |
+| maxtermini, insiemi completi di porte, NAND e NOR | [26](26_forme_normali_porte_complete.html) |
+| semisommatore, sommatore completo, unità logico-aritmetica | lezioni [27](27_sommatori_alu.html) e [28](28_alu_sottrazione_confronto.html) |
 | da automa a grammatica, automi non deterministici, costruzione dei sottoinsiemi | lezioni [31](31_grammatiche_regolari_automi_non_deterministici.html) e [32](32_automi_deterministici_non_deterministici.html) |
 | principio del minimo | [33](33_principio_minimo_ripasso_induzione_invarianti.html) |
 
 Per ognuno di questi il modello di domanda è nella sezione «Verso l'esame» della lezione, e sulla pagina d'esame di Moodle ci sono i quiz di ripasso divisi per lezione, che il docente indica come la preparazione vera.
-
-Mancano anche, in questi appunti, le lezioni 27, 28 e 29 del docente, quelle tra le algebre di Boole e i circuiti sequenziali: non ne ho il diario e non le ho scritte.
 
 ::: prova All'esame trovi: «L'unione di due relazioni transitive è sempre transitiva?». Nelle simulazioni non c'era. In quale lezione è la risposta, e qual è?
 Nella lezione 34. No: $\{(1,2)\}$ e $\{(2,3)\}$ sono transitive, la loro unione no, perché manca $(1,3)$.

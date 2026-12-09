@@ -39,7 +39,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, prevista per giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula va diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
 >
-> **Mancano tre lezioni.** Le lezioni 27, 28 e 29 del docente, che qui sarebbero la 26, la 27 e la 28, non ci sono: di quelle non ho il diario.
+> **Le lezioni prima di questa.** Il semisommatore e il sommatore completo, che qui servono per il sommatore seriale, sono nella [lezione 27](27_sommatori_alu.html); le porte NAND e NOR nella [lezione 26](26_forme_normali_porte_complete.html).
 >
 > **Canali A e C.** Il libro e l'esame sono gli stessi. Il canale A (Cardone) segue le proprie note; l'ordine degli argomenti può essere diverso.
 >

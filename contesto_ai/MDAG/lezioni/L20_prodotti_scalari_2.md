@@ -383,8 +383,8 @@ Il segno del prodotto scalare decide il tipo di angolo, perché le lunghezze son
 
 ```grafico
 titolo: $v = (1, 0)$ e $w = (-1, \sqrt 3)$: $\cos\vartheta = -\frac12$, quindi $\vartheta = \frac{2\pi}{3}$ (ottuso)
-x: -2 2
-y: -0.5 2
+x: -2.4 2.4
+y: -0.5 2.4
 vettore: 1 0 | accento | spesso | $v$ | s
 vettore: -1 sqrt(3) | blu | spesso | $w$ | no
 arco: 0 0 0.45 0 2pi/3 | ambra | $\vartheta$

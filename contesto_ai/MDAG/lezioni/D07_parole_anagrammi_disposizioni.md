@@ -52,7 +52,7 @@ x: 0 10
 y: 0 6
 assi: no
 griglia: no
-punto: 1 3 | grigio | "inizio" | o
+punto: 1 3 | grigio | "inizio" | n
 segmento: 1 3 4.5 4.5 | blu
 segmento: 1 3 4.5 1.5 | blu
 punto: 4.5 4.5 | blu | "pasta" | n

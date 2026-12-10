@@ -101,7 +101,7 @@ Guarda la figura. Le frecce chiare sono i vettori che entrano, quelle scure i ve
 
 ```grafico
 titolo: $A = \begin{pmatrix} 3 & 4 \\ 0 & 2 \end{pmatrix}$: $e_1$ e $(-4, 1)$ restano sulla loro retta, $e_2$ no
-x: -9 5
+x: -10 6.4
 y: -2 4
 retta: 0 0 1 0 | accento | tratteggio | sottile
 retta: 0 0 -4 1 | viola | tratteggio | sottile

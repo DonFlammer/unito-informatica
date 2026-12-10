@@ -124,8 +124,9 @@ freccia: 5.2 3.5 2.9 2.6 | blu
 freccia: 7.4 3.5 5.7 2.6 | ambra
 freccia: 5.2 2.0 2.9 1.1 | ambra
 freccia: 7.4 2.0 5.7 1.1 | verde
-testo: 10.2 2.3 | verde | "ultimo resto non nullo"
-testo: 10.2 0.8 | grigio | "resto 0: fine"
+testo: 10.4 2.55 | verde | "ultimo resto"
+testo: 10.4 2.05 | verde | "non nullo"
+testo: 10.4 0.8 | grigio | "resto 0: fine"
 ```
 
 **Perché finisce sempre.** I resti di una divisione euclidea sono minori del divisore e non negativi. Nella catena ogni resto diventa il divisore della riga dopo, quindi i resti calano: $24 > 6 > 0$. Una fila di interi non negativi che cala a ogni passo arriva a zero.

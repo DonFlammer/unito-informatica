@@ -225,7 +225,7 @@ Un prodotto di quattro numeri si può calcolare in ordini diversi, secondo dove 
 ```grafico
 titolo: Due modi di moltiplicare quattro fattori. A sinistra (a1·a2)·(a3·a4): due prodotti in basso e uno in cima. A destra ((a1·a2)·a3)·a4: tre prodotti in fila. Ogni cerchio è un prodotto: sono 3 in tutti e due i modi
 x: 0 12.4
-y: 0 4.6
+y: 0 5.0
 assi: no
 griglia: no
 proporzioni: libere

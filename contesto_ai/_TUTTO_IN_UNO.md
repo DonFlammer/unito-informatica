@@ -40057,7 +40057,7 @@ testo: 3.2 2.9 | accento | "x qualsiasi"
 testo: 3.2 4.3 | blu | "A"
 testo: 9.2 4.4 | verde | "B"
 freccia: 4.3 2.3 8.0 2.3 | grigio
-testo: 6.2 2.75 | grigio | "definizioni, ipotesi"
+testo: 6.2 1.8 | grigio | "definizioni, ipotesi"
 punto: 9.2 2.3 | accento
 testo: 9.2 2.9 | accento | "x"
 ```
@@ -60538,7 +60538,7 @@ x: 0 10
 y: 0 6
 assi: no
 griglia: no
-punto: 1 3 | grigio | "inizio" | o
+punto: 1 3 | grigio | "inizio" | n
 segmento: 1 3 4.5 4.5 | blu
 segmento: 1 3 4.5 1.5 | blu
 punto: 4.5 4.5 | blu | "pasta" | n
@@ -71976,7 +71976,7 @@ Moltiplicando l'unità immaginaria per sé stessa più volte, i risultati si rip
 Arrivati a $i^4 = 1$ tutto ricomincia. Nel piano i quattro valori sono i punti a distanza 1 dall'origine sugli assi, e ogni moltiplicazione per $i$ passa al successivo in senso antiorario.
 
 ```grafico
-titolo: Le potenze di $i$ girano su quattro punti: $1$, $i$, $-1$, $-i$. Poi ricominciano
+titolo: Le potenze di $i$ girano su quattro punti: $1$, $i$, $-1$, $-i$. Poi ricominciano: $i^4 = 1$, $i^5 = i$, e così via
 x: -2.4 2.4
 y: -1.8 1.8
 nomi: $\operatorname{Re}$ $\operatorname{Im}$
@@ -71985,10 +71985,10 @@ arco: 0 0 1.25 0.2 1.37 | ambra
 arco: 0 0 1.25 1.77 2.94 | ambra
 arco: 0 0 1.25 3.34 4.51 | ambra
 arco: 0 0 1.25 4.91 6.08 | ambra
-punto: 1 0 | accento | $i^0 = i^4 = 1$ | ne
-punto: 0 1 | blu | $i^1 = i^5 = i$ | ne
-punto: -1 0 | viola | $i^2 = i^6 = -1$ | no
-punto: 0 -1 | verde | $i^3 = i^7 = -i$ | se
+punto: 1 0 | accento | $i^4 = 1$ | ne
+punto: 0 1 | blu | $i^1 = i$ | ne
+punto: -1 0 | viola | $i^2 = -1$ | no
+punto: 0 -1 | verde | $i^3 = -i$ | se
 ```
 
 Per un esponente grande conta solo il resto della divisione per 4, perché ogni gruppo di quattro fattori vale $i^4 = 1$. Per esempio $15 = 4 \cdot 3 + 3$, quindi $i^{15} = i^3 = -i$.
@@ -73658,7 +73658,7 @@ Guarda la figura: l'arco giallo del prodotto è lungo quanto i due archi degli a
 ```grafico
 titolo: Il prodotto $(1 + i)(\sqrt 3 + i)$: gli angoli $\frac\pi4$ e $\frac\pi6$ si sommano in $\frac{5\pi}{12}$, i moduli $\sqrt 2$ e $2$ si moltiplicano in $2\sqrt 2$
 x: -0.6 3
-y: -0.4 3
+y: -0.4 3.4
 nomi: $\operatorname{Re}$ $\operatorname{Im}$
 arco: 0 0 0.45 0 pi/4 | accento
 arco: 0 0 0.7 0 pi/6 | blu
@@ -78058,7 +78058,7 @@ retta: 0 1 -1.5 -2 | rosa | tratteggio | $y = 2x + 1$ | o
 punto: 0 0 | accento | $O$ | se
 punto: 0 1 | rosa | $(0, 1)$ | o
 punto: 1 3 | rosa | $(1, 3)$ | o
-punto: 1 4 | ambra | $(1, 4)$ | no
+punto: 1 4 | ambra | $(1, 4)$ | n
 ```
 
 ### I tre controlli
@@ -84728,8 +84728,8 @@ Due rette sullo stesso foglio possono stare in tre modi.
 
 ```grafico
 titolo: $x + y = 5$ e $x - y = 1$ si incontrano in un punto: una sola soluzione, $(3, 2)$
-x: -1 6
-y: -2 5
+x: -1 6.8
+y: -2 5.8
 retta: 0 5 4.5 0.5 | accento | $x + y = 5$ | ne
 retta: 1 0 4 3 | blu | $x - y = 1$ | se
 punto: 3 2 | ambra | $(3, 2)$ | e
@@ -91702,7 +91702,7 @@ Guarda la figura. Le frecce chiare sono i vettori che entrano, quelle scure i ve
 
 ```grafico
 titolo: $A = \begin{pmatrix} 3 & 4 \\ 0 & 2 \end{pmatrix}$: $e_1$ e $(-4, 1)$ restano sulla loro retta, $e_2$ no
-x: -9 5
+x: -10 6.4
 y: -2 4
 retta: 0 0 1 0 | accento | tratteggio | sottile
 retta: 0 0 -4 1 | viola | tratteggio | sottile
@@ -96747,8 +96747,8 @@ Il segno del prodotto scalare decide il tipo di angolo, perché le lunghezze son
 
 ```grafico
 titolo: $v = (1, 0)$ e $w = (-1, \sqrt 3)$: $\cos\vartheta = -\frac12$, quindi $\vartheta = \frac{2\pi}{3}$ (ottuso)
-x: -2 2
-y: -0.5 2
+x: -2.4 2.4
+y: -0.5 2.4
 vettore: 1 0 | accento | spesso | $v$ | s
 vettore: -1 sqrt(3) | blu | spesso | $w$ | no
 arco: 0 0 0.45 0 2pi/3 | ambra | $\vartheta$

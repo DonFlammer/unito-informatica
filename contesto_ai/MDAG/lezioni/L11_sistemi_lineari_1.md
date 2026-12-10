@@ -193,8 +193,8 @@ Due rette sullo stesso foglio possono stare in tre modi.
 
 ```grafico
 titolo: $x + y = 5$ e $x - y = 1$ si incontrano in un punto: una sola soluzione, $(3, 2)$
-x: -1 6
-y: -2 5
+x: -1 6.8
+y: -2 5.8
 retta: 0 5 4.5 0.5 | accento | $x + y = 5$ | ne
 retta: 1 0 4 3 | blu | $x - y = 1$ | se
 punto: 3 2 | ambra | $(3, 2)$ | e

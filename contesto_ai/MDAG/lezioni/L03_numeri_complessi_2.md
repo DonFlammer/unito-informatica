@@ -431,7 +431,7 @@ Guarda la figura: l'arco giallo del prodotto è lungo quanto i due archi degli a
 ```grafico
 titolo: Il prodotto $(1 + i)(\sqrt 3 + i)$: gli angoli $\frac\pi4$ e $\frac\pi6$ si sommano in $\frac{5\pi}{12}$, i moduli $\sqrt 2$ e $2$ si moltiplicano in $2\sqrt 2$
 x: -0.6 3
-y: -0.4 3
+y: -0.4 3.4
 nomi: $\operatorname{Re}$ $\operatorname{Im}$
 arco: 0 0 0.45 0 pi/4 | accento
 arco: 0 0 0.7 0 pi/6 | blu

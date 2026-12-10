@@ -164,7 +164,7 @@ retta: 0 1 -1.5 -2 | rosa | tratteggio | $y = 2x + 1$ | o
 punto: 0 0 | accento | $O$ | se
 punto: 0 1 | rosa | $(0, 1)$ | o
 punto: 1 3 | rosa | $(1, 3)$ | o
-punto: 1 4 | ambra | $(1, 4)$ | no
+punto: 1 4 | ambra | $(1, 4)$ | n
 ```
 
 ### I tre controlli

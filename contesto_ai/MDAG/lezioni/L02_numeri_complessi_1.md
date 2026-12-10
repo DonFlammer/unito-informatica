@@ -206,7 +206,7 @@ Moltiplicando l'unità immaginaria per sé stessa più volte, i risultati si rip
 Arrivati a $i^4 = 1$ tutto ricomincia. Nel piano i quattro valori sono i punti a distanza 1 dall'origine sugli assi, e ogni moltiplicazione per $i$ passa al successivo in senso antiorario.
 
 ```grafico
-titolo: Le potenze di $i$ girano su quattro punti: $1$, $i$, $-1$, $-i$. Poi ricominciano
+titolo: Le potenze di $i$ girano su quattro punti: $1$, $i$, $-1$, $-i$. Poi ricominciano: $i^4 = 1$, $i^5 = i$, e così via
 x: -2.4 2.4
 y: -1.8 1.8
 nomi: $\operatorname{Re}$ $\operatorname{Im}$
@@ -215,10 +215,10 @@ arco: 0 0 1.25 0.2 1.37 | ambra
 arco: 0 0 1.25 1.77 2.94 | ambra
 arco: 0 0 1.25 3.34 4.51 | ambra
 arco: 0 0 1.25 4.91 6.08 | ambra
-punto: 1 0 | accento | $i^0 = i^4 = 1$ | ne
-punto: 0 1 | blu | $i^1 = i^5 = i$ | ne
-punto: -1 0 | viola | $i^2 = i^6 = -1$ | no
-punto: 0 -1 | verde | $i^3 = i^7 = -i$ | se
+punto: 1 0 | accento | $i^4 = 1$ | ne
+punto: 0 1 | blu | $i^1 = i$ | ne
+punto: -1 0 | viola | $i^2 = -1$ | no
+punto: 0 -1 | verde | $i^3 = -i$ | se
 ```
 
 Per un esponente grande conta solo il resto della divisione per 4, perché ogni gruppo di quattro fattori vale $i^4 = 1$. Per esempio $15 = 4 \cdot 3 + 3$, quindi $i^{15} = i^3 = -i$.

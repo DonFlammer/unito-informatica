@@ -227,7 +227,7 @@ testo: 3.2 2.9 | accento | "x qualsiasi"
 testo: 3.2 4.3 | blu | "A"
 testo: 9.2 4.4 | verde | "B"
 freccia: 4.3 2.3 8.0 2.3 | grigio
-testo: 6.2 2.75 | grigio | "definizioni, ipotesi"
+testo: 6.2 1.8 | grigio | "definizioni, ipotesi"
 punto: 9.2 2.3 | accento
 testo: 9.2 2.9 | accento | "x"
 ```

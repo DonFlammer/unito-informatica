@@ -44789,8 +44789,8 @@ assi: no
 griglia: no
 segmento: 6 0.1 6 6.9 | grigio | sottile
 segmento: 0.2 3.5 11.8 3.5 | grigio | sottile
-testo: 3 6.55 | verde | "simmetrica: sì"
-testo: 3 6 | verde | "antisimmetrica: sì"
+testo: 3 6.6 | verde | "simmetrica: sì"
+testo: 3 5.85 | verde | "antisimmetrica: sì"
 cerchio: 1.2 4.55 0.1 | blu | spesso
 testo: 1.2 4 | blu | "a"
 cerchio: 3 4.55 0.1 | blu | spesso
@@ -44803,8 +44803,8 @@ arco: 3.000 4.950 0.4 5.376 10.332 | ambra
 freccia: 2.754 4.635 2.877 4.592 | ambra
 arco: 4.800 4.950 0.4 5.376 10.332 | ambra
 freccia: 4.554 4.635 4.677 4.592 | ambra
-testo: 9 6.55 | verde | "simmetrica: sì"
-testo: 9 6 | rosa | "antisimmetrica: no"
+testo: 9 6.6 | verde | "simmetrica: sì"
+testo: 9 5.85 | rosa | "antisimmetrica: no"
 cerchio: 7.2 4.55 0.1 | blu | spesso
 testo: 7.2 4 | blu | "a"
 cerchio: 9 4.55 0.1 | blu | spesso
@@ -44813,8 +44813,8 @@ cerchio: 10.8 4.55 0.1 | blu | spesso
 testo: 10.8 4 | blu | "c"
 freccia: 7.40 4.72 8.80 4.72 | ambra
 freccia: 8.80 4.38 7.40 4.38 | ambra
-testo: 3 3.05 | rosa | "simmetrica: no"
-testo: 3 2.5 | verde | "antisimmetrica: sì"
+testo: 3 3.1 | rosa | "simmetrica: no"
+testo: 3 2.35 | verde | "antisimmetrica: sì"
 cerchio: 1.2 1.05 0.1 | blu | spesso
 testo: 1.2 0.5 | blu | "a"
 cerchio: 3 1.05 0.1 | blu | spesso
@@ -44822,8 +44822,8 @@ testo: 3 0.5 | blu | "b"
 cerchio: 4.8 1.05 0.1 | blu | spesso
 testo: 4.8 0.5 | blu | "c"
 freccia: 1.40 1.05 2.80 1.05 | ambra
-testo: 9 3.05 | rosa | "simmetrica: no"
-testo: 9 2.5 | rosa | "antisimmetrica: no"
+testo: 9 3.1 | rosa | "simmetrica: no"
+testo: 9 2.35 | rosa | "antisimmetrica: no"
 cerchio: 7.2 1.05 0.1 | blu | spesso
 testo: 7.2 0.5 | blu | "a"
 cerchio: 9 1.05 0.1 | blu | spesso
@@ -64881,8 +64881,9 @@ freccia: 5.2 3.5 2.9 2.6 | blu
 freccia: 7.4 3.5 5.7 2.6 | ambra
 freccia: 5.2 2.0 2.9 1.1 | ambra
 freccia: 7.4 2.0 5.7 1.1 | verde
-testo: 10.2 2.3 | verde | "ultimo resto non nullo"
-testo: 10.2 0.8 | grigio | "resto 0: fine"
+testo: 10.4 2.55 | verde | "ultimo resto"
+testo: 10.4 2.05 | verde | "non nullo"
+testo: 10.4 0.8 | grigio | "resto 0: fine"
 ```
 
 **Perché finisce sempre.** I resti di una divisione euclidea sono minori del divisore e non negativi. Nella catena ogni resto diventa il divisore della riga dopo, quindi i resti calano: $24 > 6 > 0$. Una fila di interi non negativi che cala a ogni passo arriva a zero.
@@ -65485,7 +65486,7 @@ Per 84 e 360: $84 = 2^2 \cdot 3 \cdot 7$ e $360 = 2^3 \cdot 3^2 \cdot 5$. In com
 ```grafico
 titolo: I fattori primi di 84 (cerchio blu) e di 360 (cerchio ambra), ognuno scritto tante volte quante compare. Nella parte comune ci sono 2, 2 e 3: il massimo comun divisore è 2 · 2 · 3 = 12. Tutti i fattori insieme, contati una volta, danno il minimo comune multiplo: 7 · 12 · 30 = 2520
 x: 0 12.4
-y: 0 5.0
+y: 0 5.4
 assi: no
 griglia: no
 cerchio: 4.7 2.4 2.2 | blu

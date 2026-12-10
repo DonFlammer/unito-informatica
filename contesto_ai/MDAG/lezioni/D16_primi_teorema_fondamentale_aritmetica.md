@@ -234,7 +234,7 @@ Per 84 e 360: $84 = 2^2 \cdot 3 \cdot 7$ e $360 = 2^3 \cdot 3^2 \cdot 5$. In com
 ```grafico
 titolo: I fattori primi di 84 (cerchio blu) e di 360 (cerchio ambra), ognuno scritto tante volte quante compare. Nella parte comune ci sono 2, 2 e 3: il massimo comun divisore è 2 · 2 · 3 = 12. Tutti i fattori insieme, contati una volta, danno il minimo comune multiplo: 7 · 12 · 30 = 2520
 x: 0 12.4
-y: 0 5.0
+y: 0 5.4
 assi: no
 griglia: no
 cerchio: 4.7 2.4 2.2 | blu

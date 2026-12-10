@@ -558,8 +558,8 @@ assi: no
 griglia: no
 segmento: 6 0.1 6 6.9 | grigio | sottile
 segmento: 0.2 3.5 11.8 3.5 | grigio | sottile
-testo: 3 6.55 | verde | "simmetrica: sì"
-testo: 3 6 | verde | "antisimmetrica: sì"
+testo: 3 6.6 | verde | "simmetrica: sì"
+testo: 3 5.85 | verde | "antisimmetrica: sì"
 cerchio: 1.2 4.55 0.1 | blu | spesso
 testo: 1.2 4 | blu | "a"
 cerchio: 3 4.55 0.1 | blu | spesso
@@ -572,8 +572,8 @@ arco: 3.000 4.950 0.4 5.376 10.332 | ambra
 freccia: 2.754 4.635 2.877 4.592 | ambra
 arco: 4.800 4.950 0.4 5.376 10.332 | ambra
 freccia: 4.554 4.635 4.677 4.592 | ambra
-testo: 9 6.55 | verde | "simmetrica: sì"
-testo: 9 6 | rosa | "antisimmetrica: no"
+testo: 9 6.6 | verde | "simmetrica: sì"
+testo: 9 5.85 | rosa | "antisimmetrica: no"
 cerchio: 7.2 4.55 0.1 | blu | spesso
 testo: 7.2 4 | blu | "a"
 cerchio: 9 4.55 0.1 | blu | spesso
@@ -582,8 +582,8 @@ cerchio: 10.8 4.55 0.1 | blu | spesso
 testo: 10.8 4 | blu | "c"
 freccia: 7.40 4.72 8.80 4.72 | ambra
 freccia: 8.80 4.38 7.40 4.38 | ambra
-testo: 3 3.05 | rosa | "simmetrica: no"
-testo: 3 2.5 | verde | "antisimmetrica: sì"
+testo: 3 3.1 | rosa | "simmetrica: no"
+testo: 3 2.35 | verde | "antisimmetrica: sì"
 cerchio: 1.2 1.05 0.1 | blu | spesso
 testo: 1.2 0.5 | blu | "a"
 cerchio: 3 1.05 0.1 | blu | spesso
@@ -591,8 +591,8 @@ testo: 3 0.5 | blu | "b"
 cerchio: 4.8 1.05 0.1 | blu | spesso
 testo: 4.8 0.5 | blu | "c"
 freccia: 1.40 1.05 2.80 1.05 | ambra
-testo: 9 3.05 | rosa | "simmetrica: no"
-testo: 9 2.5 | rosa | "antisimmetrica: no"
+testo: 9 3.1 | rosa | "simmetrica: no"
+testo: 9 2.35 | rosa | "antisimmetrica: no"
 cerchio: 7.2 1.05 0.1 | blu | spesso
 testo: 7.2 0.5 | blu | "a"
 cerchio: 9 1.05 0.1 | blu | spesso

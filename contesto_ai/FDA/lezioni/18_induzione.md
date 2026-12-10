@@ -82,7 +82,7 @@ poligono: 8.8 1.0 10.6 1.0 10.6 2.0 8.8 2.0 | blu | pieno
 testo: 9.7 1.5 | blu | "S(4)"
 freccia: 10.7 1.5 11.5 1.5 | ambra
 testo: 11.9 1.5 | grigio | "…"
-testo: 1.3 0.5 | verde | "passo base"
+testo: 1.6 0.5 | verde | "passo base"
 testo: 6.9 2.5 | ambra | "passo induttivo: da ognuna alla successiva"
 ```
 
@@ -208,9 +208,11 @@ segmento: 3.2 3.4 7.2 3.4 | grigio | sottile
 segmento: 3.2 4.4 7.2 4.4 | grigio
 segmento: 5.2 0.4 5.2 4.4 | blu | spesso
 segmento: 3.2 2.4 7.2 2.4 | blu | spesso
-testo: 1.6 3.9 | rosa | "quadretto mancante"
-testo: 9.4 2.4 | ambra | "tromino al centro"
-testo: 9.4 0.9 | blu | "quattro scacchiere 2 × 2"
+testo: 1.6 4.15 | rosa | "quadretto"
+testo: 1.6 3.65 | rosa | "mancante"
+testo: 9.8 2.4 | ambra | "tromino al centro"
+testo: 9.8 1.15 | blu | "quattro"
+testo: 9.8 0.65 | blu | "scacchiere 2 × 2"
 ```
 
 > [!ESEMPIO] · Ogni scacchiera difettosa $2^n \times 2^n$ si ricopre con i tromini

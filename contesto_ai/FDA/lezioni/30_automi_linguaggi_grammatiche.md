@@ -2,6 +2,7 @@
 corso: FDA
 lezione: "30"
 titolo: "Automi a stati finiti, linguaggi e grammatiche"
+data: 2026-12-11
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 30 · Libro, parte 2, §12.2–12.3
 derivazioni: si
@@ -18,7 +19,7 @@ materiale: libro
 scheda:
   Libro: Johnsonbaugh, parte 2, §12.2 e §12.3 (fino alla definizione 12.3.16)
   Docente: Stefano Berardi · canale B · A.A. 2026/27
-  Lezione: prevista per venerdì 11/12, 11–13
+  Lezione: venerdì 11/12, 11–13
   Tempo di studio: 2 ore e mezza
 fonte: >-
   Diario delle lezioni del canale B (lezione 31 del docente); risposte ufficiali alle domande di ripasso e agli
@@ -38,7 +39,7 @@ genera_html: true
 - Tre tipi, dal più libero al più vincolato: **dipendente dal contesto**, **libera dal contesto**, **regolare**. In una grammatica regolare ogni produzione scrive un terminale, seguito al più da un non terminale, oppure la stringa vuota.
 
 > [!CANALI]
-> **Canale B.** È la lezione 31 del docente, la 30 di questi appunti, prevista per venerdì 11/12, dalle 11 alle 13. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) sulle macchine a stati finiti, e le stringhe delle lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html).
+> **Canale B.** È la lezione 31 del docente, la 30 di questi appunti, di venerdì 11/12, dalle 11 alle 13. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) sulle macchine a stati finiti, e le stringhe delle lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html).
 >
 > **Che cosa è omesso.** Le grammatiche di Lindenmayer, con il fiocco di neve di von Koch e le curve frattali, non sono in programma: qui non ci sono. L'esempio 12.3.9 non so quale sia, perché il libro non ce l'ho; gli esempi di questa lezione vengono dagli esercizi di cui l'appendice dà la soluzione e dalle simulazioni d'esame.
 >

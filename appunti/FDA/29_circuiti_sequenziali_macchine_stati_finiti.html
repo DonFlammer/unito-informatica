@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>29 · Circuiti sequenziali e macchine a stati finiti</title>
 <meta name="lezione" content="29">
+<meta name="data" content="2026-12-10">
 <meta name="description" content="Appunti della lezione 29 di Fondamenti dell'Informatica (canale B): circuiti combinatori e sequenziali, il ritardo unitario, il sommatore seriale, la definizione di macchina a stati finiti con funzione di transizione e funzione di uscita, il diagramma di transizione, stringhe di ingresso e di uscita, il sommatore seriale e il flip-flop SR come macchine a stati finiti, e il quiz delle simulazioni d'esame sulla macchina con quattro stati.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
@@ -80,7 +81,7 @@
       <p class="eyebrow">Canale B · Lezione 29 · Libro, parte 2, §12.1</p>
       <h1>Circuiti sequenziali e macchine a stati finiti</h1>
       <p class="lede">Un circuito combinatorio risponde solo a quello che riceve adesso. Un circuito sequenziale ricorda: la sua risposta dipende anche da quello che è successo prima. La macchina a stati finiti è il modo di descrivere questo ricordo con un numero finito di situazioni, gli stati, e una tabella che dice come si passa dall&#39;una all&#39;altra.</p>
-      <dl class="meta"><div><dt>Libro</dt><dd>Johnsonbaugh, parte 2, §12.1</dd></div><div><dt>Docente</dt><dd>Stefano Berardi · canale B · A.A. 2026/27</dd></div><div><dt>Lezione</dt><dd>prevista per giovedì 10/12, 9–11</dd></div><div><dt>Tempo di studio</dt><dd>2 ore</dd></div></dl>
+      <dl class="meta"><div><dt>Libro</dt><dd>Johnsonbaugh, parte 2, §12.1</dd></div><div><dt>Docente</dt><dd>Stefano Berardi · canale B · A.A. 2026/27</dd></div><div><dt>Lezione</dt><dd>giovedì 10/12, 9–11</dd></div><div><dt>Tempo di studio</dt><dd>2 ore</dd></div></dl>
       <ul class="legend" aria-label="Legenda dei riquadri">
         <li class="l-def"><i></i>Definizione o risultato da sapere</li>
         <li class="l-trap"><i></i>Trappola / errore tipico</li>
@@ -103,7 +104,7 @@
 </ul>
 </section>
 
-<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È la lezione 30 del docente, la 29 di questi appunti, prevista per giovedì 10/12, dalle 9 alle 11. L&#39;ho scritta <strong>prima</strong> della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula va diversamente, la aggiorno. Servono i circuiti combinatori della <a href="24_circuiti_combinatori_algebre_boole.html">lezione 24</a>, le stringhe della <a href="22_funzioni_sequenze_stringhe.html">lezione 22</a> e il flip-flop della <a href="01_bit_porte_esadecimale.html">lezione 01</a>, dove era costruito con le porte logiche.</p>
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È la lezione 30 del docente, la 29 di questi appunti, di giovedì 10/12, dalle 9 alle 11. L&#39;ho scritta <strong>prima</strong> della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula è andata diversamente, la aggiorno. Servono i circuiti combinatori della <a href="24_circuiti_combinatori_algebre_boole.html">lezione 24</a>, le stringhe della <a href="22_funzioni_sequenze_stringhe.html">lezione 22</a> e il flip-flop della <a href="01_bit_porte_esadecimale.html">lezione 01</a>, dove era costruito con le porte logiche.</p>
 <p><strong>Le lezioni prima di questa.</strong> Il semisommatore e il sommatore completo, che qui servono per il sommatore seriale, sono nella <a href="27_sommatori_alu.html">lezione 27</a>; le porte NAND e NOR nella <a href="26_forme_normali_porte_complete.html">lezione 26</a>.</p>
 <p><strong>Canali A e C.</strong> Il libro e l&#39;esame sono gli stessi. Il canale A (Cardone) segue le proprie note; l&#39;ordine degli argomenti può essere diverso.</p>
 <p><strong>Che cosa ho usato.</strong> Il libro Pearson non ce l&#39;ho. Le definizioni vengono dalle risposte ufficiali alle domande di ripasso del §12.1, che le riportano per intero; i numeri degli esempi del libro non li conosco, e gli esempi di questa lezione sono un esercizio del libro di cui l&#39;appendice dà la soluzione e altri scelti da me. Tutte le tabelle e le stringhe di uscita sono controllate con un programma.</p>

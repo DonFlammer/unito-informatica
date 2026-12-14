@@ -2,6 +2,7 @@
 corso: FDA
 lezione: "31"
 titolo: "Grammatiche regolari e automi non deterministici"
+data: 2026-12-14
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 31 · Libro, parte 2, §12.4
 derivazioni: si
@@ -18,7 +19,7 @@ materiale: libro
 scheda:
   Libro: Johnsonbaugh, parte 2, §12.4
   Docente: Stefano Berardi · canale B · A.A. 2026/27
-  Lezione: prevista per lunedì 14/12, 9–11
+  Lezione: lunedì 14/12, 9–11
   Tempo di studio: 2 ore
 fonte: >-
   Diario delle lezioni del canale B (lezione 32 del docente); risposte ufficiali alle domande di ripasso del §12.4 e
@@ -38,7 +39,7 @@ genera_html: true
 - Da ogni grammatica regolare si costruisce un automa non deterministico che accetta proprio le stringhe generate: basta aggiungere uno stato finale `F`.
 
 > [!CANALI]
-> **Canale B.** È la lezione 32 del docente, la 31 di questi appunti, prevista per lunedì 14/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della [lezione 30](30_automi_linguaggi_grammatiche.html).
+> **Canale B.** È la lezione 32 del docente, la 31 di questi appunti, di lunedì 14/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della [lezione 30](30_automi_linguaggi_grammatiche.html).
 >
 > **Canali A e C.** Il libro e l'esame sono gli stessi.
 >

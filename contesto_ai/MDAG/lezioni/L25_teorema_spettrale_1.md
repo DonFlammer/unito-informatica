@@ -3,6 +3,7 @@ corso: MDAG
 modulo: AG
 lezione: L25
 titolo: Teorema spettrale I
+data: 2026-12-10
 docenti: Reto Buzano e Marco Radeschi
 sopratitolo: Parte 2 (modB) · Algebra lineare e Geometria · Canali A, B e C · Lezione L25
 descrizione: >-
@@ -36,7 +37,7 @@ genera_html: true
 - **All'esame** questa lezione vale di solito una domanda del quiz: c'è in 9 dei 15 appelli dal 2024 al 2026. Si chiede di riconoscere un prodotto hermitiano, una matrice hermitiana o un'applicazione autoaggiunta. Il metodo è sempre «guarda la matrice».
 
 > [!CANALI]
-> Le dispense di Algebra lineare e Geometria sono le stesse per i canali A, B e C (Buzano insegna nei canali A e B, Radeschi nei canali B e C), quindi questi appunti valgono per tutti e tre. Cambiano solo i giorni delle lezioni: gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)). Esame e quiz sono comuni.
+> Algebra lineare e Geometria ha **le stesse dispense e la stessa prova** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di giovedì 10/12/2026, dalle 11 alle 13, con Reto Buzano e Marco Radeschi (dal calendario ufficiale del canale B). Le dispense hanno una lezione per incontro, e questa è la lezione 25. Gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)).
 
 ## Misurare i vettori complessi: che cosa si rompe (p. 129)
 
@@ -587,7 +588,7 @@ titolo: La diagonale fa da specchio. I numeri sulla diagonale sono reali; gli al
 assi: no
 griglia: no
 x: 0 6
-y: 0 4
+y: -0.5 4
 poligono: 1 0.4 5 0.4 5 3.6 1 3.6 | grigio | tenue
 segmento: 1 3.6 1.6 3.12 | ambra | tratteggio
 segmento: 2.4 2.48 3.6 1.52 | ambra | tratteggio
@@ -598,7 +599,7 @@ testo: 4 2.8 | accento | $1 + i$
 testo: 2 1.2 | viola | $1 - i$
 freccia: 3.1 2.08 3.6 2.48 | grigio | sottile
 freccia: 2.9 1.92 2.4 1.52 | grigio | sottile
-testo: 5.5 0.25 | ambra | "diagonale"
+testo: 4.3 0 | ambra | "diagonale"
 ```
 
 ### Con i simboli delle dispense
@@ -1161,16 +1162,16 @@ Esce lo stesso vettore: resta sulla sua retta. Quindi anche la retta perpendicol
 Guarda la figura. Le due rette tratteggiate sono le due stanze invarianti, e sono perpendicolari. Il vettore $(1, 0)$, in grigio, esce invece dalla sua retta: finisce in $(2, 1)$.
 
 ```grafico
-titolo: La macchina di $A$ lascia al loro posto due rette perpendicolari. Il vettore $(1, 0)$ invece esce dalla sua retta
+titolo: La macchina di $A$ lascia al loro posto due rette perpendicolari. Il vettore $(1, 1)$ va in $(3, 3)$, sulla stessa retta, e $(1, -1)$ resta fermo. Il vettore $(1, 0)$ invece va in $(2, 1)$ ed esce dalla sua retta
 x: -4 4
 y: -4 4
 retta: 0 0 1 1 | verde | tratteggio
 retta: 0 0 1 -1 | viola | tratteggio
 vettore: 3 3 | verde | sottile | $A(1, 1) = (3, 3)$ | so
 vettore: 1 1 | verde | spesso | $(1, 1)$ | no
-vettore: 1 -1 | viola | spesso | $(1, -1) = A(1, -1)$ | se
+vettore: 1 -1 | viola | spesso | $(1, -1)$ | se
 vettore: 1 0 | grigio | $(1, 0)$ | s
-vettore: 2 1 | ambra | $A(1, 0) = (2, 1)$ | e
+vettore: 2 1 | ambra | $A(1, 0)$ | e
 ```
 
 Non è un caso. Succede perché la matrice è simmetrica, cioè perché la macchina è autoaggiunta.

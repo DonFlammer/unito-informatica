@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>30 · Automi a stati finiti, linguaggi e grammatiche</title>
 <meta name="lezione" content="30">
+<meta name="data" content="2026-12-11">
 <meta name="description" content="Appunti della lezione 30 di Fondamenti dell'Informatica (canale B): dalla macchina a stati finiti all'automa, stati accettanti, stringhe accettate e linguaggio riconosciuto, automi equivalenti, linguaggi formali, grammatiche a struttura di frase, produzioni e derivazioni, linguaggio generato, forma di Backus, grammatiche dipendenti dal contesto, libere dal contesto e regolari, con i quiz delle simulazioni d'esame su automi e grammatiche.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
@@ -80,7 +81,7 @@
       <p class="eyebrow">Canale B · Lezione 30 · Libro, parte 2, §12.2–12.3</p>
       <h1>Automi a stati finiti, linguaggi e grammatiche</h1>
       <p class="lede">Un automa a stati finiti legge una stringa e alla fine dice sì oppure no. Una grammatica fa il lavoro opposto: parte da un simbolo e, riscrivendo, produce stringhe. Sono due modi di descrivere un insieme di stringhe, cioè un linguaggio, e le prossime due lezioni mostrano quando descrivono gli stessi.</p>
-      <dl class="meta"><div><dt>Libro</dt><dd>Johnsonbaugh, parte 2, §12.2 e §12.3 (fino alla definizione 12.3.16)</dd></div><div><dt>Docente</dt><dd>Stefano Berardi · canale B · A.A. 2026/27</dd></div><div><dt>Lezione</dt><dd>prevista per venerdì 11/12, 11–13</dd></div><div><dt>Tempo di studio</dt><dd>2 ore e mezza</dd></div></dl>
+      <dl class="meta"><div><dt>Libro</dt><dd>Johnsonbaugh, parte 2, §12.2 e §12.3 (fino alla definizione 12.3.16)</dd></div><div><dt>Docente</dt><dd>Stefano Berardi · canale B · A.A. 2026/27</dd></div><div><dt>Lezione</dt><dd>venerdì 11/12, 11–13</dd></div><div><dt>Tempo di studio</dt><dd>2 ore e mezza</dd></div></dl>
       <ul class="legend" aria-label="Legenda dei riquadri">
         <li class="l-def"><i></i>Definizione o risultato da sapere</li>
         <li class="l-trap"><i></i>Trappola / errore tipico</li>
@@ -103,7 +104,7 @@
 </ul>
 </section>
 
-<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È la lezione 31 del docente, la 30 di questi appunti, prevista per venerdì 11/12, dalle 11 alle 13. L&#39;ho scritta <strong>prima</strong> della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la <a href="29_circuiti_sequenziali_macchine_stati_finiti.html">lezione 29</a> sulle macchine a stati finiti, e le stringhe delle lezioni <a href="22_funzioni_sequenze_stringhe.html">22</a> e <a href="23_stringhe_concatenazione_relazioni.html">23</a>.</p>
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È la lezione 31 del docente, la 30 di questi appunti, di venerdì 11/12, dalle 11 alle 13. L&#39;ho scritta <strong>prima</strong> della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la <a href="29_circuiti_sequenziali_macchine_stati_finiti.html">lezione 29</a> sulle macchine a stati finiti, e le stringhe delle lezioni <a href="22_funzioni_sequenze_stringhe.html">22</a> e <a href="23_stringhe_concatenazione_relazioni.html">23</a>.</p>
 <p><strong>Che cosa è omesso.</strong> Le grammatiche di Lindenmayer, con il fiocco di neve di von Koch e le curve frattali, non sono in programma: qui non ci sono. L&#39;esempio 12.3.9 non so quale sia, perché il libro non ce l&#39;ho; gli esempi di questa lezione vengono dagli esercizi di cui l&#39;appendice dà la soluzione e dalle simulazioni d&#39;esame.</p>
 <p><strong>Canali A e C.</strong> Il libro e l&#39;esame sono gli stessi.</p>
 <p><strong>Che cosa ho usato.</strong> Le definizioni sono quelle delle risposte ufficiali alle domande di ripasso dei §12.2 e §12.3. Che gli automi e le grammatiche di questa lezione accettino e generino proprio le stringhe che dico l&#39;ho controllato con un programma, su tutte le stringhe fino a una certa lunghezza.</p>

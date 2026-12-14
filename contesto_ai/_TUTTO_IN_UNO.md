@@ -506,6 +506,7 @@ Scheda completa del corso: `corso.md`. Esercizi d'esame tipo: `esercizi_esame.md
 | 10B | 02/12/2026 | Ricorsione su array | `lezioni/10B_ricorsione_array.md` · HTML: `appunti/PROG1/10B_ricorsione_array.html` | array come testa e coda (`[x\|xs]`), ricorsione strutturale, `sommaR` con indice e involucro, schema a indice crescente su `[i, aLen)`, stampa nei due versi, conteggio, minimo e massimo con l'elemento neutro (`INT_MAX`, `INT_MIN`), `allR` e `anyR`, `findFirstR` con la sentinella `aLen`, `strlenR`, intervalli semiaperti `[left, right)` (crescente, decrescente, mista; contro-variante e co-variante), palindroma con i salti (11 chiamate per «Ai lati d'Italia»), `e2` del pre-esame 2023/24 (contro-variante con capacità); 4 disegni |
 | 11A | 04/12/2026 (recupero dell'11/11) | Ricerca binaria | `lezioni/11A_ricerca_binaria.md` · HTML: `appunti/PROG1/11A_ricerca_binaria.html` | costo della ricerca lineare, che cosa si scarta in un array ordinato, predicato `Q(i)` e punto di discontinuità `k` (primo indice con `a[k] >= key`, o `aLen`), intervallo `[left, right)` e invariante di separazione (`left <= k <= right`), punto medio `left + (right - left) / 2`, le due decisioni `left = m + 1` e `right = m` (con `left = m` non termina), `binarySearch` iterativa con il controllo finale, tabelle dei passi per `key = 5` e `key = 6`, costo logaritmico (3 giri per 7 elementi, 9–10 per mille, 19–20 per un milione), `lowerBoundR` con involucro e 8 test, ricorsione dicotomica del pre-esame 2023/24 (due chiamate, caso base `r - l == 1`); 4 disegni. Confrontata con la ricerca lineare su 20 000 array |
 | Lab09 | 07/12/2026 (B2); B1 probabilmente 15/12 | Laboratorio 09: ricorsione (parte 1) | `lezioni/Lab09_ricorsione_1.md` · HTML: `appunti/PROG1/Lab09_ricorsione_1.html` | ricorsione crescente e decrescente, «per ogni» ed «esiste» ricorsivi, ricorsione aritmetica (`mcd_euclideR`, `somma_dispariR`, `prodotto_multipli_in_intervalloR`, `esiste_divisore_in_intervalloR`), stringhe con `*pStr` e `pStr + 1` (`stampa_strR`, `stampa_rev_strR`, `str_ugualiR`, `conta_caratteriR`, `converti_caratteriR`, `filtra_carattere` con due puntatori, `capovolgi_str`), delezione di basi (`prefixR`), array (`array_uguali`, `indice_elem_massimo`, `copia_maggiori_di` e `filtro_intervallo` con due indici), sottoinsieme ricorsivo con lettura ricorsiva, Euclide esteso (`mcd_euclideExtR`, identità di Bézout, MCD negativo con operandi negativi), slalom sciistico; domanda del pre-esame 2023/24 sulle stringhe (`"banana"` → `"bna"`); 2 disegni. Codice iniziale e testi CodeRunner del 2025/26; lo slalom confrontato con la ricerca esaustiva su 185 000 casi. Svista delle slide aggiuntive: slide 7, manca un «non» |
+| 12A | 09/12/2026 | Correttezza | `lezioni/12A_correttezza.md` · HTML: `appunti/PROG1/12A_correttezza.html` | programma corretto e specifica, precondizioni, invarianti e postcondizioni con `assert`, notazione logica estesa (`∀`, `∃`, `Σ` su intervalli semiaperti) e sua traduzione in funzioni di supporto, `p → q` come `!p \|\| q`, precondizione di array valido, invarianti sul prefisso `[0, i)` (`sommaArray`), sentinella con due invarianti (`esisteInArray`, `ordinatoNonDecr`), postcondizione come invariante più condizione falsa, triple di Hoare (base, passo, fine); i dodici esercizi a scelta delle slide |
 
 ## Fili conduttori (da ricollegare nelle prossime lezioni)
 
@@ -16683,6 +16684,975 @@ Lower bound | Nome inglese del punto di discontinuità: il primo elemento non mi
 
 ---
 
+<!-- FILE: contesto_ai/PROG1/lezioni/12A_correttezza.md -->
+> File: `contesto_ai/PROG1/lezioni/12A_correttezza.md`
+
+```yaml
+corso: PROG1
+lezione: 12A
+titolo: Correttezza
+data: 2026-12-09
+docenti: Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Programmazione I · Teoria · Canale B · Lezione 12A
+descrizione: >-
+  Appunti della lezione 12A di Programmazione I (canale B): che cosa vuol dire che un programma è corretto,
+  precondizioni, invarianti e postcondizioni scritte con assert, la notazione logica estesa e la sua traduzione in C,
+  gli invarianti sul prefisso, la sentinella con i due invarianti, come si ricava la postcondizione, le triple di
+  Hoare, con tutti i programmi provati, i dodici esercizi delle slide, quiz ed esercizi.
+lede: >-
+  Un programma che passa i test può essere sbagliato lo stesso. Per sapere che è corretto bisogna scrivere che cosa
+  deve essere vero all'inizio, a ogni giro del ciclo e alla fine, e controllare che il codice lo mantenga. In C queste
+  frasi si scrivono con assert.
+materiale: slide
+scheda:
+  Slide: 12A_correttezza («Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni») · 63 pagine
+  Lezione: mercoledì 09/12
+  Corso: Prof. Elvio Amparore · A.A. 2026/27
+  Tempo di studio: 100 minuti, con carta e penna per le tabelle dei giri
+fonte: >-
+  Slide «Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni» (12A_correttezza),
+  Programmazione I – Teoria, canale B, A.A. 2026/27
+appunti_html: appunti/PROG1/12A_correttezza.html
+genera_html: true
+```
+
+## In breve
+
+- Un programma è **corretto** se rispetta la sua **specifica** per tutti gli input ammessi. I test mostrano che ci sono errori, non che non ce ne sono.
+- Il ragionamento che sta dietro al codice si scrive in tre tipi di frasi: la **precondizione** (vera all'inizio), l'**invariante** (vero a ogni giro del ciclo) e la **postcondizione** (vera alla fine).
+- In C queste frasi si scrivono con `assert`. Per dire «tutti gli elementi», «esiste un elemento» e «la somma degli elementi» le slide usano una **notazione logica estesa**, che non è C ma si traduce sempre in una funzione con un ciclo.
+- Negli algoritmi che scorrono un array l'invariante parla del **prefisso** `[0, i)`: gli elementi già guardati.
+- Con una variabile **sentinella** gli invarianti sono due, uno per ogni valore della sentinella, scritti come «se… allora…».
+- **Invariante più condizione del ciclo falsa** danno la postcondizione. È lo schema delle **triple di Hoare**.
+
+> [!CANALI]
+> **Canale B.** Sul Moodle del corso queste slide sono nella settimana del 7 dicembre, insieme al laboratorio 9. In quella settimana c'è stata una sola lezione di teoria, mercoledì 09/12, perché l'8 era festa: ho messo quella data. Il Moodle non dice fino a che pagina si è arrivati in aula.
+>
+> **Canali A e C.** Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L'esame è unico.
+>
+> **Quattro avvisi sulle slide.**
+>
+> - Le asserzioni con $\forall$, $\exists$ e $\Sigma$ sono **pseudo-C**: non si compilano. In questa pagina ogni esempio ha anche la versione in C vero, con una funzione di supporto al posto della formula.
+> - Slide 10: la riga `(aLen == 0) → sum == (Σ …) == 0` va letta «se l'array è vuoto, `sum` vale 0, come la somma di zero elementi». Scritta così in C sarebbe un confronto tra un vero/falso e 0.
+> - Slide 34 e 39: `ordinatoNonDecr` ha due `return`. All'esame le funzioni iterative ne devono avere una sola: la versione con una `return` è negli esercizi.
+> - Slide 57 e 62: gli esercizi usano `INT_MIN` e `INT_MAX`, che stanno in `<limits.h>`.
+>
+> Tutti i programmi li ho compilati con gcc 16.1, con `-Wall -Werror`, ed eseguiti. Le funzioni con le asserzioni le ho provate su 20 000 array a caso, anche vuoti e con il puntatore `NULL`: nessuna asserzione è mai risultata falsa, e i risultati coincidono con un calcolo fatto a parte.
+
+## Funziona non vuol dire corretto (slide 2–5)
+
+Questa funzione dovrebbe restituire il massimo di un array:
+
+```c
+int massimoSbagliato(size_t aLen, const int a[]) {
+    int maxVal = 0;
+    for (size_t i = 0; i < aLen; i++) {
+        if (a[i] > maxVal) {
+            maxVal = a[i];
+        }
+    }
+    return maxVal;
+}
+```
+
+Sull'array `{4, -1, 7, 2}` restituisce 7, che è giusto. Su `{-5, -2, -9}` restituisce 0, che nell'array non c'è nemmeno: il massimo è $-2$. Chi prova la funzione solo con numeri positivi la vede funzionare sempre.
+
+È il punto di partenza delle slide: un programma può stampare risultati plausibili ed essere sbagliato, passare i test e fallire in un caso limite. Dijkstra lo ha detto così: i test possono mostrare la presenza di errori, mai la loro assenza.
+
+Per parlare di correttezza serve prima dire **che cosa** il programma deve fare. Questa descrizione è la **specifica**: quali input sono ammessi, e quale risultato deve uscire per ognuno.
+
+> [!DEF] Programma corretto (slide 3)
+> Un programma è **corretto** se rispetta la specifica per **tutti** gli input ammissibili: quando le condizioni iniziali sono valide, il risultato finale è quello previsto.
+
+**Come si legge.** «Corretto» è sempre rispetto a una specifica. `massimoSbagliato` è corretta per la specifica «massimo di un array non vuoto di numeri positivi», e sbagliata per «massimo di un array di interi».
+
+Il codice dice **come** avviene il calcolo. Non dice **perché** il risultato è giusto: quel ragionamento sta nella testa di chi programma. L'idea della lezione è scriverlo accanto al codice, in frasi che il programma stesso controlla mentre gira. In C lo strumento c'è già dalla [06B](06B_chiamata_funzioni.html): `assert(condizione)`, da `<assert.h>`, ferma il programma se la condizione è falsa. Le slide le chiamano trappole logiche: scattano quando succede qualcosa che, secondo il ragionamento, non poteva succedere.
+
+::: prova Per quale specifica `massimoSbagliato` è corretta anche sull'array vuoto?
+Per una specifica che dica «restituisce 0 se l'array è vuoto, altrimenti il massimo tra 0 e gli elementi». Con l'array vuoto il ciclo non gira e la funzione restituisce 0.
+:::
+
+> [!RICORDA]
+> - Corretto = specifica rispettata per tutti gli input ammessi.
+> - I test trovano errori, non dimostrano che non ce ne sono.
+> - Il perché del codice si scrive con le asserzioni.
+
+## Tre momenti, tre tipi di condizioni (slide 6 e 14)
+
+Le condizioni da scrivere sono di tre tipi, uno per ogni momento dell'esecuzione.
+
+| Tipo | Quando vale | Che cosa dice |
+|---|---|---|
+| **Precondizione** | prima, all'ingresso della funzione | gli argomenti e i dati sono quelli che l'algoritmo si aspetta |
+| **Invariante** | durante, a ogni giro del ciclo | le variabili sono in una relazione che non cambia mai |
+| **Postcondizione** | dopo, all'uscita | il risultato è quello promesso dalla specifica |
+
+```grafico
+titolo: I tre momenti. La precondizione P vale all'ingresso. L'invariante I vale prima del primo giro e dopo ogni giro. La postcondizione Q vale all'uscita, e si ricava dall'invariante più il fatto che la condizione del ciclo è diventata falsa
+x: 0 12
+y: 0 4.4
+assi: no
+griglia: no
+proporzioni: libere
+poligono: 0.4 1.4 2.8 1.4 2.8 2.8 0.4 2.8 | blu
+testo: 1.6 2.3 | blu | "P"
+testo: 1.6 1.8 | blu | "prima"
+freccia: 2.8 2.1 4.4 2.1 | grigio
+poligono: 4.4 1.4 7.6 1.4 7.6 2.8 4.4 2.8 | ambra
+testo: 6.0 2.3 | ambra | "I"
+testo: 6.0 1.8 | ambra | "a ogni giro"
+freccia: 7.6 2.1 9.2 2.1 | grigio
+poligono: 9.2 1.4 11.6 1.4 11.6 2.8 9.2 2.8 | verde
+testo: 10.4 2.3 | verde | "Q"
+testo: 10.4 1.8 | verde | "dopo"
+arco: 6.0 2.8 1.0 0.35 2.79 | ambra
+testo: 6.0 4.1 | ambra | "il ciclo ripete"
+testo: 8.4 0.8 | grigio | "condizione falsa"
+```
+
+In un'esecuzione regolare **tutte le asserzioni sono vere**. Se una risulta falsa, c'è un errore logico: è stata violata una precondizione (chi ha chiamato la funzione ha sbagliato), un invariante o una postcondizione (ha sbagliato chi ha scritto la funzione).
+
+::: prova In una funzione che calcola la media di un array, «la lunghezza è maggiore di zero» che tipo di condizione è? E «il valore restituito è la somma divisa per la lunghezza»?
+La prima è una precondizione: deve valere all'ingresso, altrimenti si divide per zero. La seconda è una postcondizione: descrive il risultato.
+:::
+
+> [!RICORDA]
+> - Precondizione: prima. Invariante: a ogni giro. Postcondizione: dopo.
+> - Un'asserzione falsa segnala un errore nel ragionamento o nel codice.
+
+## La notazione logica estesa (slide 7–12)
+
+Molte condizioni sugli array parlano di **tutti** gli elementi, o di **almeno uno**, o della loro **somma**. In C per dirlo serve un ciclo, e dentro una `assert` un ciclo non ci sta. Le slide adottano allora una scrittura più compatta, simile a quella di Fondamenti, che chiamano **notazione logica estesa**.
+
+Tre esempi, con la lettura:
+
+| Formula | Si legge | È vera quando |
+|---|---|---|
+| `∀ j∈[0,aLen) : a[j] >= 0` | «per ogni `j` da 0 ad `aLen` escluso, `a[j]` è maggiore o uguale a 0» | tutti gli elementi sono non negativi |
+| `∃ j∈[0,n) : a[j] == key` | «esiste un `j` da 0 a `n` escluso con `a[j]` uguale a `key`» | almeno uno dei primi `n` elementi è `key` |
+| `Σ j∈[0,n) : a[j]` | «la somma degli `a[j]` per `j` da 0 a `n` escluso» | è un numero: la somma dei primi `n` elementi |
+
+La forma è sempre la stessa: un **operatore**, una **variabile** con il suo **intervallo**, i due punti, e l'**espressione** da valutare per ogni valore della variabile.
+
+- $\forall$ e $\exists$ danno un vero o falso. Sono i **quantificatori**.
+- $\Sigma$, $\Pi$, `max` e `min` danno un numero. Le slide li chiamano **operatori di riduzione**: riducono tanti valori a uno solo.
+
+L'intervallo è **semiaperto**: `[a, b)` comprende `a` ed esclude `b`, quindi va da `a` a `b - 1`. `[0, aLen)` sono esattamente gli indici validi dell'array. `[0, 0)` è vuoto.
+
+Gli altri simboli sono i connettivi: `∧` è `&&`, `∨` è `||`, `¬` è `!`, e la freccia `→` è il «se… allora…».
+
+> [!TRAPPOLA] L'intervallo vuoto
+> Su un intervallo vuoto un «per ogni» è **vero**, un «esiste» è **falso** e una somma vale **0**. È lo stesso fatto visto nella [07A](07A_algoritmi_su_array.html) con l'array vuoto: non c'è nessun elemento che possa smentire il «per ogni», e nessuno che possa confermare l'«esiste».
+
+### Dalla formula al C
+
+La notazione estesa **non è C**: non si compila. Ma ogni formula si traduce in una funzione di supporto, che la `assert` chiama. Per `∀ j∈[0,aLen) : a[j] >= 0`:
+
+```c
+// realizza  ∀ j∈[0,n) : a[j] >= 0
+bool tuttiNonNegativi(size_t n, const int a[]) {
+    bool tutti = true;
+    for (size_t j = 0; j < n && tutti; j++) {
+        if (a[j] < 0) {
+            tutti = false;   // trovato un controesempio
+        }
+    }
+    return tutti;
+}
+
+void funzioneSuArrayNonNegativo(size_t aLen, const int a[]) {
+    assert(tuttiNonNegativi(aLen, a));   // ∀ j∈[0,aLen) : a[j] >= 0
+    // ... resto dell'algoritmo ...
+}
+```
+
+È lo schema del «per ogni» della 07A: si parte da `true` e si cerca un controesempio.
+
+Resta da tradurre la freccia. In C non c'è un operatore «se… allora…», ma un'implicazione è falsa in un caso solo: ipotesi vera e conclusione falsa. Quindi:
+
+| Notazione estesa | In C |
+|---|---|
+| `p → q` | `!p \|\| q` |
+| `!found → ...` | `found \|\| ...` |
+| `p ↔ q`, con `p` e `q` di tipo `bool` | `p == q` |
+
+::: prova Scrivi in notazione estesa: «nessuno dei primi `i` elementi di `a` è uguale a `key`». Quanto vale con `i = 0`?
+`∀ j∈[0,i) : a[j] != key`. Con `i = 0` l'intervallo è vuoto e la formula è vera.
+:::
+
+> [!RICORDA]
+> - `∀` tutti, `∃` almeno uno, `Σ` somma; l'intervallo `[a, b)` esclude `b`.
+> - Sull'intervallo vuoto: `∀` vero, `∃` falso, `Σ` zero.
+> - Non è C: ogni formula diventa una funzione con un ciclo. `p → q` si scrive `!p || q`.
+
+## Le precondizioni (slide 15–19)
+
+Una precondizione dice che cosa deve essere vero **quando la funzione comincia** perché il suo comportamento abbia senso. Le slide la paragonano a un contratto: la funzione è scritta supponendo che la precondizione valga, e se non vale non garantisce niente.
+
+La più comune riguarda l'array ricevuto:
+
+```c
+void stampaArray(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);
+    for (size_t i = 0; i < aLen; i++) {
+        printf("%d ", a[i]);
+    }
+    printf("\n");
+}
+```
+
+Il ragionamento che porta a quella riga:
+
+1. la funzione legge `a[i]` per gli indici in `[0, aLen)`;
+2. se `aLen` è maggiore di 0, legge almeno `a[0]`: il puntatore `a` non può essere `NULL`;
+3. se `aLen` è 0, non legge niente: `a` può anche essere `NULL`.
+
+A parole: «se la lunghezza è maggiore di zero, allora il puntatore non è nullo». È un'implicazione, e tradotta con la regola di prima dà `aLen == 0 || a != NULL`.
+
+Gli altri tre esempi delle slide:
+
+| Funzione | Precondizione | Che cosa garantisce |
+|---|---|---|
+| `processaIntervallo(aLen, a, left, right)` | `left <= right && right <= aLen` | l'intervallo `[left, right)` è ben fatto e sta dentro l'array |
+| `dividi(num, den)` | `den != 0` | la divisione è definita |
+| `selezionaInRange(bLen, b, aCap, p_aLen, a, minVal, maxVal)` | `bLen == 0 \|\| b != NULL`, `aCap == 0 \|\| a != NULL`, `p_aLen != NULL`, `minVal <= maxVal` | i due array sono validi, c'è dove scrivere la lunghezza del risultato, l'intervallo dei valori non è rovesciato |
+
+Nell'ultima le precondizioni sono quattro asserzioni separate, una per riga: se una scatta, il messaggio dice quale.
+
+> [!TRAPPOLA] Precondizione e input dell'utente
+> Una precondizione falsa è un errore **di chi chiama la funzione**, cioè del programma. Non è il modo per controllare quello che scrive l'utente: un denominatore 0 letto con `scanf` va gestito con un `if` e un messaggio, prima di chiamare `dividi`.
+
+::: prova Una funzione `copia(size_t n, const int src[], int dst[])` copia `n` elementi da `src` a `dst`. Quali precondizioni scrivi?
+`assert(n == 0 || src != NULL);` e `assert(n == 0 || dst != NULL);`. Con `n` uguale a 0 la funzione non tocca nessuno dei due array.
+:::
+
+> [!RICORDA]
+> - Precondizione: il contratto con chi chiama.
+> - Array valido: `aLen == 0 || a != NULL`.
+> - Una asserzione per ogni condizione.
+
+## L'invariante parla del prefisso (slide 20–24)
+
+Un **invariante** di un ciclo è una condizione che è vera prima del primo giro e resta vera dopo ogni giro. Spiega **perché** il ciclo funziona: se a ogni passo la proprietà si conserva, alla fine vale ancora, e da lì si ricava il risultato.
+
+Molti algoritmi scorrono l'array da sinistra a destra con un indice `i`. Dopo `i` giri hanno guardato gli elementi di indice da 0 a `i - 1`, cioè l'intervallo `[0, i)`. Le slide lo chiamano **prefisso**.
+
+```grafico
+titolo: Il prefisso [0, i) a metà della scansione di un array di 6 elementi, con i = 3. In verde gli elementi già guardati, in ambra quello che sta per essere guardato, in grigio quelli ancora da guardare. L'invariante dice qualcosa solo sulla parte verde
+x: 0 10
+y: 0.6 4.2
+assi: no
+griglia: no
+proporzioni: libere
+poligono: 1.0 2.0 2.3 2.0 2.3 3.0 1.0 3.0 | verde | pieno
+poligono: 2.3 2.0 3.6 2.0 3.6 3.0 2.3 3.0 | verde | pieno
+poligono: 3.6 2.0 4.9 2.0 4.9 3.0 3.6 3.0 | verde | pieno
+poligono: 4.9 2.0 6.2 2.0 6.2 3.0 4.9 3.0 | ambra | pieno
+poligono: 6.2 2.0 7.5 2.0 7.5 3.0 6.2 3.0 | grigio
+poligono: 7.5 2.0 8.8 2.0 8.8 3.0 7.5 3.0 | grigio
+testo: 1.65 1.6 | grigio | "0"
+testo: 2.95 1.6 | grigio | "1"
+testo: 4.25 1.6 | grigio | "2"
+testo: 5.55 1.6 | ambra | "i = 3"
+testo: 6.85 1.6 | grigio | "4"
+testo: 8.15 1.6 | grigio | "5"
+testo: 2.95 3.6 | verde | "prefisso [0, i)"
+testo: 7.5 3.6 | grigio | "da guardare"
+```
+
+Il principio delle slide: **l'invariante si scrive come proprietà del prefisso già elaborato.** Prima del primo giro il prefisso è `[0, 0)`, vuoto. A ogni giro cresce di un elemento. Alla fine è `[0, aLen)`, tutto l'array.
+
+L'esempio è la somma:
+
+```text
+int sommaArray(size_t aLen, const int a[]) {
+    size_t i = 0;   // indice della scansione
+    int s = 0;      // valore iniziale della somma
+    while (i < aLen) {
+        assert(s == Σ j∈[0,i) : a[j]);      // invariante di ciclo
+        s += a[i];
+        i++;
+    }
+    assert(s == Σ j∈[0,aLen) : a[j]);       // postcondizione
+    return s;
+}
+```
+
+L'invariante dice: «`s` è la somma del prefisso `[0, i)`». Sull'array `{4, -1, 7, 2}`, all'inizio di ogni giro:
+
+| `i` | prefisso `[0, i)` | somma del prefisso | `s` |
+|---|---|---|---|
+| 0 | vuoto | 0 | 0 |
+| 1 | `{4}` | 4 | 4 |
+| 2 | `{4, -1}` | 3 | 3 |
+| 3 | `{4, -1, 7}` | 10 | 10 |
+| uscita, 4 | `{4, -1, 7, 2}` | 12 | 12 |
+
+Le ultime due colonne sono uguali in ogni riga: è l'invariante. Il perché, in tre passi:
+
+1. **all'inizio** `i` vale 0, il prefisso è vuoto, la sua somma è 0, e `s` vale 0;
+2. **a ogni giro** il corpo aggiunge `a[i]` a `s` e aumenta `i`: il prefisso guadagna proprio l'elemento appena sommato;
+3. **alla fine** `i` vale `aLen`, il prefisso è tutto l'array, e `s` è la somma di tutto l'array.
+
+In C vero la formula diventa una funzione di supporto:
+
+```c
+// realizza  Σ j∈[0,n) : a[j]
+int sommaPrefisso(size_t n, const int a[]) {
+    int s = 0;
+    for (size_t j = 0; j < n; j++) {
+        s += a[j];
+    }
+    return s;
+}
+
+int sommaArray(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);            // precondizione
+    int s = 0;
+    size_t i = 0;
+    while (i < aLen) {
+        assert(s == sommaPrefisso(i, a));      // invariante
+        s += a[i];
+        i++;
+    }
+    assert(s == sommaPrefisso(aLen, a));       // postcondizione
+    return s;
+}
+```
+
+> [!NOTA] Non è un controllo circolare?
+> `sommaPrefisso` calcola la somma con lo stesso ciclo di `sommaArray`, quindi qui l'asserzione controlla poco. Il valore sta nella **formula**: obbliga a dire che cosa vale `s` a metà del lavoro, e non solo alla fine. Le asserzioni così rallentano molto il programma (a ogni giro rifanno la somma da capo): sono uno strumento per ragionare e per provare, e con `-DNDEBUG` spariscono.
+
+> [!TRAPPOLA] Gli estremi dell'intervallo
+> L'asserzione sta **all'inizio** del corpo, prima di `s += a[i]`: in quel punto `a[i]` non è ancora stato sommato. Per questo l'intervallo è `[0, i)` e non `[0, i]`. L'ho provato: con `[0, i]` la condizione è falsa già al primo giro, con `[1, i)` è falsa dal secondo. È la prima domanda degli esercizi delle slide.
+
+::: prova Un ciclo calcola il prodotto degli elementi di un array con `p = 1` all'inizio e `p *= a[i]` nel corpo. Qual è l'invariante? Che cosa restituisce sull'array vuoto?
+`p == Π j∈[0,i) : a[j]`: `p` è il prodotto del prefisso. Sull'array vuoto restituisce 1, il prodotto di zero fattori.
+:::
+
+> [!RICORDA]
+> - Prefisso `[0, i)`: gli elementi già guardati.
+> - L'invariante è una proprietà del prefisso.
+> - All'inizio il prefisso è vuoto, alla fine è tutto l'array.
+
+## Con la sentinella, due invarianti (slide 25–33)
+
+La ricerca di un elemento si ferma appena lo trova. Usa una variabile booleana, la **sentinella**, che ricorda se l'elemento è stato trovato:
+
+```c
+bool found = false;   // sentinella
+size_t i = 0;         // indice di scansione
+while (i < aLen && !found) {
+    if (a[i] == key) {
+        found = true;
+    } else {
+        i++;
+    }
+}
+```
+
+Quando trova `key`, il ciclo **non** aumenta `i`: così all'uscita `i` è rimasto sulla posizione trovata. Sull'array `{4, -1, 7, 2}` con `key` uguale a 7:
+
+| Giro | `i` | `a[i]` | Che cosa fa | `found` dopo |
+|---|---|---|---|---|
+| 1 | 0 | 4 | diverso: `i++` | `false` |
+| 2 | 1 | $-1$ | diverso: `i++` | `false` |
+| 3 | 2 | 7 | uguale: `found = true`, `i` resta 2 | `true` |
+
+Poi la condizione `i < aLen && !found` è falsa, perché `!found` è falso, e il ciclo finisce con `i` uguale a 2.
+
+Qui il ciclo può trovarsi in **due stati diversi**, e per ognuno c'è una frase vera:
+
+- finché `found` è `false`: nessun elemento del prefisso `[0, i)` è uguale a `key`. Il prefisso è stato escluso;
+- quando `found` è `true`: `a[i]` è uguale a `key`, e prima di `i` non c'era. Quindi `i` è la **prima occorrenza**.
+
+Ognuna delle due frasi vale in uno stato solo. Per farne due condizioni vere **sempre** le slide le scrivono come implicazioni:
+
+> [!DEF] I due invarianti della ricerca (slide 26)
+> - **INV1**, non trovato: `!found → ∀ j∈[0,i) : a[j] != key`
+> - **INV2**, trovato: `found → i < aLen && a[i] == key && ∀ j∈[0,i) : a[j] != key`
+
+**Come si legge.** INV1: «se non ho ancora trovato `key`, allora nel prefisso non c'è». INV2: «se l'ho trovato, allora `i` è un indice valido, `a[i]` è `key`, e nel prefisso non c'era». Un'implicazione con l'ipotesi falsa è vera qualunque cosa dica la conclusione: quando `found` è `false`, INV2 è vero senza che ci sia niente da controllare, e viceversa.
+
+Il controllo si fa in tre momenti.
+
+**All'inizio.** `i` vale 0 e `found` è `false`. INV1: il prefisso è vuoto, e un «per ogni» sul vuoto è vero. INV2: l'ipotesi `found` è falsa, quindi l'implicazione è vera.
+
+**A ogni giro**, due casi:
+
+1. `a[i] != key`. L'elemento corrente si aggiunge a quelli esclusi: dopo `i++`, INV1 vale sul prefisso nuovo. `found` è ancora `false`, quindi INV2 resta vero;
+2. `a[i] == key`. Si mette `found = true` e `i` non si muove. INV2 vale: `i < aLen` per la condizione del ciclo, `a[i] == key` per il test appena fatto, e il prefisso era escluso per INV1. INV1 diventa vero perché la sua ipotesi `!found` è falsa.
+
+**All'uscita** la condizione `i < aLen && !found` è falsa. Quindi vale `i == aLen` oppure `found`:
+
+1. si esce con `found` vero: per INV2, `a[i]` è `key` ed è la prima occorrenza;
+2. si esce con `i == aLen` e `found` falso: per INV1, nessun elemento di `[0, aLen)` è `key`.
+
+Mettendo insieme i due esiti con un «oppure» si ottiene la postcondizione:
+
+```text
+assert( ( found && i < aLen  && a[i] == key && ∀ j∈[0,i) : a[j] != key) ||
+        (!found && i == aLen && ∀ j∈[0,aLen) : a[j] != key) );
+```
+
+A parole: o `key` è stato trovato, `i` è la sua posizione ed è la prima; oppure non è stato trovato, l'array è stato guardato tutto e gli elementi sono tutti diversi da `key`.
+
+La funzione completa, in C vero:
+
+```c
+// realizza  ∀ j∈[0,n) : a[j] != key
+bool nessunoUguale(size_t n, const int a[], int key) {
+    bool nessuno = true;
+    for (size_t j = 0; j < n && nessuno; j++) {
+        if (a[j] == key) {
+            nessuno = false;
+        }
+    }
+    return nessuno;
+}
+
+bool esisteInArray(size_t aLen, const int a[], int key) {
+    assert(aLen == 0 || a != NULL);                               // precondizione
+    bool found = false;
+    size_t i = 0;
+    while (i < aLen && !found) {
+        assert(found || nessunoUguale(i, a, key));                // INV1
+        if (a[i] == key) {
+            found = true;
+            assert(!found || (i < aLen && a[i] == key
+                              && nessunoUguale(i, a, key)));      // INV2
+        } else {
+            i++;
+        }
+    }
+    assert((found && i < aLen && a[i] == key && nessunoUguale(i, a, key))
+           || (!found && i == aLen && nessunoUguale(aLen, a, key)));   // postcondizione
+    return found;
+}
+```
+
+`!found → …` è diventato `found || …`, e `found → …` è diventato `!found || …`, con la regola della freccia.
+
+::: prova Sull'array `{4, -1, 7, 2}` con `key` uguale a 5, con quali valori di `i` e `found` finisce il ciclo? Quale dei due invarianti dice qualcosa?
+Finisce con `i` uguale a 4 e `found` falso. Dice qualcosa INV1: nessun elemento di `[0, 4)` è uguale a 5. INV2 è vero a vuoto, perché `found` è falso.
+:::
+
+> [!RICORDA]
+> - Sentinella: due stati, due invarianti, scritti come implicazioni.
+> - Quando si trova l'elemento `i` non avanza: resta sulla prima occorrenza.
+> - Postcondizione: i due esiti dell'uscita, uniti da «oppure».
+
+## Lo stesso schema: l'array ordinato (slide 34–39)
+
+`ordinatoNonDecr` restituisce `true` se ogni elemento è minore o uguale al successivo. Lo schema è quello della ricerca, con tre differenze:
+
+- si confrontano **coppie** di vicini, `a[i-1]` e `a[i]`, quindi si parte da `i` uguale a 1;
+- il prefisso delle coppie già controllate è `[1, i)`;
+- la sentinella `ordinato` parte da `true` e diventa `false` alla prima coppia fuori posto. È un «per ogni», mentre la ricerca era un «esiste».
+
+```text
+bool ordinatoNonDecr(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);
+    if (aLen < 2)
+        return true;   // vuoto o con un elemento: ordinato
+    size_t i = 1;
+    bool ordinato = true;
+    while (i < aLen && ordinato) {
+        assert(ordinato → ∀ j∈[1,i) : a[j-1] ≤ a[j]);                     // INV1
+        if (a[i-1] > a[i]) {
+            ordinato = false;
+            assert(!ordinato → (i < aLen) && (a[i-1] > a[i]) &&
+                               (∀ j∈[1,i) : a[j-1] ≤ a[j]));              // INV2
+        } else {
+            i++;
+        }
+    }
+    assert( (ordinato && i == aLen) || (!ordinato && i < aLen) );
+    assert(( ordinato && ∀ j∈[1,aLen) : a[j-1] ≤ a[j]) ||
+           (!ordinato && (i < aLen) && (a[i-1] > a[i]) && (∀ j∈[1,i) : a[j-1] ≤ a[j])) );
+    return ordinato;
+}
+```
+
+I due invarianti:
+
+- **INV1**: se `ordinato` è vero, tutte le coppie del prefisso `[1, i)` sono in ordine;
+- **INV2**: se `ordinato` è falso, la coppia `(i-1, i)` è fuori posto, ed è la **prima**: prima di lei era tutto in ordine.
+
+Sull'array `{1, 5, 4, 9}`: con `i` uguale a 1 la coppia `(1, 5)` è in ordine e `i` diventa 2; con `i` uguale a 2 la coppia `(5, 4)` è fuori posto, `ordinato` diventa `false` e `i` resta 2. All'uscita INV2 dice che la prima violazione è tra le posizioni 1 e 2.
+
+All'inizio `i` vale 1 e il prefisso `[1, 1)` è vuoto: INV1 è vero a vuoto. Il resto del controllo è uguale a quello della ricerca. Il caso `aLen < 2` è trattato a parte per l'array vuoto: lì `i` parte da 1, che è già oltre `aLen`. La prima asserzione dopo il ciclo chiede `i == aLen`, e sarebbe falsa.
+
+::: prova Sull'array `{2, 2, 3}`, quante volte gira il ciclo e con quali valori finisce?
+Due volte: le coppie `(2, 2)` e `(2, 3)` sono in ordine. Finisce con `i` uguale a 3 e `ordinato` vero. INV1 con `i == aLen` dice che tutte le coppie sono in ordine.
+:::
+
+> [!RICORDA]
+> - «Esiste»: sentinella che parte da `false`. «Per ogni»: sentinella che parte da `true`.
+> - Coppie di vicini: si parte da 1, prefisso `[1, i)`.
+
+## Dall'invariante alla postcondizione (slide 40–42)
+
+La **postcondizione** dice che cosa è vero alla fine, se il programma è corretto e la precondizione valeva. Non va inventata: si **ricava**. All'uscita dal ciclo si sanno due cose, l'invariante (che vale ancora) e la condizione del ciclo falsa.
+
+Per la somma:
+
+| | |
+|---|---|
+| invariante | `s == Σ j∈[0,i) : a[j]` |
+| condizione falsa | `i == aLen` |
+| quindi | `s == Σ j∈[0,aLen) : a[j]` |
+
+Basta sostituire `i` con `aLen` nell'invariante. Con la sentinella la condizione falsa lascia due possibilità, e la postcondizione ha due rami uniti da «oppure», come nella sezione sulla ricerca.
+
+Una postcondizione può avere una riga in più per i **casi limite**. Per la somma:
+
+```text
+assert((aLen == 0) → (s == 0));   // array vuoto: la somma è zero
+```
+
+In C: `assert(aLen != 0 || s == 0);`. Scriverla obbliga a chiedersi che cosa fa la funzione sull'array vuoto. `massimoSbagliato` dell'inizio cade proprio su un caso che nessuno aveva guardato.
+
+> [!METODO] Ricavare la postcondizione di un ciclo
+> 1. Scrivi l'invariante.
+> 2. Scrivi la negazione della condizione del ciclo. Se la condizione è `A && B`, la negazione è «non `A`, oppure non `B`».
+> 3. Per ogni modo di uscire, metti insieme l'invariante e quel modo, e scrivi che cosa si può concludere.
+> 4. Unisci i risultati con «oppure».
+> 5. Aggiungi i casi limite: array vuoto, un solo elemento.
+
+::: prova Un ciclo `while (i < aLen)` ha l'invariante «`maxVal` è maggiore o uguale a tutti gli elementi di `[0, i)`». Qual è la postcondizione che se ne ricava? Basta per dire che `maxVal` è il massimo?
+«`maxVal` è maggiore o uguale a tutti gli elementi di `[0, aLen)`». Non basta: anche un numero enorme la rispetta. Per il massimo serve in più che `maxVal` sia uno degli elementi, cioè `∃ j∈[0,aLen) : a[j] == maxVal`, quando l'array non è vuoto.
+:::
+
+> [!RICORDA]
+> - Postcondizione = invariante + condizione del ciclo falsa.
+> - Con la sentinella: un ramo per ogni modo di uscire.
+> - Una riga per i casi limite.
+
+## Lo schema generale: le triple di Hoare (slide 43–49)
+
+Quello che si è fatto negli esempi ha una forma generale, che porta il nome di Hoare (1969).
+
+> [!DEF] Tripla di Hoare (slide 45)
+> $$\{P\}\ C\ \{Q\}$$
+> $P$ è la precondizione, $C$ è il programma (o il ciclo), $Q$ è la postcondizione. La tripla dice: se $P$ è vera prima di eseguire $C$, e $C$ termina, allora $Q$ è vera dopo.
+
+**Come si legge.** È una promessa con due condizioni: vale solo partendo da uno stato in cui $P$ è vera, e solo se $C$ finisce. Della terminazione la tripla non dice niente: va mostrata a parte.
+
+Quando $C$ è un ciclo, la tripla si dimostra con un invariante $I(i)$, che dipende dall'indice. Servono tre controlli:
+
+| Controllo | Che cosa si mostra | Nella somma |
+|---|---|---|
+| **base** | $I(0)$ vale prima del ciclo | prefisso vuoto, `s` vale 0 |
+| **passo** | se valgono $I(i)$ e la condizione, dopo il corpo vale $I(i+1)$ | sommando `a[i]` il prefisso cresce di uno |
+| **fine** | $I$ con l'indice finale, più la condizione falsa, danno $Q$ | con `i == aLen` il prefisso è tutto l'array |
+
+Base e passo sono un'**induzione sul numero di giri**: è lo stesso schema delle lezioni di Fondamenti sugli invarianti ([20](../FDA/20_invarianti_potenza_veloce.html) e [21](../FDA/21_invarianti_vettori_somma_zeri.html)).
+
+In C la struttura diventa tre gruppi di asserzioni:
+
+```text
+// { P }  precondizione
+assert(aLen == 0 || a != NULL);
+int s = 0;
+size_t i = 0;
+while (i < aLen) {
+    // { I(i) }  invariante
+    assert(s == Σ j∈[0,i) : a[j]);
+    s += a[i];
+    i++;
+}
+// { Q }  postcondizione
+assert(s == Σ j∈[0,aLen) : a[j]);
+return s;
+```
+
+Le asserzioni hanno due usi. Rendono **visibile il ragionamento**: chi legge vede le ipotesi e le proprietà che il codice deve rispettare. E fanno emergere **subito** un errore: un'ipotesi violata ferma il programma nel punto in cui succede, invece di produrre un risultato sbagliato molte righe dopo.
+
+::: prova Nella tripla $\{P\}\ C\ \{Q\}$ di `dividi`, che cosa sono $P$ e $Q$?
+$P$ è `den != 0`. $Q$ è «il valore restituito è `num / den`». Se `den` vale 0 la tripla non promette niente.
+:::
+
+> [!RICORDA]
+> - $\{P\}\ C\ \{Q\}$: se vale $P$ e $C$ termina, dopo vale $Q$.
+> - Per un ciclo: base, passo, fine.
+> - Base e passo sono un'induzione sui giri.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| `∀ j∈[0,n) : …` | «per ogni j da 0 a n escluso» | la condizione vale per tutti gli indici dell'intervallo | `∀ j∈[0,aLen) : a[j] >= 0` |
+| `∃ j∈[0,n) : …` | «esiste un j da 0 a n escluso» | la condizione vale per almeno un indice | `∃ j∈[0,n) : a[j] == key` |
+| `Σ j∈[0,n) : a[j]` | «somma degli a[j] per j da 0 a n escluso» | la somma dei primi `n` elementi | 12 per `{4, -1, 7, 2}` e `n = 4` |
+| `[a, b)` | «da a a b escluso» | gli interi da `a` a `b - 1` | `[0, 3)` è 0, 1, 2 |
+| `p → q` | «se p allora q» | falsa solo con `p` vero e `q` falso; in C `!p \|\| q` | `!found → …` |
+| `p ↔ q` | «p se e solo se q» | `p` e `q` hanno lo stesso valore | `tuttiNeg ↔ ∀ …` |
+| `\|{ j∈[0,n) : … }\|` | «il numero dei j per cui…» | quanti indici rispettano la condizione | quanti elementi pari |
+| $\{P\}\ C\ \{Q\}$ | «P, C, Q» | tripla di Hoare | `{den != 0} r = num / den; {…}` |
+
+## Verso l'esame
+
+Nello scritto al PC c'è una parte sulla **correttezza**. Le slide chiudono con dodici domande a scelta, tutte dello stesso tipo: un pezzo di codice con un commento che dice a parole che cosa deve valere, una `assert(INV)`, `assert(PRECOND)` o `assert(POSTCOND)`, e quattro formule tra cui scegliere. Di questa lezione servono:
+
+1. **leggere** una formula in notazione estesa e dire quando è vera;
+2. **gli estremi**: `[0, i)` e non `[0, i]`, `[0, i)` e non `[0, aLen)` dentro il ciclo;
+3. **il quantificatore giusto**: «tutti» è $\forall$, «almeno uno» è $\exists$;
+4. **il verso dell'implicazione** con la sentinella: `!found → …` per la ricerca, `ordinato → …` per l'ordinamento;
+5. **la postcondizione** come invariante più uscita dal ciclo, con i casi limite.
+
+Negli appelli degli anni scorsi c'era anche un secondo tipo di domanda, il ragionamento **all'indietro** dalla postcondizione alla precondizione (un esempio è nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), sezione A). In queste slide non c'è.
+
+### Una domanda delle slide, letta insieme
+
+*Slide 62.* La funzione calcola il minimo, e il commento dice: «alla fine `minVal` è il minimo elemento dell'array se `aLen > 0`; se l'array è vuoto, `minVal` è il valore sentinella `INT_MAX`».
+
+```c
+int minArray(size_t aLen, const int a[]) {
+    int minVal = INT_MAX;
+    size_t i;
+    for (i = 0; i < aLen; i++) {
+        if (a[i] < minVal) { minVal = a[i]; }
+    }
+    assert(POSTCOND);
+    return minVal;
+}
+```
+
+Le quattro proposte:
+
+1. `(aLen > 0 → (∀ j∈[0,aLen) : a[j] ≥ minVal) ∧ (∃ j∈[0,aLen) : a[j] == minVal)) ∧ (aLen == 0 → minVal == INT_MAX)`
+2. `(aLen == 0 → minVal != INT_MAX) ∧ (aLen > 0 → minVal == a[i])`
+3. `(minVal == a[aLen-1])`
+4. `(∀ j∈[0,aLen) : a[j] > minVal) ∧ (minVal != INT_MAX)`
+
+Come si ragiona:
+
+1. il commento ha **due casi**, array non vuoto e array vuoto: la formula giusta deve avere due implicazioni, una per caso. La 3 e la 4 non le hanno;
+2. «`minVal` è il minimo» vuol dire due cose: nessun elemento è più piccolo, e `minVal` **è** uno degli elementi. Sono il $\forall$ con `≥` e l'$\exists$ con `==`;
+3. la 4 usa `>` stretto: chiederebbe che ogni elemento sia più grande del minimo, compreso il minimo stesso. È falsa su qualunque array non vuoto;
+4. la 2 dice che sull'array vuoto `minVal` è **diverso** da `INT_MAX`, il contrario del commento; e `a[i]` all'uscita ha `i == aLen`, fuori dall'array;
+5. la 3 dice che il minimo è l'ultimo elemento.
+
+Resta la prima, che è la risposta delle slide.
+
+> [!METODO] Scegliere la formula in una domanda sulla correttezza
+> 1. Leggi il commento e contane i casi: ogni «se» diventa un'implicazione.
+> 2. Guarda **dove** sta l'asserzione: dentro il ciclo parla di `[0, i)`, dopo il ciclo di `[0, aLen)`.
+> 3. «Tutti» o «nessuno» è $\forall$; «almeno uno» o «esiste» è $\exists$.
+> 4. Controlla gli estremi: `[0, i]` e `[1, i)` sono quasi sempre sbagliati.
+> 5. Con la sentinella, controlla il verso: l'invariante utile ha per ipotesi lo stato in cui il ciclo **continua**.
+> 6. Prova la formula scelta all'inizio, con il prefisso vuoto: deve essere vera.
+
+### Errori da evitare
+
+- Scrivere l'invariante su `[0, aLen)`: dentro il ciclo si sa qualcosa solo del prefisso.
+- Sbagliare di uno gli estremi: `[0, i]` comprende `a[i]`, che non è ancora stato guardato.
+- Usare $\exists$ dove serve $\forall$: «tutti positivi» non è «ce n'è uno positivo».
+- Rovesciare l'implicazione: `found → ∀ j∈[0,i) : a[j] != key` non dice niente finché `found` è falso, cioè per quasi tutto il ciclo.
+- Dimenticare che su un intervallo vuoto $\forall$ è vero e $\exists$ è falso.
+- Usare `assert` per controllare l'input dell'utente.
+- Pensare che le formule con $\forall$ e $\Sigma$ si compilino.
+
+## Quiz
+
+Le prime sei domande sono esercizi delle slide (pagine 51–61), con le loro quattro proposte e la soluzione di pagina 63.
+
+```quiz
+D: Slide 51. Nel ciclo `while (i < aLen) { assert(INV); s += a[i]; i++; }`, con `s = 0` e `i = 0` all'inizio, quale formula per `INV` dice che `s` contiene la somma del prefisso già elaborato?
++ `s == Σ j∈[0,i) : a[j]`
+- `s == Σ j∈[0,aLen) : a[j]`
+- `s == Σ j∈[1,i) : a[j]`
+- `s == Σ j∈[0,i] : a[j]`
+= All'inizio del corpo sono stati sommati gli elementi da 0 a `i - 1`, cioè `[0, i)`. La formula su `[0, aLen)` vale solo alla fine. Quella su `[1, i)` dimentica `a[0]`. Quella su `[0, i]` comprende `a[i]`, che in quel punto non è ancora stato sommato.
+
+D: Slide 52. Ricerca con sentinella: `while (i < aLen && !found) { assert(INV); if (a[i] == key) { found = true; } else { i++; } }`. Quale `INV` dice che, finché `found` è falso, nessun elemento esaminato è uguale a `key`?
++ `!found → ∀ j∈[0,i) : a[j] != key`
+- `found → ∀ j∈[0,i) : a[j] != key`
+- `!found → ∃ j∈[0,i) : a[j] == key`
+- `!found && a[i] == key`
+= L'ipotesi deve essere lo stato «non trovato», quindi `!found`, e «nessuno è uguale» è un «per ogni» con `!=`. La formula con ipotesi `found` non dice niente mentre si cerca. Quella con `∃` e `==` dice che l'elemento c'è già nel prefisso. `!found && a[i] == key` è falsa ogni volta che l'elemento corrente è diverso da `key`.
+
+D: Slide 53. `while (i < aLen && allPos) { assert(INV); if (a[i] <= 0) { allPos = false; } else { i++; } }`. Quale `INV` dice che, finché `allPos` è vero, gli elementi già esaminati sono tutti positivi?
++ `allPos → ∀ j∈[0,i) : a[j] > 0`
+- `!allPos → ∀ j∈[0,i) : a[j] > 0`
+- `allPos → ∃ j∈[0,i) : a[j] > 0`
+- `∀ j∈[0,aLen) : a[j] >= 0`
+= Lo stato in cui il ciclo continua è `allPos` vero, e «tutti positivi» è `∀` con `> 0`. Con `∃` basterebbe un solo positivo, ed è falsa sul prefisso vuoto. La formula su `[0, aLen)` parla di tutto l'array, che non è ancora stato guardato, e accetta lo zero.
+
+D: Slide 55. Quale precondizione dice che l'array di `stampaArray` è valido: il puntatore non è `NULL`, a meno che la lunghezza sia zero?
++ `aLen == 0 || a != NULL`
+- `a == NULL || aLen == 0`
+- `aLen > 0 && a == NULL`
+- `aLen == 0 && a != NULL`
+= «Se la lunghezza è maggiore di zero, il puntatore non è nullo»: `aLen == 0 || a != NULL`. `a == NULL || aLen == 0` rifiuta ogni array non vuoto con un puntatore buono. `aLen > 0 && a == NULL` descrive proprio il caso da vietare. `aLen == 0 && a != NULL` accetta solo array vuoti.
+
+D: Slide 60. Dopo il ciclo della ricerca con sentinella, quale postcondizione dice: se `found` è vero allora `a[i] == key` e `i` è valido; se è falso, il ciclo ha visitato tutto l'array?
++ `(found && i < aLen && a[i] == key) || (!found && i == aLen)`
+- `(found && a[i] != key) || (!found && i < aLen && a[i] == key)`
+- `(found → i == aLen) || false`
+- `(i == 0) → !found`
+= Sono i due modi di uscire dal ciclo, uniti da «oppure». La formula con `a[i] != key` nel ramo `found` dice il contrario. `found → i == aLen` è falsa quando l'elemento viene trovato, perché `i` resta dentro l'array. `(i == 0) → !found` è falsa se `key` è il primo elemento.
+
+D: Slide 61. `tuttiNegativi` restituisce `tuttiNeg`. Il commento dice: «alla fine `tuttiNeg` è vero se e solo se tutti gli elementi dell'array sono negativi». Quale postcondizione lo esprime?
++ `tuttiNeg ↔ ∀ j∈[0,aLen) : a[j] < 0`
+- `tuttiNeg → ∃ j∈[0,aLen) : a[j] < 0`
+- `tuttiNeg → ∀ j∈[0,aLen) : a[j] <= 0`
+- `!tuttiNeg → ∀ j∈[0,aLen) : a[j] >= aLen`
+= «Se e solo se» è la doppia freccia: `tuttiNeg` vero quando sono tutti negativi, falso quando almeno uno non lo è. Con `∃` basterebbe un negativo. Con `<=` passerebbe anche lo zero, che non è negativo, e la freccia in un verso solo non dice niente quando `tuttiNeg` è falso. La formula con `>= aLen` confronta gli elementi con la lunghezza.
+
+D: Quanto vale `∀ j∈[0,0) : a[j] > 100` su un array qualsiasi?
++ Vero, perché l'intervallo è vuoto
+- Falso, perché l'intervallo è vuoto
+- Dipende da `a[0]`
+- Non si può dire senza conoscere la lunghezza dell'array
+- È un errore: l'intervallo non è ammesso
+= `[0, 0)` non contiene indici: nessun elemento può smentire il «per ogni», che quindi è vero. `a[0]` non viene guardato. Un intervallo vuoto è ammesso: è quello del prefisso prima del primo giro.
+
+D: Come si scrive in C l'asserzione `assert(!found → nessunoUguale(i, a, key))`?
++ `assert(found || nessunoUguale(i, a, key));`
+- `assert(!found || nessunoUguale(i, a, key));`
+- `assert(!found && nessunoUguale(i, a, key));`
+- `assert(found && !nessunoUguale(i, a, key));`
+- `if (!found) nessunoUguale(i, a, key);`
+= `p → q` è `!p || q`; qui `p` è `!found`, e `!(!found)` è `found`. Con `!found ||` si è tradotta l'implicazione con ipotesi `found`. Con `&&` l'asserzione è falsa appena `found` diventa vero. L'`if` chiama la funzione ma non controlla niente.
+
+D: Un ciclo `while (i < aLen && !found)` è appena terminato. Che cosa si sa di sicuro?
++ `i == aLen` oppure `found` è vero
+- `i == aLen` e `found` è vero
+- `i < aLen` e `found` è falso
+- `found` è vero
+- `i == aLen`
+= All'uscita la condizione è falsa, e la negazione di «`A` e `B`» è «non `A`, oppure non `B`». Siccome `i` non supera mai `aLen`, «non `i < aLen`» è `i == aLen`. Possono valere tutte e due, ma di sicuro se ne sa una sola, e non si sa quale.
+
+D: In una tripla di Hoare `{P} C {Q}` la precondizione `P` è falsa quando parte `C`. Che cosa dice la tripla su `Q`?
++ Niente: la promessa vale solo se `P` è vera
+- Che `Q` è falsa
+- Che `Q` è vera lo stesso
+- Che `C` non termina
+- Che il programma viene fermato
+= La tripla è «se `P` è vera e `C` termina, allora `Q`». Con `P` falsa non promette niente: `Q` può essere vera o falsa. A fermare il programma è una `assert(P)`, se c'è; la tripla da sola è una frase, non un controllo.
+
+D: Qual è l'invariante di `while (i < aLen) { assert(INV); if (a[i] > maxVal) { maxVal = a[i]; } i++; }`, con `maxVal = INT_MIN` all'inizio (slide 57)?
++ `∀ j∈[0,i) : a[j] ≤ maxVal`
+- `∃ j∈[0,i) : a[j] ≤ maxVal`
+- `∀ j∈[0,aLen) : a[j] ≤ maxVal`
+- `maxVal == a[i]`
+- `∀ j∈[0,i] : a[j] ≤ maxVal`
+= `maxVal` è maggiore o uguale a tutti gli elementi già visitati, cioè del prefisso `[0, i)`. Con `∃` basterebbe un elemento, ed è falsa sul prefisso vuoto. Su `[0, aLen)` vale solo alla fine. `maxVal == a[i]` è falsa quasi sempre. Su `[0, i]` comprende `a[i]`, che all'inizio del corpo non è stato ancora confrontato.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: leggere le formule
+Per l'array `{3, 0, -2, 5}` di lunghezza 4, di' quanto vale ognuna: `∀ j∈[0,4) : a[j] >= 0`; `∃ j∈[0,2) : a[j] == 0`; `Σ j∈[1,3) : a[j]`; `∀ j∈[2,2) : a[j] > 10`; `|{ j∈[0,4) : a[j] % 2 == 0 }|`.
+::: soluzione
+Falso: `a[2]` è $-2$. Vero: `a[1]` è 0 e l'indice 1 sta in `[0, 2)`. $-2$: `a[1] + a[2]` è $0 - 2$. Vero: l'intervallo `[2, 2)` è vuoto. 2: sono pari 0 e $-2$.
+:::
+
+::: esercizio base Riscaldamento: la tabella dell'invariante
+Per `sommaArray` sull'array `{2, 5, -3}` scrivi, per ogni giro, `i`, il prefisso, la sua somma e `s`. Poi di' in quale riga la formula con `[0, i]` al posto di `[0, i)` risulta falsa per la prima volta.
+::: soluzione
+| `i` | prefisso | somma | `s` |
+|---|---|---|---|
+| 0 | vuoto | 0 | 0 |
+| 1 | `{2}` | 2 | 2 |
+| 2 | `{2, 5}` | 7 | 7 |
+| uscita, 3 | `{2, 5, -3}` | 4 | 4 |
+
+Con `[0, i]` già nella prima riga: la somma di `[0, 0]` è 2, ma `s` vale 0.
+:::
+
+::: esercizio medio Contare i pari (slide 58)
+Scrivi `contaPari`, che restituisce quanti elementi pari ha un array, con la precondizione, l'invariante e la postcondizione in C vero. Per l'invariante serve una funzione di supporto che realizzi `|{ j∈[0,n) : a[j] % 2 == 0 }|`.
+::: soluzione
+```c
+// realizza  |{ j∈[0,n) : a[j] % 2 == 0 }|
+size_t quantiPari(size_t n, const int a[]) {
+    size_t c = 0;
+    for (size_t j = 0; j < n; j++) {
+        if (a[j] % 2 == 0) {
+            c++;
+        }
+    }
+    return c;
+}
+
+size_t contaPari(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);           // precondizione
+    size_t count = 0;
+    size_t i = 0;
+    while (i < aLen) {
+        assert(count == quantiPari(i, a));    // invariante
+        if (a[i] % 2 == 0) {
+            count++;
+        }
+        i++;
+    }
+    assert(count == quantiPari(aLen, a));     // postcondizione
+    return count;
+}
+```
+
+L'invariante: `count` è il numero di pari nel prefisso `[0, i)`. È la risposta delle slide, la formula con `[0,i)`. Su `{4, -1, 7, 2}` restituisce 2.
+:::
+
+::: esercizio medio Il massimo, questa volta corretto
+Riscrivi `massimoSbagliato` in modo che funzioni con qualunque array di interi, con invariante e postcondizione. Che cosa restituisce sull'array vuoto?
+::: soluzione
+```c
+// realizza  ∀ j∈[0,n) : a[j] <= m
+bool tuttiMinoriUguali(size_t n, const int a[], int m) {
+    bool tutti = true;
+    for (size_t j = 0; j < n && tutti; j++) {
+        if (a[j] > m) {
+            tutti = false;
+        }
+    }
+    return tutti;
+}
+
+int massimoArray(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);
+    int maxVal = INT_MIN;
+    size_t i = 0;
+    while (i < aLen) {
+        assert(tuttiMinoriUguali(i, a, maxVal));   // invariante
+        if (a[i] > maxVal) {
+            maxVal = a[i];
+        }
+        i++;
+    }
+    assert(tuttiMinoriUguali(aLen, a, maxVal));    // nessuno è più grande
+    assert(aLen != 0 || maxVal == INT_MIN);        // caso limite
+    return maxVal;
+}
+```
+
+Serve `<limits.h>` per `INT_MIN`. Su `{-5, -2, -9}` restituisce $-2$. Sull'array vuoto restituisce `INT_MIN`, e la terza asserzione lo dice. Per una postcondizione completa manca «`maxVal` è uno degli elementi, se l'array non è vuoto»: si aggiunge con una funzione che realizza l'`∃`.
+:::
+
+::: esercizio esame `ordinatoNonDecr` con una sola `return`
+All'esame le funzioni iterative devono avere una sola `return`. Riscrivi `ordinatoNonDecr` senza il `return true` iniziale. Che cosa cambia nelle asserzioni dopo il ciclo?
+::: soluzione
+```c
+// realizza  ∀ j∈[1,n) : a[j-1] <= a[j]
+bool coppieInOrdine(size_t n, const int a[]) {
+    bool inOrdine = true;
+    for (size_t j = 1; j < n && inOrdine; j++) {
+        if (a[j - 1] > a[j]) {
+            inOrdine = false;
+        }
+    }
+    return inOrdine;
+}
+
+bool ordinatoNonDecr1(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);
+    size_t i = 1;
+    bool ordinato = true;
+    while (i < aLen && ordinato) {
+        assert(!ordinato || coppieInOrdine(i, a));      // INV1
+        if (a[i - 1] > a[i]) {
+            ordinato = false;
+        } else {
+            i++;
+        }
+    }
+    assert((ordinato && i >= aLen && coppieInOrdine(aLen, a))
+           || (!ordinato && i < aLen && a[i - 1] > a[i] && coppieInOrdine(i, a)));
+    return ordinato;
+}
+```
+
+Con l'array vuoto `i` parte da 1 e `aLen` vale 0: il ciclo non gira, ma `i == aLen` è falso. Per questo nel ramo «ordinato» la condizione diventa `i >= aLen`. Provata insieme alla versione delle slide su 20 000 array a caso: stesso risultato.
+:::
+
+::: esercizio difficile Base, passo e fine per il conteggio
+Per `contaPari` scrivi i tre controlli dello schema di Hoare: base, passo e fine. Poi di' perché il ciclo termina.
+::: soluzione
+**Base.** Prima del ciclo `i` vale 0 e `count` vale 0. Nel prefisso vuoto ci sono 0 elementi pari.
+
+**Passo.** Suppongo che `count` sia il numero di pari in `[0, i)` e che `i < aLen`. Se `a[i]` è pari, `count` aumenta di uno, e i pari di `[0, i+1)` sono uno in più di quelli di `[0, i)`. Se è dispari, `count` non cambia, e nemmeno il numero dei pari. In tutti e due i casi, dopo `i++`, `count` è il numero di pari del nuovo prefisso.
+
+**Fine.** All'uscita `i < aLen` è falsa e `i` non supera `aLen`: quindi `i == aLen`, e `count` è il numero di pari di `[0, aLen)`.
+
+**Terminazione.** `aLen - i` è un numero naturale che cala di uno a ogni giro: dopo `aLen` giri è zero e la condizione è falsa.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cosa vuol dire che un programma è corretto?
+Che rispetta la sua specifica per tutti gli input ammissibili: se le condizioni iniziali valgono, il risultato è quello previsto.
+:::
+
+::: domanda Perché i test non bastano?
+Perché provano solo alcuni input. Un programma può passarli tutti e sbagliare su un caso non provato, come `massimoSbagliato` sugli array di soli negativi.
+:::
+
+::: domanda Che differenza c'è tra precondizione, invariante e postcondizione?
+La precondizione vale all'ingresso e riguarda gli argomenti. L'invariante vale prima del ciclo e dopo ogni giro. La postcondizione vale all'uscita e descrive il risultato.
+:::
+
+::: domanda Perché l'invariante della somma usa `[0, i)` e non `[0, i]`?
+Perché l'asserzione è all'inizio del corpo, quando `a[i]` non è ancora stato sommato: gli elementi già sommati sono quelli da 0 a `i - 1`.
+:::
+
+::: domanda Perché con la sentinella gli invarianti si scrivono come implicazioni?
+Perché il ciclo ha due stati, e ogni frase vale in uno solo. Con l'implicazione la frase diventa vera sempre: nello stato che non la riguarda l'ipotesi è falsa.
+:::
+
+::: domanda Come si ricava la postcondizione di un ciclo?
+Mettendo insieme l'invariante e la negazione della condizione del ciclo. Se i modi di uscire sono due, la postcondizione ha due rami uniti da «oppure».
+:::
+
+::: domanda Che cosa dice una tripla di Hoare, e che cosa non dice?
+Dice che se la precondizione è vera e il programma termina, dopo vale la postcondizione. Non dice che il programma termina, e non dice niente quando la precondizione è falsa.
+:::
+
+## Glossario
+
+```glossario
+Specifica | La descrizione di che cosa il programma deve fare: quali input sono ammessi e quale risultato deve dare.
+Correttezza | Un programma è corretto se rispetta la specifica per tutti gli input ammissibili.
+Asserzione | Condizione che deve essere vera in un punto del programma; in C si scrive con assert e ferma il programma se è falsa.
+Precondizione | Condizione che deve valere all'ingresso di una funzione perché il suo comportamento sia definito.
+Invariante di ciclo | Condizione vera prima del ciclo e dopo ogni giro.
+Postcondizione | Condizione vera all'uscita, che descrive il risultato promesso.
+Notazione logica estesa | Scrittura con i quantificatori e la sommatoria su intervalli di indici, usata nelle asserzioni; non è C.
+Operatore di riduzione | Operatore che da tanti valori ne produce uno: somma, prodotto, massimo, minimo.
+Intervallo semiaperto | [a, b): gli interi da a compreso a b escluso.
+Prefisso | L'intervallo [0, i) degli elementi già esaminati da una scansione.
+Sentinella | Variabile booleana che ricorda se un evento è avvenuto e fa terminare il ciclo.
+Vero a vuoto | Detto di un «per ogni» su un intervallo vuoto, o di un'implicazione con l'ipotesi falsa.
+Tripla di Hoare | La scrittura {P} C {Q}: se P vale prima di C e C termina, dopo vale Q.
+```
+
+## Checklist
+
+```checklist
+- So dire che cosa vuol dire «corretto» e perché i test non bastano.
+- So distinguere precondizione, invariante e postcondizione.
+- So leggere una formula con per ogni, esiste e sommatoria su un intervallo semiaperto.
+- So quanto valgono per ogni, esiste e somma su un intervallo vuoto.
+- So tradurre una formula in una funzione di supporto e un'implicazione in C.
+- So scrivere la precondizione di un array valido e spiegarla.
+- So scrivere l'invariante di una scansione come proprietà del prefisso [0, i).
+- So scrivere i due invarianti di un ciclo con la sentinella.
+- So ricavare la postcondizione dall'invariante e dalla condizione falsa.
+- So dire che cosa promette una tripla di Hoare e fare base, passo e fine.
+```
+
+## Fonti
+
+- Slide «Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni» (12A_correttezza), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 63 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre. Le domande del quiz dalla prima alla sesta e l'ultima sono gli esercizi delle pagine 51–61, con le soluzioni di pagina 63.
+- Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`, anche con `-DNDEBUG`) ed eseguiti. Le funzioni con le asserzioni sono state provate su 20 000 array a caso, anche vuoti e con il puntatore `NULL`, e confrontate con un calcolo indipendente. Le funzioni di supporto (`tuttiNonNegativi`, `sommaPrefisso`, `nessunoUguale`, `coppieInOrdine`, `tuttiMinoriUguali`, `quantiPari`), `massimoSbagliato`, `massimoArray`, `ordinatoNonDecr1` e le soluzioni degli esercizi sono mie.
+- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): la domanda sul ragionamento all'indietro del Moodle 2023/24.
+
+
+---
+
 <!-- FILE: contesto_ai/PROG1/lezioni/Lab01_introduzione.md -->
 > File: `contesto_ai/PROG1/lezioni/Lab01_introduzione.md`
 
@@ -28964,9 +29934,9 @@ Il canale C è partito con le slide "Azzeramento" e "Rappresentazione", in linea
 - lun 30/11: sezione 11.4, mintermini e maxtermini; sezione 11.5, basi di porte per i circuiti e completezza, escluso il semisommatore e il sommatore completo (11.5.10); definibilità di AND, OR, NOT con NOR e con NAND, e di NOR con NAND e viceversa. Negli appunti è la lezione 26.
 - gio 03/12: sezione 11.5, semisommatore («somma con riporto di 2 bit») e sommatore completo (esempio 11.5.10), fino alla fine; unità logico-aritmetica dai lucidi del vecchio corso di Architettura, prima parte. Negli appunti è la lezione 27.
 - ven 04/12: unità logico-aritmetica, seconda parte. Negli appunti è la lezione 28.
-- gio 10/12, 9–11 (prevista): sezione 12.1, circuiti sequenziali e macchine a stati finiti. Flip-flop come implementazione della macchina a stati finiti per la memoria di 1 bit. Negli appunti è la lezione 29, scritta prima della lezione.
-- ven 11/12, 11–13 (prevista): sezione 12.2, automi a stati finiti; sezione 12.3, linguaggi e grammatiche, con particolare riferimento alle grammatiche regolari. Omessi l'esempio 12.3.9 e le grammatiche di Lindenmayer (dalla definizione 12.3.17 in poi). Negli appunti è la lezione 30, scritta prima della lezione.
-- lun 14/12, 9–11 (prevista): sezione 12.4, equivalenza tra grammatiche regolari e automi non deterministici a stati finiti. Negli appunti è la lezione 31, scritta prima della lezione.
+- gio 10/12, 9–11: sezione 12.1, circuiti sequenziali e macchine a stati finiti. Flip-flop come implementazione della macchina a stati finiti per la memoria di 1 bit. Negli appunti è la lezione 29, scritta prima della lezione.
+- ven 11/12, 11–13: sezione 12.2, automi a stati finiti; sezione 12.3, linguaggi e grammatiche, con particolare riferimento alle grammatiche regolari. Omessi l'esempio 12.3.9 e le grammatiche di Lindenmayer (dalla definizione 12.3.17 in poi). Negli appunti è la lezione 30, scritta prima della lezione.
+- lun 14/12, 9–11: sezione 12.4, equivalenza tra grammatiche regolari e automi non deterministici a stati finiti. Negli appunti è la lezione 31, scritta prima della lezione.
 - gio 17/12, 9–11 (prevista): sezione 12.5, equivalenza tra grammatiche regolari, automi deterministici e automi non deterministici a stati finiti. Negli appunti è la lezione 32, scritta prima della lezione.
 - ven 18/12, 11–13 (prevista): principio del minimo; ripasso sulle lezioni 19–22 del docente (prove per induzione e invarianti); esempio di un quiz su questi argomenti. Negli appunti è la lezione 33, scritta prima della lezione.
 - ven 08/01/2027, 11–13 (recupero, previsto): ripasso sul capitolo 3.3 dalla 3.3.15 alla fine: relazioni transitive, di ordine parziale e di ordine totale; esempio 3.3.27 sull'intersezione e l'unione di relazioni transitive; relazioni di equivalenza; due quiz sulle proprietà delle relazioni. Omesse le sezioni 3.4, 3.5 e 3.6 e il capitolo 5. Negli appunti è la lezione 34, scritta prima della lezione.
@@ -48116,6 +49086,7 @@ Linee di controllo | Gli ingressi che non portano dati ma decidono quale operazi
 corso: FDA
 lezione: "29"
 titolo: "Circuiti sequenziali e macchine a stati finiti"
+data: 2026-12-10
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 29 · Libro, parte 2, §12.1
 descrizione: >-
@@ -48131,7 +49102,7 @@ materiale: libro
 scheda:
   Libro: Johnsonbaugh, parte 2, §12.1
   Docente: Stefano Berardi · canale B · A.A. 2026/27
-  Lezione: prevista per giovedì 10/12, 9–11
+  Lezione: giovedì 10/12, 9–11
   Tempo di studio: 2 ore
 fonte: >-
   Diario delle lezioni del canale B (lezione 30 del docente); risposte ufficiali alle domande di ripasso e agli
@@ -48151,7 +49122,7 @@ genera_html: true
 - Il **flip-flop SR** è la macchina a stati finiti che ricorda un bit: due stati, e tre ingressi che dicono «metti a 1», «metti a 0», «tieni».
 
 > [!CANALI]
-> **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, prevista per giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula va diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
+> **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, di giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula è andata diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
 >
 > **Le lezioni prima di questa.** Il semisommatore e il sommatore completo, che qui servono per il sommatore seriale, sono nella [lezione 27](27_sommatori_alu.html); le porte NAND e NOR nella [lezione 26](26_forme_normali_porte_complete.html).
 >
@@ -48756,6 +49727,7 @@ Flip-flop SR | Circuito sequenziale che ricorda un bit, con un ingresso per mett
 corso: FDA
 lezione: "30"
 titolo: "Automi a stati finiti, linguaggi e grammatiche"
+data: 2026-12-11
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 30 · Libro, parte 2, §12.2–12.3
 derivazioni: si
@@ -48772,7 +49744,7 @@ materiale: libro
 scheda:
   Libro: Johnsonbaugh, parte 2, §12.2 e §12.3 (fino alla definizione 12.3.16)
   Docente: Stefano Berardi · canale B · A.A. 2026/27
-  Lezione: prevista per venerdì 11/12, 11–13
+  Lezione: venerdì 11/12, 11–13
   Tempo di studio: 2 ore e mezza
 fonte: >-
   Diario delle lezioni del canale B (lezione 31 del docente); risposte ufficiali alle domande di ripasso e agli
@@ -48792,7 +49764,7 @@ genera_html: true
 - Tre tipi, dal più libero al più vincolato: **dipendente dal contesto**, **libera dal contesto**, **regolare**. In una grammatica regolare ogni produzione scrive un terminale, seguito al più da un non terminale, oppure la stringa vuota.
 
 > [!CANALI]
-> **Canale B.** È la lezione 31 del docente, la 30 di questi appunti, prevista per venerdì 11/12, dalle 11 alle 13. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) sulle macchine a stati finiti, e le stringhe delle lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html).
+> **Canale B.** È la lezione 31 del docente, la 30 di questi appunti, di venerdì 11/12, dalle 11 alle 13. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.2: Automi a stati finiti. Sezione 12.3 Linguaggi e Grammatiche, con particolare riferimento alle grammatiche regolari. Omessi: Example 12.3.9 e Lindenmayer grammar (quindi omesso da Definition 12.3.17 in poi)». Serve la [lezione 29](29_circuiti_sequenziali_macchine_stati_finiti.html) sulle macchine a stati finiti, e le stringhe delle lezioni [22](22_funzioni_sequenze_stringhe.html) e [23](23_stringhe_concatenazione_relazioni.html).
 >
 > **Che cosa è omesso.** Le grammatiche di Lindenmayer, con il fiocco di neve di von Koch e le curve frattali, non sono in programma: qui non ci sono. L'esempio 12.3.9 non so quale sia, perché il libro non ce l'ho; gli esempi di questa lezione vengono dagli esercizi di cui l'appendice dà la soluzione e dalle simulazioni d'esame.
 >
@@ -49394,6 +50366,7 @@ Grammatica dipendente dal contesto | Grammatica in cui un non terminale si riscr
 corso: FDA
 lezione: "31"
 titolo: "Grammatiche regolari e automi non deterministici"
+data: 2026-12-14
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 31 · Libro, parte 2, §12.4
 derivazioni: si
@@ -49410,7 +50383,7 @@ materiale: libro
 scheda:
   Libro: Johnsonbaugh, parte 2, §12.4
   Docente: Stefano Berardi · canale B · A.A. 2026/27
-  Lezione: prevista per lunedì 14/12, 9–11
+  Lezione: lunedì 14/12, 9–11
   Tempo di studio: 2 ore
 fonte: >-
   Diario delle lezioni del canale B (lezione 32 del docente); risposte ufficiali alle domande di ripasso del §12.4 e
@@ -49430,7 +50403,7 @@ genera_html: true
 - Da ogni grammatica regolare si costruisce un automa non deterministico che accetta proprio le stringhe generate: basta aggiungere uno stato finale `F`.
 
 > [!CANALI]
-> **Canale B.** È la lezione 32 del docente, la 31 di questi appunti, prevista per lunedì 14/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della [lezione 30](30_automi_linguaggi_grammatiche.html).
+> **Canale B.** È la lezione 32 del docente, la 31 di questi appunti, di lunedì 14/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della [lezione 30](30_automi_linguaggi_grammatiche.html).
 >
 > **Canali A e C.** Il libro e l'esame sono gli stessi.
 >
@@ -55017,6 +55990,8 @@ Le lezioni seguono il libro di Andrea Mori e gli argomenti indicati per il canal
 | D23 | Proprietà degli omomorfismi e nucleo | cap. 6, pp. 120–126 | `lezioni/D23_omomorfismi_nucleo.md` · HTML: `appunti/MDAG/D23_omomorfismi_nucleo.html` | neutro, inversi e potenze (proposizione 6.18), uso «in negativo», immagine e controimmagine di sottogruppi, monomorfismo, epimorfismo, isomorfismo (definizione 6.19), nucleo (definizione 6.20), iniettivo esattamente quando il nucleo è $\{e\}$ (teorema 6.21), omomorfismo delle potenze $k \mapsto g^k$ con nucleo e immagine; appello del 14/01/2025 |
 | D24 | Omomorfismi tra classi resto, funzione di Eulero di un prodotto e RSA | cap. 7, pp. 134–135, 139–142 e 149–150 | `lezioni/D24_omomorfismi_classi_resto_rsa.md` · HTML: `appunti/MDAG/D24_omomorfismi_classi_resto_rsa.html` | buona definizione di una funzione sulle classi resto, riduzione del modulo (proposizione 7.8), funzioni $[k] \mapsto [ak]$ e $[k] \mapsto g^{ak}$, gruppi ciclici e $\mathbb{Z}_N$ (7.7), $\mathbb{Z}_{ab} \simeq \mathbb{Z}_a \times \mathbb{Z}_b$ (7.16), $\varphi(ab) = \varphi(a)\varphi(b)$ (7.17), RSA (nota 7.27); prova del 2021/22, appello del 03/02/2026, riepiloghi del 2017 e del 2018 |
 | D25 | Congruenze lineari e criteri di divisibilità | cap. 7, pp. 143–147 | `lezioni/D25_congruenze_lineari_criteri_divisibilita.md` · HTML: `appunti/MDAG/D25_congruenze_lineari_criteri_divisibilita.html` | congruenze lineari, caso del coefficiente invertibile, risolubilità (teorema 7.22), metodo «dividi per il massimo comun divisore», numero delle soluzioni modulo $N$ e modulo $N/d$, congruenze di secondo grado (nota 7.23), criteri di divisibilità per 2, 3, 5, 9, 10, 11 (proposizione 7.26); appelli del 03/02/2026 e del 10/09/2026, quiz del 2021–25. Argomento scelto dal libro: il diario dell'anno scorso finisce alla lezione 24 |
+| D26 | Gruppi ciclici | cap. 6, pp. 124–127; cap. 7, pp. 134–135 e 142 | `lezioni/D26_gruppi_ciclici.md` · HTML: `appunti/MDAG/D26_gruppi_ciclici.html` | gruppo ciclico e generatore (definizione 6.23), criterio dell'elemento di periodo massimo, ciclico implica commutativo, gruppi commutativi non ciclici ($\mathbb{Z}_8^\times$, $\mathbb{Z}_2 \times \mathbb{Z}_2$, $\mathbb{Z} \times \mathbb{Z}$), gruppi di ordine primo, i gruppi ciclici come copie di $\mathbb{Z}$ o di $\mathbb{Z}_N$ (proposizioni 7.6 e 7.7), prodotti $\mathbb{Z}_a \times \mathbb{Z}_b$ (nota 7.19); appelli dell'08/09/2025 e del 01/07/2026, riepilogo 2018. Argomento scelto da me dal libro |
+| D27 | Generatori e sottogruppi dei gruppi ciclici | cap. 6, pp. 124–127; cap. 7, pp. 134–135 | `lezioni/D27_generatori_sottogruppi_ciclici.md` · HTML: `appunti/MDAG/D27_generatori_sottogruppi_ciclici.html` | generatori di $\mathbb{Z}_N$ e loro numero $\varphi(N)$, periodo di una classe $N / \mathrm{MCD}(k, N)$, periodo e generatori in un gruppo ciclico qualsiasi, tutti i generatori di $\mathbb{Z}_p^\times$, sottogruppi di un gruppo ciclico (uno per ogni divisore), omomorfismi da un gruppo ciclico (proposizione 6.25) e formule $x \mapsto ax$ tra classi resto; quiz dal 14/01/2025 al 10/09/2026, problema 2 del 03/02/2026. Argomento scelto da me dal libro |
 
 ## Algebra lineare e Geometria (parte 2, modB)
 
@@ -70726,6 +71701,1081 @@ Somma a segni alterni | La somma delle cifre prese con i segni più e meno alter
 - A. Mori, *Lezioni di Matematica Discreta* (testo del canale B), cap. 7 «Aritmetica modulare», pp. 143–145: congruenze lineari, i due casi, teorema 7.22 e i tre esempi, nota 7.23; pp. 145–147: proposizione 7.26 con la dimostrazione. Gli esempi numerici dei criteri sono miei.
 - Appello di Matematica Discreta del 03/02/2026, problema 2, versioni A e B, e quiz, domanda 9; appello del 10/09/2026, problema 2, versione A, e quiz, domanda 10; quiz del 2021–25. Con le soluzioni ufficiali.
 - L'argomento della lezione è una mia scelta: il diario dell'anno scorso finisce alla lezione 24. Tutti i conti sono ricontrollati con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/lezioni/D26_gruppi_ciclici.md -->
+> File: `contesto_ai/MDAG/lezioni/D26_gruppi_ciclici.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: D26
+titolo: Gruppi ciclici
+data: 2026-12-11
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Parte 1 (modA) · Matematica Discreta · Canali A, B e C · Lezione D26
+descrizione: >-
+  Appunti della lezione D26 di Matematica Discreta (MDAG, parte 1, canali A, B e C): gruppi ciclici e generatori,
+  come si decide se un gruppo è ciclico, perché un gruppo non commutativo non lo è mai, gruppi commutativi non
+  ciclici, gruppi di ordine primo, i due soli modelli (gli interi e le classi resto), prodotti di gruppi ciclici,
+  con le domande dei problemi d'esame.
+lede: >-
+  Un gruppo è ciclico quando un solo elemento, ripetuto, li produce tutti. I gruppi ciclici sono i più facili da
+  descrivere: ce ne sono di due soli tipi, gli interi e le classi resto. Nei problemi d'esame la domanda è quasi
+  sempre la stessa: questo gruppo è ciclico o no, e perché.
+materiale: libro
+scheda:
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 124–127, e cap. 7, pp. 134–135 e 142
+  Docenti: Andrea Mori (canale B), Ignazio Longhi e Lea Terracini (canali A e C) · A.A. 2026/27
+  Tempo di studio: 1 ora e mezza
+fonte: >-
+  A. Mori, Lezioni di Matematica Discreta (testo del canale B), cap. 6 «Gruppi», sezione «Gruppi e sottogruppi
+  ciclici», pp. 124–127 (proposizione 6.22, definizioni 6.23 e 6.24), e cap. 7 «Aritmetica modulare», pp. 134–135
+  e 142 (proposizioni 7.6 e 7.7, nota 7.19); appelli di Matematica Discreta dell'08/09/2025 e del 01/07/2026,
+  riepilogo degli esami del 2018
+appunti_html: appunti/MDAG/D26_gruppi_ciclici.html
+genera_html: true
+```
+
+## In breve
+
+- Un gruppo è **ciclico** quando esiste un elemento, il **generatore**, le cui potenze (o i cui multipli, se l'operazione è la somma) sono **tutti** gli elementi del gruppo.
+- Per un gruppo finito la domanda «è ciclico?» diventa: **c'è un elemento che ha per periodo l'ordine del gruppo?**
+- Un gruppo ciclico è sempre commutativo. Quindi un gruppo **non commutativo non è mai ciclico**. Il contrario non vale: ci sono gruppi commutativi che non sono ciclici.
+- Un gruppo con un numero **primo** di elementi è sempre ciclico.
+- I gruppi ciclici sono di due soli tipi: quelli infiniti sono copie degli interi, quelli finiti sono copie delle classi resto $\mathbb{Z}_N$.
+- Un prodotto di due gruppi di classi resto è ciclico **esattamente quando** i due moduli non hanno divisori comuni.
+
+> [!CANALI]
+> Matematica Discreta ha **lo stesso programma e la stessa prova d'esame** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di venerdì 11/12/2026, dalle 9 alle 11, con Andrea Mori.
+>
+> **Che cosa non so.** Gli argomenti di questa lezione non li ho: il diario dell'anno scorso finisce alla lezione 24. L'argomento l'ho scelto io. Dopo la [D25](D25_congruenze_lineari_criteri_divisibilita.html), del libro mancava in questi appunti una sola sezione: «Gruppi e sottogruppi ciclici», che negli appelli è chiesta quasi sempre. L'ho divisa in due lezioni: qui che cos'è un gruppo ciclico e come si riconosce, nella [D27](D27_generatori_sottogruppi_ciclici.html) i generatori e i sottogruppi. Se in aula si è fatto altro, aggiorno.
+>
+> **Dove sta nel libro.** Capitolo 6, pp. 124–127: la definizione di $\langle g \rangle$ e di periodo, già usata nella [D22](D22_fermat_eulero_omomorfismi.html), le osservazioni sui gruppi ciclici e i due casi (potenze tutte diverse, potenze che si ripetono). Capitolo 7: $\mathbb{Z}_N$ è ciclico (proposizione 7.6, p. 134), ogni gruppo ciclico di ordine $N$ è una copia di $\mathbb{Z}_N$ (proposizione 7.7, pp. 134–135), i prodotti $\mathbb{Z}_a \times \mathbb{Z}_b$ (nota 7.19, p. 142).
+
+## Un elemento che fa tutto il gruppo
+
+In certi gruppi basta un elemento solo per ottenere tutti gli altri. Prendo le classi resto modulo 6 con la somma, parto dalla classe di 0 e aggiungo la classe di 1 più volte: ottengo $\bar 1, \bar 2, \bar 3, \bar 4, \bar 5$, e poi di nuovo la classe di 0. Ho toccato tutti e sei gli elementi usando un elemento solo.
+
+```grafico
+titolo: Il gruppo delle classi resto modulo 6 come un orologio con sei tacche. Aggiungere la classe di 1 vuol dire fare un passo in senso orario: in sei passi si toccano tutte le tacche e si torna a zero. Per questo la classe di 1 è un generatore
+x: -3.4 3.4
+y: -3 3
+assi: no
+griglia: no
+cerchio: 0 0 2 | grigio
+punto: 0 2 | verde
+punto: 1.73 1 | blu
+punto: 1.73 -1 | blu
+punto: 0 -2 | blu
+punto: -1.73 -1 | blu
+punto: -1.73 1 | blu
+testo: 0 2.5 | verde | "0"
+testo: 2.2 1.25 | blu | "1"
+testo: 2.2 -1.25 | blu | "2"
+testo: 0 -2.5 | blu | "3"
+testo: -2.2 -1.25 | blu | "4"
+testo: -2.2 1.25 | blu | "5"
+arco: 0 0 1.45 0.65 1.45 | ambra
+testo: 0 0 | ambra | "+1 a ogni passo"
+```
+
+Non tutti gli elementi ci riescono. Aggiungendo ogni volta la classe di 2 si ottiene $\bar 2, \bar 4, \bar 0$, e poi si ricomincia: tre elementi su sei. Con la classe di 3 solo due: $\bar 3, \bar 0$.
+
+Nella [D22](D22_fermat_eulero_omomorfismi.html) l'insieme di tutte le potenze di un elemento si è chiamato **sottogruppo ciclico generato** da quell'elemento, scritto $\langle g \rangle$, e il numero dei suoi elementi **periodo**. Quando l'operazione è la somma, al posto delle potenze ci sono i multipli. Con queste parole: il sottogruppo generato dalla classe di 1 è tutto $\mathbb{Z}_6$, quelli generati dalle classi di 2 e di 3 ne sono solo una parte.
+
+> [!DEF] Gruppo ciclico e generatore (libro, definizione 6.23 e p. 124)
+> Un gruppo $G$ è **ciclico** se esiste un elemento $g$ di $G$ con $G = \langle g \rangle$. Un elemento così si chiama **generatore** di $G$.
+
+**Come si legge.** «Ciclico» vuol dire: c'è almeno un elemento le cui potenze, con esponenti positivi, negativi e zero, sono tutto il gruppo. Di generatori può essercene più di uno. Basta trovarne uno per dire che il gruppo è ciclico; per dire che **non** lo è bisogna escluderli tutti.
+
+Tre gruppi ciclici che servono sempre:
+
+| Gruppo | Un generatore | Perché |
+|---|---|---|
+| $(\mathbb{Z}, +)$ | 1 | ogni intero è un multiplo di 1 |
+| $(\mathbb{Z}_N, +)$ | $\bar 1$ | ogni classe $\bar r$ è $\bar 1$ sommato $r$ volte (libro, proposizione 7.6) |
+| $(\mathbb{Z}_7^\times, \cdot)$ | $\bar 3$ | le potenze di $\bar 3$ sono $\bar 3, \bar 2, \bar 6, \bar 4, \bar 5, \bar 1$: tutte e sei le classi invertibili |
+
+Anche $-1$ genera $\mathbb{Z}$: ogni intero è un multiplo di $-1$. Nessun altro intero ci riesce: tra i multipli di 2, o di 5, il numero 1 non c'è.
+
+Per un gruppo **finito** c'è un modo comodo di dirlo. Le potenze di un elemento sono tante quante il suo periodo. Quindi riempiono il gruppo esattamente quando il periodo è uguale al numero degli elementi del gruppo.
+
+> [!METODO] Un gruppo finito è ciclico?
+> Un gruppo con $n$ elementi è ciclico esattamente quando ha **un elemento di periodo $n$**.
+>
+> - Per dire **sì**: trova un elemento e mostra che il suo periodo è $n$.
+> - Per dire **no**: mostra che tutti gli elementi hanno periodo più piccolo di $n$.
+
+::: prova Il gruppo $\mathbb{Z}_5^\times = \{\bar 1, \bar 2, \bar 3, \bar 4\}$ è ciclico?
+Sì. Le potenze di $\bar 2$ sono $\bar 2, \bar 4, \bar 8 = \bar 3, \bar 6 = \bar 1$: quattro elementi diversi, cioè tutto il gruppo. $\bar 2$ ha periodo 4 ed è un generatore.
+:::
+
+> [!RICORDA]
+> - Ciclico: le potenze (o i multipli) di un solo elemento sono tutto il gruppo.
+> - $\mathbb{Z}$ e $\mathbb{Z}_N$ sono ciclici, generati da 1.
+> - Gruppo finito di ordine $n$: ciclico se e solo se ha un elemento di periodo $n$.
+
+## Un gruppo non commutativo non è mai ciclico
+
+Due potenze dello stesso elemento commutano sempre. Il quadrato per la quinta potenza e la quinta potenza per il quadrato danno tutte e due $g^7$: gli esponenti si sommano, e la somma di interi è commutativa.
+
+In un gruppo ciclico **tutti** gli elementi sono potenze del generatore. Quindi due elementi qualsiasi commutano: un gruppo ciclico è sempre commutativo (libro, p. 125, osservazione 1).
+
+Letta al contrario, è il modo più veloce per escludere un gruppo: se nel gruppo ci sono due elementi che non commutano, il gruppo **non è ciclico**.
+
+L'esempio del libro è il gruppo $S_n$ delle permutazioni, con $n$ maggiore di 2. In $S_3$ due scambi diversi, come $(1\,2)$ e $(1\,3)$, non commutano: si è visto nella [D10](D10_binomio_newton_permutazioni.html). Quindi $S_3$ non è ciclico: nessuna permutazione, ripetuta, le dà tutte e sei. Lo si vede anche dai periodi: i sei elementi di $S_3$ hanno periodo 1, 2 o 3, mai 6.
+
+Attenzione a non confondere il gruppo con i suoi sottogruppi. Dentro $S_3$ il sottogruppo $\langle (1\,2\,3) \rangle$ è ciclico, con tre elementi. Ogni $\langle g \rangle$ è ciclico per costruzione, anche dentro un gruppo che non lo è.
+
+::: prova Il gruppo $S_4$ è ciclico? E il suo sottogruppo $\langle (1\,2\,3\,4) \rangle$?
+$S_4$ no: non è commutativo. Il sottogruppo sì: è fatto delle potenze di un solo elemento, e ha 4 elementi perché un ciclo di lunghezza 4 ha periodo 4.
+:::
+
+> [!RICORDA]
+> - Ciclico implica commutativo.
+> - Due elementi che non commutano: il gruppo non è ciclico.
+> - Ogni sottogruppo $\langle g \rangle$ è ciclico, anche in un gruppo che non lo è.
+
+## Commutativo non basta
+
+Il contrario è falso: ci sono gruppi commutativi che non sono ciclici. Due esempi piccoli e uno infinito.
+
+**Le classi invertibili modulo 8.** Il gruppo $\mathbb{Z}_8^\times$ ha quattro elementi: $\bar 1, \bar 3, \bar 5, \bar 7$. È commutativo, come ogni gruppo di classi resto. I quadrati:
+
+| Elemento | Quadrato | Periodo |
+|---|---|---|
+| $\bar 1$ | $\bar 1$ | 1 |
+| $\bar 3$ | $\bar 9 = \bar 1$ | 2 |
+| $\bar 5$ | $\overline{25} = \bar 1$ | 2 |
+| $\bar 7$ | $\overline{49} = \bar 1$ | 2 |
+
+Nessun elemento ha periodo 4. Per il metodo di prima, $\mathbb{Z}_8^\times$ **non è ciclico**.
+
+**Il prodotto $\mathbb{Z}_2 \times \mathbb{Z}_2$.** Ha quattro elementi, le coppie fatte con le classi di 0 e di 1, e si somma componente per componente, come nel gruppo prodotto della [D19](D19_operazioni_gruppi.html). Ogni coppia sommata a sé stessa dà la coppia nulla: periodo 1 o 2, mai 4. Non è ciclico.
+
+**Il prodotto $\mathbb{Z} \times \mathbb{Z}$** (libro, p. 125, osservazione 3). È commutativo e infinito. Provo con la coppia $(2, 3)$. Tra i suoi multipli ci sono $(4, 6)$, $(6, 9)$ e la coppia opposta. In tutti la seconda componente è una volta e mezza la prima. La coppia $(1, 1)$ non ha questa forma, quindi non è un multiplo di $(2, 3)$.
+
+Il ragionamento vale per qualunque coppia $(a, b)$: i suoi multipli $(na, nb)$ hanno tutti lo stesso rapporto tra le componenti, oppure una componente sempre nulla. Ma in $\mathbb{Z} \times \mathbb{Z}$ ci sono coppie con rapporti diversi. Nessuna coppia genera tutto: $\mathbb{Z} \times \mathbb{Z}$ non è ciclico.
+
+```grafico
+titolo: I multipli della coppia (2, 3) nel piano delle coppie di interi, in verde: stanno tutti su una stessa retta per l'origine. La coppia (1, 1), in ambra, è fuori dalla retta: non è un multiplo di (2, 3). Con un'altra coppia cambia la retta, ma resta una retta sola
+x: -5 5
+y: -7 7
+proporzioni: libere
+segmento: -4.4 -6.6 4.4 6.6 | grigio | tratteggio
+punto: 0 0 | verde
+punto: 2 3 | verde | $(2, 3)$ | e
+punto: 4 6 | verde | $(4, 6)$ | o
+punto: -2 -3 | verde | $(-2, -3)$ | e
+punto: -4 -6 | verde
+punto: 1 1 | ambra | $(1, 1)$ | e
+```
+
+::: prova Il gruppo $\mathbb{Z}_{12}^\times = \{\bar 1, \bar 5, \bar 7, \overline{11}\}$ è ciclico?
+No. I quadrati di 5, 7 e 11 sono 25, 49 e 121, e danno tutti resto 1 nella divisione per 12. Tutti gli elementi hanno periodo 1 o 2, e ne servirebbe uno di periodo 4.
+:::
+
+> [!RICORDA]
+> - Commutativo non implica ciclico.
+> - $\mathbb{Z}_8^\times$, $\mathbb{Z}_2 \times \mathbb{Z}_2$ e $\mathbb{Z} \times \mathbb{Z}$ sono commutativi e non ciclici.
+> - Per il «no» in un gruppo finito: nessun elemento ha per periodo l'ordine del gruppo.
+
+## I gruppi di ordine primo
+
+C'è un caso in cui non serve nessun conto. Prendo un gruppo $G$ con 7 elementi e un suo elemento $g$ diverso dal neutro.
+
+1. Il periodo di $g$ è l'ordine del sottogruppo $\langle g \rangle$.
+2. Per il teorema di Lagrange della [D21](D21_laterali_lagrange.html), l'ordine di un sottogruppo divide l'ordine del gruppo: il periodo di $g$ divide 7.
+3. I divisori di 7 sono 1 e 7. Periodo 1 ce l'ha solo il neutro, e $g$ non è il neutro.
+4. Quindi $g$ ha periodo 7, e le sue potenze sono tutto il gruppo.
+
+Lo stesso vale per ogni numero primo al posto di 7.
+
+> [!PROP] Gruppi di ordine primo (libro, p. 125, osservazione 4)
+> Se l'ordine di un gruppo $G$ è un numero primo, allora $G$ è ciclico, e **ogni** suo elemento diverso dal neutro è un generatore. In particolare $G$ è commutativo.
+
+**Come si legge.** Un gruppo con 2, 3, 5, 7, 11… elementi non può essere fatto in modo strano: è per forza ciclico, senza bisogno di conoscerne l'operazione.
+
+::: prova Un gruppo ha 13 elementi. Quanti generatori ha?
+12: tutti gli elementi tranne il neutro, perché 13 è primo.
+:::
+
+> [!RICORDA]
+> - Ordine primo: il gruppo è ciclico.
+> - Ogni elemento diverso dal neutro lo genera.
+
+## Due soli modelli: gli interi e le classi resto
+
+I gruppi ciclici visti finora sembrano diversi tra loro: interi, classi resto con la somma, classi invertibili con il prodotto. In realtà sono tutti copie di due modelli.
+
+Prendo $\mathbb{Z}_7^\times$ con il generatore $\bar 3$ e scrivo accanto a ogni esponente la potenza corrispondente:
+
+| Esponente $k$ | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|---|
+| $\bar 3^k$ | $\bar 1$ | $\bar 3$ | $\bar 2$ | $\bar 6$ | $\bar 4$ | $\bar 5$ |
+
+L'esponente 6 ridà $\bar 1$, il 7 ridà $\bar 3$, e così via: conta solo il resto dell'esponente nella divisione per 6. La riga sopra, allora, è $\mathbb{Z}_6$. E moltiplicare due potenze vuol dire sommare gli esponenti. Nella riga sopra gli esponenti 2 e 5 hanno somma 7, che conta come 1. Nella riga sotto le potenze corrispondenti sono le classi di 2 e di 5, e il loro prodotto è la classe di 10, cioè di 3: proprio la potenza con esponente 1.
+
+La tabella è una funzione biiettiva da $\mathbb{Z}_6$ a $\mathbb{Z}_7^\times$ che trasforma la somma in prodotto: un **isomorfismo**, nel senso della [D23](D23_omomorfismi_nucleo.html). I due gruppi sono lo stesso gruppo con i nomi degli elementi cambiati.
+
+Il libro fa questo ragionamento per un gruppo ciclico qualsiasi, guardando la funzione che manda ogni intero $k$ nella potenza $g^k$ del generatore (pp. 125–126). I casi sono due.
+
+- **Le potenze sono tutte diverse.** Allora a ogni intero corrisponde una potenza diversa, e il gruppo è una copia di $\mathbb{Z}$.
+- **Due potenze coincidono.** Allora, come per le permutazioni della [D12](D12_tipo_periodo_permutazioni.html), c'è un primo esponente positivo $N$ che dà il neutro. Le potenze diverse sono $N$, quelle con esponente da 0 a $N - 1$, e il gruppo è una copia di $\mathbb{Z}_N$.
+
+> [!TEOREMA] I gruppi ciclici sono copie di $\mathbb{Z}$ o di $\mathbb{Z}_N$ (libro, pp. 125–126 e proposizione 7.7)
+> Sia $G = \langle g \rangle$ un gruppo ciclico.
+>
+> - Se $G$ è infinito, allora $G \simeq (\mathbb{Z}, +)$.
+> - Se $G$ ha $N$ elementi, allora $G \simeq (\mathbb{Z}_N, +)$, con l'isomorfismo $\bar k \mapsto g^k$.
+
+**Come si legge.** Il simbolo $\simeq$ si legge «è isomorfo a». Il teorema dice che un gruppo ciclico è determinato dal numero dei suoi elementi: due gruppi ciclici con lo stesso ordine sono lo stesso gruppo scritto in due modi.
+
+> [!DIM]- Perché la funzione $\bar k \mapsto g^k$ è ben definita
+> Una classe $\bar k$ ha tanti rappresentanti, e la funzione deve dare lo stesso risultato per tutti. Se $\bar k = \bar k'$, allora $k' = k + Nq$ per un intero $q$, e
+>
+> $$g^{k'} = g^{k + Nq} = g^k \cdot (g^N)^q = g^k \cdot e = g^k$$
+>
+> perché $g$ ha periodo $N$. Che sia un omomorfismo viene dalla regola delle potenze. È biiettiva perché le classi sono $\bar 0, \dots, \overline{N-1}$ e le potenze diverse sono $e, g, \dots, g^{N-1}$. Il controllo della buona definizione è quello della [D24](D24_omomorfismi_classi_resto_rsa.html).
+
+Il teorema dà un secondo modo per dire «non è ciclico», utile con i gruppi infiniti. In $\mathbb{Z}$ ogni elemento diverso da 0 ha periodo infinito: i suoi multipli non tornano mai a 0. Quindi:
+
+> [!METODO] Un gruppo infinito è ciclico?
+> Un gruppo ciclico infinito è una copia di $\mathbb{Z}$: l'unico suo elemento di periodo finito è il neutro. Se un gruppo infinito ha un elemento **diverso dal neutro con periodo finito**, non è ciclico.
+
+Esempio: $\mathbb{Z} \times \mathbb{Z}_4$. È infinito. La coppia $(0, \bar 1)$ non è il neutro, e sommata a sé stessa 4 volte dà $(0, \bar 0)$: ha periodo 4. Il gruppo non è ciclico. È la risposta ufficiale a una domanda del riepilogo degli esami del 2018.
+
+::: prova Il gruppo $\mathbb{Z} \times \mathbb{Z}_2$ è ciclico?
+No. È infinito, e $(0, \bar 1)$ è diverso dal neutro e ha periodo 2. In un gruppo ciclico infinito un elemento così non c'è.
+:::
+
+> [!RICORDA]
+> - Ciclico infinito: copia di $\mathbb{Z}$. Ciclico con $N$ elementi: copia di $\mathbb{Z}_N$.
+> - Due gruppi ciclici con lo stesso ordine sono isomorfi.
+> - Gruppo infinito con un elemento di periodo finito, diverso dal neutro: non ciclico.
+
+## I prodotti di gruppi ciclici
+
+Resta il caso dei prodotti di due gruppi di classi resto, che nei problemi d'esame compare spesso. Il numero degli elementi è il prodotto dei due moduli: il gruppo è ciclico se c'è una coppia con quel periodo.
+
+Provo in due prodotti con la coppia delle due classi di 1, che scrivo $(\bar 1, \bar 1)$.
+
+**In $\mathbb{Z}_3 \times \mathbb{Z}_5$.** Sommando la coppia a sé stessa $n$ volte si ottiene $(\bar n, \bar n)$. Per tornare alla coppia nulla serve che $n$ sia multiplo di 3 e di 5: il primo che va bene è 15. Il periodo è 15, come l'ordine del gruppo: **è ciclico**.
+
+**In $\mathbb{Z}_3 \times \mathbb{Z}_6$.** Ora serve $n$ multiplo di 3 e di 6, e basta 6. Il periodo di $(\bar 1, \bar 1)$ è 6, non 18. E nessun'altra coppia fa meglio: moltiplicando per 6 una coppia qualsiasi tutte e due le componenti si annullano, quindi ogni periodo è al massimo 6. **Non è ciclico.**
+
+La differenza è nel minimo comune multiplo. Tra 3 e 5 è 15, il prodotto. Tra 3 e 6 è 6, meno del prodotto, perché 3 e 6 hanno un divisore comune.
+
+> [!PROP] Quando $\mathbb{Z}_a \times \mathbb{Z}_b$ è ciclico (libro, nota 7.19)
+> - Se $\mathrm{MCD}(a, b) = 1$, il gruppo $\mathbb{Z}_a \times \mathbb{Z}_b$ è ciclico, generato dalla coppia $([1]_a, [1]_b)$.
+> - Se $\mathrm{MCD}(a, b) > 1$, il gruppo $\mathbb{Z}_a \times \mathbb{Z}_b$ non è ciclico.
+
+**Come si legge.** Il primo punto è l'isomorfismo tra $\mathbb{Z}_{ab}$ e il prodotto, visto nella [D24](D24_omomorfismi_classi_resto_rsa.html): vale quando i due moduli non hanno divisori comuni. Il secondo punto si spiega con il minimo comune multiplo dei due moduli. Ogni coppia, sommata a sé stessa tante volte quante dice il minimo comune multiplo, dà il neutro. E quando c'è un divisore comune il minimo comune multiplo è più piccolo del prodotto: nessuna coppia ha per periodo l'ordine del gruppo.
+
+Per i periodi nelle coppie vale una regola che conviene ricordare a parte.
+
+> [!NOTA] Il periodo di una coppia
+> In un gruppo prodotto il periodo di una coppia è il **minimo comune multiplo** dei periodi delle due componenti. La coppia torna al neutro quando ci tornano tutte e due le componenti insieme.
+
+::: prova $\mathbb{Z}_4 \times \mathbb{Z}_9$ è ciclico? E $\mathbb{Z}_4 \times \mathbb{Z}_6$?
+Il primo sì: 4 e 9 non hanno divisori comuni, e $(\bar 1, \bar 1)$ ha periodo 36. Il secondo no: il massimo comun divisore è 2, e ogni coppia sommata 12 volte dà il neutro, mentre il gruppo ha 24 elementi.
+:::
+
+> [!RICORDA]
+> - $\mathbb{Z}_a \times \mathbb{Z}_b$ è ciclico esattamente quando $\mathrm{MCD}(a, b) = 1$.
+> - In quel caso un generatore è $(\bar 1, \bar 1)$.
+> - Periodo di una coppia: minimo comune multiplo dei periodi delle componenti.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $\langle g \rangle$ | «il sottogruppo generato da g» | tutte le potenze di $g$, o tutti i multipli se l'operazione è la somma | $\langle \bar 2 \rangle = \{\bar 0, \bar 2, \bar 4\}$ in $\mathbb{Z}_6$ |
+| $G = \langle g \rangle$ | «G è generato da g» | $G$ è ciclico e $g$ è un generatore | $\mathbb{Z} = \langle 1 \rangle$ |
+| $\simeq$ | «è isomorfo a» | stesso gruppo, con altri nomi per gli elementi | $\mathbb{Z}_7^\times \simeq \mathbb{Z}_6$ |
+| $G \times H$ | «G per H» | gruppo prodotto: coppie, operazione componente per componente | $\mathbb{Z}_3 \times \mathbb{Z}_5$ |
+| $\mathbb{Z}_N^\times$ | «zeta enne per» | classi invertibili modulo $N$, con il prodotto | $\mathbb{Z}_8^\times = \{\bar 1, \bar 3, \bar 5, \bar 7\}$ |
+
+## Verso l'esame
+
+Nei **problemi** la domanda «dire se è ciclico» compare in tre forme:
+
+1. **un elenco di gruppi**, per ognuno «è ciclico? se sì, un generatore» (08/09/2025, problema 1, punto c);
+2. **un sottogruppo di permutazioni** costruito nel problema: «dire se è un sottogruppo e, in caso affermativo, se è ciclico» (01/07/2026, problema 1, punto c);
+3. **«verificare che $\mathbb{Z}_p^\times$ è ciclico e generato da…»**, che è il conto dei periodi della [D22](D22_fermat_eulero_omomorfismi.html) e continua nella [D27](D27_generatori_sottogruppi_ciclici.html) con la ricerca di tutti i generatori.
+
+I **quiz** chiedono i generatori di $\mathbb{Z}_N$: sono nella D27.
+
+### Una domanda vera, letta insieme
+
+*Appello dell'08/09/2025, problema 1, punto c) (4 punti).* «Per ognuno dei seguenti gruppi, dire se è un gruppo ciclico e in caso affermativo determinarne un generatore: $\mathbb{Z} \times \mathbb{Z}_2$, $\mathbb{Z}_3 \times \mathbb{Z}_5$, $\mathbb{Z}_3 \times \mathbb{Z}_6$, $\mathbb{Z}_{27}^\times$.»
+
+**In pratica chiede** quattro risposte sì/no, ognuna con il suo motivo, e un generatore per i sì.
+
+1. $\mathbb{Z} \times \mathbb{Z}_2$: **no**. È infinito, e $(0, \bar 1)$ ha periodo 2 senza essere il neutro. Un gruppo ciclico infinito è una copia di $\mathbb{Z}$, dove un elemento così non esiste.
+2. $\mathbb{Z}_3 \times \mathbb{Z}_5$: **sì**. I due ordini non hanno divisori comuni. Un generatore è $(\bar 1, \bar 1)$, che ha periodo 15.
+3. $\mathbb{Z}_3 \times \mathbb{Z}_6$: **no**. Il massimo comun divisore di 3 e 6 è 3: ogni coppia sommata 6 volte dà il neutro, e il gruppo ha 18 elementi.
+4. $\mathbb{Z}_{27}^\times$: **sì**. Ha $\varphi(27) = 27 - 9 = 18$ elementi. Provo $\bar 2$: il suo periodo divide 18, quindi può essere solo 1, 2, 3, 6, 9 o 18. Le potenze con quegli esponenti: $2^2 = 4$, $2^3 = 8$, $2^6 = 64$ che dà resto 10, $2^9 = 512$ che dà resto 26. Nessuna dà 1, quindi il periodo è 18 e $\bar 2$ è un generatore.
+
+La soluzione ufficiale dà le stesse quattro risposte. Per il primo gruppo dice la stessa cosa con altre parole: il gruppo contiene un sottogruppo finito diverso da quello del solo neutro, mentre in $\mathbb{Z}$ i sottogruppi diversi da quello di 0 sono tutti infiniti.
+
+> [!METODO] Dire se un gruppo è ciclico
+> 1. **Non è commutativo?** Non è ciclico. Basta una coppia di elementi che non commutano.
+> 2. **Ha un numero primo di elementi?** È ciclico, e ogni elemento diverso dal neutro lo genera.
+> 3. **È un prodotto $\mathbb{Z}_a \times \mathbb{Z}_b$?** Ciclico se e solo se $\mathrm{MCD}(a, b) = 1$; generatore $(\bar 1, \bar 1)$.
+> 4. **È infinito?** Se ha un elemento diverso dal neutro con periodo finito, non è ciclico.
+> 5. **È finito con $n$ elementi?** Cerca un elemento di periodo $n$, provando solo gli esponenti che dividono $n$. Se tutti i periodi sono più piccoli, non è ciclico.
+
+> [!ESAME] Appello del 01/07/2026, problema 1, punto c)
+> In $S_8$, con $\sigma$ un ciclo di lunghezza 8, il testo definisce $H = \{\tau \in \langle \sigma \rangle : \tau^2(6) = 6\}$ e chiede se è un sottogruppo e se è ciclico. La soluzione ufficiale trova $H = \{(1), \sigma^4\}$ e conclude: è un sottogruppo perché $H = \langle \sigma^4 \rangle$, e per lo stesso motivo è ciclico. Un insieme scritto come $\langle \text{qualcosa} \rangle$ è sempre un sottogruppo ciclico: non c'è altro da controllare.
+
+### Errori da evitare
+
+- Dire «è commutativo, quindi è ciclico»: $\mathbb{Z}_2 \times \mathbb{Z}_2$ e $\mathbb{Z}_8^\times$ sono commutativi e non ciclici.
+- Dire «non è ciclico» perché **un** elemento provato non genera: bisogna escluderli tutti, o usare un motivo generale.
+- Pensare che $\mathbb{Z}_N^\times$ sia sempre ciclico come $\mathbb{Z}_N$: per $N$ uguale a 8, 12, 15 o 16 non lo è.
+- Nei prodotti, confrontare gli ordini invece del massimo comun divisore: $\mathbb{Z}_4 \times \mathbb{Z}_6$ non è ciclico anche se 4 non divide 6.
+- Dimenticare il generatore quando la risposta è sì.
+
+## Quiz
+
+Negli appelli le domande a scelta su questi argomenti riguardano i generatori, e sono nella D27. Le domande qui sotto sono mie, costruite sui gruppi dei problemi d'esame citati; le prime quattro riprendono i quattro gruppi dell'appello dell'08/09/2025.
+
+```quiz
+D: Appello dell'08/09/2025, problema 1 c). Il gruppo $\mathbb{Z} \times \mathbb{Z}_2$ è ciclico?
++ No: è infinito e ha un elemento di periodo 2 diverso dal neutro
+- Sì, generato da $(1, \bar 1)$
+- Sì, perché è il prodotto di due gruppi ciclici
+- No, perché non è commutativo
+- Sì, generato da $(1, \bar 0)$
+= Un gruppo ciclico infinito è una copia di $\mathbb{Z}$, dove solo il neutro ha periodo finito; qui $(0, \bar 1)$ ha periodo 2. La più insidiosa è «generato da $(1, \bar 1)$»: i suoi multipli sono $(n, \bar n)$, e la coppia $(0, \bar 1)$ non è tra loro, perché con $n = 0$ la seconda componente è $\bar 0$. Il prodotto di due gruppi ciclici non è sempre ciclico. Il gruppo è commutativo. I multipli di $(1, \bar 0)$ hanno sempre $\bar 0$ al secondo posto.
+
+D: Appello dell'08/09/2025, problema 1 c). Il gruppo $\mathbb{Z}_3 \times \mathbb{Z}_5$ è ciclico?
++ Sì: 3 e 5 non hanno divisori comuni, e $(\bar 1, \bar 1)$ ha periodo 15
+- No, perché ha 15 elementi e 15 non è primo
+- Sì, ma solo perché 3 e 5 sono primi
+- No: $(\bar 1, \bar 1)$ ha periodo 5
+- Sì, generato da $(\bar 1, \bar 0)$
+= Conta che il massimo comun divisore di 3 e 5 sia 1: il periodo di $(\bar 1, \bar 1)$ è il minimo comune multiplo, 15. La più insidiosa è «solo perché 3 e 5 sono primi»: $\mathbb{Z}_3 \times \mathbb{Z}_3$ è un prodotto di ordini primi e non è ciclico, mentre $\mathbb{Z}_4 \times \mathbb{Z}_9$ lo è senza ordini primi. Un ordine non primo non esclude niente. $(\bar 1, \bar 0)$ ha periodo 3.
+
+D: Appello dell'08/09/2025, problema 1 c). Il gruppo $\mathbb{Z}_3 \times \mathbb{Z}_6$ è ciclico?
++ No: ogni coppia sommata 6 volte dà il neutro, e il gruppo ha 18 elementi
+- Sì, generato da $(\bar 1, \bar 1)$
+- Sì, perché $\mathbb{Z}_3$ e $\mathbb{Z}_6$ sono ciclici
+- No, perché 18 non è primo
+- Sì, generato da $(\bar 1, \bar 5)$
+= Il massimo comun divisore di 3 e 6 è 3, quindi il minimo comune multiplo è 6, meno di 18: nessuna coppia ha periodo 18. $(\bar 1, \bar 1)$ e $(\bar 1, \bar 5)$ hanno periodo 6. Che i due fattori siano ciclici non basta. «18 non è primo» non è un motivo: $\mathbb{Z}_{18}$ è ciclico.
+
+D: Appello dell'08/09/2025, problema 1 c). Il gruppo $\mathbb{Z}_{27}^\times$ ha 18 elementi. Per mostrare che $\bar 2$ lo genera, quali potenze di 2 basta controllare che non diano resto 1?
++ Quelle con esponente 2, 3, 6 e 9
+- Tutte, dall'esponente 1 al 17
+- Solo quella con esponente 9
+- Quelle con esponente 2, 4, 8 e 16
+- Solo quella con esponente 18
+= Il periodo divide 18, quindi può essere 1, 2, 3, 6, 9 o 18: esclusi i divisori più piccoli di 18, resta 18. Controllarle tutte funziona ma non serve. Solo l'esponente 9 non esclude il periodo 6. Gli esponenti 4, 8 e 16 non dividono 18. La potenza con esponente 18 dà 1 per qualunque elemento del gruppo.
+
+D: Quale di questi gruppi NON è ciclico?
++ $\mathbb{Z}_8^\times$
+- $\mathbb{Z}_7^\times$
+- $\mathbb{Z}_8$
+- $\mathbb{Z}_5^\times$
+- $\mathbb{Z}_2 \times \mathbb{Z}_3$
+= In $\mathbb{Z}_8^\times$ i quadrati di 3, 5 e 7 danno tutti resto 1 nella divisione per 8: nessun elemento ha periodo 4. $\mathbb{Z}_7^\times$ è generato dalla classe di 3, $\mathbb{Z}_5^\times$ da quella di 2, $\mathbb{Z}_8$ dalla classe di 1, e $\mathbb{Z}_2 \times \mathbb{Z}_3$ è ciclico perché 2 e 3 non hanno divisori comuni.
+
+D: Un gruppo $G$ ha 11 elementi. Che cosa si può dire?
++ È ciclico, e ogni elemento diverso dal neutro lo genera
+- È ciclico, con un solo generatore
+- Può essere non commutativo
+- È ciclico solo se è $\mathbb{Z}_{11}$
+- Non si può dire niente senza conoscere l'operazione
+= 11 è primo: per Lagrange ogni elemento diverso dal neutro ha periodo 11. I generatori sono quindi 10, non uno. Un gruppo ciclico è commutativo. Ogni gruppo con 11 elementi è una copia di $\mathbb{Z}_{11}$, comunque sia scritto.
+
+D: Perché il gruppo $S_3$ non è ciclico?
++ Perché non è commutativo
+- Perché ha 6 elementi e 6 non è primo
+- Perché contiene elementi di periodo 2
+- Perché non ha sottogruppi ciclici
+- Perché le permutazioni non sono numeri
+= Un gruppo ciclico è commutativo, e in $S_3$ due scambi diversi non commutano. $\mathbb{Z}_6$ ha 6 elementi, ha un elemento di periodo 2, ed è ciclico: quei due motivi non escludono niente. Di sottogruppi ciclici $S_3$ ne ha, uno per ogni suo elemento.
+
+D: Riepilogo degli esami del 2018. Il gruppo $\mathbb{Z} \times \mathbb{Z}_4$ è ciclico?
++ No: $(0, \bar 1)$ ha periodo 4, e in un gruppo ciclico infinito solo il neutro ha periodo finito
+- Sì, generato da $(1, \bar 1)$
+- No, perché 4 non è primo
+- Sì, perché $\mathbb{Z}$ e $\mathbb{Z}_4$ sono ciclici
+- No, perché non è commutativo
+= È la soluzione ufficiale. I multipli di $(1, \bar 1)$ sono $(n, \bar n)$: per avere 0 al primo posto serve $n = 0$, quindi $(0, \bar 1)$ non si ottiene. Che 4 non sia primo non c'entra: anche $\mathbb{Z} \times \mathbb{Z}_2$ non è ciclico. Il gruppo è commutativo.
+
+D: Qual è il periodo della coppia $(\bar 2, \bar 3)$ nel gruppo $\mathbb{Z}_4 \times \mathbb{Z}_6$?
++ 2
+- 6
+- 12
+- 4
+- 24
+= $\bar 2$ ha periodo 2 in $\mathbb{Z}_4$ e $\bar 3$ ha periodo 2 in $\mathbb{Z}_6$: il minimo comune multiplo è 2. Infatti la coppia sommata a sé stessa dà $(\bar 4, \bar 6)$, che è il neutro. 12 è il periodo più grande possibile nel gruppo, 24 è il numero degli elementi.
+
+D: $G$ è un gruppo ciclico con 6 elementi. A quale gruppo è isomorfo?
++ A $\mathbb{Z}_6$, e quindi anche a $\mathbb{Z}_7^\times$
+- A $S_3$
+- A $\mathbb{Z}_2 \times \mathbb{Z}_2 \times \mathbb{Z}_2$
+- A $\mathbb{Z}_6^\times$
+- Dipende dall'operazione di $G$
+= Ogni gruppo ciclico con 6 elementi è una copia di $\mathbb{Z}_6$; $\mathbb{Z}_7^\times$ è ciclico con 6 elementi, quindi è un'altra copia. $S_3$ ha 6 elementi ma non è commutativo. Il prodotto di tre copie di $\mathbb{Z}_2$ ha 8 elementi. $\mathbb{Z}_6^\times$ ne ha 2.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: le potenze
+Nel gruppo $\mathbb{Z}_9^\times = \{\bar 1, \bar 2, \bar 4, \bar 5, \bar 7, \bar 8\}$ scrivi le potenze di $\bar 2$ e di $\bar 4$. Quale dei due è un generatore?
+::: soluzione
+Potenze di $\bar 2$: $\bar 2, \bar 4, \bar 8, \overline{16} = \bar 7, \overline{14} = \bar 5, \overline{10} = \bar 1$. Sono sei: $\bar 2$ è un generatore. Potenze di $\bar 4$: $\bar 4, \overline{16} = \bar 7, \overline{28} = \bar 1$. Sono tre: $\bar 4$ non lo è.
+:::
+
+::: esercizio base Riscaldamento: sì o no
+Di' se sono ciclici, con il motivo: $\mathbb{Z}_{10}$; un gruppo con 5 elementi; $S_5$; $\mathbb{Z}_2 \times \mathbb{Z}_4$.
+::: soluzione
+$\mathbb{Z}_{10}$ sì, generato da $\bar 1$. Il gruppo con 5 elementi sì, perché 5 è primo. $S_5$ no, perché non è commutativo. $\mathbb{Z}_2 \times \mathbb{Z}_4$ no: il massimo comun divisore è 2, e ogni coppia sommata 4 volte dà il neutro, mentre gli elementi sono 8.
+:::
+
+::: esercizio medio Classi invertibili
+Di' se $\mathbb{Z}_{10}^\times$ e $\mathbb{Z}_{15}^\times$ sono ciclici.
+::: soluzione
+$\mathbb{Z}_{10}^\times = \{\bar 1, \bar 3, \bar 7, \bar 9\}$: le potenze di $\bar 3$ sono $\bar 3, \bar 9, \bar 7, \bar 1$. Periodo 4: è ciclico.
+
+$\mathbb{Z}_{15}^\times$ ha $\varphi(15) = 8$ elementi: $\bar 1, \bar 2, \bar 4, \bar 7, \bar 8, \overline{11}, \overline{13}, \overline{14}$. Le quarte potenze: $2^4 = 16$, $4^2 = 16$, $7^2 = 49$ e $49^2 = 2401$, $8^2 = 64$ e $64^2 = 4096$, $11^2 = 121$, $13^2 = 169$ e $169^2 = 28561$, $14^2 = 196$. Tutti questi numeri danno resto 1 nella divisione per 15, o lo dà già il quadrato. Ogni elemento ha periodo 1, 2 o 4, mai 8: non è ciclico.
+:::
+
+::: esercizio medio Un isomorfismo scritto per esteso
+Scrivi la tabella dell'isomorfismo $\bar k \mapsto \bar 2^k$ da $\mathbb{Z}_4$ a $\mathbb{Z}_5^\times$. Controlla su un esempio che la somma diventa prodotto.
+::: soluzione
+| $\bar k$ in $\mathbb{Z}_4$ | $\bar 0$ | $\bar 1$ | $\bar 2$ | $\bar 3$ |
+|---|---|---|---|---|
+| $\bar 2^k$ in $\mathbb{Z}_5^\times$ | $\bar 1$ | $\bar 2$ | $\bar 4$ | $\bar 3$ |
+
+Esempio: $\bar 2 + \bar 3 = \bar 1$ in $\mathbb{Z}_4$. Le immagini sono $\bar 4$ e $\bar 3$, con prodotto $\overline{12} = \bar 2$, che è l'immagine di $\bar 1$.
+:::
+
+::: esercizio esame Quattro gruppi
+Sul modello dell'appello dell'08/09/2025: per ognuno dei gruppi $\mathbb{Z} \times \mathbb{Z}_3$, $\mathbb{Z}_4 \times \mathbb{Z}_5$, $\mathbb{Z}_6 \times \mathbb{Z}_4$, $\mathbb{Z}_{11}^\times$, di' se è ciclico e in caso affermativo dai un generatore.
+::: soluzione
+- $\mathbb{Z} \times \mathbb{Z}_3$: no. È infinito e $(0, \bar 1)$ ha periodo 3.
+- $\mathbb{Z}_4 \times \mathbb{Z}_5$: sì, perché 4 e 5 non hanno divisori comuni. Generatore $(\bar 1, \bar 1)$, di periodo 20.
+- $\mathbb{Z}_6 \times \mathbb{Z}_4$: no. Il massimo comun divisore è 2; ogni coppia sommata 12 volte dà il neutro, e gli elementi sono 24.
+- $\mathbb{Z}_{11}^\times$: sì. Ha 10 elementi, e il periodo di $\bar 2$ divide 10. $2^2 = 4$ e $2^5 = 32$, che dà resto 10: nessuno dei due è 1, quindi il periodo è 10. Generatore $\bar 2$. È il conto dell'appello del 03/02/2026.
+:::
+
+::: esercizio difficile Un gruppo con quattro elementi
+Mostra che un gruppo con 4 elementi che non è ciclico ha tutti gli elementi di periodo 1 o 2.
+::: soluzione
+Per Lagrange il periodo di ogni elemento divide 4: può essere 1, 2 o 4. Se un elemento avesse periodo 4, le sue potenze sarebbero 4 elementi diversi, cioè tutto il gruppo, e il gruppo sarebbe ciclico. Siccome non lo è, restano solo i periodi 1 e 2. È il caso di $\mathbb{Z}_2 \times \mathbb{Z}_2$ e di $\mathbb{Z}_8^\times$.
+:::
+
+## Domande di ripasso
+
+::: domanda Che cosa vuol dire che un gruppo è ciclico?
+Che ha un elemento, il generatore, le cui potenze sono tutti gli elementi del gruppo. Con la somma, i suoi multipli.
+:::
+
+::: domanda Come si decide se un gruppo finito è ciclico?
+Si cerca un elemento che abbia per periodo l'ordine del gruppo. Se c'è, è un generatore; se tutti hanno periodo più piccolo, il gruppo non è ciclico.
+:::
+
+::: domanda Perché un gruppo non commutativo non può essere ciclico?
+Perché in un gruppo ciclico tutti gli elementi sono potenze dello stesso elemento, e due potenze dello stesso elemento commutano sempre.
+:::
+
+::: domanda Un gruppo commutativo è sempre ciclico?
+No. $\mathbb{Z}_2 \times \mathbb{Z}_2$, $\mathbb{Z}_8^\times$ e $\mathbb{Z} \times \mathbb{Z}$ sono commutativi e non ciclici.
+:::
+
+::: domanda Che cosa si sa di un gruppo con un numero primo di elementi?
+Che è ciclico, e che ogni elemento diverso dal neutro lo genera: per Lagrange il periodo divide un numero primo, quindi è 1 oppure quel numero.
+:::
+
+::: domanda Quali sono, a meno di isomorfismo, i gruppi ciclici?
+$\mathbb{Z}$, se il gruppo è infinito, e $\mathbb{Z}_N$, se ha $N$ elementi.
+:::
+
+::: domanda Quando $\mathbb{Z}_a \times \mathbb{Z}_b$ è ciclico?
+Esattamente quando il massimo comun divisore di $a$ e $b$ è 1. In quel caso lo genera la coppia delle due classi di 1.
+:::
+
+## Glossario
+
+```glossario
+Gruppo ciclico | Gruppo in cui le potenze (o i multipli) di un solo elemento sono tutti gli elementi.
+Generatore | Un elemento le cui potenze sono tutto il gruppo.
+Sottogruppo ciclico generato da g | L'insieme di tutte le potenze di g.
+Periodo | Il numero di potenze diverse di un elemento: il primo esponente positivo che dà il neutro, se c'è.
+Periodo infinito | Quello di un elemento le cui potenze sono tutte diverse.
+Isomorfismo | Omomorfismo biiettivo: i due gruppi sono lo stesso gruppo con altri nomi.
+Gruppo prodotto | Le coppie di elementi di due gruppi, con l'operazione componente per componente.
+Ordine di un gruppo | Il numero dei suoi elementi.
+```
+
+## Checklist
+
+```checklist
+- So dire che cosa sono un gruppo ciclico e un generatore.
+- So decidere se un gruppo finito è ciclico cercando un elemento con il periodo giusto.
+- So perché un gruppo non commutativo non è ciclico.
+- So fare tre esempi di gruppi commutativi non ciclici.
+- So perché un gruppo di ordine primo è ciclico.
+- So che i gruppi ciclici sono copie degli interi o delle classi resto.
+- So escludere che un gruppo infinito sia ciclico con un elemento di periodo finito.
+- So dire quando un prodotto di due gruppi di classi resto è ciclico, e trovare il periodo di una coppia.
+```
+
+## Fonti
+
+- A. Mori, *Lezioni di Matematica Discreta* (testo del canale B): cap. 6 «Gruppi», sezione «Gruppi e sottogruppi ciclici», pp. 124–127 (proposizione 6.22, definizioni 6.23 e 6.24, osservazioni sui gruppi ciclici, i due casi per le potenze); cap. 7 «Aritmetica modulare», pp. 134–135 (proposizioni 7.6 e 7.7) e p. 142 (nota 7.19).
+- Appelli di Matematica Discreta: 08/09/2025 (problema 1, punto c, con la soluzione ufficiale), 01/07/2026 (problema 1, punto c, con la soluzione ufficiale), riepilogo degli esami del 2018 (esercizio 3, punto c), 03/02/2026 (problema 2, punto b).
+- Gli esempi con $\mathbb{Z}_8^\times$, $\mathbb{Z}_{12}^\times$, $\mathbb{Z}_{15}^\times$, $\mathbb{Z}_2 \times \mathbb{Z}_2$, la tabella dell'isomorfismo tra $\mathbb{Z}_6$ e $\mathbb{Z}_7^\times$ e le domande del quiz sono miei. Periodi, generatori e potenze sono stati ricontrollati con un programma.
+- L'argomento della lezione l'ho scelto io dal libro: gli argomenti svolti in aula non li ho.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/lezioni/D27_generatori_sottogruppi_ciclici.md -->
+> File: `contesto_ai/MDAG/lezioni/D27_generatori_sottogruppi_ciclici.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: D27
+titolo: Generatori e sottogruppi dei gruppi ciclici
+data: 2026-12-14
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Parte 1 (modA) · Matematica Discreta · Canali A, B e C · Lezione D27
+descrizione: >-
+  Appunti della lezione D27 di Matematica Discreta (MDAG, parte 1, canali A, B e C): quali classi generano il gruppo
+  delle classi resto e quante sono, il periodo di un multiplo e di una potenza, tutti i generatori di un gruppo
+  ciclico, i sottogruppi di un gruppo ciclico, gli omomorfismi che partono da un gruppo ciclico, con le domande vere
+  dei quiz e dei problemi d'esame.
+lede: >-
+  Di un gruppo ciclico si sa tutto con un solo conto, un massimo comun divisore: quali elementi lo generano, quanti
+  sono, che periodo ha ogni elemento, quali sottogruppi ci sono. Nei quiz d'esame c'è quasi sempre una domanda sui
+  generatori delle classi resto.
+materiale: libro
+scheda:
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 124–127, e cap. 7, pp. 134–135
+  Docenti: Andrea Mori (canale B), Ignazio Longhi e Lea Terracini (canali A e C) · A.A. 2026/27
+  Tempo di studio: 1 ora e mezza
+fonte: >-
+  A. Mori, Lezioni di Matematica Discreta (testo del canale B), cap. 6 «Gruppi», sezione «Gruppi e sottogruppi
+  ciclici», pp. 124–127 (osservazioni sui generatori, proposizione 6.25), e cap. 7 «Aritmetica modulare», pp. 134–135
+  (proposizioni 7.6 e 7.7); quiz degli appelli di Matematica Discreta dal 14/01/2025 al 10/09/2026, problema 2
+  dell'appello del 03/02/2026
+appunti_html: appunti/MDAG/D27_generatori_sottogruppi_ciclici.html
+genera_html: true
+```
+
+## In breve
+
+- Una classe genera il gruppo additivo $\mathbb{Z}_N$ **esattamente quando** il suo rappresentante non ha divisori comuni con $N$. I generatori sono quindi tanti quanti dice la funzione di Eulero.
+- Il **periodo** di una classe si trova dividendo il modulo per il massimo comun divisore tra il modulo e il rappresentante.
+- In un gruppo ciclico qualsiasi vale la stessa regola con gli esponenti: trovato un generatore, gli altri sono le sue potenze con esponente senza divisori comuni con l'ordine del gruppo.
+- Un gruppo ciclico con $n$ elementi ha **un solo sottogruppo per ogni divisore** di $n$, ed è ciclico anche lui.
+- Un omomorfismo che parte da un gruppo ciclico è deciso dall'immagine del generatore, ma non tutte le immagini sono permesse.
+
+> [!CANALI]
+> Matematica Discreta ha **lo stesso programma e la stessa prova d'esame** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di lunedì 14/12/2026, dalle 11 alle 13, con Andrea Mori.
+>
+> **Che cosa non so.** Gli argomenti di questa lezione non li ho: il diario dell'anno scorso finisce alla lezione 24. È la seconda metà della sezione del libro sui gruppi ciclici, che ho diviso in due: nella [D26](D26_gruppi_ciclici.html) come si riconosce un gruppo ciclico, qui i generatori, i periodi e i sottogruppi. Sono le cose che i quiz chiedono in ogni appello. Se in aula si è fatto altro, per esempio esercizi di ripasso, aggiorno.
+>
+> **Che cosa non è nel libro.** Il libro dà i generatori di $\mathbb{Z}$, dimostra che $\mathbb{Z}_N$ è ciclico e che ogni gruppo ciclico finito ne è una copia (proposizioni 7.6 e 7.7), e la proposizione 6.25 sugli omomorfismi. La regola del periodo con il massimo comun divisore e l'elenco dei sottogruppi non li enuncia: li ricavo qui dalle congruenze lineari della [D25](D25_congruenze_lineari_criteri_divisibilita.html), perché le soluzioni ufficiali degli appelli li usano. I conti sono ricontrollati con un programma.
+
+## Quali classi generano le classi resto
+
+Nella D26 si è visto che nelle classi resto modulo 6 la classe di 1 genera tutto il gruppo, quelle di 2 e di 3 no. Per capire la regola guardo un gruppo un po' più grande, $\mathbb{Z}_{12}$ con la somma, e per ogni classe conto i suoi multipli.
+
+| Classe | I suoi multipli | Quanti |
+|---|---|---|
+| $\bar 1$ | tutte le classi | 12 |
+| $\bar 2$ | $\bar 2, \bar 4, \bar 6, \bar 8, \overline{10}, \bar 0$ | 6 |
+| $\bar 3$ | $\bar 3, \bar 6, \bar 9, \bar 0$ | 4 |
+| $\bar 4$ | $\bar 4, \bar 8, \bar 0$ | 3 |
+| $\bar 5$ | $\bar 5, \overline{10}, \bar 3, \bar 8, \bar 1, \bar 6, \overline{11}, \bar 4, \bar 9, \bar 2, \bar 7, \bar 0$ | 12 |
+| $\bar 6$ | $\bar 6, \bar 0$ | 2 |
+
+Generano tutto il gruppo le classi di 1 e di 5. Continuando la tabella si trovano anche quelle di 7 e di 11, e nessun'altra. Sono i numeri che **non hanno divisori comuni con 12**. Le classi di 2, 3, 4 e 6, che con 12 un divisore comune ce l'hanno, si fermano prima.
+
+Il motivo è questo. Una classe genera tutto il gruppo esattamente quando tra i suoi multipli c'è la classe di 1: da lì, sommandola, si arriva dappertutto. E «un multiplo di $k$ dà resto 1» è la congruenza $kX \equiv 1 \bmod N$. Per il teorema sulle classi invertibili della [D18](D18_invertibili_divisori_zero_eulero.html), ha soluzione esattamente quando il rappresentante e il modulo non hanno divisori comuni.
+
+> [!PROP] I generatori di $\mathbb{Z}_N$
+> La classe $[k]_N$ è un generatore del gruppo additivo $(\mathbb{Z}_N, +)$ se e solo se $\mathrm{MCD}(k, N) = 1$. I generatori sono quindi $\varphi(N)$.
+
+**Come si legge.** I generatori del gruppo **additivo** sono le stesse classi che formano il gruppo **moltiplicativo** $\mathbb{Z}_N^\times$: quelle invertibili. Per contarli si usa la funzione di Eulero della D18: per $N = 12 = 4 \cdot 3$ viene $\varphi(12) = 2 \cdot 2 = 4$, e infatti i generatori sono quattro.
+
+I quiz chiedono questo in due modi.
+
+**«Il numero dei generatori del gruppo additivo $\mathbb{Z}_{24}$ è…»** (quiz del 01/07/2026, domanda 7). Si calcola $\varphi(24)$: $24 = 8 \cdot 3$, quindi $\varphi(24) = 4 \cdot 2 = 8$.
+
+**«Quale dei seguenti NON è un generatore del gruppo additivo $\mathbb{Z}_{69}$?»** (quiz del 10/09/2026, domanda 8), con le risposte 22, 17, 28, 40, 51. Si fattorizza il modulo, $69 = 3 \cdot 23$, e si cerca la risposta divisibile per 3 o per 23. Con la somma delle cifre: 51 dà 6, è multiplo di 3. Le altre non sono multipli né di 3 né di 23. La risposta è 51.
+
+> [!TRAPPOLA] Generatore non vuol dire «numero primo»
+> In $\mathbb{Z}_{69}$ la classe di 22 è un generatore anche se 22 non è primo, e quella di 3 non lo è anche se 3 è primo. Conta solo se il numero ha un divisore in comune **con il modulo**.
+
+Per gli interi il conto è immediato: i generatori di $(\mathbb{Z}, +)$ sono soltanto 1 e $-1$ (libro, p. 125). Tra i multipli di un altro intero il numero 1 non c'è.
+
+::: prova Quanti generatori ha il gruppo additivo $\mathbb{Z}_{60}$? La classe di 49 è uno di loro?
+$60 = 4 \cdot 3 \cdot 5$, quindi $\varphi(60) = 2 \cdot 2 \cdot 4 = 16$: è la domanda 8 del quiz del 07/07/2025. La classe di 49 è un generatore: $49 = 7 \cdot 7$ non ha divisori comuni con 60.
+:::
+
+> [!RICORDA]
+> - $[k]_N$ genera $\mathbb{Z}_N$ esattamente quando $\mathrm{MCD}(k, N) = 1$.
+> - I generatori sono $\varphi(N)$.
+> - Per trovare chi **non** genera: fattorizza il modulo e cerca un divisore comune.
+
+## Il periodo di una classe
+
+La tabella di prima dice anche il periodo di ogni classe: è il numero dei suoi multipli. Lo confronto con il massimo comun divisore tra il rappresentante e 12.
+
+| Classe in $\mathbb{Z}_{12}$ | $\bar 1$ | $\bar 2$ | $\bar 3$ | $\bar 4$ | $\bar 5$ | $\bar 6$ | $\bar 8$ | $\bar 9$ | $\overline{10}$ |
+|---|---|---|---|---|---|---|---|---|---|
+| Massimo comun divisore con 12 | 1 | 2 | 3 | 4 | 1 | 6 | 4 | 3 | 2 |
+| Periodo | 12 | 6 | 4 | 3 | 12 | 2 | 3 | 4 | 6 |
+
+In ogni colonna il periodo è 12 diviso per il massimo comun divisore.
+
+> [!PROP] Il periodo di una classe in $\mathbb{Z}_N$
+> Nel gruppo additivo $(\mathbb{Z}_N, +)$ il periodo della classe $[k]_N$ è
+>
+> $$\frac{N}{\mathrm{MCD}(k, N)}$$
+
+**Come si legge.** Più divisori il rappresentante ha in comune con il modulo, prima i suoi multipli tornano a zero. Se non ne ha, il periodo è tutto $N$: è il caso dei generatori, e la proposizione di prima ne è un caso particolare.
+
+> [!DIM]- Perché vale
+> Il periodo è il più piccolo $n$ positivo con $nk \equiv 0 \bmod N$. Chiamo $d$ il massimo comun divisore di $k$ e $N$ e divido tutto per $d$, modulo compreso, come nella [D25](D25_congruenze_lineari_criteri_divisibilita.html): la condizione diventa $n \cdot \frac{k}{d} \equiv 0$ modulo $\frac{N}{d}$. Ora $\frac{k}{d}$ non ha divisori comuni con $\frac{N}{d}$, quindi è invertibile e si può cancellare: resta $n \equiv 0$ modulo $\frac{N}{d}$. Il più piccolo $n$ positivo è $\frac{N}{d}$.
+
+Esempio: in $\mathbb{Z}_{97}$ la classe di 35. Il numero 97 è primo e non divide 35, quindi il massimo comun divisore è 1 e il periodo è 97. È il punto b) del problema 2 dell'appello del 13/01/2026, versione A, e la soluzione ufficiale dice proprio: «35 è un generatore di $\mathbb{Z}_{97}$, quindi il suo periodo è 97».
+
+::: prova Qual è il periodo della classe di 15 in $\mathbb{Z}_{40}$?
+Il massimo comun divisore di 15 e 40 è 5. Il periodo è $40 : 5 = 8$.
+:::
+
+> [!RICORDA]
+> - Periodo di $[k]_N$: $N$ diviso per $\mathrm{MCD}(k, N)$.
+> - Il periodo divide sempre $N$, come vuole Lagrange.
+
+## Tutti i generatori di un gruppo ciclico
+
+Le due regole valgono per le classi resto con la somma. Ma per la D26 ogni gruppo ciclico finito è una copia di un gruppo di classi resto: scelto un generatore $g$, alla classe di $k$ corrisponde la potenza $g^k$. Quello che vale per le classi vale allora per le potenze, con gli **esponenti** al posto dei rappresentanti.
+
+> [!PROP] Periodo e generatori in un gruppo ciclico
+> Sia $G = \langle g \rangle$ un gruppo ciclico con $n$ elementi.
+>
+> - Il periodo di $g^k$ è $\dfrac{n}{\mathrm{MCD}(k, n)}$.
+> - $g^k$ è un generatore di $G$ se e solo se $\mathrm{MCD}(k, n) = 1$. I generatori sono $\varphi(n)$.
+
+**Come si legge.** Trovato **un** generatore, gli altri non vanno cercati a tentativi: sono le sue potenze con esponente senza divisori comuni con l'ordine del gruppo. È la stessa regola trovata per le potenze di un ciclo nella [D12](D12_tipo_periodo_permutazioni.html).
+
+L'esempio è un problema d'esame vero: appello del 03/02/2026, problema 2, punto b), versione A. «Verificare che il gruppo moltiplicativo $\mathbb{Z}_{11}^\times$ è ciclico e generato da $[2]_{11}$. Determinare tutti gli altri generatori.»
+
+1. Il gruppo ha 10 elementi, perché 11 è primo.
+2. Le potenze di 2, ridotte modulo 11: 2, 4, 8, 5, 10, 9, 7, 3, 6, 1. Sono dieci classi diverse: il periodo è 10, e la classe di 2 genera il gruppo.
+3. Gli esponenti da 1 a 10 senza divisori comuni con 10 sono 1, 3, 7 e 9.
+4. I generatori sono le potenze con quegli esponenti. Dalla lista del passo 2: la prima è 2, la terza è 8, la settima è 7, la nona è 6.
+
+Gli altri generatori, oltre alla classe di 2, sono le classi di 8, 7 e 6. È la soluzione ufficiale. Sono quattro, come $\varphi(10)$.
+
+> [!TRAPPOLA] Ordine del gruppo, non modulo
+> In $\mathbb{Z}_{11}^\times$ gli esponenti si confrontano con **10**, il numero degli elementi del gruppo, non con 11. Il modulo serve solo per ridurre le potenze.
+
+> [!NOTA] Le classi invertibili modulo un primo
+> Per $p$ primo il gruppo $\mathbb{Z}_p^\times$ è sempre ciclico. È un teorema che in queste pagine del libro non c'è, e all'esame non va dimostrato: il testo chiede di **verificare** con i conti che una certa classe è un generatore. Per i moduli non primi dipende: $\mathbb{Z}_9^\times$ e $\mathbb{Z}_{27}^\times$ sono ciclici, $\mathbb{Z}_8^\times$ e $\mathbb{Z}_{15}^\times$ no (D26).
+
+::: prova Il gruppo $\mathbb{Z}_7^\times$ è generato dalla classe di 3, le cui potenze sono 3, 2, 6, 4, 5, 1. Quali sono tutti i generatori?
+Il gruppo ha 6 elementi. Gli esponenti senza divisori comuni con 6 sono 1 e 5: i generatori sono la prima e la quinta potenza, cioè le classi di 3 e di 5. È la versione C dello stesso problema d'esame.
+:::
+
+> [!RICORDA]
+> - Periodo di $g^k$ in un gruppo ciclico di ordine $n$: $n$ diviso per $\mathrm{MCD}(k, n)$.
+> - Generatori: le potenze $g^k$ con $\mathrm{MCD}(k, n) = 1$. Sono $\varphi(n)$.
+> - Gli esponenti si confrontano con l'ordine del gruppo.
+
+## I sottogruppi di un gruppo ciclico
+
+I multipli di una classe formano un sottogruppo, e nella prima tabella alcuni di questi sottogruppi coincidono. I multipli della classe di 8, per esempio, sono le classi di 8, di 4 e di 0: gli stessi della classe di 4. Mettendo insieme quelli uguali, in $\mathbb{Z}_{12}$ ne restano sei:
+
+| Sottogruppo | Elementi | Quanti | Chi lo genera |
+|---|---|---|---|
+| $\langle \bar 0 \rangle$ | $\bar 0$ | 1 | $\bar 0$ |
+| $\langle \bar 6 \rangle$ | $\bar 0, \bar 6$ | 2 | $\bar 6$ |
+| $\langle \bar 4 \rangle$ | $\bar 0, \bar 4, \bar 8$ | 3 | $\bar 4, \bar 8$ |
+| $\langle \bar 3 \rangle$ | $\bar 0, \bar 3, \bar 6, \bar 9$ | 4 | $\bar 3, \bar 9$ |
+| $\langle \bar 2 \rangle$ | $\bar 0, \bar 2, \bar 4, \bar 6, \bar 8, \overline{10}$ | 6 | $\bar 2, \overline{10}$ |
+| $\langle \bar 1 \rangle$ | tutto $\mathbb{Z}_{12}$ | 12 | $\bar 1, \bar 5, \bar 7, \overline{11}$ |
+
+Gli ordini sono 1, 2, 3, 4, 6 e 12: i divisori di 12, ognuno una volta sola.
+
+```grafico
+titolo: Le dodici classi resto modulo 12 come tacche di un orologio. In verde il sottogruppo con tre elementi, fatto dalle classi di 0, 4 e 8: sono le tacche che si toccano facendo passi di 4. Passi di 8 toccano le stesse tre tacche, in un altro ordine
+x: -3.6 3.6
+y: -3.2 3.2
+assi: no
+griglia: no
+cerchio: 0 0 2 | grigio
+poligono: 0 2 1.73 -1 -1.73 -1 | verde
+punto: 0 2 | verde
+punto: 1 1.73 | grigio
+punto: 1.73 1 | grigio
+punto: 2 0 | grigio
+punto: 1.73 -1 | verde
+punto: 1 -1.73 | grigio
+punto: 0 -2 | grigio
+punto: -1 -1.73 | grigio
+punto: -1.73 -1 | verde
+punto: -2 0 | grigio
+punto: -1.73 1 | grigio
+punto: -1 1.73 | grigio
+testo: 0 2.5 | verde | "0"
+testo: 1.25 2.15 | grigio | "1"
+testo: 2.15 1.25 | grigio | "2"
+testo: 2.5 0 | grigio | "3"
+testo: 2.2 -1.3 | verde | "4"
+testo: 1.25 -2.15 | grigio | "5"
+testo: 0 -2.5 | grigio | "6"
+testo: -1.25 -2.15 | grigio | "7"
+testo: -2.2 -1.3 | verde | "8"
+testo: -2.5 0 | grigio | "9"
+testo: -2.15 1.25 | grigio | "10"
+testo: -1.25 2.15 | grigio | "11"
+```
+
+Succede in ogni gruppo ciclico.
+
+> [!TEOREMA] I sottogruppi di un gruppo ciclico
+> Sia $G = \langle g \rangle$ un gruppo ciclico con $n$ elementi.
+>
+> - Ogni sottogruppo di $G$ è ciclico.
+> - Per ogni divisore $d$ di $n$ c'è **un solo** sottogruppo con $d$ elementi. Lo generano gli elementi di periodo $d$, per esempio $g^{n/d}$.
+
+**Come si legge.** I sottogruppi di un gruppo ciclico si contano contando i divisori del suo ordine. E per sapere quale sottogruppo genera un elemento basta il suo periodo: due elementi con lo stesso periodo generano lo stesso sottogruppo. Per gli interi il fatto analogo è il teorema della [D21](D21_laterali_lagrange.html): i sottogruppi di $\mathbb{Z}$ sono tutti del tipo $n\mathbb{Z}$, cioè generati da un solo numero.
+
+> [!DIM]- Un cenno al perché
+> Scrivo il ragionamento per $\mathbb{Z}_N$. Dato un sottogruppo $H$ diverso da quello del solo zero, prendo il più piccolo rappresentante positivo $m$ di una sua classe. Con la divisione euclidea, come per i sottogruppi di $\mathbb{Z}$ nella D21, si vede che ogni altro elemento di $H$ è un multiplo di $\bar m$, e che $m$ divide $N$. Quindi $H = \langle \bar m \rangle$, con $N/m$ elementi: c'è un sottogruppo per ogni divisore $m$ di $N$, e sono tutti diversi perché hanno ordini diversi.
+
+Il quiz del 06/06/2025 lo chiede così (domanda 10, versione 1): «Sia $G = \langle g \rangle$ un gruppo ciclico con 24 elementi. Dire quale dei seguenti elementi genera il sottogruppo con 8 elementi», con le risposte $g^9$, $g^{10}$, $g^6$, $g^{11}$, $g^2$.
+
+Si cerca l'elemento di **periodo 8**. Per ogni esponente, 24 diviso per il massimo comun divisore con 24:
+
+| Esponente | 9 | 10 | 6 | 11 | 2 |
+|---|---|---|---|---|---|
+| Massimo comun divisore con 24 | 3 | 2 | 6 | 1 | 2 |
+| Periodo | 8 | 12 | 4 | 24 | 12 |
+
+La risposta è $g^9$.
+
+::: prova In un gruppo ciclico $\langle g \rangle$ con 20 elementi, quale tra $g^2$, $g^7$, $g^8$, $g^{10}$, $g^{14}$ genera il sottogruppo con 5 elementi?
+Serve periodo 5, cioè massimo comun divisore 4 tra l'esponente e 20. Lo ha solo 8: la risposta è $g^8$. È la versione 2 della stessa domanda d'esame.
+:::
+
+> [!RICORDA]
+> - I sottogruppi di un gruppo ciclico sono ciclici.
+> - Uno solo per ogni divisore dell'ordine.
+> - «Genera il sottogruppo con $d$ elementi» vuol dire «ha periodo $d$».
+
+## Gli omomorfismi che partono da un gruppo ciclico
+
+In un gruppo ciclico ogni elemento è una potenza del generatore. Questo rende molto rigidi gli omomorfismi che partono da lì: un omomorfismo rispetta le potenze (proposizione 6.18 della [D23](D23_omomorfismi_nucleo.html)), quindi una volta deciso dove va il generatore è deciso tutto il resto.
+
+> [!PROP] Libro, proposizione 6.25
+> Sia $G = \langle g \rangle$ un gruppo ciclico e $H$ un gruppo qualunque. Un omomorfismo $\phi : G \to H$ è completamente determinato dal valore $\phi(g)$.
+
+**Come si legge.** Se $\phi(g) = h$, allora per forza $\phi(g^k) = h^k$ per ogni $k$. Per descrivere un omomorfismo che parte da un gruppo ciclico basta un dato solo.
+
+Ma **non ogni** elemento di $H$ può essere scelto come immagine del generatore. Se $g$ ha periodo $n$, allora $g^n$ è il neutro, e la sua immagine $h^n$ deve essere il neutro di $H$.
+
+L'esempio del libro (p. 127): gli omomorfismi da un gruppo ciclico con $n$ elementi verso $(\mathbb{Z}, +)$. L'immagine del generatore è un intero $h$ che sommato $n$ volte deve dare 0. L'unico intero così è 0: l'unico omomorfismo è quello che manda tutto in 0.
+
+Per le classi resto la condizione è una congruenza. Un omomorfismo da $\mathbb{Z}_N$ a $\mathbb{Z}_M$ manda la classe di 1 in una classe $\bar a$, e quindi la classe di $x$ in quella di $ax$. La condizione «sommata $N$ volte dà zero» è
+
+$$N \cdot a \equiv 0 \bmod M$$
+
+È la stessa condizione di buona definizione trovata nella [D24](D24_omomorfismi_classi_resto_rsa.html) per le funzioni $[x] \mapsto [ax]$.
+
+Il quiz del 03/02/2026 (domanda 10, versione 1) chiede: «Quale delle seguenti formule è una buona definizione per un omomorfismo $f : \mathbb{Z}_{24} \to \mathbb{Z}_{60}$?». Le cinque risposte:
+
+- $f(x) = 4x$
+- $f(x) = 5x$
+- $f(x) = 3x$
+- $f(x) = 5x + 5$
+- $f(x) = 3x + 3$
+
+1. Le formule con un termine in più si scartano subito: un omomorfismo manda il neutro nel neutro, e $5x + 5$ manda la classe di 0 in quella di 5.
+2. Per le altre serve che 24 per il coefficiente sia un multiplo di 60. Con 4 viene 96, con 3 viene 72, con 5 viene 120.
+3. Solo 120 è un multiplo di 60.
+
+La risposta è $f(x) = 5x$.
+
+::: prova Quali classi $\bar a$ danno un omomorfismo $\bar x \mapsto \overline{ax}$ da $\mathbb{Z}_6$ a $\mathbb{Z}_4$?
+Serve $6a$ multiplo di 4, cioè $a$ pari: le classi di 0 e di 2. Gli omomorfismi sono due.
+:::
+
+> [!RICORDA]
+> - Un omomorfismo da un gruppo ciclico è deciso dall'immagine del generatore.
+> - L'immagine, elevata all'ordine del gruppo di partenza, deve dare il neutro.
+> - Da $\mathbb{Z}_N$ a $\mathbb{Z}_M$: $\bar x \mapsto \overline{ax}$ con $N \cdot a$ multiplo di $M$.
+
+## I simboli di questa lezione
+
+| Simbolo | Si legge | Vuol dire | Esempio |
+|---|---|---|---|
+| $[k]_N$ oppure $\bar k$ | «la classe di k modulo N» | tutti gli interi con lo stesso resto di $k$ nella divisione per $N$ | $[5]_{12}$ |
+| $\langle g \rangle$ | «il sottogruppo generato da g» | tutte le potenze, o tutti i multipli, di $g$ | $\langle \bar 4 \rangle = \{\bar 0, \bar 4, \bar 8\}$ |
+| $\mathrm{MCD}(k, N)$ | «massimo comun divisore di k e N» | il più grande intero che divide tutti e due | $\mathrm{MCD}(9, 24) = 3$ |
+| $\varphi(N)$ | «fi di N» | quanti numeri da 1 a $N$ non hanno divisori comuni con $N$ | $\varphi(12) = 4$ |
+| $\phi : G \to H$ | «fi da G ad H» | una funzione, qui un omomorfismo | $\bar x \mapsto \overline{5x}$ |
+
+## Verso l'esame
+
+Questa lezione serve soprattutto per i **quiz**. Negli appelli dal 2025 al 2026 c'è quasi sempre una di queste domande:
+
+1. **quanti generatori** ha il gruppo additivo $\mathbb{Z}_N$ (14/01/2025, 04/02/2025, 07/07/2025, 01/07/2026);
+2. **quale classe non è un generatore** di $\mathbb{Z}_N$, oppure per quale modulo una classe data non lo è (13/01/2026, 08/06/2026, 10/09/2026);
+3. **quale potenza genera il sottogruppo** con un certo numero di elementi (06/06/2025);
+4. **quale formula definisce un omomorfismo** tra due gruppi di classi resto (03/02/2026).
+
+Nei **problemi** compare come «determinare tutti i generatori» di un gruppo $\mathbb{Z}_p^\times$ (03/02/2026) e come periodo di una classe (13/01/2026).
+
+### Una domanda vera, letta insieme
+
+*Appello del 03/02/2026, problema 2, punto b), versione B.* «Verificare che il gruppo moltiplicativo $\mathbb{Z}_{13}^\times$ delle classi invertibili modulo 13 è ciclico e generato da $[2]_{13}$. Determinare tutti gli altri generatori.»
+
+**In pratica chiede** due cose: mostrare che la classe di 2 ha periodo 12, e poi elencare le altre classi con lo stesso periodo.
+
+1. Il gruppo ha 12 elementi. Il periodo della classe di 2 divide 12: basta escludere i divisori più piccoli, cioè gli esponenti 1, 2, 3, 4 e 6.
+2. $2^2 = 4$, $2^3 = 8$, $2^4 = 16$ che dà resto 3, $2^6 = 64$ che dà resto 12. Nessuna di queste potenze dà resto 1: il periodo è 12, e il gruppo è ciclico, generato dalla classe di 2.
+3. Gli esponenti da 1 a 12 senza divisori comuni con 12 sono 1, 5, 7 e 11.
+4. Calcolo le potenze: $2^5 = 32$, resto 6. $2^7 = 2^5 \cdot 4$, cioè $6 \cdot 4 = 24$, resto 11. $2^{11} = 2^7 \cdot 2^4$, cioè $11 \cdot 3 = 33$, resto 7.
+
+Gli altri generatori sono le classi di 6, 11 e 7: è la soluzione ufficiale.
+
+> [!METODO] Tutti i generatori di un gruppo ciclico
+> 1. Conta gli elementi del gruppo: $n$. Per $\mathbb{Z}_N$ è $N$, per $\mathbb{Z}_N^\times$ è $\varphi(N)$.
+> 2. Se il generatore non è dato, cercalo: un elemento di periodo $n$, provando solo gli esponenti che dividono $n$.
+> 3. Elenca gli esponenti $k$ da 1 a $n$ con $\mathrm{MCD}(k, n) = 1$.
+> 4. I generatori sono le potenze (o i multipli) con quegli esponenti. Devono venire $\varphi(n)$.
+
+> [!ESAME] Quiz del 13/01/2026, domanda 7
+> «Per quale dei seguenti valori del modulo $N$ la classe $[6]_N$ NON è un generatore del gruppo additivo $(\mathbb{Z}_N, +)$?», con le risposte 25, 11, 49, 27, 55. Qui il rappresentante è fisso e cambia il modulo: si cerca il modulo che ha un divisore in comune con 6, cioè un multiplo di 2 o di 3. Solo 27 lo è. Nelle altre versioni: per $[10]_N$ la risposta è 25, per $[14]_N$ è 22, per $[9]_N$ è 33.
+
+### Errori da evitare
+
+- Contare i generatori di $\mathbb{Z}_N$ con $N - 1$: sono $\varphi(N)$. Sono $N - 1$ solo quando $N$ è primo.
+- Confondere i generatori del gruppo additivo $\mathbb{Z}_N$ con quelli del gruppo moltiplicativo $\mathbb{Z}_N^\times$: sono due gruppi diversi, con ordini diversi.
+- In $\mathbb{Z}_p^\times$, confrontare gli esponenti con $p$ invece che con $p - 1$.
+- Cercare «il sottogruppo con 8 elementi» con l'esponente 8: serve il **periodo** 8.
+- Accettare come omomorfismo una formula con un termine noto, come $5x + 5$.
+- Dimenticare di ridurre le potenze modulo $N$ a ogni passo: i numeri diventano ingestibili.
+
+## Quiz
+
+Tutte le domande sono vere, prese dai quiz degli appelli, con la data e la versione. Le risposte sono quelle ufficiali, ricontrollate con un programma.
+
+```quiz
+D: Quiz del 01/07/2026, domanda 7. Il numero dei generatori del gruppo additivo $\mathbb{Z}_{24}$ è
++ 8
+- 23
+- 12
+- 1
+- 6
+= I generatori sono le classi senza divisori comuni con 24, e sono $\varphi(24) = \varphi(8) \cdot \varphi(3) = 4 \cdot 2 = 8$. La più insidiosa è 23: sarebbe giusta se 24 fosse primo, perché allora genererebbero tutte le classi tranne quella di 0. 12 è la metà degli elementi, e conta i dispari: ma tra i dispari 3, 9, 15 e 21 sono multipli di 3.
+
+D: Quiz del 14/01/2025, domanda 7. Il numero dei generatori del gruppo additivo $\mathbb{Z}_{50}$ è
++ 20
+- 10
+- 40
+- 2
+- 16
+= $50 = 2 \cdot 25$, quindi $\varphi(50) = \varphi(2) \cdot \varphi(25) = 1 \cdot 20 = 20$. La più insidiosa è 40, che viene togliendo solo i multipli di 5; vanno tolti anche i numeri pari. 10 è il numero dei multipli di 5 tra 1 e 50.
+
+D: Quiz del 04/02/2025, domanda 9. Quanti sono i generatori del gruppo $(\mathbb{Z}_{117}, +)$?
++ 72
+- 54
+- 66
+- 70
+- 82
+= $117 = 9 \cdot 13$, quindi $\varphi(117) = \varphi(9) \cdot \varphi(13) = 6 \cdot 12 = 72$. Chi fattorizza male il modulo, per esempio come 3 per 39 trattando 39 come primo, ottiene un altro numero: 39 è 3 per 13.
+
+D: Quiz del 10/09/2026, domanda 8. Quale dei seguenti NON è un generatore del gruppo additivo $\mathbb{Z}_{69}$?
++ 51
+- 22
+- 17
+- 28
+- 40
+= $69 = 3 \cdot 23$: non genera chi è multiplo di 3 o di 23. $51 = 3 \cdot 17$ è multiplo di 3. La più insidiosa è 22, che non è primo e somiglia a 23: ma è $2 \cdot 11$, senza divisori comuni con 69. Anche 28 e 40 non sono primi e generano lo stesso.
+
+D: Quiz dell'08/06/2026, domanda 8. Quale delle seguenti classi NON è un generatore del gruppo additivo $\mathbb{Z}_{102}$?
++ 85
+- 49
+- 55
+- 91
+- 71
+= $102 = 2 \cdot 3 \cdot 17$, e $85 = 5 \cdot 17$ ha in comune il 17. La più insidiosa è 91, che è $7 \cdot 13$: non è primo, ma con 102 non ha divisori comuni. $49 = 7 \cdot 7$ e $55 = 5 \cdot 11$ nemmeno; 71 è primo.
+
+D: Quiz del 13/01/2026, domanda 7. Per quale dei seguenti valori del modulo $N$ la classe $[6]_N$ NON è un generatore del gruppo additivo $(\mathbb{Z}_N, +)$?
++ $N = 27$
+- $N = 25$
+- $N = 11$
+- $N = 49$
+- $N = 55$
+= Serve un modulo con un divisore in comune con 6: 27 è multiplo di 3. Gli altri moduli, $25 = 5 \cdot 5$, 11, $49 = 7 \cdot 7$ e $55 = 5 \cdot 11$, non sono multipli né di 2 né di 3. La più insidiosa è 55: è il modulo più grande e non è primo, ma con 6 non ha niente in comune.
+
+D: Quiz del 06/06/2025, domanda 10, versione 1. Sia $G = \langle g \rangle$ un gruppo ciclico con 24 elementi. Quale dei seguenti elementi genera il sottogruppo con 8 elementi?
++ $g^9$
+- $g^{10}$
+- $g^6$
+- $g^{11}$
+- $g^2$
+= Serve periodo 8, cioè 24 diviso per il massimo comun divisore tra l'esponente e 24: con 9 il divisore è 3 e il periodo è 8. $g^{10}$ e $g^2$ hanno periodo 12, $g^6$ ha periodo 4, $g^{11}$ ha periodo 24 e genera tutto il gruppo. La più insidiosa è $g^6$, per chi divide 24 per 6 e si ferma a 4 pensando al numero dei laterali.
+
+D: Quiz del 06/06/2025, domanda 10, versione 3. Sia $G = \langle g \rangle$ un gruppo ciclico con 18 elementi. Quale dei seguenti elementi genera il sottogruppo con 6 elementi?
++ $g^{15}$
+- $g^7$
+- $g^4$
+- $g^5$
+- $g^6$
+= Serve periodo 6: il massimo comun divisore tra l'esponente e 18 deve essere 3. Con 15 lo è. La più insidiosa è $g^6$: il massimo comun divisore è 6 e il periodo è 3, quindi genera il sottogruppo con 3 elementi. $g^7$ e $g^5$ generano tutto il gruppo, $g^4$ ha periodo 9.
+
+D: Quiz del 03/02/2026, domanda 10, versione 1. Quale delle seguenti formule è una buona definizione per un omomorfismo $f : \mathbb{Z}_{24} \to \mathbb{Z}_{60}$?
++ $f(x) = 5x$
+- $f(x) = 4x$
+- $f(x) = 3x$
+- $f(x) = 5x + 5$
+- $f(x) = 3x + 3$
+= Serve che 24 per il coefficiente sia un multiplo di 60: $24 \cdot 5 = 120$ lo è, mentre 96 e 72 no. La più insidiosa è $5x + 5$: ha il coefficiente giusto, ma manda la classe di 0 in quella di 5, e un omomorfismo manda il neutro nel neutro.
+
+D: Quiz del 03/02/2026, domanda 10, versione 3. Quale delle seguenti formule è una buona definizione per un omomorfismo $f : \mathbb{Z}_{42} \to \mathbb{Z}_{63}$?
++ $f(x) = 3x$
+- $f(x) = 7x$
+- $f(x) = 2x$
+- $f(x) = 3x + 3$
+- $f(x) = 2x + 2$
+= $42 \cdot 3 = 126$ è un multiplo di 63. La più insidiosa è $7x$: 7 divide sia 42 sia 63, ma $42 \cdot 7 = 294$ non è un multiplo di 63, perché $63 \cdot 4 = 252$ e $63 \cdot 5 = 315$. Con 2 viene 84. Le formule con il termine noto non mandano la classe di 0 in sé stessa.
+
+D: Appello del 03/02/2026, problema 2 b), versione D. Il gruppo $\mathbb{Z}_{17}^\times$ è ciclico, generato da $[3]_{17}$. Quanti generatori ha in tutto?
++ 8
+- 16
+- 4
+- 2
+- 15
+= Il gruppo ha 16 elementi e i generatori sono le potenze della classe di 3 con esponente senza divisori comuni con 16, cioè dispari: sono $\varphi(16) = 8$. La soluzione ufficiale li elenca. La più insidiosa è 16, che conta tutti gli elementi: quelli con esponente pari, come la classe di 9, non generano. Il testo dell'appello chiede l'elenco; qui la domanda è sul loro numero.
+```
+
+## Esercizi
+
+::: esercizio base Riscaldamento: contare i generatori
+Quanti generatori hanno i gruppi additivi $\mathbb{Z}_{40}$, $\mathbb{Z}_{36}$ e $\mathbb{Z}_{96}$?
+::: soluzione
+$\varphi(40) = \varphi(8) \cdot \varphi(5) = 4 \cdot 4 = 16$. $\varphi(36) = \varphi(4) \cdot \varphi(9) = 2 \cdot 6 = 12$. $\varphi(96) = \varphi(32) \cdot \varphi(3) = 16 \cdot 2 = 32$. Sono le risposte dei quiz del 01/07/2026 (le prime due) e del 14/01/2025.
+:::
+
+::: esercizio base Riscaldamento: i periodi
+In $\mathbb{Z}_{18}$ calcola il periodo delle classi di 4, 6, 9 e 15. Quali generano lo stesso sottogruppo?
+::: soluzione
+I massimi comuni divisori con 18 sono 2, 6, 9 e 3: i periodi sono 9, 3, 2 e 6. Hanno periodi tutti diversi, quindi generano quattro sottogruppi diversi.
+:::
+
+::: esercizio medio I sottogruppi
+Elenca tutti i sottogruppi di $\mathbb{Z}_{10}$, con i loro elementi e i loro generatori.
+::: soluzione
+I divisori di 10 sono 1, 2, 5 e 10: quattro sottogruppi.
+
+- Ordine 1: $\{\bar 0\}$.
+- Ordine 2: $\{\bar 0, \bar 5\}$, generato da $\bar 5$.
+- Ordine 5: $\{\bar 0, \bar 2, \bar 4, \bar 6, \bar 8\}$, generato da ognuna delle classi di 2, 4, 6 e 8.
+- Ordine 10: tutto il gruppo, generato dalle classi di 1, 3, 7 e 9.
+:::
+
+::: esercizio medio Chi non genera
+Sul modello del quiz dell'08/06/2026: quale tra le classi di 17, 88, 64, 46 e 39 non è un generatore del gruppo additivo $\mathbb{Z}_{105}$?
+::: soluzione
+$105 = 3 \cdot 5 \cdot 7$. Somma delle cifre: 17 dà 8, 88 dà 16, 64 dà 10, 46 dà 10, 39 dà 12. Solo 39 è multiplo di 3. Nessuno finisce per 0 o per 5, e nessuno è multiplo di 7. La risposta è 39: è la versione 2 della domanda vera.
+:::
+
+::: esercizio esame Tutti i generatori
+Sul modello dell'appello del 03/02/2026: verifica che $\mathbb{Z}_{17}^\times$ è generato dalla classe di 3 e trova tutti i generatori.
+::: soluzione
+Il gruppo ha 16 elementi; i divisori di 16 più piccoli di 16 sono 1, 2, 4 e 8. $3^2 = 9$. $3^4 = 81$, resto 13. $3^8$ è $13^2 = 169$, resto 16. Nessuno è 1: il periodo è 16.
+
+Gli esponenti senza divisori comuni con 16 sono i dispari da 1 a 15. Ogni potenza si ottiene dalla precedente moltiplicando per 9 e riducendo modulo 17:
+
+| Esponente | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 |
+|---|---|---|---|---|---|---|---|---|
+| Precedente per 9 | | 27 | 90 | 45 | 99 | 126 | 63 | 108 |
+| Resto | 3 | 10 | 5 | 11 | 14 | 7 | 12 | 6 |
+
+I generatori sono le classi di 3, 10, 5, 11, 14, 7, 12 e 6: otto, come $\varphi(16)$. È l'elenco della soluzione ufficiale.
+:::
+
+::: esercizio difficile Quanti omomorfismi
+Quanti omomorfismi ci sono da $\mathbb{Z}_{12}$ a $\mathbb{Z}_{18}$? Scrivili tutti.
+::: soluzione
+Un omomorfismo è $\bar x \mapsto \overline{ax}$ con $12a$ multiplo di 18, cioè $2a$ multiplo di 3, cioè $a$ multiplo di 3. Le classi di $\mathbb{Z}_{18}$ con rappresentante multiplo di 3 sono quelle di 0, 3, 6, 9, 12 e 15: sei omomorfismi. Sei è anche il massimo comun divisore di 12 e 18.
+:::
+
+## Domande di ripasso
+
+::: domanda Quali classi generano il gruppo additivo $\mathbb{Z}_N$?
+Quelle il cui rappresentante non ha divisori comuni con $N$. Sono $\varphi(N)$.
+:::
+
+::: domanda Perché la condizione è proprio quella?
+Una classe genera tutto esattamente quando tra i suoi multipli c'è la classe di 1, cioè quando la congruenza $kX \equiv 1$ ha soluzione: succede quando $k$ è invertibile modulo $N$.
+:::
+
+::: domanda Come si calcola il periodo di una classe in $\mathbb{Z}_N$?
+Si divide $N$ per il massimo comun divisore tra $N$ e il rappresentante.
+:::
+
+::: domanda Conosci un generatore di un gruppo ciclico: come trovi gli altri?
+Sono le sue potenze con esponente senza divisori comuni con l'ordine del gruppo.
+:::
+
+::: domanda Quanti sottogruppi ha un gruppo ciclico con $n$ elementi?
+Uno per ogni divisore di $n$, e sono tutti ciclici.
+:::
+
+::: domanda Che cosa dice la proposizione 6.25, e quale condizione va aggiunta?
+Che un omomorfismo da un gruppo ciclico è determinato dall'immagine del generatore. L'immagine però non è libera: elevata all'ordine del gruppo di partenza deve dare il neutro.
+:::
+
+## Glossario
+
+```glossario
+Generatore | Un elemento le cui potenze (o i cui multipli) sono tutto il gruppo.
+Gruppo additivo delle classi resto | Le classi resto modulo N con la somma; è ciclico, generato dalla classe di 1.
+Gruppo moltiplicativo delle classi invertibili | Le classi resto modulo N senza divisori comuni con N, con il prodotto.
+Periodo | Il numero delle potenze diverse di un elemento: il primo esponente positivo che dà il neutro.
+Funzione di Eulero | Per ogni N, il numero degli interi da 1 a N senza divisori comuni con N.
+Sottogruppo ciclico | Sottogruppo fatto dalle potenze di un solo elemento.
+Omomorfismo | Funzione tra due gruppi che rispetta le operazioni.
+Buona definizione | Una formula sulle classi è ben definita se dà lo stesso risultato per tutti i rappresentanti della stessa classe.
+```
+
+## Checklist
+
+```checklist
+- So dire quali classi generano il gruppo additivo delle classi resto e contarle con la funzione di Eulero.
+- So trovare tra cinque numeri quello che non genera, fattorizzando il modulo.
+- So calcolare il periodo di una classe con il massimo comun divisore.
+- So trovare tutti i generatori di un gruppo ciclico a partire da uno.
+- So elencare i sottogruppi di un gruppo ciclico dai divisori del suo ordine.
+- So dire quale potenza genera il sottogruppo con un dato numero di elementi.
+- So decidere se una formula definisce un omomorfismo tra due gruppi di classi resto.
+```
+
+## Fonti
+
+- A. Mori, *Lezioni di Matematica Discreta* (testo del canale B): cap. 6 «Gruppi», sezione «Gruppi e sottogruppi ciclici», pp. 124–127 (generatori di $\mathbb{Z}$, proposizione 6.25 e l'esempio che la segue); cap. 7 «Aritmetica modulare», pp. 134–135 (proposizioni 7.6 e 7.7).
+- Quiz degli appelli di Matematica Discreta: 14/01/2025 (domanda 7), 04/02/2025 (domanda 9), 06/06/2025 (domanda 10, versioni 1, 2 e 3), 07/07/2025 (domanda 8), 13/01/2026 (domanda 7, quattro versioni), 03/02/2026 (domanda 10, versioni 1 e 3), 08/06/2026 (domanda 8, versioni 1 e 2), 01/07/2026 (domanda 7), 10/09/2026 (domanda 8). Problemi: 13/01/2026 (problema 2, punto b, versione A), 03/02/2026 (problema 2, punto b, versioni A, B, C e D, con le soluzioni ufficiali).
+- La regola del periodo con il massimo comun divisore, il teorema sui sottogruppi di un gruppo ciclico e la condizione sull'immagine del generatore non sono enunciati nel libro in questa forma: li ho ricavati dalle congruenze lineari e dal teorema sui sottogruppi di $\mathbb{Z}$, e li ho ricontrollati con un programma su tutti i gruppi usati negli esempi.
+- L'argomento della lezione l'ho scelto io dal libro: gli argomenti svolti in aula non li ho.
 
 
 ---
@@ -102328,6 +104378,7 @@ corso: MDAG
 modulo: AG
 lezione: L25
 titolo: Teorema spettrale I
+data: 2026-12-10
 docenti: Reto Buzano e Marco Radeschi
 sopratitolo: Parte 2 (modB) · Algebra lineare e Geometria · Canali A, B e C · Lezione L25
 descrizione: >-
@@ -102361,7 +104412,7 @@ genera_html: true
 - **All'esame** questa lezione vale di solito una domanda del quiz: c'è in 9 dei 15 appelli dal 2024 al 2026. Si chiede di riconoscere un prodotto hermitiano, una matrice hermitiana o un'applicazione autoaggiunta. Il metodo è sempre «guarda la matrice».
 
 > [!CANALI]
-> Le dispense di Algebra lineare e Geometria sono le stesse per i canali A, B e C (Buzano insegna nei canali A e B, Radeschi nei canali B e C), quindi questi appunti valgono per tutti e tre. Cambiano solo i giorni delle lezioni: gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)). Esame e quiz sono comuni.
+> Algebra lineare e Geometria ha **le stesse dispense e la stessa prova** nei canali A, B e C: questi appunti valgono per tutti e tre. Nel canale B è la lezione di giovedì 10/12/2026, dalle 11 alle 13, con Reto Buzano e Marco Radeschi (dal calendario ufficiale del canale B). Le dispense hanno una lezione per incontro, e questa è la lezione 25. Gli avvisi sono sulla pagina Moodle del corso (MDAG2, [id 3831](https://informatica.i-learn.unito.it/course/view.php?id=3831)).
 
 ## Misurare i vettori complessi: che cosa si rompe (p. 129)
 
@@ -102912,7 +104963,7 @@ titolo: La diagonale fa da specchio. I numeri sulla diagonale sono reali; gli al
 assi: no
 griglia: no
 x: 0 6
-y: 0 4
+y: -0.5 4
 poligono: 1 0.4 5 0.4 5 3.6 1 3.6 | grigio | tenue
 segmento: 1 3.6 1.6 3.12 | ambra | tratteggio
 segmento: 2.4 2.48 3.6 1.52 | ambra | tratteggio
@@ -102923,7 +104974,7 @@ testo: 4 2.8 | accento | $1 + i$
 testo: 2 1.2 | viola | $1 - i$
 freccia: 3.1 2.08 3.6 2.48 | grigio | sottile
 freccia: 2.9 1.92 2.4 1.52 | grigio | sottile
-testo: 5.5 0.25 | ambra | "diagonale"
+testo: 4.3 0 | ambra | "diagonale"
 ```
 
 ### Con i simboli delle dispense
@@ -103486,16 +105537,16 @@ Esce lo stesso vettore: resta sulla sua retta. Quindi anche la retta perpendicol
 Guarda la figura. Le due rette tratteggiate sono le due stanze invarianti, e sono perpendicolari. Il vettore $(1, 0)$, in grigio, esce invece dalla sua retta: finisce in $(2, 1)$.
 
 ```grafico
-titolo: La macchina di $A$ lascia al loro posto due rette perpendicolari. Il vettore $(1, 0)$ invece esce dalla sua retta
+titolo: La macchina di $A$ lascia al loro posto due rette perpendicolari. Il vettore $(1, 1)$ va in $(3, 3)$, sulla stessa retta, e $(1, -1)$ resta fermo. Il vettore $(1, 0)$ invece va in $(2, 1)$ ed esce dalla sua retta
 x: -4 4
 y: -4 4
 retta: 0 0 1 1 | verde | tratteggio
 retta: 0 0 1 -1 | viola | tratteggio
 vettore: 3 3 | verde | sottile | $A(1, 1) = (3, 3)$ | so
 vettore: 1 1 | verde | spesso | $(1, 1)$ | no
-vettore: 1 -1 | viola | spesso | $(1, -1) = A(1, -1)$ | se
+vettore: 1 -1 | viola | spesso | $(1, -1)$ | se
 vettore: 1 0 | grigio | $(1, 0)$ | s
-vettore: 2 1 | ambra | $A(1, 0) = (2, 1)$ | e
+vettore: 2 1 | ambra | $A(1, 0)$ | e
 ```
 
 Non è un caso. Succede perché la matrice è simmetrica, cioè perché la macchina è autoaggiunta.

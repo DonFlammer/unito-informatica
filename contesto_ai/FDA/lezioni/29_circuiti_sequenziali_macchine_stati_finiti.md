@@ -2,6 +2,7 @@
 corso: FDA
 lezione: "29"
 titolo: "Circuiti sequenziali e macchine a stati finiti"
+data: 2026-12-10
 docenti: Stefano Berardi
 sopratitolo: Canale B · Lezione 29 · Libro, parte 2, §12.1
 descrizione: >-
@@ -17,7 +18,7 @@ materiale: libro
 scheda:
   Libro: Johnsonbaugh, parte 2, §12.1
   Docente: Stefano Berardi · canale B · A.A. 2026/27
-  Lezione: prevista per giovedì 10/12, 9–11
+  Lezione: giovedì 10/12, 9–11
   Tempo di studio: 2 ore
 fonte: >-
   Diario delle lezioni del canale B (lezione 30 del docente); risposte ufficiali alle domande di ripasso e agli
@@ -37,7 +38,7 @@ genera_html: true
 - Il **flip-flop SR** è la macchina a stati finiti che ricorda un bit: due stati, e tre ingressi che dicono «metti a 1», «metti a 0», «tieni».
 
 > [!CANALI]
-> **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, prevista per giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula va diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
+> **Canale B.** È la lezione 30 del docente, la 29 di questi appunti, di giovedì 10/12, dalle 9 alle 11. L'ho scritta **prima** della lezione, sul diario che il docente ha pubblicato in anticipo: «Sezione 12.1 Circuiti sequenziali e macchine a stati finiti. Flip-Flop come implementazione della macchina a stati finiti per la memoria di 1 bit». Se in aula è andata diversamente, la aggiorno. Servono i circuiti combinatori della [lezione 24](24_circuiti_combinatori_algebre_boole.html), le stringhe della [lezione 22](22_funzioni_sequenze_stringhe.html) e il flip-flop della [lezione 01](01_bit_porte_esadecimale.html), dove era costruito con le porte logiche.
 >
 > **Le lezioni prima di questa.** Il semisommatore e il sommatore completo, che qui servono per il sommatore seriale, sono nella [lezione 27](27_sommatori_alu.html); le porte NAND e NOR nella [lezione 26](26_forme_normali_porte_complete.html).
 >

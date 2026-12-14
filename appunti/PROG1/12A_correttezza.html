@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12A · Correttezza</title>
+<meta name="lezione" content="12A">
+<meta name="data" content="2026-12-09">
+<meta name="description" content="Appunti della lezione 12A di Programmazione I (canale B): che cosa vuol dire che un programma è corretto, precondizioni, invarianti e postcondizioni scritte con assert, la notazione logica estesa e la sua traduzione in C, gli invarianti sul prefisso, la sentinella con i due invarianti, come si ricava la postcondizione, le triple di Hoare, con tutti i programmi provati, i dodici esercizi delle slide, quiz ed esercizi.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="stylesheet" href="../../assets/katex/katex.min.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/lezioni/12A_correttezza.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#funziona-non-vuol-dire-corretto"><span class="n">§1</span><span>Funziona non vuol dire corretto</span></a></li>
+<li><a href="#tre-momenti-tre-tipi-di-condizioni"><span class="n">§2</span><span>Tre momenti, tre tipi di condizioni</span></a></li>
+<li><a href="#la-notazione-logica-estesa"><span class="n">§3</span><span>La notazione logica estesa</span></a></li>
+<li><a href="#le-precondizioni"><span class="n">§4</span><span>Le precondizioni</span></a></li>
+<li><a href="#l-invariante-parla-del-prefisso"><span class="n">§5</span><span>L&#39;invariante parla del prefisso</span></a></li>
+<li><a href="#con-la-sentinella-due-invarianti"><span class="n">§6</span><span>Con la sentinella, due invarianti</span></a></li>
+<li><a href="#lo-stesso-schema-l-array-ordinato"><span class="n">§7</span><span>Lo stesso schema: l&#39;array ordinato</span></a></li>
+<li><a href="#dall-invariante-alla-postcondizione"><span class="n">§8</span><span>Dall&#39;invariante alla postcondizione</span></a></li>
+<li><a href="#lo-schema-generale-le-triple-di-hoare"><span class="n">§9</span><span>Lo schema generale: le triple di Hoare</span></a></li>
+<li><a href="#i-simboli-di-questa-lezione"><span class="n">§10</span><span>I simboli di questa lezione</span></a></li>
+<li><a href="#esame"><span class="n">§11</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#quiz"><span class="n">§12</span><span>Quiz</span></a></li>
+<li><a href="#esercizi"><span class="n">§13</span><span>Esercizi</span></a></li>
+<li><a href="#domande"><span class="n">§14</span><span>Domande di ripasso</span></a></li>
+<li><a href="#glossario"><span class="n">§15</span><span>Glossario</span></a></li>
+<li><a href="#checklist"><span class="n">§16</span><span>Checklist</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Lezioni vicine">
+  <a class="vicina prec" href="Lab09_ricorsione_1.html" rel="prev" title="Lab09 · Laboratorio 09: ricorsione (parte 1)"><span class="dir">← Lezione precedente</span><span class="vt">Lab09 · Laboratorio 09: ricorsione (parte 1)</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Lezione 12A</nav>
+      <p class="eyebrow">Programmazione I · Teoria · Canale B · Lezione 12A</p>
+      <h1>Correttezza</h1>
+      <p class="lede">Un programma che passa i test può essere sbagliato lo stesso. Per sapere che è corretto bisogna scrivere che cosa deve essere vero all&#39;inizio, a ogni giro del ciclo e alla fine, e controllare che il codice lo mantenga. In C queste frasi si scrivono con assert.</p>
+      <dl class="meta"><div><dt>Slide</dt><dd>12A_correttezza («Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni») · 63 pagine</dd></div><div><dt>Lezione</dt><dd>mercoledì 09/12</dd></div><div><dt>Corso</dt><dd>Prof. Elvio Amparore · A.A. 2026/27</dd></div><div><dt>Tempo di studio</dt><dd>100 minuti, con carta e penna per le tabelle dei giri</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-idea"><i></i>L'idea e il metodo, passo per passo</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:600px">
+<h2 id="tldr-title">La lezione in 6 punti</h2>
+<ul>
+<li>Un programma è <strong>corretto</strong> se rispetta la sua <strong>specifica</strong> per tutti gli input ammessi. I test mostrano che ci sono errori, non che non ce ne sono.</li>
+<li>Il ragionamento che sta dietro al codice si scrive in tre tipi di frasi: la <strong>precondizione</strong> (vera all&#39;inizio), l&#39;<strong>invariante</strong> (vero a ogni giro del ciclo) e la <strong>postcondizione</strong> (vera alla fine).</li>
+<li>In C queste frasi si scrivono con <code>assert</code>. Per dire «tutti gli elementi», «esiste un elemento» e «la somma degli elementi» le slide usano una <strong>notazione logica estesa</strong>, che non è C ma si traduce sempre in una funzione con un ciclo.</li>
+<li>Negli algoritmi che scorrono un array l&#39;invariante parla del <strong>prefisso</strong> <code>[0, i)</code>: gli elementi già guardati.</li>
+<li>Con una variabile <strong>sentinella</strong> gli invarianti sono due, uno per ogni valore della sentinella, scritti come «se… allora…».</li>
+<li><strong>Invariante più condizione del ciclo falsa</strong> danno la postcondizione. È lo schema delle <strong>triple di Hoare</strong>.</li>
+</ul>
+</section>
+
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> Sul Moodle del corso queste slide sono nella settimana del 7 dicembre, insieme al laboratorio 9. In quella settimana c&#39;è stata una sola lezione di teoria, mercoledì 09/12, perché l&#39;8 era festa: ho messo quella data. Il Moodle non dice fino a che pagina si è arrivati in aula.</p>
+<p><strong>Canali A e C.</strong> Le slide 2026/27 dei canali A e C su questo argomento non le ho viste. L&#39;esame è unico.</p>
+<p><strong>Quattro avvisi sulle slide.</strong></p>
+<ul>
+<li>Le asserzioni con <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span>, <span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span> e <span class="katex" role="math" aria-label="\Sigma"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Σ</span></span></span></span> sono <strong>pseudo-C</strong>: non si compilano. In questa pagina ogni esempio ha anche la versione in C vero, con una funzione di supporto al posto della formula.</li>
+<li>Slide 10: la riga <code>(aLen == 0) → sum == (Σ …) == 0</code> va letta «se l&#39;array è vuoto, <code>sum</code> vale 0, come la somma di zero elementi». Scritta così in C sarebbe un confronto tra un vero/falso e 0.</li>
+<li>Slide 34 e 39: <code>ordinatoNonDecr</code> ha due <code>return</code>. All&#39;esame le funzioni iterative ne devono avere una sola: la versione con una <code>return</code> è negli esercizi.</li>
+<li>Slide 57 e 62: gli esercizi usano <code>INT_MIN</code> e <code>INT_MAX</code>, che stanno in <code>&lt;limits.h&gt;</code>.</li>
+</ul>
+<p>Tutti i programmi li ho compilati con gcc 16.1, con <code>-Wall -Werror</code>, ed eseguiti. Le funzioni con le asserzioni le ho provate su 20 000 array a caso, anche vuoti e con il puntatore <code>NULL</code>: nessuna asserzione è mai risultata falsa, e i risultati coincidono con un calcolo fatto a parte.</p>
+</div>
+
+
+<section id="funziona-non-vuol-dire-corretto" aria-labelledby="h-funziona-non-vuol-dire-corretto" style="--h:1420px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-funziona-non-vuol-dire-corretto">Funziona non vuol dire corretto</h2><span class="slides">slide 2–5</span></div>
+<p>Questa funzione dovrebbe restituire il massimo di un array:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> massimoSbagliato(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">int</span> maxVal = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; aLen; i++) {
+        <span class="kw">if</span> (a[i] &gt; maxVal) {
+            maxVal = a[i];
+        }
+    }
+    <span class="kw">return</span> maxVal;
+}</code></pre>
+<p>Sull&#39;array <code>{4, -1, 7, 2}</code> restituisce 7, che è giusto. Su <code>{-5, -2, -9}</code> restituisce 0, che nell&#39;array non c&#39;è nemmeno: il massimo è <span class="katex" role="math" aria-label="-2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>. Chi prova la funzione solo con numeri positivi la vede funzionare sempre.</p>
+<p>È il punto di partenza delle slide: un programma può stampare risultati plausibili ed essere sbagliato, passare i test e fallire in un caso limite. Dijkstra lo ha detto così: i test possono mostrare la presenza di errori, mai la loro assenza.</p>
+<p>Per parlare di correttezza serve prima dire <strong>che cosa</strong> il programma deve fare. Questa descrizione è la <strong>specifica</strong>: quali input sono ammessi, e quale risultato deve uscire per ognuno.</p>
+<div class="box def"><p class="box-label"><span>Definizione · Programma corretto (slide 3)</span></p><p>Un programma è <strong>corretto</strong> se rispetta la specifica per <strong>tutti</strong> gli input ammissibili: quando le condizioni iniziali sono valide, il risultato finale è quello previsto.</p>
+</div>
+<p><strong>Come si legge.</strong> «Corretto» è sempre rispetto a una specifica. <code>massimoSbagliato</code> è corretta per la specifica «massimo di un array non vuoto di numeri positivi», e sbagliata per «massimo di un array di interi».</p>
+<p>Il codice dice <strong>come</strong> avviene il calcolo. Non dice <strong>perché</strong> il risultato è giusto: quel ragionamento sta nella testa di chi programma. L&#39;idea della lezione è scriverlo accanto al codice, in frasi che il programma stesso controlla mentre gira. In C lo strumento c&#39;è già dalla <a href="06B_chiamata_funzioni.html">06B</a>: <code>assert(condizione)</code>, da <code>&lt;assert.h&gt;</code>, ferma il programma se la condizione è falsa. Le slide le chiamano trappole logiche: scattano quando succede qualcosa che, secondo il ragionamento, non poteva succedere.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Per quale specifica <code>massimoSbagliato</code> è corretta anche sull&#39;array vuoto?</span></summary><div class="ans"><p>Per una specifica che dica «restituisce 0 se l&#39;array è vuoto, altrimenti il massimo tra 0 e gli elementi». Con l&#39;array vuoto il ciclo non gira e la funzione restituisce 0.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Corretto = specifica rispettata per tutti gli input ammessi.</li>
+<li>I test trovano errori, non dimostrano che non ce ne sono.</li>
+<li>Il perché del codice si scrive con le asserzioni.</li>
+</ul>
+</div>
+</section>
+
+<section id="tre-momenti-tre-tipi-di-condizioni" aria-labelledby="h-tre-momenti-tre-tipi-di-condizioni" style="--h:1390px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-tre-momenti-tre-tipi-di-condizioni">Tre momenti, tre tipi di condizioni</h2><span class="slides">slide 6 e 14</span></div>
+<p>Le condizioni da scrivere sono di tre tipi, uno per ogni momento dell&#39;esecuzione.</p>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Quando vale</th><th>Che cosa dice</th></tr></thead><tbody><tr><td><strong>Precondizione</strong></td><td>prima, all&#39;ingresso della funzione</td><td>gli argomenti e i dati sono quelli che l&#39;algoritmo si aspetta</td></tr>
+<tr><td><strong>Invariante</strong></td><td>durante, a ogni giro del ciclo</td><td>le variabili sono in una relazione che non cambia mai</td></tr>
+<tr><td><strong>Postcondizione</strong></td><td>dopo, all&#39;uscita</td><td>il risultato è quello promesso dalla specifica</td></tr></tbody></table></div>
+<figure class="grafico" id="grafico-1"><div class="g-quadro" style="aspect-ratio:560/340"><svg viewBox="0 0 560 340" role="img" aria-label="I tre momenti. La precondizione P vale all'ingresso. L'invariante I vale prima del primo giro e dopo ogni giro. La postcondizione Q vale all'uscita, e si ricava dall'invariante più il fatto che la condizione del ciclo è diventata falsa" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-1-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-1-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-1-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-1-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-1-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-1-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-1-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-1-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-blu" d="M18.67 231.82L130.67 231.82L130.67 123.64L18.67 123.64Z"/><path class="g-linea g-grigio" d="M130.67 177.73L205.33 177.73" marker-end="url(#g-freccia-1-grigio)"/><path class="g-poligono g-ambra" d="M205.33 231.82L354.67 231.82L354.67 123.64L205.33 123.64Z"/><path class="g-linea g-grigio" d="M354.67 177.73L429.33 177.73" marker-end="url(#g-freccia-1-grigio)"/><path class="g-poligono g-verde" d="M429.33 231.82L541.33 231.82L541.33 123.64L429.33 123.64Z"/><path class="g-linea g-ambra" d="M323.84 97.14L323.15 94.21L322.39 91.33L321.56 88.5L320.67 85.73L319.7 83.03L318.67 80.39L317.58 77.82L316.42 75.33L315.21 72.92L313.93 70.59L312.6 68.35L311.22 66.2L309.78 64.14L308.3 62.19L306.76 60.34L305.19 58.59L303.57 56.94L301.91 55.41L300.22 53.99L298.49 52.69L296.74 51.5L294.95 50.44L293.14 49.49L291.31 48.67L289.46 47.97L287.59 47.39L285.72 46.95L283.83 46.62L281.93 46.43L280.04 46.36L278.14 46.43L276.25 46.61L274.36 46.93L272.48 47.37L270.61 47.94L268.76 48.64L266.93 49.46L265.12 50.4L263.33 51.46L261.58 52.64L259.85 53.94L258.15 55.35L256.49 56.88L254.87 58.52L253.3 60.26L251.76 62.11L250.28 64.07L248.84 66.12L247.45 68.26L246.12 70.5L244.84 72.82L243.62 75.23L242.46 77.72L241.37 80.29L240.34 82.92L239.37 85.63L238.47 88.39L237.64 91.22L236.88 94.1L236.19 97.02"/></svg><span class="g-et g-c g-testo g-blu" style="left:13.33%;top:47.73%">P</span><span class="g-et g-c g-testo g-blu" style="left:13.33%;top:59.09%">prima</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:47.73%">I</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:59.09%">a ogni giro</span><span class="g-et g-c g-testo g-verde" style="left:86.67%;top:47.73%">Q</span><span class="g-et g-c g-testo g-verde" style="left:86.67%;top:59.09%">dopo</span><span class="g-et g-c g-testo g-ambra" style="left:50.00%;top:6.82%">il ciclo ripete</span><span class="g-et g-c g-testo g-grigio" style="left:70.00%;top:81.82%">condizione falsa</span></div><figcaption>I tre momenti. La precondizione P vale all&#39;ingresso. L&#39;invariante I vale prima del primo giro e dopo ogni giro. La postcondizione Q vale all&#39;uscita, e si ricava dall&#39;invariante più il fatto che la condizione del ciclo è diventata falsa</figcaption></figure>
+<p>In un&#39;esecuzione regolare <strong>tutte le asserzioni sono vere</strong>. Se una risulta falsa, c&#39;è un errore logico: è stata violata una precondizione (chi ha chiamato la funzione ha sbagliato), un invariante o una postcondizione (ha sbagliato chi ha scritto la funzione).</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>In una funzione che calcola la media di un array, «la lunghezza è maggiore di zero» che tipo di condizione è? E «il valore restituito è la somma divisa per la lunghezza»?</span></summary><div class="ans"><p>La prima è una precondizione: deve valere all&#39;ingresso, altrimenti si divide per zero. La seconda è una postcondizione: descrive il risultato.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Precondizione: prima. Invariante: a ogni giro. Postcondizione: dopo.</li>
+<li>Un&#39;asserzione falsa segnala un errore nel ragionamento o nel codice.</li>
+</ul>
+</div>
+</section>
+
+<section id="la-notazione-logica-estesa" aria-labelledby="h-la-notazione-logica-estesa" style="--h:2090px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-la-notazione-logica-estesa">La notazione logica estesa</h2><span class="slides">slide 7–12</span></div>
+<p>Molte condizioni sugli array parlano di <strong>tutti</strong> gli elementi, o di <strong>almeno uno</strong>, o della loro <strong>somma</strong>. In C per dirlo serve un ciclo, e dentro una <code>assert</code> un ciclo non ci sta. Le slide adottano allora una scrittura più compatta, simile a quella di Fondamenti, che chiamano <strong>notazione logica estesa</strong>.</p>
+<p>Tre esempi, con la lettura:</p>
+<div class="table-wrap"><table><thead><tr><th>Formula</th><th>Si legge</th><th>È vera quando</th></tr></thead><tbody><tr><td><code>∀ j∈[0,aLen) : a[j] &gt;= 0</code></td><td>«per ogni <code>j</code> da 0 ad <code>aLen</code> escluso, <code>a[j]</code> è maggiore o uguale a 0»</td><td>tutti gli elementi sono non negativi</td></tr>
+<tr><td><code>∃ j∈[0,n) : a[j] == key</code></td><td>«esiste un <code>j</code> da 0 a <code>n</code> escluso con <code>a[j]</code> uguale a <code>key</code>»</td><td>almeno uno dei primi <code>n</code> elementi è <code>key</code></td></tr>
+<tr><td><code>Σ j∈[0,n) : a[j]</code></td><td>«la somma degli <code>a[j]</code> per <code>j</code> da 0 a <code>n</code> escluso»</td><td>è un numero: la somma dei primi <code>n</code> elementi</td></tr></tbody></table></div>
+<p>La forma è sempre la stessa: un <strong>operatore</strong>, una <strong>variabile</strong> con il suo <strong>intervallo</strong>, i due punti, e l&#39;<strong>espressione</strong> da valutare per ogni valore della variabile.</p>
+<ul>
+<li><span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span> e <span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span> danno un vero o falso. Sono i <strong>quantificatori</strong>.</li>
+<li><span class="katex" role="math" aria-label="\Sigma"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Σ</span></span></span></span>, <span class="katex" role="math" aria-label="\Pi"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Π</span></span></span></span>, <code>max</code> e <code>min</code> danno un numero. Le slide li chiamano <strong>operatori di riduzione</strong>: riducono tanti valori a uno solo.</li>
+</ul>
+<p>L&#39;intervallo è <strong>semiaperto</strong>: <code>[a, b)</code> comprende <code>a</code> ed esclude <code>b</code>, quindi va da <code>a</code> a <code>b - 1</code>. <code>[0, aLen)</code> sono esattamente gli indici validi dell&#39;array. <code>[0, 0)</code> è vuoto.</p>
+<p>Gli altri simboli sono i connettivi: <code>∧</code> è <code>&amp;&amp;</code>, <code>∨</code> è <code>||</code>, <code>¬</code> è <code>!</code>, e la freccia <code>→</code> è il «se… allora…».</p>
+<div class="box trap"><p class="box-label"><span>Trappola · L&#39;intervallo vuoto</span></p><p>Su un intervallo vuoto un «per ogni» è <strong>vero</strong>, un «esiste» è <strong>falso</strong> e una somma vale <strong>0</strong>. È lo stesso fatto visto nella <a href="07A_algoritmi_su_array.html">07A</a> con l&#39;array vuoto: non c&#39;è nessun elemento che possa smentire il «per ogni», e nessuno che possa confermare l&#39;«esiste».</p>
+</div>
+<h3 id="dalla-formula-al-c">Dalla formula al C</h3>
+<p>La notazione estesa <strong>non è C</strong>: non si compila. Ma ogni formula si traduce in una funzione di supporto, che la <code>assert</code> chiama. Per <code>∀ j∈[0,aLen) : a[j] &gt;= 0</code>:</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// realizza  ∀ j∈[0,n) : a[j] &gt;= 0</span>
+<span class="kw">bool</span> tuttiNonNegativi(<span class="kw">size_t</span> n, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">bool</span> tutti = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; n &amp;&amp; tutti; j++) {
+        <span class="kw">if</span> (a[j] &lt; 0) {
+            tutti = <span class="kw">false</span>;   <span class="cm">// trovato un controesempio</span>
+        }
+    }
+    <span class="kw">return</span> tutti;
+}
+
+<span class="kw">void</span> funzioneSuArrayNonNegativo(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    assert(tuttiNonNegativi(aLen, a));   <span class="cm">// ∀ j∈[0,aLen) : a[j] &gt;= 0</span>
+    <span class="cm">// ... resto dell'algoritmo ...</span>
+}</code></pre>
+<p>È lo schema del «per ogni» della 07A: si parte da <code>true</code> e si cerca un controesempio.</p>
+<p>Resta da tradurre la freccia. In C non c&#39;è un operatore «se… allora…», ma un&#39;implicazione è falsa in un caso solo: ipotesi vera e conclusione falsa. Quindi:</p>
+<div class="table-wrap"><table><thead><tr><th>Notazione estesa</th><th>In C</th></tr></thead><tbody><tr><td><code>p → q</code></td><td><code>!p \|\| q</code></td></tr>
+<tr><td><code>!found → ...</code></td><td><code>found \|\| ...</code></td></tr>
+<tr><td><code>p ↔ q</code>, con <code>p</code> e <code>q</code> di tipo <code>bool</code></td><td><code>p == q</code></td></tr></tbody></table></div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Scrivi in notazione estesa: «nessuno dei primi <code>i</code> elementi di <code>a</code> è uguale a <code>key</code>». Quanto vale con <code>i = 0</code>?</span></summary><div class="ans"><p><code>∀ j∈[0,i) : a[j] != key</code>. Con <code>i = 0</code> l&#39;intervallo è vuoto e la formula è vera.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><code>∀</code> tutti, <code>∃</code> almeno uno, <code>Σ</code> somma; l&#39;intervallo <code>[a, b)</code> esclude <code>b</code>.</li>
+<li>Sull&#39;intervallo vuoto: <code>∀</code> vero, <code>∃</code> falso, <code>Σ</code> zero.</li>
+<li>Non è C: ogni formula diventa una funzione con un ciclo. <code>p → q</code> si scrive <code>!p || q</code>.</li>
+</ul>
+</div>
+</section>
+
+<section id="le-precondizioni" aria-labelledby="h-le-precondizioni" style="--h:1540px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-le-precondizioni">Le precondizioni</h2><span class="slides">slide 15–19</span></div>
+<p>Una precondizione dice che cosa deve essere vero <strong>quando la funzione comincia</strong> perché il suo comportamento abbia senso. Le slide la paragonano a un contratto: la funzione è scritta supponendo che la precondizione valga, e se non vale non garantisce niente.</p>
+<p>La più comune riguarda l&#39;array ricevuto:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">void</span> stampaArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    assert(aLen == 0 || a != <span class="kw">NULL</span>);
+    <span class="kw">for</span> (<span class="kw">size_t</span> i = 0; i &lt; aLen; i++) {
+        printf(<span class="str">&quot;%d &quot;</span>, a[i]);
+    }
+    printf(<span class="str">&quot;\n&quot;</span>);
+}</code></pre>
+<p>Il ragionamento che porta a quella riga:</p>
+<ol>
+<li>la funzione legge <code>a[i]</code> per gli indici in <code>[0, aLen)</code>;</li>
+<li>se <code>aLen</code> è maggiore di 0, legge almeno <code>a[0]</code>: il puntatore <code>a</code> non può essere <code>NULL</code>;</li>
+<li>se <code>aLen</code> è 0, non legge niente: <code>a</code> può anche essere <code>NULL</code>.</li>
+</ol>
+<p>A parole: «se la lunghezza è maggiore di zero, allora il puntatore non è nullo». È un&#39;implicazione, e tradotta con la regola di prima dà <code>aLen == 0 || a != NULL</code>.</p>
+<p>Gli altri tre esempi delle slide:</p>
+<div class="table-wrap"><table><thead><tr><th>Funzione</th><th>Precondizione</th><th>Che cosa garantisce</th></tr></thead><tbody><tr><td><code>processaIntervallo(aLen, a, left, right)</code></td><td><code>left &lt;= right &amp;&amp; right &lt;= aLen</code></td><td>l&#39;intervallo <code>[left, right)</code> è ben fatto e sta dentro l&#39;array</td></tr>
+<tr><td><code>dividi(num, den)</code></td><td><code>den != 0</code></td><td>la divisione è definita</td></tr>
+<tr><td><code>selezionaInRange(bLen, b, aCap, p_aLen, a, minVal, maxVal)</code></td><td><code>bLen == 0 \|\| b != NULL</code>, <code>aCap == 0 \|\| a != NULL</code>, <code>p_aLen != NULL</code>, <code>minVal &lt;= maxVal</code></td><td>i due array sono validi, c&#39;è dove scrivere la lunghezza del risultato, l&#39;intervallo dei valori non è rovesciato</td></tr></tbody></table></div>
+<p>Nell&#39;ultima le precondizioni sono quattro asserzioni separate, una per riga: se una scatta, il messaggio dice quale.</p>
+<div class="box trap"><p class="box-label"><span>Trappola · Precondizione e input dell&#39;utente</span></p><p>Una precondizione falsa è un errore <strong>di chi chiama la funzione</strong>, cioè del programma. Non è il modo per controllare quello che scrive l&#39;utente: un denominatore 0 letto con <code>scanf</code> va gestito con un <code>if</code> e un messaggio, prima di chiamare <code>dividi</code>.</p>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Una funzione <code>copia(size_t n, const int src[], int dst[])</code> copia <code>n</code> elementi da <code>src</code> a <code>dst</code>. Quali precondizioni scrivi?</span></summary><div class="ans"><p><code>assert(n == 0 || src != NULL);</code> e <code>assert(n == 0 || dst != NULL);</code>. Con <code>n</code> uguale a 0 la funzione non tocca nessuno dei due array.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Precondizione: il contratto con chi chiama.</li>
+<li>Array valido: <code>aLen == 0 || a != NULL</code>.</li>
+<li>Una asserzione per ogni condizione.</li>
+</ul>
+</div>
+</section>
+
+<section id="l-invariante-parla-del-prefisso" aria-labelledby="h-l-invariante-parla-del-prefisso" style="--h:2780px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-l-invariante-parla-del-prefisso">L&#39;invariante parla del prefisso</h2><span class="slides">slide 20–24</span></div>
+<p>Un <strong>invariante</strong> di un ciclo è una condizione che è vera prima del primo giro e resta vera dopo ogni giro. Spiega <strong>perché</strong> il ciclo funziona: se a ogni passo la proprietà si conserva, alla fine vale ancora, e da lì si ricava il risultato.</p>
+<p>Molti algoritmi scorrono l&#39;array da sinistra a destra con un indice <code>i</code>. Dopo <code>i</code> giri hanno guardato gli elementi di indice da 0 a <code>i - 1</code>, cioè l&#39;intervallo <code>[0, i)</code>. Le slide lo chiamano <strong>prefisso</strong>.</p>
+<figure class="grafico" id="grafico-2"><div class="g-quadro" style="aspect-ratio:560/340"><svg viewBox="0 0 560 340" role="img" aria-label="Il prefisso [0, i) a metà della scansione di un array di 6 elementi, con i = 3. In verde gli elementi già guardati, in ambra quello che sta per essere guardato, in grigio quelli ancora da guardare. L'invariante dice qualcosa solo sulla parte verde" preserveAspectRatio="none"><defs><marker id="g-punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta"/></marker><marker id="g-freccia-2-base" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-base"/></marker><marker id="g-freccia-2-accento" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-accento"/></marker><marker id="g-freccia-2-blu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-blu"/></marker><marker id="g-freccia-2-ambra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-ambra"/></marker><marker id="g-freccia-2-rosa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-rosa"/></marker><marker id="g-freccia-2-viola" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-viola"/></marker><marker id="g-freccia-2-verde" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-verde"/></marker><marker id="g-freccia-2-grigio" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" class="g-punta-freccia g-grigio"/></marker></defs><path class="g-poligono g-verde g-pieno" d="M56 207.78L128.8 207.78L128.8 113.33L56 113.33Z"/><path class="g-poligono g-verde g-pieno" d="M128.8 207.78L201.6 207.78L201.6 113.33L128.8 113.33Z"/><path class="g-poligono g-verde g-pieno" d="M201.6 207.78L274.4 207.78L274.4 113.33L201.6 113.33Z"/><path class="g-poligono g-ambra g-pieno" d="M274.4 207.78L347.2 207.78L347.2 113.33L274.4 113.33Z"/><path class="g-poligono g-grigio" d="M347.2 207.78L420 207.78L420 113.33L347.2 113.33Z"/><path class="g-poligono g-grigio" d="M420 207.78L492.8 207.78L492.8 113.33L420 113.33Z"/></svg><span class="g-et g-c g-testo g-grigio" style="left:16.50%;top:72.22%">0</span><span class="g-et g-c g-testo g-grigio" style="left:29.50%;top:72.22%">1</span><span class="g-et g-c g-testo g-grigio" style="left:42.50%;top:72.22%">2</span><span class="g-et g-c g-testo g-ambra" style="left:55.50%;top:72.22%">i = 3</span><span class="g-et g-c g-testo g-grigio" style="left:68.50%;top:72.22%">4</span><span class="g-et g-c g-testo g-grigio" style="left:81.50%;top:72.22%">5</span><span class="g-et g-c g-testo g-verde" style="left:29.50%;top:16.67%">prefisso [0, i)</span><span class="g-et g-c g-testo g-grigio" style="left:75.00%;top:16.67%">da guardare</span></div><figcaption>Il prefisso [0, i) a metà della scansione di un array di 6 elementi, con i = 3. In verde gli elementi già guardati, in ambra quello che sta per essere guardato, in grigio quelli ancora da guardare. L&#39;invariante dice qualcosa solo sulla parte verde</figcaption></figure>
+<p>Il principio delle slide: <strong>l&#39;invariante si scrive come proprietà del prefisso già elaborato.</strong> Prima del primo giro il prefisso è <code>[0, 0)</code>, vuoto. A ogni giro cresce di un elemento. Alla fine è <code>[0, aLen)</code>, tutto l&#39;array.</p>
+<p>L&#39;esempio è la somma:</p>
+<pre class="code" data-lingua="text"><code>int sommaArray(size_t aLen, const int a[]) {
+    size_t i = 0;   // indice della scansione
+    int s = 0;      // valore iniziale della somma
+    while (i &lt; aLen) {
+        assert(s == Σ j∈[0,i) : a[j]);      // invariante di ciclo
+        s += a[i];
+        i++;
+    }
+    assert(s == Σ j∈[0,aLen) : a[j]);       // postcondizione
+    return s;
+}</code></pre>
+<p>L&#39;invariante dice: «<code>s</code> è la somma del prefisso <code>[0, i)</code>». Sull&#39;array <code>{4, -1, 7, 2}</code>, all&#39;inizio di ogni giro:</p>
+<div class="table-wrap"><table><thead><tr><th><code>i</code></th><th>prefisso <code>[0, i)</code></th><th>somma del prefisso</th><th><code>s</code></th></tr></thead><tbody><tr><td>0</td><td>vuoto</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td><code>{4}</code></td><td>4</td><td>4</td></tr>
+<tr><td>2</td><td><code>{4, -1}</code></td><td>3</td><td>3</td></tr>
+<tr><td>3</td><td><code>{4, -1, 7}</code></td><td>10</td><td>10</td></tr>
+<tr><td>uscita, 4</td><td><code>{4, -1, 7, 2}</code></td><td>12</td><td>12</td></tr></tbody></table></div>
+<p>Le ultime due colonne sono uguali in ogni riga: è l&#39;invariante. Il perché, in tre passi:</p>
+<ol>
+<li><strong>all&#39;inizio</strong> <code>i</code> vale 0, il prefisso è vuoto, la sua somma è 0, e <code>s</code> vale 0;</li>
+<li><strong>a ogni giro</strong> il corpo aggiunge <code>a[i]</code> a <code>s</code> e aumenta <code>i</code>: il prefisso guadagna proprio l&#39;elemento appena sommato;</li>
+<li><strong>alla fine</strong> <code>i</code> vale <code>aLen</code>, il prefisso è tutto l&#39;array, e <code>s</code> è la somma di tutto l&#39;array.</li>
+</ol>
+<p>In C vero la formula diventa una funzione di supporto:</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// realizza  Σ j∈[0,n) : a[j]</span>
+<span class="kw">int</span> sommaPrefisso(<span class="kw">size_t</span> n, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">int</span> s = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; n; j++) {
+        s += a[j];
+    }
+    <span class="kw">return</span> s;
+}
+
+<span class="kw">int</span> sommaArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    assert(aLen == 0 || a != <span class="kw">NULL</span>);            <span class="cm">// precondizione</span>
+    <span class="kw">int</span> s = 0;
+    <span class="kw">size_t</span> i = 0;
+    <span class="kw">while</span> (i &lt; aLen) {
+        assert(s == sommaPrefisso(i, a));      <span class="cm">// invariante</span>
+        s += a[i];
+        i++;
+    }
+    assert(s == sommaPrefisso(aLen, a));       <span class="cm">// postcondizione</span>
+    <span class="kw">return</span> s;
+}</code></pre>
+<div class="box neutro"><p class="box-label"><span>Nota · Non è un controllo circolare?</span></p><p><code>sommaPrefisso</code> calcola la somma con lo stesso ciclo di <code>sommaArray</code>, quindi qui l&#39;asserzione controlla poco. Il valore sta nella <strong>formula</strong>: obbliga a dire che cosa vale <code>s</code> a metà del lavoro, e non solo alla fine. Le asserzioni così rallentano molto il programma (a ogni giro rifanno la somma da capo): sono uno strumento per ragionare e per provare, e con <code>-DNDEBUG</code> spariscono.</p>
+</div>
+<div class="box trap"><p class="box-label"><span>Trappola · Gli estremi dell&#39;intervallo</span></p><p>L&#39;asserzione sta <strong>all&#39;inizio</strong> del corpo, prima di <code>s += a[i]</code>: in quel punto <code>a[i]</code> non è ancora stato sommato. Per questo l&#39;intervallo è <code>[0, i)</code> e non <code>[0, i]</code>. L&#39;ho provato: con <code>[0, i]</code> la condizione è falsa già al primo giro, con <code>[1, i)</code> è falsa dal secondo. È la prima domanda degli esercizi delle slide.</p>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Un ciclo calcola il prodotto degli elementi di un array con <code>p = 1</code> all&#39;inizio e <code>p *= a[i]</code> nel corpo. Qual è l&#39;invariante? Che cosa restituisce sull&#39;array vuoto?</span></summary><div class="ans"><p><code>p == Π j∈[0,i) : a[j]</code>: <code>p</code> è il prodotto del prefisso. Sull&#39;array vuoto restituisce 1, il prodotto di zero fattori.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Prefisso <code>[0, i)</code>: gli elementi già guardati.</li>
+<li>L&#39;invariante è una proprietà del prefisso.</li>
+<li>All&#39;inizio il prefisso è vuoto, alla fine è tutto l&#39;array.</li>
+</ul>
+</div>
+</section>
+
+<section id="con-la-sentinella-due-invarianti" aria-labelledby="h-con-la-sentinella-due-invarianti" style="--h:2780px">
+<div class="sec-head"><span class="sec-num">§6</span><h2 id="h-con-la-sentinella-due-invarianti">Con la sentinella, due invarianti</h2><span class="slides">slide 25–33</span></div>
+<p>La ricerca di un elemento si ferma appena lo trova. Usa una variabile booleana, la <strong>sentinella</strong>, che ricorda se l&#39;elemento è stato trovato:</p>
+<pre class="code" data-lingua="c"><code><span class="kw">bool</span> found = <span class="kw">false</span>;   <span class="cm">// sentinella</span>
+<span class="kw">size_t</span> i = 0;         <span class="cm">// indice di scansione</span>
+<span class="kw">while</span> (i &lt; aLen &amp;&amp; !found) {
+    <span class="kw">if</span> (a[i] == key) {
+        found = <span class="kw">true</span>;
+    } <span class="kw">else</span> {
+        i++;
+    }
+}</code></pre>
+<p>Quando trova <code>key</code>, il ciclo <strong>non</strong> aumenta <code>i</code>: così all&#39;uscita <code>i</code> è rimasto sulla posizione trovata. Sull&#39;array <code>{4, -1, 7, 2}</code> con <code>key</code> uguale a 7:</p>
+<div class="table-wrap"><table><thead><tr><th>Giro</th><th><code>i</code></th><th><code>a[i]</code></th><th>Che cosa fa</th><th><code>found</code> dopo</th></tr></thead><tbody><tr><td>1</td><td>0</td><td>4</td><td>diverso: <code>i++</code></td><td><code>false</code></td></tr>
+<tr><td>2</td><td>1</td><td><span class="katex" role="math" aria-label="-1"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span></td><td>diverso: <code>i++</code></td><td><code>false</code></td></tr>
+<tr><td>3</td><td>2</td><td>7</td><td>uguale: <code>found = true</code>, <code>i</code> resta 2</td><td><code>true</code></td></tr></tbody></table></div>
+<p>Poi la condizione <code>i &lt; aLen &amp;&amp; !found</code> è falsa, perché <code>!found</code> è falso, e il ciclo finisce con <code>i</code> uguale a 2.</p>
+<p>Qui il ciclo può trovarsi in <strong>due stati diversi</strong>, e per ognuno c&#39;è una frase vera:</p>
+<ul>
+<li>finché <code>found</code> è <code>false</code>: nessun elemento del prefisso <code>[0, i)</code> è uguale a <code>key</code>. Il prefisso è stato escluso;</li>
+<li>quando <code>found</code> è <code>true</code>: <code>a[i]</code> è uguale a <code>key</code>, e prima di <code>i</code> non c&#39;era. Quindi <code>i</code> è la <strong>prima occorrenza</strong>.</li>
+</ul>
+<p>Ognuna delle due frasi vale in uno stato solo. Per farne due condizioni vere <strong>sempre</strong> le slide le scrivono come implicazioni:</p>
+<div class="box def"><p class="box-label"><span>Definizione · I due invarianti della ricerca (slide 26)</span></p><ul>
+<li><strong>INV1</strong>, non trovato: <code>!found → ∀ j∈[0,i) : a[j] != key</code></li>
+<li><strong>INV2</strong>, trovato: <code>found → i &lt; aLen &amp;&amp; a[i] == key &amp;&amp; ∀ j∈[0,i) : a[j] != key</code></li>
+</ul>
+</div>
+<p><strong>Come si legge.</strong> INV1: «se non ho ancora trovato <code>key</code>, allora nel prefisso non c&#39;è». INV2: «se l&#39;ho trovato, allora <code>i</code> è un indice valido, <code>a[i]</code> è <code>key</code>, e nel prefisso non c&#39;era». Un&#39;implicazione con l&#39;ipotesi falsa è vera qualunque cosa dica la conclusione: quando <code>found</code> è <code>false</code>, INV2 è vero senza che ci sia niente da controllare, e viceversa.</p>
+<p>Il controllo si fa in tre momenti.</p>
+<p><strong>All&#39;inizio.</strong> <code>i</code> vale 0 e <code>found</code> è <code>false</code>. INV1: il prefisso è vuoto, e un «per ogni» sul vuoto è vero. INV2: l&#39;ipotesi <code>found</code> è falsa, quindi l&#39;implicazione è vera.</p>
+<p><strong>A ogni giro</strong>, due casi:</p>
+<ol>
+<li><code>a[i] != key</code>. L&#39;elemento corrente si aggiunge a quelli esclusi: dopo <code>i++</code>, INV1 vale sul prefisso nuovo. <code>found</code> è ancora <code>false</code>, quindi INV2 resta vero;</li>
+<li><code>a[i] == key</code>. Si mette <code>found = true</code> e <code>i</code> non si muove. INV2 vale: <code>i &lt; aLen</code> per la condizione del ciclo, <code>a[i] == key</code> per il test appena fatto, e il prefisso era escluso per INV1. INV1 diventa vero perché la sua ipotesi <code>!found</code> è falsa.</li>
+</ol>
+<p><strong>All&#39;uscita</strong> la condizione <code>i &lt; aLen &amp;&amp; !found</code> è falsa. Quindi vale <code>i == aLen</code> oppure <code>found</code>:</p>
+<ol>
+<li>si esce con <code>found</code> vero: per INV2, <code>a[i]</code> è <code>key</code> ed è la prima occorrenza;</li>
+<li>si esce con <code>i == aLen</code> e <code>found</code> falso: per INV1, nessun elemento di <code>[0, aLen)</code> è <code>key</code>.</li>
+</ol>
+<p>Mettendo insieme i due esiti con un «oppure» si ottiene la postcondizione:</p>
+<pre class="code" data-lingua="text"><code>assert( ( found &amp;&amp; i &lt; aLen  &amp;&amp; a[i] == key &amp;&amp; ∀ j∈[0,i) : a[j] != key) ||
+        (!found &amp;&amp; i == aLen &amp;&amp; ∀ j∈[0,aLen) : a[j] != key) );</code></pre>
+<p>A parole: o <code>key</code> è stato trovato, <code>i</code> è la sua posizione ed è la prima; oppure non è stato trovato, l&#39;array è stato guardato tutto e gli elementi sono tutti diversi da <code>key</code>.</p>
+<p>La funzione completa, in C vero:</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// realizza  ∀ j∈[0,n) : a[j] != key</span>
+<span class="kw">bool</span> nessunoUguale(<span class="kw">size_t</span> n, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> key) {
+    <span class="kw">bool</span> nessuno = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; n &amp;&amp; nessuno; j++) {
+        <span class="kw">if</span> (a[j] == key) {
+            nessuno = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">return</span> nessuno;
+}
+
+<span class="kw">bool</span> esisteInArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> key) {
+    assert(aLen == 0 || a != <span class="kw">NULL</span>);                               <span class="cm">// precondizione</span>
+    <span class="kw">bool</span> found = <span class="kw">false</span>;
+    <span class="kw">size_t</span> i = 0;
+    <span class="kw">while</span> (i &lt; aLen &amp;&amp; !found) {
+        assert(found || nessunoUguale(i, a, key));                <span class="cm">// INV1</span>
+        <span class="kw">if</span> (a[i] == key) {
+            found = <span class="kw">true</span>;
+            assert(!found || (i &lt; aLen &amp;&amp; a[i] == key
+                              &amp;&amp; nessunoUguale(i, a, key)));      <span class="cm">// INV2</span>
+        } <span class="kw">else</span> {
+            i++;
+        }
+    }
+    assert((found &amp;&amp; i &lt; aLen &amp;&amp; a[i] == key &amp;&amp; nessunoUguale(i, a, key))
+           || (!found &amp;&amp; i == aLen &amp;&amp; nessunoUguale(aLen, a, key)));   <span class="cm">// postcondizione</span>
+    <span class="kw">return</span> found;
+}</code></pre>
+<p><code>!found → …</code> è diventato <code>found || …</code>, e <code>found → …</code> è diventato <code>!found || …</code>, con la regola della freccia.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Sull&#39;array <code>{4, -1, 7, 2}</code> con <code>key</code> uguale a 5, con quali valori di <code>i</code> e <code>found</code> finisce il ciclo? Quale dei due invarianti dice qualcosa?</span></summary><div class="ans"><p>Finisce con <code>i</code> uguale a 4 e <code>found</code> falso. Dice qualcosa INV1: nessun elemento di <code>[0, 4)</code> è uguale a 5. INV2 è vero a vuoto, perché <code>found</code> è falso.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Sentinella: due stati, due invarianti, scritti come implicazioni.</li>
+<li>Quando si trova l&#39;elemento <code>i</code> non avanza: resta sulla prima occorrenza.</li>
+<li>Postcondizione: i due esiti dell&#39;uscita, uniti da «oppure».</li>
+</ul>
+</div>
+</section>
+
+<section id="lo-stesso-schema-l-array-ordinato" aria-labelledby="h-lo-stesso-schema-l-array-ordinato" style="--h:1380px">
+<div class="sec-head"><span class="sec-num">§7</span><h2 id="h-lo-stesso-schema-l-array-ordinato">Lo stesso schema: l&#39;array ordinato</h2><span class="slides">slide 34–39</span></div>
+<p><code>ordinatoNonDecr</code> restituisce <code>true</code> se ogni elemento è minore o uguale al successivo. Lo schema è quello della ricerca, con tre differenze:</p>
+<ul>
+<li>si confrontano <strong>coppie</strong> di vicini, <code>a[i-1]</code> e <code>a[i]</code>, quindi si parte da <code>i</code> uguale a 1;</li>
+<li>il prefisso delle coppie già controllate è <code>[1, i)</code>;</li>
+<li>la sentinella <code>ordinato</code> parte da <code>true</code> e diventa <code>false</code> alla prima coppia fuori posto. È un «per ogni», mentre la ricerca era un «esiste».</li>
+</ul>
+<pre class="code" data-lingua="text"><code>bool ordinatoNonDecr(size_t aLen, const int a[]) {
+    assert(aLen == 0 || a != NULL);
+    if (aLen &lt; 2)
+        return true;   // vuoto o con un elemento: ordinato
+    size_t i = 1;
+    bool ordinato = true;
+    while (i &lt; aLen &amp;&amp; ordinato) {
+        assert(ordinato → ∀ j∈[1,i) : a[j-1] ≤ a[j]);                     // INV1
+        if (a[i-1] &gt; a[i]) {
+            ordinato = false;
+            assert(!ordinato → (i &lt; aLen) &amp;&amp; (a[i-1] &gt; a[i]) &amp;&amp;
+                               (∀ j∈[1,i) : a[j-1] ≤ a[j]));              // INV2
+        } else {
+            i++;
+        }
+    }
+    assert( (ordinato &amp;&amp; i == aLen) || (!ordinato &amp;&amp; i &lt; aLen) );
+    assert(( ordinato &amp;&amp; ∀ j∈[1,aLen) : a[j-1] ≤ a[j]) ||
+           (!ordinato &amp;&amp; (i &lt; aLen) &amp;&amp; (a[i-1] &gt; a[i]) &amp;&amp; (∀ j∈[1,i) : a[j-1] ≤ a[j])) );
+    return ordinato;
+}</code></pre>
+<p>I due invarianti:</p>
+<ul>
+<li><strong>INV1</strong>: se <code>ordinato</code> è vero, tutte le coppie del prefisso <code>[1, i)</code> sono in ordine;</li>
+<li><strong>INV2</strong>: se <code>ordinato</code> è falso, la coppia <code>(i-1, i)</code> è fuori posto, ed è la <strong>prima</strong>: prima di lei era tutto in ordine.</li>
+</ul>
+<p>Sull&#39;array <code>{1, 5, 4, 9}</code>: con <code>i</code> uguale a 1 la coppia <code>(1, 5)</code> è in ordine e <code>i</code> diventa 2; con <code>i</code> uguale a 2 la coppia <code>(5, 4)</code> è fuori posto, <code>ordinato</code> diventa <code>false</code> e <code>i</code> resta 2. All&#39;uscita INV2 dice che la prima violazione è tra le posizioni 1 e 2.</p>
+<p>All&#39;inizio <code>i</code> vale 1 e il prefisso <code>[1, 1)</code> è vuoto: INV1 è vero a vuoto. Il resto del controllo è uguale a quello della ricerca. Il caso <code>aLen &lt; 2</code> è trattato a parte per l&#39;array vuoto: lì <code>i</code> parte da 1, che è già oltre <code>aLen</code>. La prima asserzione dopo il ciclo chiede <code>i == aLen</code>, e sarebbe falsa.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Sull&#39;array <code>{2, 2, 3}</code>, quante volte gira il ciclo e con quali valori finisce?</span></summary><div class="ans"><p>Due volte: le coppie <code>(2, 2)</code> e <code>(2, 3)</code> sono in ordine. Finisce con <code>i</code> uguale a 3 e <code>ordinato</code> vero. INV1 con <code>i == aLen</code> dice che tutte le coppie sono in ordine.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>«Esiste»: sentinella che parte da <code>false</code>. «Per ogni»: sentinella che parte da <code>true</code>.</li>
+<li>Coppie di vicini: si parte da 1, prefisso <code>[1, i)</code>.</li>
+</ul>
+</div>
+</section>
+
+<section id="dall-invariante-alla-postcondizione" aria-labelledby="h-dall-invariante-alla-postcondizione" style="--h:1310px">
+<div class="sec-head"><span class="sec-num">§8</span><h2 id="h-dall-invariante-alla-postcondizione">Dall&#39;invariante alla postcondizione</h2><span class="slides">slide 40–42</span></div>
+<p>La <strong>postcondizione</strong> dice che cosa è vero alla fine, se il programma è corretto e la precondizione valeva. Non va inventata: si <strong>ricava</strong>. All&#39;uscita dal ciclo si sanno due cose, l&#39;invariante (che vale ancora) e la condizione del ciclo falsa.</p>
+<p>Per la somma:</p>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>invariante</td><td><code>s == Σ j∈[0,i) : a[j]</code></td></tr>
+<tr><td>condizione falsa</td><td><code>i == aLen</code></td></tr>
+<tr><td>quindi</td><td><code>s == Σ j∈[0,aLen) : a[j]</code></td></tr></tbody></table></div>
+<p>Basta sostituire <code>i</code> con <code>aLen</code> nell&#39;invariante. Con la sentinella la condizione falsa lascia due possibilità, e la postcondizione ha due rami uniti da «oppure», come nella sezione sulla ricerca.</p>
+<p>Una postcondizione può avere una riga in più per i <strong>casi limite</strong>. Per la somma:</p>
+<pre class="code" data-lingua="text"><code>assert((aLen == 0) → (s == 0));   // array vuoto: la somma è zero</code></pre>
+<p>In C: <code>assert(aLen != 0 || s == 0);</code>. Scriverla obbliga a chiedersi che cosa fa la funzione sull&#39;array vuoto. <code>massimoSbagliato</code> dell&#39;inizio cade proprio su un caso che nessuno aveva guardato.</p>
+<div class="box idea metodo"><p class="box-label"><span>Metodo · Ricavare la postcondizione di un ciclo</span></p><ol>
+<li>Scrivi l&#39;invariante.</li>
+<li>Scrivi la negazione della condizione del ciclo. Se la condizione è <code>A &amp;&amp; B</code>, la negazione è «non <code>A</code>, oppure non <code>B</code>».</li>
+<li>Per ogni modo di uscire, metti insieme l&#39;invariante e quel modo, e scrivi che cosa si può concludere.</li>
+<li>Unisci i risultati con «oppure».</li>
+<li>Aggiungi i casi limite: array vuoto, un solo elemento.</li>
+</ol>
+</div>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Un ciclo <code>while (i &lt; aLen)</code> ha l&#39;invariante «<code>maxVal</code> è maggiore o uguale a tutti gli elementi di <code>[0, i)</code>». Qual è la postcondizione che se ne ricava? Basta per dire che <code>maxVal</code> è il massimo?</span></summary><div class="ans"><p>«<code>maxVal</code> è maggiore o uguale a tutti gli elementi di <code>[0, aLen)</code>». Non basta: anche un numero enorme la rispetta. Per il massimo serve in più che <code>maxVal</code> sia uno degli elementi, cioè <code>∃ j∈[0,aLen) : a[j] == maxVal</code>, quando l&#39;array non è vuoto.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Postcondizione = invariante + condizione del ciclo falsa.</li>
+<li>Con la sentinella: un ramo per ogni modo di uscire.</li>
+<li>Una riga per i casi limite.</li>
+</ul>
+</div>
+</section>
+
+<section id="lo-schema-generale-le-triple-di-hoare" aria-labelledby="h-lo-schema-generale-le-triple-di-hoare" style="--h:1510px">
+<div class="sec-head"><span class="sec-num">§9</span><h2 id="h-lo-schema-generale-le-triple-di-hoare">Lo schema generale: le triple di Hoare</h2><span class="slides">slide 43–49</span></div>
+<p>Quello che si è fatto negli esempi ha una forma generale, che porta il nome di Hoare (1969).</p>
+<div class="box def"><p class="box-label"><span>Definizione · Tripla di Hoare (slide 45)</span></p><div class="formula"><span class="katex-display"><span class="katex" role="math" aria-label="\{P\}\ C\ \{Q\}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">}</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace"> </span><span class="mopen">{</span><span class="mord mathnormal">Q</span><span class="mclose">}</span></span></span></span></span></div><p><span class="katex" role="math" aria-label="P"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> è la precondizione, <span class="katex" role="math" aria-label="C"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> è il programma (o il ciclo), <span class="katex" role="math" aria-label="Q"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> è la postcondizione. La tripla dice: se <span class="katex" role="math" aria-label="P"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> è vera prima di eseguire <span class="katex" role="math" aria-label="C"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span>, e <span class="katex" role="math" aria-label="C"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> termina, allora <span class="katex" role="math" aria-label="Q"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> è vera dopo.</p>
+</div>
+<p><strong>Come si legge.</strong> È una promessa con due condizioni: vale solo partendo da uno stato in cui <span class="katex" role="math" aria-label="P"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> è vera, e solo se <span class="katex" role="math" aria-label="C"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> finisce. Della terminazione la tripla non dice niente: va mostrata a parte.</p>
+<p>Quando <span class="katex" role="math" aria-label="C"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> è un ciclo, la tripla si dimostra con un invariante <span class="katex" role="math" aria-label="I(i)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span>, che dipende dall&#39;indice. Servono tre controlli:</p>
+<div class="table-wrap"><table><thead><tr><th>Controllo</th><th>Che cosa si mostra</th><th>Nella somma</th></tr></thead><tbody><tr><td><strong>base</strong></td><td><span class="katex" role="math" aria-label="I(0)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span></span></span></span> vale prima del ciclo</td><td>prefisso vuoto, <code>s</code> vale 0</td></tr>
+<tr><td><strong>passo</strong></td><td>se valgono <span class="katex" role="math" aria-label="I(i)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mclose">)</span></span></span></span> e la condizione, dopo il corpo vale <span class="katex" role="math" aria-label="I(i+1)"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span><span class="mopen">(</span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td><td>sommando <code>a[i]</code> il prefisso cresce di uno</td></tr>
+<tr><td><strong>fine</strong></td><td><span class="katex" role="math" aria-label="I"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0785em;">I</span></span></span></span> con l&#39;indice finale, più la condizione falsa, danno <span class="katex" role="math" aria-label="Q"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span></td><td>con <code>i == aLen</code> il prefisso è tutto l&#39;array</td></tr></tbody></table></div>
+<p>Base e passo sono un&#39;<strong>induzione sul numero di giri</strong>: è lo stesso schema delle lezioni di Fondamenti sugli invarianti (<a href="../FDA/20_invarianti_potenza_veloce.html">20</a> e <a href="../FDA/21_invarianti_vettori_somma_zeri.html">21</a>).</p>
+<p>In C la struttura diventa tre gruppi di asserzioni:</p>
+<pre class="code" data-lingua="text"><code>// { P }  precondizione
+assert(aLen == 0 || a != NULL);
+int s = 0;
+size_t i = 0;
+while (i &lt; aLen) {
+    // { I(i) }  invariante
+    assert(s == Σ j∈[0,i) : a[j]);
+    s += a[i];
+    i++;
+}
+// { Q }  postcondizione
+assert(s == Σ j∈[0,aLen) : a[j]);
+return s;</code></pre>
+<p>Le asserzioni hanno due usi. Rendono <strong>visibile il ragionamento</strong>: chi legge vede le ipotesi e le proprietà che il codice deve rispettare. E fanno emergere <strong>subito</strong> un errore: un&#39;ipotesi violata ferma il programma nel punto in cui succede, invece di produrre un risultato sbagliato molte righe dopo.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Nella tripla <span class="katex" role="math" aria-label="\{P\}\ C\ \{Q\}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">}</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace"> </span><span class="mopen">{</span><span class="mord mathnormal">Q</span><span class="mclose">}</span></span></span></span> di <code>dividi</code>, che cosa sono <span class="katex" role="math" aria-label="P"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> e <span class="katex" role="math" aria-label="Q"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>?</span></summary><div class="ans"><p><span class="katex" role="math" aria-label="P"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> è <code>den != 0</code>. <span class="katex" role="math" aria-label="Q"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span> è «il valore restituito è <code>num / den</code>». Se <code>den</code> vale 0 la tripla non promette niente.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li><span class="katex" role="math" aria-label="\{P\}\ C\ \{Q\}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">}</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace"> </span><span class="mopen">{</span><span class="mord mathnormal">Q</span><span class="mclose">}</span></span></span></span>: se vale <span class="katex" role="math" aria-label="P"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span></span></span></span> e <span class="katex" role="math" aria-label="C"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span></span></span></span> termina, dopo vale <span class="katex" role="math" aria-label="Q"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Q</span></span></span></span>.</li>
+<li>Per un ciclo: base, passo, fine.</li>
+<li>Base e passo sono un&#39;induzione sui giri.</li>
+</ul>
+</div>
+</section>
+
+<section id="i-simboli-di-questa-lezione" aria-labelledby="h-i-simboli-di-questa-lezione" style="--h:770px">
+<div class="sec-head"><span class="sec-num">§10</span><h2 id="h-i-simboli-di-questa-lezione">I simboli di questa lezione</h2></div>
+<div class="table-wrap"><table><thead><tr><th>Simbolo</th><th>Si legge</th><th>Vuol dire</th><th>Esempio</th></tr></thead><tbody><tr><td><code>∀ j∈[0,n) : …</code></td><td>«per ogni j da 0 a n escluso»</td><td>la condizione vale per tutti gli indici dell&#39;intervallo</td><td><code>∀ j∈[0,aLen) : a[j] &gt;= 0</code></td></tr>
+<tr><td><code>∃ j∈[0,n) : …</code></td><td>«esiste un j da 0 a n escluso»</td><td>la condizione vale per almeno un indice</td><td><code>∃ j∈[0,n) : a[j] == key</code></td></tr>
+<tr><td><code>Σ j∈[0,n) : a[j]</code></td><td>«somma degli a[j] per j da 0 a n escluso»</td><td>la somma dei primi <code>n</code> elementi</td><td>12 per <code>{4, -1, 7, 2}</code> e <code>n = 4</code></td></tr>
+<tr><td><code>[a, b)</code></td><td>«da a a b escluso»</td><td>gli interi da <code>a</code> a <code>b - 1</code></td><td><code>[0, 3)</code> è 0, 1, 2</td></tr>
+<tr><td><code>p → q</code></td><td>«se p allora q»</td><td>falsa solo con <code>p</code> vero e <code>q</code> falso; in C <code>!p \|\| q</code></td><td><code>!found → …</code></td></tr>
+<tr><td><code>p ↔ q</code></td><td>«p se e solo se q»</td><td><code>p</code> e <code>q</code> hanno lo stesso valore</td><td><code>tuttiNeg ↔ ∀ …</code></td></tr>
+<tr><td><code>\|{ j∈[0,n) : … }\|</code></td><td>«il numero dei j per cui…»</td><td>quanti indici rispettano la condizione</td><td>quanti elementi pari</td></tr>
+<tr><td><span class="katex" role="math" aria-label="\{P\}\ C\ \{Q\}"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.1389em;">P</span><span class="mclose">}</span><span class="mspace"> </span><span class="mord mathnormal" style="margin-right:0.0715em;">C</span><span class="mspace"> </span><span class="mopen">{</span><span class="mord mathnormal">Q</span><span class="mclose">}</span></span></span></span></td><td>«P, C, Q»</td><td>tripla di Hoare</td><td><code>{den != 0} r = num / den; {…}</code></td></tr></tbody></table></div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:2080px">
+<div class="sec-head"><span class="sec-num">§11</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<p>Nello scritto al PC c&#39;è una parte sulla <strong>correttezza</strong>. Le slide chiudono con dodici domande a scelta, tutte dello stesso tipo: un pezzo di codice con un commento che dice a parole che cosa deve valere, una <code>assert(INV)</code>, <code>assert(PRECOND)</code> o <code>assert(POSTCOND)</code>, e quattro formule tra cui scegliere. Di questa lezione servono:</p>
+<ol>
+<li><strong>leggere</strong> una formula in notazione estesa e dire quando è vera;</li>
+<li><strong>gli estremi</strong>: <code>[0, i)</code> e non <code>[0, i]</code>, <code>[0, i)</code> e non <code>[0, aLen)</code> dentro il ciclo;</li>
+<li><strong>il quantificatore giusto</strong>: «tutti» è <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span>, «almeno uno» è <span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span>;</li>
+<li><strong>il verso dell&#39;implicazione</strong> con la sentinella: <code>!found → …</code> per la ricerca, <code>ordinato → …</code> per l&#39;ordinamento;</li>
+<li><strong>la postcondizione</strong> come invariante più uscita dal ciclo, con i casi limite.</li>
+</ol>
+<p>Negli appelli degli anni scorsi c&#39;era anche un secondo tipo di domanda, il ragionamento <strong>all&#39;indietro</strong> dalla postcondizione alla precondizione (un esempio è nella <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a>, sezione A). In queste slide non c&#39;è.</p>
+<h3 id="una-domanda-delle-slide-letta-insieme">Una domanda delle slide, letta insieme</h3>
+<p><em>Slide 62.</em> La funzione calcola il minimo, e il commento dice: «alla fine <code>minVal</code> è il minimo elemento dell&#39;array se <code>aLen &gt; 0</code>; se l&#39;array è vuoto, <code>minVal</code> è il valore sentinella <code>INT_MAX</code>».</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> minArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">int</span> minVal = INT_MAX;
+    <span class="kw">size_t</span> i;
+    <span class="kw">for</span> (i = 0; i &lt; aLen; i++) {
+        <span class="kw">if</span> (a[i] &lt; minVal) { minVal = a[i]; }
+    }
+    assert(POSTCOND);
+    <span class="kw">return</span> minVal;
+}</code></pre>
+<p>Le quattro proposte:</p>
+<ol>
+<li><code>(aLen &gt; 0 → (∀ j∈[0,aLen) : a[j] ≥ minVal) ∧ (∃ j∈[0,aLen) : a[j] == minVal)) ∧ (aLen == 0 → minVal == INT_MAX)</code></li>
+<li><code>(aLen == 0 → minVal != INT_MAX) ∧ (aLen &gt; 0 → minVal == a[i])</code></li>
+<li><code>(minVal == a[aLen-1])</code></li>
+<li><code>(∀ j∈[0,aLen) : a[j] &gt; minVal) ∧ (minVal != INT_MAX)</code></li>
+</ol>
+<p>Come si ragiona:</p>
+<ol>
+<li>il commento ha <strong>due casi</strong>, array non vuoto e array vuoto: la formula giusta deve avere due implicazioni, una per caso. La 3 e la 4 non le hanno;</li>
+<li>«<code>minVal</code> è il minimo» vuol dire due cose: nessun elemento è più piccolo, e <code>minVal</code> <strong>è</strong> uno degli elementi. Sono il <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span> con <code>≥</code> e l&#39;<span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span> con <code>==</code>;</li>
+<li>la 4 usa <code>&gt;</code> stretto: chiederebbe che ogni elemento sia più grande del minimo, compreso il minimo stesso. È falsa su qualunque array non vuoto;</li>
+<li>la 2 dice che sull&#39;array vuoto <code>minVal</code> è <strong>diverso</strong> da <code>INT_MAX</code>, il contrario del commento; e <code>a[i]</code> all&#39;uscita ha <code>i == aLen</code>, fuori dall&#39;array;</li>
+<li>la 3 dice che il minimo è l&#39;ultimo elemento.</li>
+</ol>
+<p>Resta la prima, che è la risposta delle slide.</p>
+<div class="box idea metodo"><p class="box-label"><span>Metodo · Scegliere la formula in una domanda sulla correttezza</span></p><ol>
+<li>Leggi il commento e contane i casi: ogni «se» diventa un&#39;implicazione.</li>
+<li>Guarda <strong>dove</strong> sta l&#39;asserzione: dentro il ciclo parla di <code>[0, i)</code>, dopo il ciclo di <code>[0, aLen)</code>.</li>
+<li>«Tutti» o «nessuno» è <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span>; «almeno uno» o «esiste» è <span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span>.</li>
+<li>Controlla gli estremi: <code>[0, i]</code> e <code>[1, i)</code> sono quasi sempre sbagliati.</li>
+<li>Con la sentinella, controlla il verso: l&#39;invariante utile ha per ipotesi lo stato in cui il ciclo <strong>continua</strong>.</li>
+<li>Prova la formula scelta all&#39;inizio, con il prefisso vuoto: deve essere vera.</li>
+</ol>
+</div>
+<h3 id="errori-da-evitare">Errori da evitare</h3>
+<ul>
+<li>Scrivere l&#39;invariante su <code>[0, aLen)</code>: dentro il ciclo si sa qualcosa solo del prefisso.</li>
+<li>Sbagliare di uno gli estremi: <code>[0, i]</code> comprende <code>a[i]</code>, che non è ancora stato guardato.</li>
+<li>Usare <span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span> dove serve <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span>: «tutti positivi» non è «ce n&#39;è uno positivo».</li>
+<li>Rovesciare l&#39;implicazione: <code>found → ∀ j∈[0,i) : a[j] != key</code> non dice niente finché <code>found</code> è falso, cioè per quasi tutto il ciclo.</li>
+<li>Dimenticare che su un intervallo vuoto <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span> è vero e <span class="katex" role="math" aria-label="\exists"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∃</span></span></span></span> è falso.</li>
+<li>Usare <code>assert</code> per controllare l&#39;input dell&#39;utente.</li>
+<li>Pensare che le formule con <span class="katex" role="math" aria-label="\forall"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord">∀</span></span></span></span> e <span class="katex" role="math" aria-label="\Sigma"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">Σ</span></span></span></span> si compilino.</li>
+</ul>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:3970px">
+<div class="sec-head"><span class="sec-num">§12</span><h2 id="h-quiz">Quiz</h2><span class="slides">come all'esame</span></div>
+<p>Le prime sei domande sono esercizi delle slide (pagine 51–61), con le loro quattro proposte e la soluzione di pagina 63.</p>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="singola"><div class="q-testo">Slide 51. Nel ciclo <code>while (i &lt; aLen) { assert(INV); s += a[i]; i++; }</code>, con <code>s = 0</code> e <code>i = 0</code> all&#39;inizio, quale formula per <code>INV</code> dice che <code>s</code> contiene la somma del prefisso già elaborato?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-0" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>s == Σ j∈[0,i) : a[j]</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>s == Σ j∈[0,i] : a[j]</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>s == Σ j∈[1,i) : a[j]</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>s == Σ j∈[0,aLen) : a[j]</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>All&#39;inizio del corpo sono stati sommati gli elementi da 0 a <code>i - 1</code>, cioè <code>[0, i)</code>. La formula su <code>[0, aLen)</code> vale solo alla fine. Quella su <code>[1, i)</code> dimentica <code>a[0]</code>. Quella su <code>[0, i]</code> comprende <code>a[i]</code>, che in quel punto non è ancora stato sommato.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 52. Ricerca con sentinella: <code>while (i &lt; aLen &amp;&amp; !found) { assert(INV); if (a[i] == key) { found = true; } else { i++; } }</code>. Quale <code>INV</code> dice che, finché <code>found</code> è falso, nessun elemento esaminato è uguale a <code>key</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!found &amp;&amp; a[i] == key</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!found → ∀ j∈[0,i) : a[j] != key</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>found → ∀ j∈[0,i) : a[j] != key</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!found → ∃ j∈[0,i) : a[j] == key</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>L&#39;ipotesi deve essere lo stato «non trovato», quindi <code>!found</code>, e «nessuno è uguale» è un «per ogni» con <code>!=</code>. La formula con ipotesi <code>found</code> non dice niente mentre si cerca. Quella con <code>∃</code> e <code>==</code> dice che l&#39;elemento c&#39;è già nel prefisso. <code>!found &amp;&amp; a[i] == key</code> è falsa ogni volta che l&#39;elemento corrente è diverso da <code>key</code>.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 53. <code>while (i &lt; aLen &amp;&amp; allPos) { assert(INV); if (a[i] &lt;= 0) { allPos = false; } else { i++; } }</code>. Quale <code>INV</code> dice che, finché <code>allPos</code> è vero, gli elementi già esaminati sono tutti positivi?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>allPos → ∃ j∈[0,i) : a[j] &gt; 0</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>allPos → ∀ j∈[0,i) : a[j] &gt; 0</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!allPos → ∀ j∈[0,i) : a[j] &gt; 0</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∀ j∈[0,aLen) : a[j] &gt;= 0</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Lo stato in cui il ciclo continua è <code>allPos</code> vero, e «tutti positivi» è <code>∀</code> con <code>&gt; 0</code>. Con <code>∃</code> basterebbe un solo positivo, ed è falsa sul prefisso vuoto. La formula su <code>[0, aLen)</code> parla di tutto l&#39;array, che non è ancora stato guardato, e accetta lo zero.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 55. Quale precondizione dice che l&#39;array di <code>stampaArray</code> è valido: il puntatore non è <code>NULL</code>, a meno che la lunghezza sia zero?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-3" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>aLen == 0 || a != NULL</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>aLen &gt; 0 &amp;&amp; a == NULL</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>aLen == 0 &amp;&amp; a != NULL</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>a == NULL || aLen == 0</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>«Se la lunghezza è maggiore di zero, il puntatore non è nullo»: <code>aLen == 0 || a != NULL</code>. <code>a == NULL || aLen == 0</code> rifiuta ogni array non vuoto con un puntatore buono. <code>aLen &gt; 0 &amp;&amp; a == NULL</code> descrive proprio il caso da vietare. <code>aLen == 0 &amp;&amp; a != NULL</code> accetta solo array vuoti.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 60. Dopo il ciclo della ricerca con sentinella, quale postcondizione dice: se <code>found</code> è vero allora <code>a[i] == key</code> e <code>i</code> è valido; se è falso, il ciclo ha visitato tutto l&#39;array?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(found &amp;&amp; a[i] != key) || (!found &amp;&amp; i &lt; aLen &amp;&amp; a[i] == key)</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(i == 0) → !found</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(found → i == aLen) || false</code></span></label><label class="opz"><input type="radio" name="q1-4" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(found &amp;&amp; i &lt; aLen &amp;&amp; a[i] == key) || (!found &amp;&amp; i == aLen)</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Sono i due modi di uscire dal ciclo, uniti da «oppure». La formula con <code>a[i] != key</code> nel ramo <code>found</code> dice il contrario. <code>found → i == aLen</code> è falsa quando l&#39;elemento viene trovato, perché <code>i</code> resta dentro l&#39;array. <code>(i == 0) → !found</code> è falsa se <code>key</code> è il primo elemento.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 61. <code>tuttiNegativi</code> restituisce <code>tuttiNeg</code>. Il commento dice: «alla fine <code>tuttiNeg</code> è vero se e solo se tutti gli elementi dell&#39;array sono negativi». Quale postcondizione lo esprime?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>tuttiNeg → ∀ j∈[0,aLen) : a[j] &lt;= 0</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>tuttiNeg → ∃ j∈[0,aLen) : a[j] &lt; 0</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>tuttiNeg ↔ ∀ j∈[0,aLen) : a[j] &lt; 0</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!tuttiNeg → ∀ j∈[0,aLen) : a[j] &gt;= aLen</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>«Se e solo se» è la doppia freccia: <code>tuttiNeg</code> vero quando sono tutti negativi, falso quando almeno uno non lo è. Con <code>∃</code> basterebbe un negativo. Con <code>&lt;=</code> passerebbe anche lo zero, che non è negativo, e la freccia in un verso solo non dice niente quando <code>tuttiNeg</code> è falso. La formula con <code>&gt;= aLen</code> confronta gli elementi con la lunghezza.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Quanto vale <code>∀ j∈[0,0) : a[j] &gt; 100</code> su un array qualsiasi?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-6" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Vero, perché l&#39;intervallo è vuoto</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">È un errore: l&#39;intervallo non è ammesso</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Falso, perché l&#39;intervallo è vuoto</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Non si può dire senza conoscere la lunghezza dell&#39;array</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Dipende da <code>a[0]</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>[0, 0)</code> non contiene indici: nessun elemento può smentire il «per ogni», che quindi è vero. <code>a[0]</code> non viene guardato. Un intervallo vuoto è ammesso: è quello del prefisso prima del primo giro.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Come si scrive in C l&#39;asserzione <code>assert(!found → nessunoUguale(i, a, key))</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>if (!found) nessunoUguale(i, a, key);</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>assert(!found &amp;&amp; nessunoUguale(i, a, key));</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>assert(!found || nessunoUguale(i, a, key));</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>assert(found &amp;&amp; !nessunoUguale(i, a, key));</code></span></label><label class="opz"><input type="radio" name="q1-7" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>assert(found || nessunoUguale(i, a, key));</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>p → q</code> è <code>!p || q</code>; qui <code>p</code> è <code>!found</code>, e <code>!(!found)</code> è <code>found</code>. Con <code>!found ||</code> si è tradotta l&#39;implicazione con ipotesi <code>found</code>. Con <code>&amp;&amp;</code> l&#39;asserzione è falsa appena <code>found</code> diventa vero. L&#39;<code>if</code> chiama la funzione ma non controlla niente.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Un ciclo <code>while (i &lt; aLen &amp;&amp; !found)</code> è appena terminato. Che cosa si sa di sicuro?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-8" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>found</code> è vero</span></label><label class="opz"><input type="radio" name="q1-8" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>i == aLen</code></span></label><label class="opz"><input type="radio" name="q1-8" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>i &lt; aLen</code> e <code>found</code> è falso</span></label><label class="opz"><input type="radio" name="q1-8" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>i == aLen</code> oppure <code>found</code> è vero</span></label><label class="opz"><input type="radio" name="q1-8" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>i == aLen</code> e <code>found</code> è vero</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>All&#39;uscita la condizione è falsa, e la negazione di «<code>A</code> e <code>B</code>» è «non <code>A</code>, oppure non <code>B</code>». Siccome <code>i</code> non supera mai <code>aLen</code>, «non <code>i &lt; aLen</code>» è <code>i == aLen</code>. Possono valere tutte e due, ma di sicuro se ne sa una sola, e non si sa quale.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">In una tripla di Hoare <code>{P} C {Q}</code> la precondizione <code>P</code> è falsa quando parte <code>C</code>. Che cosa dice la tripla su <code>Q</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-9" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Che <code>Q</code> è vera lo stesso</span></label><label class="opz"><input type="radio" name="q1-9" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Che <code>Q</code> è falsa</span></label><label class="opz"><input type="radio" name="q1-9" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Niente: la promessa vale solo se <code>P</code> è vera</span></label><label class="opz"><input type="radio" name="q1-9" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Che il programma viene fermato</span></label><label class="opz"><input type="radio" name="q1-9" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Che <code>C</code> non termina</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La tripla è «se <code>P</code> è vera e <code>C</code> termina, allora <code>Q</code>». Con <code>P</code> falsa non promette niente: <code>Q</code> può essere vera o falsa. A fermare il programma è una <code>assert(P)</code>, se c&#39;è; la tripla da sola è una frase, non un controllo.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Qual è l&#39;invariante di <code>while (i &lt; aLen) { assert(INV); if (a[i] &gt; maxVal) { maxVal = a[i]; } i++; }</code>, con <code>maxVal = INT_MIN</code> all&#39;inizio (slide 57)?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-10" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∀ j∈[0,i) : a[j] ≤ maxVal</code></span></label><label class="opz"><input type="radio" name="q1-10" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∃ j∈[0,i) : a[j] ≤ maxVal</code></span></label><label class="opz"><input type="radio" name="q1-10" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∀ j∈[0,i] : a[j] ≤ maxVal</code></span></label><label class="opz"><input type="radio" name="q1-10" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∀ j∈[0,aLen) : a[j] ≤ maxVal</code></span></label><label class="opz"><input type="radio" name="q1-10" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>maxVal == a[i]</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden><code>maxVal</code> è maggiore o uguale a tutti gli elementi già visitati, cioè del prefisso <code>[0, i)</code>. Con <code>∃</code> basterebbe un elemento, ed è falsa sul prefisso vuoto. Su <code>[0, aLen)</code> vale solo alla fine. <code>maxVal == a[i]</code> è falsa quasi sempre. Su <code>[0, i]</code> comprende <code>a[i]</code>, che all&#39;inizio del corpo non è stato ancora confrontato.</div></li></ol></div>
+</section>
+
+<section id="esercizi" aria-labelledby="h-esercizi" style="--h:1380px">
+<div class="sec-head"><span class="sec-num">§13</span><h2 id="h-esercizi">Esercizi</h2><span class="slides">con soluzioni</span></div>
+<article class="ex" id="esercizio-1"><h3>1 · Riscaldamento: leggere le formule <span class="lvl">base</span></h3><p>Per l&#39;array <code>{3, 0, -2, 5}</code> di lunghezza 4, di&#39; quanto vale ognuna: <code>∀ j∈[0,4) : a[j] &gt;= 0</code>; <code>∃ j∈[0,2) : a[j] == 0</code>; <code>Σ j∈[1,3) : a[j]</code>; <code>∀ j∈[2,2) : a[j] &gt; 10</code>; <code>|{ j∈[0,4) : a[j] % 2 == 0 }|</code>.</p>
+<details class="sol"><summary>Soluzione</summary><p>Falso: <code>a[2]</code> è <span class="katex" role="math" aria-label="-2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>. Vero: <code>a[1]</code> è 0 e l&#39;indice 1 sta in <code>[0, 2)</code>. <span class="katex" role="math" aria-label="-2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>: <code>a[1] + a[2]</code> è <span class="katex" role="math" aria-label="0 - 2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span></span></span></span>. Vero: l&#39;intervallo <code>[2, 2)</code> è vuoto. 2: sono pari 0 e <span class="katex" role="math" aria-label="-2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>.</p>
+</details></article>
+<article class="ex" id="esercizio-2"><h3>2 · Riscaldamento: la tabella dell&#39;invariante <span class="lvl">base</span></h3><p>Per <code>sommaArray</code> sull&#39;array <code>{2, 5, -3}</code> scrivi, per ogni giro, <code>i</code>, il prefisso, la sua somma e <code>s</code>. Poi di&#39; in quale riga la formula con <code>[0, i]</code> al posto di <code>[0, i)</code> risulta falsa per la prima volta.</p>
+<details class="sol"><summary>Soluzione</summary><div class="table-wrap"><table><thead><tr><th><code>i</code></th><th>prefisso</th><th>somma</th><th><code>s</code></th></tr></thead><tbody><tr><td>0</td><td>vuoto</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td><code>{2}</code></td><td>2</td><td>2</td></tr>
+<tr><td>2</td><td><code>{2, 5}</code></td><td>7</td><td>7</td></tr>
+<tr><td>uscita, 3</td><td><code>{2, 5, -3}</code></td><td>4</td><td>4</td></tr></tbody></table></div>
+<p>Con <code>[0, i]</code> già nella prima riga: la somma di <code>[0, 0]</code> è 2, ma <code>s</code> vale 0.</p>
+</details></article>
+<article class="ex" id="esercizio-3"><h3>3 · Contare i pari (slide 58) <span class="lvl">medio</span></h3><p>Scrivi <code>contaPari</code>, che restituisce quanti elementi pari ha un array, con la precondizione, l&#39;invariante e la postcondizione in C vero. Per l&#39;invariante serve una funzione di supporto che realizzi <code>|{ j∈[0,n) : a[j] % 2 == 0 }|</code>.</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="cm">// realizza  |{ j∈[0,n) : a[j] % 2 == 0 }|</span>
+<span class="kw">size_t</span> quantiPari(<span class="kw">size_t</span> n, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">size_t</span> c = 0;
+    <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; n; j++) {
+        <span class="kw">if</span> (a[j] % 2 == 0) {
+            c++;
+        }
+    }
+    <span class="kw">return</span> c;
+}
+
+<span class="kw">size_t</span> contaPari(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    assert(aLen == 0 || a != <span class="kw">NULL</span>);           <span class="cm">// precondizione</span>
+    <span class="kw">size_t</span> count = 0;
+    <span class="kw">size_t</span> i = 0;
+    <span class="kw">while</span> (i &lt; aLen) {
+        assert(count == quantiPari(i, a));    <span class="cm">// invariante</span>
+        <span class="kw">if</span> (a[i] % 2 == 0) {
+            count++;
+        }
+        i++;
+    }
+    assert(count == quantiPari(aLen, a));     <span class="cm">// postcondizione</span>
+    <span class="kw">return</span> count;
+}</code></pre>
+<p>L&#39;invariante: <code>count</code> è il numero di pari nel prefisso <code>[0, i)</code>. È la risposta delle slide, la formula con <code>[0,i)</code>. Su <code>{4, -1, 7, 2}</code> restituisce 2.</p>
+</details></article>
+<article class="ex" id="esercizio-4"><h3>4 · Il massimo, questa volta corretto <span class="lvl">medio</span></h3><p>Riscrivi <code>massimoSbagliato</code> in modo che funzioni con qualunque array di interi, con invariante e postcondizione. Che cosa restituisce sull&#39;array vuoto?</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="cm">// realizza  ∀ j∈[0,n) : a[j] &lt;= m</span>
+<span class="kw">bool</span> tuttiMinoriUguali(<span class="kw">size_t</span> n, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">int</span> m) {
+    <span class="kw">bool</span> tutti = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> j = 0; j &lt; n &amp;&amp; tutti; j++) {
+        <span class="kw">if</span> (a[j] &gt; m) {
+            tutti = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">return</span> tutti;
+}
+
+<span class="kw">int</span> massimoArray(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    assert(aLen == 0 || a != <span class="kw">NULL</span>);
+    <span class="kw">int</span> maxVal = INT_MIN;
+    <span class="kw">size_t</span> i = 0;
+    <span class="kw">while</span> (i &lt; aLen) {
+        assert(tuttiMinoriUguali(i, a, maxVal));   <span class="cm">// invariante</span>
+        <span class="kw">if</span> (a[i] &gt; maxVal) {
+            maxVal = a[i];
+        }
+        i++;
+    }
+    assert(tuttiMinoriUguali(aLen, a, maxVal));    <span class="cm">// nessuno è più grande</span>
+    assert(aLen != 0 || maxVal == INT_MIN);        <span class="cm">// caso limite</span>
+    <span class="kw">return</span> maxVal;
+}</code></pre>
+<p>Serve <code>&lt;limits.h&gt;</code> per <code>INT_MIN</code>. Su <code>{-5, -2, -9}</code> restituisce <span class="katex" role="math" aria-label="-2"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">2</span></span></span></span>. Sull&#39;array vuoto restituisce <code>INT_MIN</code>, e la terza asserzione lo dice. Per una postcondizione completa manca «<code>maxVal</code> è uno degli elementi, se l&#39;array non è vuoto»: si aggiunge con una funzione che realizza l&#39;<code>∃</code>.</p>
+</details></article>
+<article class="ex" id="esercizio-5"><h3>5 · <code>ordinatoNonDecr</code> con una sola <code>return</code> <span class="lvl">tipo esame</span></h3><p>All&#39;esame le funzioni iterative devono avere una sola <code>return</code>. Riscrivi <code>ordinatoNonDecr</code> senza il <code>return true</code> iniziale. Che cosa cambia nelle asserzioni dopo il ciclo?</p>
+<details class="sol"><summary>Soluzione</summary><pre class="code" data-lingua="c"><code><span class="cm">// realizza  ∀ j∈[1,n) : a[j-1] &lt;= a[j]</span>
+<span class="kw">bool</span> coppieInOrdine(<span class="kw">size_t</span> n, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">bool</span> inOrdine = <span class="kw">true</span>;
+    <span class="kw">for</span> (<span class="kw">size_t</span> j = 1; j &lt; n &amp;&amp; inOrdine; j++) {
+        <span class="kw">if</span> (a[j - 1] &gt; a[j]) {
+            inOrdine = <span class="kw">false</span>;
+        }
+    }
+    <span class="kw">return</span> inOrdine;
+}
+
+<span class="kw">bool</span> ordinatoNonDecr1(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    assert(aLen == 0 || a != <span class="kw">NULL</span>);
+    <span class="kw">size_t</span> i = 1;
+    <span class="kw">bool</span> ordinato = <span class="kw">true</span>;
+    <span class="kw">while</span> (i &lt; aLen &amp;&amp; ordinato) {
+        assert(!ordinato || coppieInOrdine(i, a));      <span class="cm">// INV1</span>
+        <span class="kw">if</span> (a[i - 1] &gt; a[i]) {
+            ordinato = <span class="kw">false</span>;
+        } <span class="kw">else</span> {
+            i++;
+        }
+    }
+    assert((ordinato &amp;&amp; i &gt;= aLen &amp;&amp; coppieInOrdine(aLen, a))
+           || (!ordinato &amp;&amp; i &lt; aLen &amp;&amp; a[i - 1] &gt; a[i] &amp;&amp; coppieInOrdine(i, a)));
+    <span class="kw">return</span> ordinato;
+}</code></pre>
+<p>Con l&#39;array vuoto <code>i</code> parte da 1 e <code>aLen</code> vale 0: il ciclo non gira, ma <code>i == aLen</code> è falso. Per questo nel ramo «ordinato» la condizione diventa <code>i &gt;= aLen</code>. Provata insieme alla versione delle slide su 20 000 array a caso: stesso risultato.</p>
+</details></article>
+<article class="ex" id="esercizio-6"><h3>6 · Base, passo e fine per il conteggio <span class="lvl">difficile</span></h3><p>Per <code>contaPari</code> scrivi i tre controlli dello schema di Hoare: base, passo e fine. Poi di&#39; perché il ciclo termina.</p>
+<details class="sol"><summary>Soluzione</summary><p><strong>Base.</strong> Prima del ciclo <code>i</code> vale 0 e <code>count</code> vale 0. Nel prefisso vuoto ci sono 0 elementi pari.</p>
+<p><strong>Passo.</strong> Suppongo che <code>count</code> sia il numero di pari in <code>[0, i)</code> e che <code>i &lt; aLen</code>. Se <code>a[i]</code> è pari, <code>count</code> aumenta di uno, e i pari di <code>[0, i+1)</code> sono uno in più di quelli di <code>[0, i)</code>. Se è dispari, <code>count</code> non cambia, e nemmeno il numero dei pari. In tutti e due i casi, dopo <code>i++</code>, <code>count</code> è il numero di pari del nuovo prefisso.</p>
+<p><strong>Fine.</strong> All&#39;uscita <code>i &lt; aLen</code> è falsa e <code>i</code> non supera <code>aLen</code>: quindi <code>i == aLen</code>, e <code>count</code> è il numero di pari di <code>[0, aLen)</code>.</p>
+<p><strong>Terminazione.</strong> <code>aLen - i</code> è un numero naturale che cala di uno a ogni giro: dopo <code>aLen</code> giri è zero e la condizione è falsa.</p>
+</details></article>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:660px">
+<div class="sec-head"><span class="sec-num">§14</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>Che cosa vuol dire che un programma è corretto?</span></summary><div class="ans"><p>Che rispetta la sua specifica per tutti gli input ammissibili: se le condizioni iniziali valgono, il risultato è quello previsto.</p>
+</div></details>
+<details class="qa"><summary><span>Perché i test non bastano?</span></summary><div class="ans"><p>Perché provano solo alcuni input. Un programma può passarli tutti e sbagliare su un caso non provato, come <code>massimoSbagliato</code> sugli array di soli negativi.</p>
+</div></details>
+<details class="qa"><summary><span>Che differenza c&#39;è tra precondizione, invariante e postcondizione?</span></summary><div class="ans"><p>La precondizione vale all&#39;ingresso e riguarda gli argomenti. L&#39;invariante vale prima del ciclo e dopo ogni giro. La postcondizione vale all&#39;uscita e descrive il risultato.</p>
+</div></details>
+<details class="qa"><summary><span>Perché l&#39;invariante della somma usa <code>[0, i)</code> e non <code>[0, i]</code>?</span></summary><div class="ans"><p>Perché l&#39;asserzione è all&#39;inizio del corpo, quando <code>a[i]</code> non è ancora stato sommato: gli elementi già sommati sono quelli da 0 a <code>i - 1</code>.</p>
+</div></details>
+<details class="qa"><summary><span>Perché con la sentinella gli invarianti si scrivono come implicazioni?</span></summary><div class="ans"><p>Perché il ciclo ha due stati, e ogni frase vale in uno solo. Con l&#39;implicazione la frase diventa vera sempre: nello stato che non la riguarda l&#39;ipotesi è falsa.</p>
+</div></details>
+<details class="qa"><summary><span>Come si ricava la postcondizione di un ciclo?</span></summary><div class="ans"><p>Mettendo insieme l&#39;invariante e la negazione della condizione del ciclo. Se i modi di uscire sono due, la postcondizione ha due rami uniti da «oppure».</p>
+</div></details>
+<details class="qa"><summary><span>Che cosa dice una tripla di Hoare, e che cosa non dice?</span></summary><div class="ans"><p>Dice che se la precondizione è vera e il programma termina, dopo vale la postcondizione. Non dice che il programma termina, e non dice niente quando la precondizione è falsa.</p>
+</div></details></div>
+</section>
+
+<section id="glossario" aria-labelledby="h-glossario" style="--h:800px">
+<div class="sec-head"><span class="sec-num">§15</span><h2 id="h-glossario">Glossario</h2><span class="slides">termini</span></div>
+<dl class="gloss">
+<div><dt>Specifica</dt><dd>La descrizione di che cosa il programma deve fare: quali input sono ammessi e quale risultato deve dare.</dd></div>
+<div><dt>Correttezza</dt><dd>Un programma è corretto se rispetta la specifica per tutti gli input ammissibili.</dd></div>
+<div><dt>Asserzione</dt><dd>Condizione che deve essere vera in un punto del programma; in C si scrive con assert e ferma il programma se è falsa.</dd></div>
+<div><dt>Precondizione</dt><dd>Condizione che deve valere all&#39;ingresso di una funzione perché il suo comportamento sia definito.</dd></div>
+<div><dt>Invariante di ciclo</dt><dd>Condizione vera prima del ciclo e dopo ogni giro.</dd></div>
+<div><dt>Postcondizione</dt><dd>Condizione vera all&#39;uscita, che descrive il risultato promesso.</dd></div>
+<div><dt>Notazione logica estesa</dt><dd>Scrittura con i quantificatori e la sommatoria su intervalli di indici, usata nelle asserzioni; non è C.</dd></div>
+<div><dt>Operatore di riduzione</dt><dd>Operatore che da tanti valori ne produce uno: somma, prodotto, massimo, minimo.</dd></div>
+<div><dt>Intervallo semiaperto</dt><dd>[a, b): gli interi da a compreso a b escluso.</dd></div>
+<div><dt>Prefisso</dt><dd>L&#39;intervallo [0, i) degli elementi già esaminati da una scansione.</dd></div>
+<div><dt>Sentinella</dt><dd>Variabile booleana che ricorda se un evento è avvenuto e fa terminare il ciclo.</dd></div>
+<div><dt>Vero a vuoto</dt><dd>Detto di un «per ogni» su un intervallo vuoto, o di un&#39;implicazione con l&#39;ipotesi falsa.</dd></div>
+<div><dt>Tripla di Hoare</dt><dd>La scrittura {P} C {Q}: se P vale prima di C e C termina, dopo vale Q.</dd></div>
+</dl>
+</section>
+
+<section id="checklist" aria-labelledby="h-checklist" style="--h:550px">
+<div class="sec-head"><span class="sec-num">§16</span><h2 id="h-checklist">Checklist</h2><span class="pill" id="check-progress">0 su 10</span></div>
+<p>Spunta quando sai fare la cosa senza guardare gli appunti. Le spunte restano salvate in questo browser.</p>
+<ul class="checklist" data-chiave="prog1-12A-checklist">
+<li><label><input type="checkbox" id="chk-1"><span>So dire che cosa vuol dire «corretto» e perché i test non bastano.</span></label></li>
+<li><label><input type="checkbox" id="chk-2"><span>So distinguere precondizione, invariante e postcondizione.</span></label></li>
+<li><label><input type="checkbox" id="chk-3"><span>So leggere una formula con per ogni, esiste e sommatoria su un intervallo semiaperto.</span></label></li>
+<li><label><input type="checkbox" id="chk-4"><span>So quanto valgono per ogni, esiste e somma su un intervallo vuoto.</span></label></li>
+<li><label><input type="checkbox" id="chk-5"><span>So tradurre una formula in una funzione di supporto e un&#39;implicazione in C.</span></label></li>
+<li><label><input type="checkbox" id="chk-6"><span>So scrivere la precondizione di un array valido e spiegarla.</span></label></li>
+<li><label><input type="checkbox" id="chk-7"><span>So scrivere l&#39;invariante di una scansione come proprietà del prefisso [0, i).</span></label></li>
+<li><label><input type="checkbox" id="chk-8"><span>So scrivere i due invarianti di un ciclo con la sentinella.</span></label></li>
+<li><label><input type="checkbox" id="chk-9"><span>So ricavare la postcondizione dall&#39;invariante e dalla condizione falsa.</span></label></li>
+<li><label><input type="checkbox" id="chk-10"><span>So dire che cosa promette una tripla di Hoare e fare base, passo e fine.</span></label></li>
+</ul>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Slide «Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni» (12A_correttezza), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 63 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre. Le domande del quiz dalla prima alla sesta e l&#39;ultima sono gli esercizi delle pagine 51–61, con le soluzioni di pagina 63.</li>
+<li>Tutti i programmi sono stati compilati con gcc 16.1 (<code>-Wall -Werror</code>, anche con <code>-DNDEBUG</code>) ed eseguiti. Le funzioni con le asserzioni sono state provate su 20 000 array a caso, anche vuoti e con il puntatore <code>NULL</code>, e confrontate con un calcolo indipendente. Le funzioni di supporto (<code>tuttiNonNegativi</code>, <code>sommaPrefisso</code>, <code>nessunoUguale</code>, <code>coppieInOrdine</code>, <code>tuttiMinoriUguali</code>, <code>quantiPari</code>), <code>massimoSbagliato</code>, <code>massimoArray</code>, <code>ordinatoNonDecr1</code> e le soluzioni degli esercizi sono mie.</li>
+<li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">Raccolta di esercizi d&#39;esame</a>: la domanda sul ragionamento all&#39;indietro del Moodle 2023/24.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

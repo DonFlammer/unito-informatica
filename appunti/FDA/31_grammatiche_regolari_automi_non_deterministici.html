@@ -8,6 +8,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>31 · Grammatiche regolari e automi non deterministici</title>
 <meta name="lezione" content="31">
+<meta name="data" content="2026-12-14">
 <meta name="description" content="Appunti della lezione 31 di Fondamenti dell'Informatica (canale B): come si ricava una grammatica regolare da un automa a stati finiti, perché il passaggio inverso porta agli automi non deterministici, la loro definizione, quando accettano una stringa, come si segue l'insieme degli stati possibili, e la costruzione dell'automa non deterministico a partire da una grammatica regolare.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
@@ -79,7 +80,7 @@
       <p class="eyebrow">Canale B · Lezione 31 · Libro, parte 2, §12.4</p>
       <h1>Grammatiche regolari e automi non deterministici</h1>
       <p class="lede">Un automa e una grammatica regolare sono lo stesso oggetto scritto in due modi: una freccia è una produzione, uno stato è un non terminale. Passando dalla grammatica all&#39;automa, però, capita che da uno stato partano due frecce con la stessa etichetta. Per tenerne conto serve un automa che può scegliere.</p>
-      <dl class="meta"><div><dt>Libro</dt><dd>Johnsonbaugh, parte 2, §12.4</dd></div><div><dt>Docente</dt><dd>Stefano Berardi · canale B · A.A. 2026/27</dd></div><div><dt>Lezione</dt><dd>prevista per lunedì 14/12, 9–11</dd></div><div><dt>Tempo di studio</dt><dd>2 ore</dd></div></dl>
+      <dl class="meta"><div><dt>Libro</dt><dd>Johnsonbaugh, parte 2, §12.4</dd></div><div><dt>Docente</dt><dd>Stefano Berardi · canale B · A.A. 2026/27</dd></div><div><dt>Lezione</dt><dd>lunedì 14/12, 9–11</dd></div><div><dt>Tempo di studio</dt><dd>2 ore</dd></div></dl>
       <ul class="legend" aria-label="Legenda dei riquadri">
         <li class="l-def"><i></i>Definizione o risultato da sapere</li>
         <li class="l-trap"><i></i>Trappola / errore tipico</li>
@@ -102,7 +103,7 @@
 </ul>
 </section>
 
-<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È la lezione 32 del docente, la 31 di questi appunti, prevista per lunedì 14/12, dalle 9 alle 11. L&#39;ho scritta <strong>prima</strong> della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della <a href="30_automi_linguaggi_grammatiche.html">lezione 30</a>.</p>
+<div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> È la lezione 32 del docente, la 31 di questi appunti, di lunedì 14/12, dalle 9 alle 11. L&#39;ho scritta <strong>prima</strong> della lezione, sul diario pubblicato in anticipo: «Sezione 12.4 Equivalenza tra Grammatiche Regolari e Automi non-deterministici a stati finiti». Servono gli automi e le grammatiche regolari della <a href="30_automi_linguaggi_grammatiche.html">lezione 30</a>.</p>
 <p><strong>Canali A e C.</strong> Il libro e l&#39;esame sono gli stessi.</p>
 <p><strong>Che cosa ho usato.</strong> Il libro Pearson non ce l&#39;ho. Le due costruzioni e le definizioni sono quelle delle risposte ufficiali alle domande di ripasso del §12.4, che le riportano per intero; i numeri dei teoremi del libro non li conosco. Gli esempi sono quelli della lezione 30, un automa scelto da me e la grammatica della risposta all&#39;esercizio 22 del §12.5. Per ogni coppia automa-grammatica ho controllato con un programma che le stringhe accettate e quelle generate coincidano, fino a 8 o più simboli.</p>
 </div>

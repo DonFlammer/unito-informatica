@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-YcsbHcuMuVAacs70R2MUzu76uz9nI9XrvmmdRH+Bzzg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="../../assets/js/memoria.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S11 · Settimana 11: ricorsione in laboratorio e correttezza</title>
+<meta name="lezione" content="S11">
+<meta name="data" content="2026-12-09">
+<meta name="tipo" content="riassunto">
+<meta name="description" content="Riassunto della settimana 11 di Programmazione I (canale B): il laboratorio 09 sulla ricorsione (numeri, stringhe, array, «per ogni» ed «esiste») e la lezione 12A sulla correttezza, con precondizioni, invarianti e postcondizioni scritte con assert.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script>
+  var t = null; try { t = localStorage.getItem('appunti:tema'); if (localStorage.getItem('appunti:moto') === 'ridotto') document.documentElement.classList.add('meno-moto'); } catch (e) {} if (t !== 'dark') document.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'oled');
+</script>
+<link rel="preload" href="../../assets/fonts/plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/appunti.css">
+<link rel="expect" href="#barra" blocking="render">
+<!-- pagina generata da strumenti/lezioni.mjs a partire da contesto_ai/PROG1/riassunti/settimana_11.md: modifica il Markdown, non questa pagina -->
+</head>
+<body>
+<!-- TESTATA:INIZIO (generata da strumenti/genera_materie.py) -->
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<div class="sfondo" aria-hidden="true"><canvas class="incroci"></canvas><canvas id="rete"></canvas></div>
+<script src="../../assets/js/rete.js"></script>
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <a class="marchio" href="../../index.html"><span class="glifo" aria-hidden="true">§</span><span class="nome"><b>Appunti di Informatica</b><small>UniTo · 2026/27</small></span></a>
+    <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <nav aria-label="Sito">
+      <a href="../../index.html#corsi">Corsi</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
+      <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
+      <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
+    </nav>
+  </div>
+  <div class="avanzamento" aria-hidden="true"></div>
+</header>
+<!-- TESTATA:FINE -->
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice della lezione">
+    <details id="toc-details" open>
+      <summary>Indice</summary>
+      <ol>
+<li><a href="#in-breve"><span class="n">→</span><span>In breve</span></a></li>
+<li><a href="#lab09-ricorsione-parte-1-lun-07-12"><span class="n">§1</span><span>Lab09 · Ricorsione, parte 1 (lun 07/12)</span></a></li>
+<li><a href="#12a-correttezza-mer-09-12"><span class="n">§2</span><span>12A · Correttezza (mer 09/12)</span></a></li>
+<li><a href="#esame"><span class="n">§3</span><span>Verso l&#39;esame</span></a></li>
+<li><a href="#domande"><span class="n">§4</span><span>Domande di ripasso</span></a></li>
+<li><a href="#quiz"><span class="n">§5</span><span>Quiz d&#39;esame</span></a></li>
+      </ol>
+    </details>
+  </nav>
+
+  <main id="contenuto" class="foglio">
+    <header>
+<!-- VICINE:INIZIO (generato da strumenti/genera_materie.py) -->
+<nav class="vicine" aria-label="Riassunti vicini">
+  <a class="vicina prec" href="riassunto_settimana_10.html" rel="prev" title="Settimana 10: matrici in laboratorio, ricorsione, ricerca binaria"><span class="dir">← Riassunto precedente</span><span class="vt">Settimana 10: matrici in laboratorio, ricorsione, ricerca binaria</span></a>
+</nav>
+<!-- VICINE:FINE -->
+      <nav class="crumbs" aria-label="Percorso"><a href="../../index.html">Appunti</a> › <a href="index.html">Programmazione I</a> › Riassunto settimanale</nav>
+      <p class="eyebrow">Riassunto settimanale · Programmazione I · Canale B · 07/12 – 11/12/2026</p>
+      <h1>Settimana 11: ricorsione in laboratorio e correttezza</h1>
+      <p class="lede">Una settimana corta, con la festa dell&#39;8 dicembre. In laboratorio la ricorsione diventa un mestiere: quattro schemi da riconoscere. A lezione si passa dal far funzionare il codice al dire perché è giusto, con le asserzioni e gli invarianti.</p>
+      <dl class="meta"><div><dt>Lezioni</dt><dd><a href="Lab09_ricorsione_1.html">Lab09</a> lun 07/12 (turno B2) · <a href="12A_correttezza.html">12A</a> mer 09/12</dd></div><div><dt>Tempo di ripasso</dt><dd>40 minuti</dd></div></dl>
+      <ul class="legend" aria-label="Legenda dei riquadri">
+        <li class="l-def"><i></i>Definizione o risultato da sapere</li>
+        <li class="l-trap"><i></i>Trappola / errore tipico</li>
+        <li class="l-exam"><i></i>Conta all'esame</li>
+        <li class="l-extra"><i></i>Oltre le slide</li>
+        <li class="l-ricorda"><i></i>Da ricordare</li>
+      </ul>
+    </header>
+
+<section class="tldr" id="in-breve" aria-labelledby="tldr-title" style="--h:600px">
+<h2 id="tldr-title">La settimana in 6 punti</h2>
+<ul>
+<li>Una ricorsione su un array è un «per ogni» o un «esiste» scritto senza ciclo: caso base sull&#39;intervallo vuoto, poi l&#39;elemento corrente combinato con la chiamata sul resto.</li>
+<li><strong>«Per ogni»</strong>: caso base <code>true</code>, passo con <code>&amp;&amp;</code>. <strong>«Esiste»</strong>: caso base <code>false</code>, passo con <code>||</code>. Il cortocircuito ferma le chiamate appena la risposta è decisa.</li>
+<li>Sulle <strong>stringhe</strong> il puntatore fa da indice: caso base <code>*pStr == '\0'</code>, si ricorre su <code>pStr + 1</code>. Sugli <strong>array</strong> serve un indice in più e una funzione <strong>involucro</strong> che lo fa partire da 0.</li>
+<li>Un programma è <strong>corretto</strong> se rispetta la specifica per tutti gli input ammessi. Il ragionamento si scrive con <code>assert</code>: precondizione, invariante, postcondizione.</li>
+<li>L&#39;invariante di una scansione parla del <strong>prefisso</strong> <code>[0, i)</code>, gli elementi già guardati. Con una sentinella gli invarianti sono due, scritti come implicazioni.</li>
+<li>La <strong>postcondizione</strong> si ricava: invariante più condizione del ciclo falsa.</li>
+</ul>
+</section>
+
+<div class="box neutro"><p class="box-label"><span>Nota · Le lezioni della settimana</span></p><p>Nel canale B: lunedì 07/12 il laboratorio 09 per il turno B2 (il turno B1 lo fa martedì 15/12, perché l&#39;8 era festa) e mercoledì 09/12 la lezione 12A. Le date vengono dal Moodle del corso e dal calendario; il codice del laboratorio è quello del 2025/26.</p>
+</div>
+
+
+<section id="lab09-ricorsione-parte-1-lun-07-12" aria-labelledby="h-lab09-ricorsione-parte-1-lun-07-12" style="--h:1550px">
+<div class="sec-head"><span class="sec-num">§1</span><h2 id="h-lab09-ricorsione-parte-1-lun-07-12">Lab09 · Ricorsione, parte 1 (lun 07/12)</h2></div>
+<p>Il laboratorio mette in pratica la ricorsione delle lezioni 10A e 10B su numeri, stringhe e array. Le regole d&#39;esame restano: niente cicli nelle funzioni ricorsive, una sola <code>return</code> in quelle iterative.</p>
+<p><strong>«Per ogni» su un array</strong>, con l&#39;indice che sale e l&#39;involucro:</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// tutti gli elementi da i in poi sono pari?</span>
+<span class="kw">bool</span> tuttiPariR(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[], <span class="kw">size_t</span> i) {
+    <span class="kw">bool</span> ris;
+    <span class="kw">if</span> (i == aLen) {
+        ris = <span class="kw">true</span>;                                      <span class="cm">// caso base: intervallo vuoto</span>
+    } <span class="kw">else</span> {
+        ris = a[i] % 2 == 0 &amp;&amp; tuttiPariR(aLen, a, i + 1);
+    }
+    <span class="kw">return</span> ris;
+}
+
+<span class="cm">// involucro: fa partire la ricorsione da 0</span>
+<span class="kw">bool</span> tuttiPari(<span class="kw">size_t</span> aLen, <span class="kw">const</span> <span class="kw">int</span> a[]) {
+    <span class="kw">return</span> tuttiPariR(aLen, a, 0);
+}</code></pre>
+<p>Su <code>{2, 0, 10}</code> le chiamate sono 4, con <code>i</code> da 0 a 3, e il risultato è <code>true</code>. Su <code>{4, 8, 3, 6}</code> sono 3: all&#39;indice 2 il test <code>a[i] % 2 == 0</code> è falso, e <code>&amp;&amp;</code> non fa partire la chiamata successiva. Sull&#39;array vuoto il risultato è <code>true</code>.</p>
+<p>Per un «esiste» cambiano due cose: il caso base restituisce <code>false</code> e al posto di <code>&amp;&amp;</code> c&#39;è <code>||</code>.</p>
+<p><strong>Su una stringa</strong> non serve l&#39;indice: avanza il puntatore.</p>
+<pre class="code" data-lingua="c"><code><span class="cm">// quante volte compare c nella stringa</span>
+<span class="kw">size_t</span> contaR(<span class="kw">const</span> <span class="kw">char</span> *pStr, <span class="kw">char</span> c) {
+    <span class="kw">size_t</span> ris;
+    <span class="kw">if</span> (*pStr == <span class="str">'\0'</span>) {
+        ris = 0;
+    } <span class="kw">else</span> {
+        ris = contaR(pStr + 1, c);
+        <span class="kw">if</span> (*pStr == c) {
+            ris++;
+        }
+    }
+    <span class="kw">return</span> ris;
+}</code></pre>
+<p><code>contaR(&quot;banana&quot;, 'a')</code> restituisce 3. Il lavoro sull&#39;elemento corrente è fatto <strong>dopo</strong> la chiamata, al ritorno: per un conteggio l&#39;ordine non cambia il risultato, per una stampa sì.</p>
+<p><strong>Ricorsione aritmetica.</strong> Il massimo comun divisore con l&#39;algoritmo di Euclide: caso base quando il secondo numero è 0, altrimenti si richiama sulla coppia formata dal secondo numero e dal resto.</p>
+<pre class="code" data-lingua="c"><code><span class="kw">int</span> mcdR(<span class="kw">int</span> a, <span class="kw">int</span> b) {
+    <span class="kw">int</span> ris;
+    <span class="kw">if</span> (b == 0) {
+        ris = a;
+    } <span class="kw">else</span> {
+        ris = mcdR(b, a % b);
+    }
+    <span class="kw">return</span> ris;
+}</code></pre>
+<p><code>mcdR(84, 30)</code> passa per le coppie (84, 30), (30, 24), (24, 6), (6, 0) e restituisce 6. La versione <strong>estesa</strong>, nelle slide extra, risalendo calcola anche i due coefficienti di Bézout.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Scrivi il passo ricorsivo di <code>esisteNegativoR(aLen, a, i)</code>, che dice se c&#39;è un elemento negativo da <code>i</code> in poi. Qual è il caso base?</span></summary><div class="ans"><p>Caso base: <code>i == aLen</code>, risultato <code>false</code>. Passo: <code>ris = a[i] &lt; 0 || esisteNegativoR(aLen, a, i + 1);</code>.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>«Per ogni»: <code>true</code> e <code>&amp;&amp;</code>. «Esiste»: <code>false</code> e <code>||</code>.</li>
+<li>Stringhe: <code>*pStr == '\0'</code> e <code>pStr + 1</code>. Array: indice e involucro.</li>
+<li>Niente cicli nelle funzioni ricorsive.</li>
+</ul>
+</div>
+</section>
+
+<section id="12a-correttezza-mer-09-12" aria-labelledby="h-12a-correttezza-mer-09-12" style="--h:1870px">
+<div class="sec-head"><span class="sec-num">§2</span><h2 id="h-12a-correttezza-mer-09-12">12A · Correttezza (mer 09/12)</h2></div>
+<p>La lezione parte da un fatto: un programma può passare i test ed essere sbagliato. Una funzione che cerca il massimo partendo da 0 funziona con i numeri positivi e sbaglia su <code>{-5, -2, -9}</code>, dove restituisce 0.</p>
+<p><strong>Corretto</strong> vuol dire: rispetta la <strong>specifica</strong> per tutti gli input ammessi. Il ragionamento che lo garantisce si scrive con tre tipi di asserzioni.</p>
+<div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Quando vale</th><th>Esempio</th></tr></thead><tbody><tr><td>precondizione</td><td>all&#39;ingresso della funzione</td><td><code>assert(aLen == 0 \|\| a != NULL);</code></td></tr>
+<tr><td>invariante</td><td>prima del ciclo e dopo ogni giro</td><td><code>s</code> è la somma del prefisso</td></tr>
+<tr><td>postcondizione</td><td>all&#39;uscita</td><td><code>s</code> è la somma di tutto l&#39;array</td></tr></tbody></table></div>
+<p><strong>La notazione.</strong> Per parlare di tutti gli elementi le slide usano formule che non sono C:</p>
+<div class="table-wrap"><table><thead><tr><th>Formula</th><th>Vuol dire</th></tr></thead><tbody><tr><td><code>∀ j∈[0,i) : a[j] != key</code></td><td>nessuno dei primi <code>i</code> elementi è <code>key</code></td></tr>
+<tr><td><code>∃ j∈[0,n) : a[j] == key</code></td><td>almeno uno dei primi <code>n</code> elementi è <code>key</code></td></tr>
+<tr><td><code>Σ j∈[0,i) : a[j]</code></td><td>la somma dei primi <code>i</code> elementi</td></tr></tbody></table></div>
+<p>L&#39;intervallo <code>[0, i)</code> esclude <code>i</code>. Su un intervallo vuoto il «per ogni» è vero, l&#39;«esiste» è falso e la somma è 0. L&#39;implicazione <code>p → q</code> in C si scrive <code>!p || q</code>.</p>
+<p><strong>L&#39;invariante sul prefisso.</strong> Nel ciclo della somma, con <code>s = 0</code> e <code>i = 0</code> all&#39;inizio e <code>s += a[i]; i++;</code> nel corpo, l&#39;invariante è <code>s == Σ j∈[0,i) : a[j]</code>. Sull&#39;array <code>{4, -1, 7, 2}</code> i valori di <code>s</code> all&#39;inizio di ogni giro sono 0, 4, 3, 10, e all&#39;uscita 12: ogni volta la somma degli elementi già guardati.</p>
+<p><strong>Con la sentinella</strong>, come nella ricerca che si ferma appena trova <code>key</code>, gli invarianti sono due:</p>
+<pre class="code" data-lingua="text"><code>!found → ∀ j∈[0,i) : a[j] != key
+ found → i &lt; aLen &amp;&amp; a[i] == key &amp;&amp; ∀ j∈[0,i) : a[j] != key</code></pre>
+<p>Il primo vale mentre si cerca, il secondo dal momento in cui si trova. L&#39;ipotesi dell&#39;invariante utile è sempre lo stato in cui il ciclo <strong>continua</strong>.</p>
+<p><strong>La postcondizione</strong> si ricava dall&#39;invariante e dalla condizione del ciclo falsa. Per la somma: <code>i == aLen</code>, quindi <code>s</code> è la somma di <code>[0, aLen)</code>. Per la ricerca la condizione <code>i &lt; aLen &amp;&amp; !found</code> è falsa in due modi, e la postcondizione ha due rami:</p>
+<pre class="code" data-lingua="text"><code>(found &amp;&amp; i &lt; aLen &amp;&amp; a[i] == key) || (!found &amp;&amp; i == aLen)</code></pre>
+<p>È lo schema delle <strong>triple di Hoare</strong>, <code>{P} C {Q}</code>: se la precondizione vale e il programma termina, dopo vale la postcondizione.</p>
+<div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Un ciclo <code>while (i &lt; aLen &amp;&amp; allPos)</code> mette <code>allPos</code> a <code>false</code> appena trova un elemento non positivo. Qual è l&#39;invariante?</span></summary><div class="ans"><p><code>allPos → ∀ j∈[0,i) : a[j] &gt; 0</code>: finché <code>allPos</code> è vero, gli elementi già guardati sono tutti positivi. È uno degli esercizi delle slide.</p>
+</div></details></div></div>
+<div class="box ricorda"><p class="box-label"><span>Da ricordare</span></p><ul>
+<li>Precondizione prima, invariante a ogni giro, postcondizione dopo.</li>
+<li>L&#39;invariante parla del prefisso <code>[0, i)</code>.</li>
+<li>Postcondizione = invariante + condizione del ciclo falsa.</li>
+</ul>
+</div>
+</section>
+
+<section id="esame" aria-labelledby="h-esame" style="--h:490px">
+<div class="sec-head"><span class="sec-num">§3</span><h2 id="h-esame">Verso l&#39;esame</h2><span class="slides">esame</span></div>
+<ul>
+<li><strong>Funzione ricorsiva al PC</strong>: il testo impone il tipo di ricorsione. Prima il caso base, poi che cosa si fa con l&#39;elemento corrente, poi su che cosa si richiama. Se serve un indice, serve anche l&#39;involucro.</li>
+<li><strong>Correttezza</strong>: le slide della 12A chiudono con dodici domande a scelta, tutte «quale formula per <code>INV</code>, <code>PRECOND</code> o <code>POSTCOND</code>». Si guarda dove sta l&#39;asserzione (dentro il ciclo: <code>[0, i)</code>; dopo: <code>[0, aLen)</code>), poi il quantificatore, poi il verso dell&#39;implicazione.</li>
+<li>Negli appelli degli anni scorsi c&#39;era anche il ragionamento all&#39;indietro dalla postcondizione alla precondizione, che in queste slide non c&#39;è.</li>
+<li><strong>Stato della memoria</strong>: con una funzione ricorsiva va disegnato un frame per ogni chiamata aperta.</li>
+</ul>
+</section>
+
+<section id="domande" aria-labelledby="h-domande" style="--h:500px">
+<div class="sec-head"><span class="sec-num">§4</span><h2 id="h-domande">Domande di ripasso</h2><span class="slides">autoverifica</span></div>
+<div class="toolbar"><p>Rispondi a voce alta o per iscritto, poi apri la risposta.</p><button type="button" class="btn qa-toggle">Mostra tutte le risposte</button></div>
+<div class="qa-list"><details class="qa"><summary><span>Come si scrive un «per ogni» ricorsivo su un array?</span></summary><div class="ans"><p>Caso base sull&#39;intervallo vuoto, con risultato <code>true</code>; passo: la condizione sull&#39;elemento corrente, in <code>&amp;&amp;</code> con la chiamata sul resto.</p>
+</div></details>
+<details class="qa"><summary><span>A che cosa serve la funzione involucro?</span></summary><div class="ans"><p>A nascondere i parametri in più della funzione ricorsiva, come l&#39;indice di partenza, dandole i valori iniziali.</p>
+</div></details>
+<details class="qa"><summary><span>Che cosa vuol dire che un programma è corretto?</span></summary><div class="ans"><p>Che rispetta la sua specifica per tutti gli input ammissibili.</p>
+</div></details>
+<details class="qa"><summary><span>Perché l&#39;invariante di una scansione usa <code>[0, i)</code>?</span></summary><div class="ans"><p>Perché all&#39;inizio del corpo del ciclo sono stati guardati gli elementi da 0 a <code>i - 1</code>; <code>a[i]</code> non ancora.</p>
+</div></details>
+<details class="qa"><summary><span>Come si ricava la postcondizione di un ciclo?</span></summary><div class="ans"><p>Mettendo insieme l&#39;invariante e la negazione della condizione del ciclo, un ramo per ogni modo di uscire.</p>
+</div></details></div>
+</section>
+
+<section id="quiz" aria-labelledby="h-quiz" style="--h:2870px">
+<div class="sec-head"><span class="sec-num">§5</span><h2 id="h-quiz">Quiz d&#39;esame</h2><span class="slides">come all'esame</span></div>
+<p>L&#39;esame di Programmazione I ha esercizi al PC e domande a scelta sulla correttezza. Le prime quattro domande sono <strong>esercizi delle slide della 12A</strong> (pagine 54, 56, 58 e 59, con la soluzione di pagina 63), che nella lezione non sono nel quiz. Le altre tre sono <strong>sul modello</strong> degli esercizi sulla ricorsione, con il codice di questo riassunto: l&#39;ho compilato con gcc 16.1 e <code>-Wall -Werror</code> ed eseguito.</p>
+<div class="quiz" id="quiz-1"><ol class="q-lista"><li class="q" data-tipo="singola"><div class="q-testo">Slide 54 della 12A. <code>while (i &lt; aLen &amp;&amp; ordinato) { assert(INV); if (a[i-1] &gt; a[i]) { ordinato = false; } else { i++; } }</code>, con <code>ordinato = true</code> e <code>i = 1</code> all&#39;inizio. Quale <code>INV</code> dice che, finché <code>ordinato</code> è vero, le coppie contigue già viste sono in ordine non decrescente?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∀ j∈[0,aLen) : a[j-1] ≤ a[j]</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!ordinato → ∀ j∈[1,i) : a[j-1] &gt; a[j]</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>ordinato → ∃ j∈[1,i) : a[j-1] ≤ a[j]</code></span></label><label class="opz"><input type="radio" name="q1-0" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>ordinato → ∀ j∈[1,i) : a[j-1] ≤ a[j]</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>L&#39;ipotesi è lo stato in cui il ciclo continua, <code>ordinato</code>, e «tutte le coppie» è un «per ogni» sul prefisso <code>[1, i)</code>. Con <code>∃</code> basterebbe una coppia in ordine, ed è falsa sul prefisso vuoto. La formula con <code>!ordinato</code> dice che tutte le coppie viste sono fuori posto. Quella su <code>[0, aLen)</code> parla di tutto l&#39;array e con <code>j = 0</code> legge <code>a[-1]</code>.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 56 della 12A. <code>while (i &lt; aLen &amp;&amp; !existsZero) { assert(INV); if (a[i] == 0) { existsZero = true; } else { i++; } }</code>. Quale <code>INV</code> dice che, finché <code>existsZero</code> è falso, nessun elemento del prefisso è zero?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>existsZero → ∃ j∈[0,i) : a[j] == 0</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!existsZero → ∀ j∈[0,i) : a[j] != 0</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>!existsZero → ∃ j∈[0,i) : a[j] != 0</code></span></label><label class="opz"><input type="radio" name="q1-1" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>existsZero &amp;&amp; a[i] == 0</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>«Nessuno è zero» è un «per ogni» con <code>!=</code>, sotto l&#39;ipotesi <code>!existsZero</code>. La formula con ipotesi <code>existsZero</code> è falsa quando lo zero viene trovato: lo zero è in <code>a[i]</code>, non nel prefisso <code>[0, i)</code>. Con <code>∃</code> e <code>!=</code> basterebbe un solo elemento diverso da zero. <code>existsZero &amp;&amp; a[i] == 0</code> è falsa per tutto il tempo in cui si cerca.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 58 della 12A. Un ciclo <code>while (i &lt; aLen)</code> aumenta <code>count</code> quando <code>a[i] % 2 == 0</code>, e poi fa <code>i++</code>. Quale invariante dice che <code>count</code> è il numero di elementi pari nel prefisso già visitato?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>∀ j∈[0,i) : a[j] % 2 == 0</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>count == |{ j∈[0,i] : a[j] % 2 == 0 }|</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>count == Σ j∈[0,i) : a[j]</code></span></label><label class="opz"><input type="radio" name="q1-2" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>count == |{ j∈[0,i) : a[j] % 2 == 0 }|</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Le due barre contano gli indici del prefisso <code>[0, i)</code> che rispettano la condizione. Con <code>[0, i]</code> si conta anche <code>a[i]</code>, che all&#39;inizio del corpo non è stato ancora guardato. La sommatoria somma gli elementi invece di contarli. Il «per ogni» dice che sono tutti pari, e non nomina <code>count</code>.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Slide 59 della 12A. Dopo <code>for (i = 0; i &lt; aLen; i++) { s += a[i]; }</code>, con <code>s = 0</code> all&#39;inizio, quale postcondizione dice che <code>s</code> è la somma di tutti gli elementi?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-3" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(i == aLen) &amp;&amp; (s == Σ j∈[0,aLen) : a[j])</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(i == aLen) → s == a[aLen-1]</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>(s == Σ j∈[1,aLen) : a[j]) &amp;&amp; (i &lt; aLen)</code></span></label><label class="opz"><input type="radio" name="q1-3" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>s == Σ j∈[0,i) : a[i]</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>All&#39;uscita <code>i</code> vale <code>aLen</code> e l&#39;invariante dà la somma di <code>[0, aLen)</code>. La formula con <code>a[aLen-1]</code> dice che <code>s</code> è l&#39;elemento in fondo all&#39;array. Quella con <code>[1, aLen)</code> salta <code>a[0]</code> e chiede <code>i &lt; aLen</code>, falso all&#39;uscita. La formula con <code>a[i]</code> dentro la sommatoria somma <code>i</code> volte lo stesso elemento, e all&#39;uscita <code>i</code> è fuori dall&#39;array.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della ricorsione su array. Quante volte viene chiamata <code>tuttiPariR</code> in tutto, involucro escluso, per <code>tuttiPari</code> sull&#39;array <code>{4, 8, 3, 6}</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">5</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">3</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">1</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">4</span></label><label class="opz"><input type="radio" name="q1-4" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">2</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Con <code>i</code> uguale a 0, 1 e 2. All&#39;indice 2 il test <code>a[i] % 2 == 0</code> è falso e <code>&amp;&amp;</code> non fa partire la chiamata con <code>i</code> uguale a 3. 5 sarebbero le chiamate su un array di quattro elementi tutti pari, 4 quelle di chi dimentica il cortocircuito ma non conta il caso base.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della ricorsione su stringhe. Che cosa stampa <code>stampaR(&quot;ciao&quot;)</code>, se <code>stampaR</code> è: <code>if (*pStr != '\0') { stampaR(pStr + 1); printf(&quot;%c&quot;, *pStr); }</code>?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>o</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>c</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">Niente: il caso base non stampa</span></label><label class="opz"><input type="radio" name="q1-5" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>ciao</code></span></label><label class="opz"><input type="radio" name="q1-5" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo"><code>oaic</code></span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>La <code>printf</code> sta dopo la chiamata ricorsiva: ogni carattere viene stampato al ritorno, quindi la <code>o</code> in fondo alla stringa esce per prima. Con la <code>printf</code> prima della chiamata stamperebbe <code>ciao</code>. Il caso base non stampa, ma le quattro chiamate precedenti sì.</div></li>
+<li class="q" data-tipo="singola"><div class="q-testo">Sul modello della ricorsione aritmetica. Quante chiamate fa in tutto <code>mcdR(84, 30)</code>, compresa la prima, e che cosa restituisce?</div><div class="q-opzioni"><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">4 chiamate, restituisce 0</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">5 chiamate, restituisce 2</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">2 chiamate, restituisce 24</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="0"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">3 chiamate, restituisce 6</span></label><label class="opz"><input type="radio" name="q1-6" data-ok="1"><span class="opz-segno" aria-hidden="true"></span><span class="opz-testo">4 chiamate, restituisce 6</span></label></div><div class="q-azioni"><button type="button" class="btn q-verifica">Verifica</button><span class="q-esito" aria-live="polite"></span></div><div class="q-spiega" hidden>Le coppie sono (84, 30), (30, 24), (24, 6) e (6, 0): quattro chiamate, e quella con la coppia (6, 0) restituisce 6. Chi non conta la chiamata del caso base ne trova 3. Lo 0 è il secondo numero della coppia finale, non il risultato.</div></li></ol></div>
+</section>
+
+    <footer class="sources">
+      <h2>Fonti e note</h2>
+<ul>
+<li>Gli appunti del laboratorio <a href="Lab09_ricorsione_1.html">Lab09</a> e della lezione <a href="12A_correttezza.html">12A</a>, scritti sulle slide del canale B di Programmazione I (prof. Elvio Amparore, A.A. 2026/27).</li>
+<li>Le prime quattro domande del quiz sono gli esercizi delle pagine 54, 56, 58 e 59 delle slide «Correttezza», con le soluzioni di pagina 63.</li>
+<li>Il codice (<code>tuttiPariR</code>, <code>contaR</code>, <code>mcdR</code>, <code>stampaR</code>) è mio, compilato con gcc 16.1 (<code>-Wall -Werror</code>) ed eseguito: uscite e numero di chiamate sono quelli stampati dal programma.</li>
+</ul>
+
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+    </footer>
+  </main>
+</div>
+<!-- PIEDE:INIZIO (generato da strumenti/genera_materie.py) -->
+<footer class="piede">
+  <div class="piede-in">
+    <div>
+      <h2>Appunti di Informatica</h2>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
+    </div>
+    <div>
+      <h2>Il sito</h2>
+      <ul>
+        <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Progetto</h2>
+      <ul>
+        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
+        <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
+      </ul>
+    </div>
+    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+  </div>
+</footer>
+<script src="../../assets/js/appunti.js" defer></script>
+<script src="../../assets/js/studio.js" defer></script>
+<!-- PIEDE:FINE -->
+<script src="../../assets/js/lezione.js" defer></script>
+</body>
+</html>

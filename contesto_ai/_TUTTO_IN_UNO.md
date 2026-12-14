@@ -29814,6 +29814,268 @@ D: Sul modello della correttezza. Quanti giri fa al massimo il ciclo di `lowerBo
 
 ---
 
+<!-- FILE: contesto_ai/PROG1/riassunti/settimana_11.md -->
+> File: `contesto_ai/PROG1/riassunti/settimana_11.md`
+
+```yaml
+corso: PROG1
+lezione: S11
+tipo: riassunto
+titolo: "Settimana 11: ricorsione in laboratorio e correttezza"
+data: 2026-12-09
+docenti: Elvio Amparore
+simboli_logici: quantificatori
+sopratitolo: Riassunto settimanale · Programmazione I · Canale B · 07/12 – 11/12/2026
+descrizione: >-
+  Riassunto della settimana 11 di Programmazione I (canale B): il laboratorio 09 sulla ricorsione (numeri, stringhe,
+  array, «per ogni» ed «esiste») e la lezione 12A sulla correttezza, con precondizioni, invarianti e postcondizioni
+  scritte con assert.
+lede: >-
+  Una settimana corta, con la festa dell'8 dicembre. In laboratorio la ricorsione diventa un mestiere: quattro
+  schemi da riconoscere. A lezione si passa dal far funzionare il codice al dire perché è giusto, con le asserzioni
+  e gli invarianti.
+materiale: slide
+scheda:
+  Lezioni: "[Lab09](Lab09_ricorsione_1.html) lun 07/12 (turno B2) · [12A](12A_correttezza.html) mer 09/12"
+  Tempo di ripasso: 40 minuti
+fonte: >-
+  Gli appunti del laboratorio 09 e della lezione 12A di Programmazione I (canale B), scritti sulle slide di
+  E. G. Amparore
+appunti_html: appunti/PROG1/riassunto_settimana_11.html
+genera_html: true
+```
+
+## In breve
+
+- Una ricorsione su un array è un «per ogni» o un «esiste» scritto senza ciclo: caso base sull'intervallo vuoto, poi l'elemento corrente combinato con la chiamata sul resto.
+- **«Per ogni»**: caso base `true`, passo con `&&`. **«Esiste»**: caso base `false`, passo con `||`. Il cortocircuito ferma le chiamate appena la risposta è decisa.
+- Sulle **stringhe** il puntatore fa da indice: caso base `*pStr == '\0'`, si ricorre su `pStr + 1`. Sugli **array** serve un indice in più e una funzione **involucro** che lo fa partire da 0.
+- Un programma è **corretto** se rispetta la specifica per tutti gli input ammessi. Il ragionamento si scrive con `assert`: precondizione, invariante, postcondizione.
+- L'invariante di una scansione parla del **prefisso** `[0, i)`, gli elementi già guardati. Con una sentinella gli invarianti sono due, scritti come implicazioni.
+- La **postcondizione** si ricava: invariante più condizione del ciclo falsa.
+
+> [!NOTA] Le lezioni della settimana
+> Nel canale B: lunedì 07/12 il laboratorio 09 per il turno B2 (il turno B1 lo fa martedì 15/12, perché l'8 era festa) e mercoledì 09/12 la lezione 12A. Le date vengono dal Moodle del corso e dal calendario; il codice del laboratorio è quello del 2025/26.
+
+## Lab09 · Ricorsione, parte 1 (lun 07/12)
+
+Il laboratorio mette in pratica la ricorsione delle lezioni 10A e 10B su numeri, stringhe e array. Le regole d'esame restano: niente cicli nelle funzioni ricorsive, una sola `return` in quelle iterative.
+
+**«Per ogni» su un array**, con l'indice che sale e l'involucro:
+
+```c
+// tutti gli elementi da i in poi sono pari?
+bool tuttiPariR(size_t aLen, const int a[], size_t i) {
+    bool ris;
+    if (i == aLen) {
+        ris = true;                                      // caso base: intervallo vuoto
+    } else {
+        ris = a[i] % 2 == 0 && tuttiPariR(aLen, a, i + 1);
+    }
+    return ris;
+}
+
+// involucro: fa partire la ricorsione da 0
+bool tuttiPari(size_t aLen, const int a[]) {
+    return tuttiPariR(aLen, a, 0);
+}
+```
+
+Su `{2, 0, 10}` le chiamate sono 4, con `i` da 0 a 3, e il risultato è `true`. Su `{4, 8, 3, 6}` sono 3: all'indice 2 il test `a[i] % 2 == 0` è falso, e `&&` non fa partire la chiamata successiva. Sull'array vuoto il risultato è `true`.
+
+Per un «esiste» cambiano due cose: il caso base restituisce `false` e al posto di `&&` c'è `||`.
+
+**Su una stringa** non serve l'indice: avanza il puntatore.
+
+```c
+// quante volte compare c nella stringa
+size_t contaR(const char *pStr, char c) {
+    size_t ris;
+    if (*pStr == '\0') {
+        ris = 0;
+    } else {
+        ris = contaR(pStr + 1, c);
+        if (*pStr == c) {
+            ris++;
+        }
+    }
+    return ris;
+}
+```
+
+`contaR("banana", 'a')` restituisce 3. Il lavoro sull'elemento corrente è fatto **dopo** la chiamata, al ritorno: per un conteggio l'ordine non cambia il risultato, per una stampa sì.
+
+**Ricorsione aritmetica.** Il massimo comun divisore con l'algoritmo di Euclide: caso base quando il secondo numero è 0, altrimenti si richiama sulla coppia formata dal secondo numero e dal resto.
+
+```c
+int mcdR(int a, int b) {
+    int ris;
+    if (b == 0) {
+        ris = a;
+    } else {
+        ris = mcdR(b, a % b);
+    }
+    return ris;
+}
+```
+
+`mcdR(84, 30)` passa per le coppie (84, 30), (30, 24), (24, 6), (6, 0) e restituisce 6. La versione **estesa**, nelle slide extra, risalendo calcola anche i due coefficienti di Bézout.
+
+::: prova Scrivi il passo ricorsivo di `esisteNegativoR(aLen, a, i)`, che dice se c'è un elemento negativo da `i` in poi. Qual è il caso base?
+Caso base: `i == aLen`, risultato `false`. Passo: `ris = a[i] < 0 || esisteNegativoR(aLen, a, i + 1);`.
+:::
+
+> [!RICORDA]
+> - «Per ogni»: `true` e `&&`. «Esiste»: `false` e `||`.
+> - Stringhe: `*pStr == '\0'` e `pStr + 1`. Array: indice e involucro.
+> - Niente cicli nelle funzioni ricorsive.
+
+## 12A · Correttezza (mer 09/12)
+
+La lezione parte da un fatto: un programma può passare i test ed essere sbagliato. Una funzione che cerca il massimo partendo da 0 funziona con i numeri positivi e sbaglia su `{-5, -2, -9}`, dove restituisce 0.
+
+**Corretto** vuol dire: rispetta la **specifica** per tutti gli input ammessi. Il ragionamento che lo garantisce si scrive con tre tipi di asserzioni.
+
+| Tipo | Quando vale | Esempio |
+|---|---|---|
+| precondizione | all'ingresso della funzione | `assert(aLen == 0 \|\| a != NULL);` |
+| invariante | prima del ciclo e dopo ogni giro | `s` è la somma del prefisso |
+| postcondizione | all'uscita | `s` è la somma di tutto l'array |
+
+**La notazione.** Per parlare di tutti gli elementi le slide usano formule che non sono C:
+
+| Formula | Vuol dire |
+|---|---|
+| `∀ j∈[0,i) : a[j] != key` | nessuno dei primi `i` elementi è `key` |
+| `∃ j∈[0,n) : a[j] == key` | almeno uno dei primi `n` elementi è `key` |
+| `Σ j∈[0,i) : a[j]` | la somma dei primi `i` elementi |
+
+L'intervallo `[0, i)` esclude `i`. Su un intervallo vuoto il «per ogni» è vero, l'«esiste» è falso e la somma è 0. L'implicazione `p → q` in C si scrive `!p || q`.
+
+**L'invariante sul prefisso.** Nel ciclo della somma, con `s = 0` e `i = 0` all'inizio e `s += a[i]; i++;` nel corpo, l'invariante è `s == Σ j∈[0,i) : a[j]`. Sull'array `{4, -1, 7, 2}` i valori di `s` all'inizio di ogni giro sono 0, 4, 3, 10, e all'uscita 12: ogni volta la somma degli elementi già guardati.
+
+**Con la sentinella**, come nella ricerca che si ferma appena trova `key`, gli invarianti sono due:
+
+```text
+!found → ∀ j∈[0,i) : a[j] != key
+ found → i < aLen && a[i] == key && ∀ j∈[0,i) : a[j] != key
+```
+
+Il primo vale mentre si cerca, il secondo dal momento in cui si trova. L'ipotesi dell'invariante utile è sempre lo stato in cui il ciclo **continua**.
+
+**La postcondizione** si ricava dall'invariante e dalla condizione del ciclo falsa. Per la somma: `i == aLen`, quindi `s` è la somma di `[0, aLen)`. Per la ricerca la condizione `i < aLen && !found` è falsa in due modi, e la postcondizione ha due rami:
+
+```text
+(found && i < aLen && a[i] == key) || (!found && i == aLen)
+```
+
+È lo schema delle **triple di Hoare**, `{P} C {Q}`: se la precondizione vale e il programma termina, dopo vale la postcondizione.
+
+::: prova Un ciclo `while (i < aLen && allPos)` mette `allPos` a `false` appena trova un elemento non positivo. Qual è l'invariante?
+`allPos → ∀ j∈[0,i) : a[j] > 0`: finché `allPos` è vero, gli elementi già guardati sono tutti positivi. È uno degli esercizi delle slide.
+:::
+
+> [!RICORDA]
+> - Precondizione prima, invariante a ogni giro, postcondizione dopo.
+> - L'invariante parla del prefisso `[0, i)`.
+> - Postcondizione = invariante + condizione del ciclo falsa.
+
+## Verso l'esame
+
+- **Funzione ricorsiva al PC**: il testo impone il tipo di ricorsione. Prima il caso base, poi che cosa si fa con l'elemento corrente, poi su che cosa si richiama. Se serve un indice, serve anche l'involucro.
+- **Correttezza**: le slide della 12A chiudono con dodici domande a scelta, tutte «quale formula per `INV`, `PRECOND` o `POSTCOND`». Si guarda dove sta l'asserzione (dentro il ciclo: `[0, i)`; dopo: `[0, aLen)`), poi il quantificatore, poi il verso dell'implicazione.
+- Negli appelli degli anni scorsi c'era anche il ragionamento all'indietro dalla postcondizione alla precondizione, che in queste slide non c'è.
+- **Stato della memoria**: con una funzione ricorsiva va disegnato un frame per ogni chiamata aperta.
+
+## Domande di ripasso
+
+::: domanda Come si scrive un «per ogni» ricorsivo su un array?
+Caso base sull'intervallo vuoto, con risultato `true`; passo: la condizione sull'elemento corrente, in `&&` con la chiamata sul resto.
+:::
+
+::: domanda A che cosa serve la funzione involucro?
+A nascondere i parametri in più della funzione ricorsiva, come l'indice di partenza, dandole i valori iniziali.
+:::
+
+::: domanda Che cosa vuol dire che un programma è corretto?
+Che rispetta la sua specifica per tutti gli input ammissibili.
+:::
+
+::: domanda Perché l'invariante di una scansione usa `[0, i)`?
+Perché all'inizio del corpo del ciclo sono stati guardati gli elementi da 0 a `i - 1`; `a[i]` non ancora.
+:::
+
+::: domanda Come si ricava la postcondizione di un ciclo?
+Mettendo insieme l'invariante e la negazione della condizione del ciclo, un ramo per ogni modo di uscire.
+:::
+
+## Quiz d'esame
+
+L'esame di Programmazione I ha esercizi al PC e domande a scelta sulla correttezza. Le prime quattro domande sono **esercizi delle slide della 12A** (pagine 54, 56, 58 e 59, con la soluzione di pagina 63), che nella lezione non sono nel quiz. Le altre tre sono **sul modello** degli esercizi sulla ricorsione, con il codice di questo riassunto: l'ho compilato con gcc 16.1 e `-Wall -Werror` ed eseguito.
+
+```quiz
+D: Slide 54 della 12A. `while (i < aLen && ordinato) { assert(INV); if (a[i-1] > a[i]) { ordinato = false; } else { i++; } }`, con `ordinato = true` e `i = 1` all'inizio. Quale `INV` dice che, finché `ordinato` è vero, le coppie contigue già viste sono in ordine non decrescente?
++ `ordinato → ∀ j∈[1,i) : a[j-1] ≤ a[j]`
+- `ordinato → ∃ j∈[1,i) : a[j-1] ≤ a[j]`
+- `!ordinato → ∀ j∈[1,i) : a[j-1] > a[j]`
+- `∀ j∈[0,aLen) : a[j-1] ≤ a[j]`
+= L'ipotesi è lo stato in cui il ciclo continua, `ordinato`, e «tutte le coppie» è un «per ogni» sul prefisso `[1, i)`. Con `∃` basterebbe una coppia in ordine, ed è falsa sul prefisso vuoto. La formula con `!ordinato` dice che tutte le coppie viste sono fuori posto. Quella su `[0, aLen)` parla di tutto l'array e con `j = 0` legge `a[-1]`.
+
+D: Slide 56 della 12A. `while (i < aLen && !existsZero) { assert(INV); if (a[i] == 0) { existsZero = true; } else { i++; } }`. Quale `INV` dice che, finché `existsZero` è falso, nessun elemento del prefisso è zero?
++ `!existsZero → ∀ j∈[0,i) : a[j] != 0`
+- `existsZero → ∃ j∈[0,i) : a[j] == 0`
+- `!existsZero → ∃ j∈[0,i) : a[j] != 0`
+- `existsZero && a[i] == 0`
+= «Nessuno è zero» è un «per ogni» con `!=`, sotto l'ipotesi `!existsZero`. La formula con ipotesi `existsZero` è falsa quando lo zero viene trovato: lo zero è in `a[i]`, non nel prefisso `[0, i)`. Con `∃` e `!=` basterebbe un solo elemento diverso da zero. `existsZero && a[i] == 0` è falsa per tutto il tempo in cui si cerca.
+
+D: Slide 58 della 12A. Un ciclo `while (i < aLen)` aumenta `count` quando `a[i] % 2 == 0`, e poi fa `i++`. Quale invariante dice che `count` è il numero di elementi pari nel prefisso già visitato?
++ `count == |{ j∈[0,i) : a[j] % 2 == 0 }|`
+- `count == |{ j∈[0,i] : a[j] % 2 == 0 }|`
+- `count == Σ j∈[0,i) : a[j]`
+- `∀ j∈[0,i) : a[j] % 2 == 0`
+= Le due barre contano gli indici del prefisso `[0, i)` che rispettano la condizione. Con `[0, i]` si conta anche `a[i]`, che all'inizio del corpo non è stato ancora guardato. La sommatoria somma gli elementi invece di contarli. Il «per ogni» dice che sono tutti pari, e non nomina `count`.
+
+D: Slide 59 della 12A. Dopo `for (i = 0; i < aLen; i++) { s += a[i]; }`, con `s = 0` all'inizio, quale postcondizione dice che `s` è la somma di tutti gli elementi?
++ `(i == aLen) && (s == Σ j∈[0,aLen) : a[j])`
+- `(i == aLen) → s == a[aLen-1]`
+- `(s == Σ j∈[1,aLen) : a[j]) && (i < aLen)`
+- `s == Σ j∈[0,i) : a[i]`
+= All'uscita `i` vale `aLen` e l'invariante dà la somma di `[0, aLen)`. La formula con `a[aLen-1]` dice che `s` è l'elemento in fondo all'array. Quella con `[1, aLen)` salta `a[0]` e chiede `i < aLen`, falso all'uscita. La formula con `a[i]` dentro la sommatoria somma `i` volte lo stesso elemento, e all'uscita `i` è fuori dall'array.
+
+D: Sul modello della ricorsione su array. Quante volte viene chiamata `tuttiPariR` in tutto, involucro escluso, per `tuttiPari` sull'array `{4, 8, 3, 6}`?
++ 3
+- 4
+- 5
+- 2
+- 1
+= Con `i` uguale a 0, 1 e 2. All'indice 2 il test `a[i] % 2 == 0` è falso e `&&` non fa partire la chiamata con `i` uguale a 3. 5 sarebbero le chiamate su un array di quattro elementi tutti pari, 4 quelle di chi dimentica il cortocircuito ma non conta il caso base.
+
+D: Sul modello della ricorsione su stringhe. Che cosa stampa `stampaR("ciao")`, se `stampaR` è: `if (*pStr != '\0') { stampaR(pStr + 1); printf("%c", *pStr); }`?
++ `oaic`
+- `ciao`
+- `c`
+- `o`
+- Niente: il caso base non stampa
+= La `printf` sta dopo la chiamata ricorsiva: ogni carattere viene stampato al ritorno, quindi la `o` in fondo alla stringa esce per prima. Con la `printf` prima della chiamata stamperebbe `ciao`. Il caso base non stampa, ma le quattro chiamate precedenti sì.
+
+D: Sul modello della ricorsione aritmetica. Quante chiamate fa in tutto `mcdR(84, 30)`, compresa la prima, e che cosa restituisce?
++ 4 chiamate, restituisce 6
+- 3 chiamate, restituisce 6
+- 4 chiamate, restituisce 0
+- 2 chiamate, restituisce 24
+- 5 chiamate, restituisce 2
+= Le coppie sono (84, 30), (30, 24), (24, 6) e (6, 0): quattro chiamate, e quella con la coppia (6, 0) restituisce 6. Chi non conta la chiamata del caso base ne trova 3. Lo 0 è il secondo numero della coppia finale, non il risultato.
+```
+
+## Fonti
+
+- Gli appunti del laboratorio [Lab09](Lab09_ricorsione_1.html) e della lezione [12A](12A_correttezza.html), scritti sulle slide del canale B di Programmazione I (prof. Elvio Amparore, A.A. 2026/27).
+- Le prime quattro domande del quiz sono gli esercizi delle pagine 54, 56, 58 e 59 delle slide «Correttezza», con le soluzioni di pagina 63.
+- Il codice (`tuttiPariR`, `contaR`, `mcdR`, `stampaR`) è mio, compilato con gcc 16.1 (`-Wall -Werror`) ed eseguito: uscite e numero di chiamate sono quelli stampati dal programma.
+
+
+---
+
 <!-- FILE: contesto_ai/FDA/corso.md -->
 > File: `contesto_ai/FDA/corso.md`
 
@@ -55829,6 +56091,235 @@ D: Con quali linee di controllo (`Ainvert`, `Bnegate`, `Operation`) l'ALU della 
 - Le lezioni complete: [26 · Mintermini, maxtermini e insiemi completi di porte](26_forme_normali_porte_complete.html), [27 · Semisommatore, sommatore completo e ALU a 1 bit](27_sommatori_alu.html), [28 · ALU: sottrazione, NOR, confronto e overflow](28_alu_sottrazione_confronto.html), con i disegni dei circuiti, gli esempi e gli esercizi.
 - Simulazione d'esame 2 del 2023/24, domande 3 e 8, dalla copia svolta a mano di uno studente.
 - I conti sono ricontrollati con un programma, su un modello dell'ALU a 4 bit.
+
+
+---
+
+<!-- FILE: contesto_ai/FDA/riassunti/settimana_11.md -->
+> File: `contesto_ai/FDA/riassunti/settimana_11.md`
+
+```yaml
+corso: FDA
+lezione: S11
+tipo: riassunto
+titolo: "Settimana 11: macchine a stati finiti, automi e grammatiche"
+data: 2026-12-11
+docenti: Stefano Berardi
+derivazioni: si
+sopratitolo: Riassunto settimanale · Fondamenti dell'Informatica · Canale B · 07/12 – 11/12/2026
+descrizione: >-
+  Riassunto della settimana 11 di Fondamenti dell'Informatica: circuiti sequenziali, macchine a stati finiti e
+  diagrammi di transizione, flip-flop SR, automi a stati finiti e stringhe accettate, linguaggi, grammatiche,
+  derivazioni e i tre tipi di grammatiche, con le domande delle simulazioni d'esame.
+lede: >-
+  Due lezioni sull'ultimo capitolo del programma. Una macchina a stati finiti legge simboli e ne emette altri,
+  ricordando solo lo stato in cui si trova; un automa è una macchina che alla fine dice sì o no; una grammatica
+  genera stringhe riscrivendo simboli. Nelle simulazioni d'esame ci sono due domande su questi argomenti.
+materiale: libro
+scheda:
+  Lezioni: "[29](29_circuiti_sequenziali_macchine_stati_finiti.html) gio 10/12 · [30](30_automi_linguaggi_grammatiche.html) ven 11/12"
+  Libro: Johnsonbaugh, Brookshear, Brylow, parte 2, §12.1–12.3
+  Tempo di ripasso: 40 minuti
+fonte: >-
+  Gli appunti delle lezioni 29 e 30 di Fondamenti dell'Informatica, scritti sul diario del docente e sulle risposte
+  ufficiali alle domande di ripasso del libro; simulazioni d'esame 1 e 2 del 2023/24
+appunti_html: appunti/FDA/riassunto_settimana_11.html
+genera_html: true
+```
+
+## In breve
+
+- Un circuito **sequenziale** ha un'uscita che dipende anche dalla storia passata. Quello che ricorda della storia è lo **stato**.
+- Una **macchina a stati finiti** ha simboli di ingresso, simboli di uscita, stati, uno stato iniziale e due regole: da ogni stato, con ogni simbolo, in che stato si va e che cosa si emette.
+- Si disegna con il **diagramma di transizione**: un cerchio per stato, una freccia `ingresso/uscita` per ogni coppia stato-simbolo. Per eseguirla si segue una freccia per simbolo.
+- Un **automa a stati finiti** non emette simboli: ha degli stati **accettanti**, e accetta una stringa se, dopo averla letta tutta, si trova in uno di quelli.
+- Una **grammatica** genera stringhe a partire da un simbolo iniziale, riscrivendo i simboli non terminali con le **produzioni**. Il suo linguaggio è l'insieme delle stringhe di soli terminali che si possono derivare.
+- Le grammatiche sono di tre tipi, dal più libero al più vincolato: dipendenti dal contesto, libere dal contesto, **regolari**.
+
+> [!NOTA] Le lezioni della settimana
+> Nel canale B: giovedì 10/12 la lezione 29 e venerdì 11/12 la lezione 30. Le ho scritte prima delle lezioni, sul diario che il docente ha pubblicato in anticipo: se in aula è andata diversamente, le aggiorno. Il libro Pearson non ce l'ho: le definizioni vengono dalle risposte ufficiali alle domande di ripasso.
+
+## 29 · Macchine a stati finiti (gio 10/12)
+
+I circuiti delle settimane scorse erano combinatori: l'uscita dipende solo dagli ingressi di quel momento. Un circuito **sequenziale** ha in più una memoria, e la sua uscita dipende anche da quello che è successo prima.
+
+**Il ritardo unitario** restituisce al tempo $t$ il bit ricevuto al tempo $t - 1$. Con un sommatore completo e un ritardo che conserva il riporto si costruisce il **sommatore seriale**, che somma due numeri una coppia di bit alla volta, partendo da destra: gli basta ricordare se c'è un riporto oppure no. Due stati.
+
+**La macchina a stati finiti** è il modello di questi circuiti. Come esempio, la macchina M della simulazione d'esame 1, con stato iniziale `B`:
+
+| Stato | con `a` | con `b` | con `c` |
+|---|---|---|---|
+| `A` | va in `B`, emette 1 | resta in `A`, emette 0 | va in `C`, emette 2 |
+| `B` | va in `A`, emette 2 | va in `D`, emette 0 | va in `D`, emette 0 |
+| `C` | va in `A`, emette 0 | resta in `C`, emette 1 | va in `D`, emette 2 |
+| `D` | resta in `D`, emette 2 | va in `C`, emette 2 | va in `A`, emette 0 |
+
+Ogni casella è una freccia del diagramma di transizione: con 4 stati e 3 simboli le frecce sono 12.
+
+**Eseguirla.** Con l'ingresso `aabbcca` si parte da `B` e si segue una freccia per simbolo:
+
+| Stato | `B` | `A` | `B` | `D` | `C` | `D` | `A` |
+|---|---|---|---|---|---|---|---|
+| Ingresso | `a` | `a` | `b` | `b` | `c` | `c` | `a` |
+| Uscita | 2 | 1 | 0 | 2 | 2 | 0 | 1 |
+
+L'uscita è `2102201`: lunga quanto l'ingresso.
+
+**«Può generare questo output?»** Qui l'ingresso non è dato: si cerca un percorso dallo stato iniziale le cui frecce emettono, in ordine, i simboli voluti. Se a un certo punto nessuna freccia emette il simbolo che serve, la risposta è no.
+
+**Il flip-flop SR** della [lezione 01](01_bit_porte_esadecimale.html) è una macchina con due stati, il bit ricordato. Gli ingressi sono coppie: `10` lo mette a 1, `01` lo mette a 0, `00` lo lascia com'è.
+
+::: prova Nella macchina M, qual è l'uscita con l'ingresso `cab`? In che stato finisce?
+Da `B` con `c`: emette 0 e va in `D`. Da `D` con `a`: emette 2 e resta in `D`. Da `D` con `b`: emette 2 e va in `C`. Uscita `022`, stato finale `C`.
+:::
+
+> [!RICORDA]
+> - Sequenziale: l'uscita dipende anche dallo stato, cioè dalla storia.
+> - Una freccia per ogni coppia stato-simbolo, con l'etichetta `ingresso/uscita`.
+> - L'uscita è lunga quanto l'ingresso. Si parte sempre dallo stato iniziale.
+
+## 30 · Automi, linguaggi e grammatiche (ven 11/12)
+
+Un automa a stati finiti è una macchina a stati finiti a cui interessa una cosa sola: dire sì o no a una stringa.
+
+**Automa.** Non ha simboli di uscita sulle frecce. Alcuni stati sono **accettanti**, disegnati con un doppio cerchio. Una stringa è **accettata** se, letta tutta dallo stato iniziale, porta in uno stato accettante. Conta solo lo stato **finale**: passare da uno stato accettante a metà strada non basta.
+
+L'automa della simulazione d'esame 2 ha stato iniziale $q_0$ e un solo stato accettante, $q_4$:
+
+| Stato | con 0 | con 1 |
+|---|---|---|
+| $q_0$ | $q_1$ | nessuna freccia |
+| $q_1$ | $q_2$ | nessuna freccia |
+| $q_2$ | $q_2$ | $q_3$ |
+| $q_3$ | $q_2$ | $q_4$ |
+| $q_4$ | $q_2$ | $q_4$ |
+
+Con `001011` il percorso è $q_0, q_1, q_2, q_3, q_2, q_3, q_4$: accettata. Con `001101` passa da $q_4$ al quarto simbolo, ma finisce in $q_3$: rifiutata. Dove manca la freccia la lettura si blocca e la stringa è rifiutata. Le stringhe accettate sono quelle che cominciano con `00` e finiscono con `11`.
+
+**Linguaggio.** Un linguaggio su un alfabeto è un insieme di stringhe. Quello delle stringhe accettate da un automa è il linguaggio **riconosciuto** dall'automa. Due automi sono **equivalenti** se riconoscono lo stesso linguaggio.
+
+**Grammatica.** Un altro modo di descrivere un linguaggio: invece di controllare le stringhe, le si genera. Servono simboli **non terminali** (da riscrivere), simboli **terminali** (quelli delle stringhe finali), un simbolo iniziale e le **produzioni**, cioè le regole di riscrittura. Una **derivazione** è una catena di riscritture. Con la grammatica $S \to \lambda \mid aSb \mid SS$, dove $\lambda$ è la stringa vuota:
+
+$$S \Rightarrow aSb \Rightarrow aaSbb \Rightarrow aabb$$
+
+Ogni produzione che aggiunge una `a` aggiunge anche una `b` più a destra: le stringhe generate hanno tante `a` quante `b`, cominciano con `a` e finiscono con `b`.
+
+**I tre tipi**, guardando la forma delle produzioni:
+
+| Tipo | Forma delle produzioni | Esempio |
+|---|---|---|
+| dipendente dal contesto | un non terminale si riscrive, ma solo se ha accanto certi simboli | $aAb \to acb$ |
+| libera dal contesto | a sinistra c'è un solo non terminale | $S \to aSb$ |
+| **regolare** | a destra un terminale, seguito al più da un non terminale; oppure la stringa vuota | $A \to bA$, $A \to a$ |
+
+Ogni grammatica regolare è anche libera dal contesto, e ogni libera dal contesto è anche dipendente dal contesto.
+
+::: prova La grammatica con le produzioni $S \to aS$ e $S \to b$ di che tipo è? Che stringhe genera?
+È regolare: a destra c'è un terminale, seguito al più da un non terminale. Genera `b`, `ab`, `aab`…: un numero qualsiasi di `a` seguito da una `b`.
+:::
+
+> [!RICORDA]
+> - Automa: accetta se lo stato **finale** è accettante.
+> - Grammatica: produzioni, derivazioni, linguaggio generato.
+> - Regolare: un terminale, poi al più un non terminale.
+
+## Verso l'esame
+
+- Nelle due simulazioni del 2023/24 c'è **una domanda sulla macchina o sull'automa** e **una sulla grammatica**, ognuna con più voci sì/no.
+- **Macchina**: scrivi la tabella dal disegno prima di rispondere, e controlla qual è lo stato iniziale. Partire dallo stato sbagliato è l'errore più comune.
+- **«Può generare l'output…»**: l'ingresso non c'è, va cercato. Per il no basta uno stato da cui il simbolo voluto non esce mai.
+- **Grammatica**: prima di provare le derivazioni, cerca di dire a parole che forma hanno le stringhe generate. Poi le voci si decidono in pochi secondi.
+- **«È un automa?»**: una macchina con tre simboli di uscita non lo è.
+
+## Domande di ripasso
+
+::: domanda Che differenza c'è tra un circuito combinatorio e uno sequenziale?
+Nel combinatorio l'uscita dipende solo dagli ingressi del momento; nel sequenziale anche dallo stato, cioè da quello che è successo prima.
+:::
+
+::: domanda Di che cosa è fatta una macchina a stati finiti?
+Simboli di ingresso, simboli di uscita, stati, uno stato iniziale, e per ogni coppia stato-simbolo lo stato successivo e il simbolo emesso.
+:::
+
+::: domanda Quando un automa accetta una stringa?
+Quando, letta tutta la stringa partendo dallo stato iniziale, si trova in uno stato accettante.
+:::
+
+::: domanda Che cos'è il linguaggio generato da una grammatica?
+L'insieme delle stringhe fatte di soli terminali che si derivano dal simbolo iniziale.
+:::
+
+::: domanda Come si riconosce una grammatica regolare?
+Ogni produzione ha a sinistra un solo non terminale, e a destra un terminale seguito al più da un non terminale, oppure la stringa vuota.
+:::
+
+## Quiz d'esame
+
+Le prime tre domande usano voci e stringhe vere delle simulazioni d'esame del 2023/24, diverse da quelle già usate nei quiz delle lezioni dove era possibile. Le altre quattro sono sul modello, con le stesse macchine: nelle simulazioni su questi argomenti non ci sono altre domande. Le risposte sono ricontrollate con un programma.
+
+```quiz
+D: Simulazione d'esame 1 del 2023/24. La macchina M della tabella qui sopra (stato iniziale `B`) può generare l'output `0001`?
++ Sì, con l'ingresso `bcba`
+- Sì, con l'ingresso `bbba`
+- No, perché da `B` non esce mai uno 0
+- No, perché dopo tre 0 non può uscire un 1
+- Sì, ma solo partendo dallo stato `A`
+= Da `B` con `b` si emette 0 e si va in `D`; da `D` con `c` si emette 0 e si va in `A`; da `A` con `b` si emette 0 e si resta in `A`; da `A` con `a` si emette 1. La più insidiosa è l'ingresso `bbba`: comincia bene, ma da `D` con `b` si emette 2. Da `B` escono due frecce con lo 0. Lo stato iniziale è `B` e non si sceglie.
+
+D: Simulazione d'esame 1 del 2023/24. Quale di queste stringhe, tutte dell'elenco della simulazione, è generata dalla grammatica $S \to \lambda \mid a \mid d \mid n \mid r \mid aSa \mid nSn \mid rSr$?
++ `naran`
+- `narra`
+- `rara`
+- `nanna`
+- `arna`
+= Le produzioni lunghe mettono la stessa lettera ai due lati: le stringhe generate si leggono uguali nei due versi. `naran` lo fa, con la derivazione $S \Rightarrow nSn \Rightarrow naSan \Rightarrow naran$. La più insidiosa è `nanna`: è fatta delle lettere giuste e sembra simmetrica, ma al contrario si legge `annan`. Le altre tre non sono palindrome.
+
+D: Simulazione d'esame 2 del 2023/24. Quale di queste stringhe è generata dalla grammatica $S \to \lambda \mid aSb \mid SS$? Le prime quattro sono dell'elenco della simulazione.
++ `abab`
+- `baba`
+- `abba`
+- `aaaa`
+- `aab`
+= $S \Rightarrow SS \Rightarrow aSbS \Rightarrow abS \Rightarrow abaSb \Rightarrow abab$. Le stringhe generate hanno tante `a` quante `b`, e ogni `b` ha una `a` che la precede. La più insidiosa è `abba`: ha due `a` e due `b`, ma finisce con `a`, e l'ultima `b` che si chiude deve stare in fondo. `baba` comincia con `b`. `aaaa` e `aab` non hanno lo stesso numero di `a` e di `b`.
+
+D: Sul modello della simulazione 1. Nella macchina M, qual è l'uscita con l'ingresso `cab`?
++ `022`
+- `020`
+- `200`
+- `0222`
+- `002`
+= Da `B` con `c`: 0, e si va in `D`. Da `D` con `a`: 2, e si resta in `D`. Da `D` con `b`: 2, e si va in `C`. La più insidiosa è `200`, che si ottiene partendo da `A` invece che dallo stato iniziale `B`. `0222` ha quattro simboli: l'uscita è sempre lunga quanto l'ingresso.
+
+D: Sul modello della simulazione 2. Quale di queste stringhe è accettata dall'automa della tabella qui sopra?
++ `0011`
+- `00110`
+- `0111`
+- `1100`
+- `00101`
+= `0011` porta in $q_1$, $q_2$, $q_3$, $q_4$, che è accettante. La più insidiosa è `00110`: passa da $q_4$, ma l'ultimo 0 la porta in $q_2$. `0111` si blocca al secondo simbolo, perché da $q_1$ non c'è la freccia con 1. `1100` si blocca subito. `00101` finisce in $q_3$.
+
+D: Sul modello delle simulazioni. Di che tipo è la grammatica con le produzioni $\sigma \to b\sigma$, $\sigma \to aA$, $\sigma \to b$, $A \to a\sigma$, $A \to bA$, $A \to a$?
++ Regolare
+- Libera dal contesto ma non regolare
+- Dipendente dal contesto ma non libera dal contesto
+- Non è una grammatica, perché ha due non terminali
+- Regolare, ma non libera dal contesto
+= In ogni produzione a sinistra c'è un solo non terminale e a destra un terminale, seguito al più da un non terminale: è regolare. La più insidiosa è «libera dal contesto ma non regolare»: libera dal contesto lo è, ma è anche regolare. Una grammatica regolare è sempre anche libera dal contesto.
+
+D: Sul modello della simulazione 1. Una macchina a stati finiti ha i simboli di uscita 0, 1 e 2. È un automa a stati finiti?
++ No: un automa dice solo sì o no, in base allo stato in cui arriva
+- Sì, se ha un solo stato iniziale
+- Sì, perché ogni macchina a stati finiti è un automa
+- No, perché un automa non ha stati
+- Sì, se il numero degli stati è finito
+= Un automa è una macchina di tipo particolare: l'unica informazione che dà è se lo stato di arrivo è accettante. La più insidiosa è «ogni macchina a stati finiti è un automa»: vale il contrario, ogni automa è una macchina a stati finiti. Avere uno stato iniziale e un numero finito di stati vale per tutte le macchine.
+```
+
+## Fonti
+
+- Gli appunti delle lezioni [29](29_circuiti_sequenziali_macchine_stati_finiti.html) e [30](30_automi_linguaggi_grammatiche.html), scritti sul diario del docente e sulle risposte ufficiali alle domande di ripasso dei §12.1–12.3 del libro (Johnsonbaugh, Brookshear, Brylow).
+- Simulazioni d'esame 1 e 2 del 2023/24, da copie svolte a mano: la macchina M e la grammatica delle palindrome sono della simulazione 1, l'automa e la grammatica $S \to \lambda \mid aSb \mid SS$ della simulazione 2. Le simulazioni 2026/27 non le ho.
+- Le risposte sono state ricontrollate con un programma che esegue la macchina e l'automa e genera le stringhe delle due grammatiche.
 
 
 ---
@@ -112420,6 +112911,475 @@ D: Sul modello dei problemi sulle classi resto. Qual è il periodo di $\bar 3$ n
 - Le lezioni complete: [D21 · Sottogruppi degli interi, laterali e teorema di Lagrange](D21_laterali_lagrange.html), [D22 · Conseguenze di Lagrange, Fermat, Eulero e omomorfismi](D22_fermat_eulero_omomorfismi.html), [D23 · Proprietà degli omomorfismi e nucleo](D23_omomorfismi_nucleo.html), con le dimostrazioni, gli esempi e gli esercizi.
 - A. Mori, *Lezioni di Matematica Discreta*, cap. 6, pp. 113–127, e cap. 7, pp. 145–149.
 - Quiz del 2021–25 (domanda 9 nelle sue versioni, e la domanda sul gruppo di ordine 24); appello del 10/09/2026 (problema 1, versioni B e C); appello del 14/01/2025 (problema 1, versione B): testi dal Moodle del corso 2025/26. Delle versioni B e C non ho la soluzione ufficiale: i conti sono miei, fatti con un programma.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/riassunti/settimana_11_AG.md -->
+> File: `contesto_ai/MDAG/riassunti/settimana_11_AG.md`
+
+```yaml
+corso: MDAG
+modulo: AG
+lezione: S11
+tipo: riassunto
+titolo: "Settimana 11 (AG): prodotti hermitiani e applicazioni autoaggiunte"
+data: 2026-12-10
+docenti: Reto Buzano e Marco Radeschi
+sopratitolo: Riassunto settimanale · Algebra lineare e Geometria · Canali A, B e C · 07/12 – 11/12/2026
+descrizione: >-
+  Riassunto della settimana 11 di Algebra lineare e Geometria: prodotto hermitiano sui vettori complessi, norma e
+  ortogonalità, matrici hermitiane, endomorfismi autoaggiunti e sottospazi invarianti, con cinque domande vere degli
+  appelli.
+lede: >-
+  Una lezione sola, ma con tre domande tipiche del quiz: quale formula è un prodotto hermitiano, quale matrice è
+  hermitiana, quale applicazione è autoaggiunta. Tutte e tre si risolvono guardando una matrice.
+materiale: dispense
+scheda:
+  Lezioni: "[L25](L25_teorema_spettrale_1.html) gio 10/12"
+  Dispense: Buzano e Radeschi, lezione 25, pp. 129–133
+  Tempo di ripasso: 30 minuti
+fonte: >-
+  Gli appunti della lezione L25 di Algebra lineare e Geometria, scritti sulle dispense 2026 di Buzano e Radeschi;
+  appelli del 24/01/2024, 08/02/2024, 10/07/2024, 16/01/2025 e 02/09/2025
+appunti_html: appunti/MDAG/riassunto_settimana_11_AG.html
+genera_html: true
+```
+
+## In breve
+
+- Con i vettori complessi il prodotto scalare va corretto: nel **prodotto hermitiano** il secondo vettore entra **coniugato**. Così il prodotto di un vettore con sé stesso è reale e positivo, e se ne può fare la radice.
+- Le regole cambiano in due punti: scambiando i vettori il risultato si coniuga, e un numero esce coniugato dal secondo posto.
+- Una **matrice hermitiana** ha la diagonale reale e i numeri a specchio coniugati. Se è fatta di numeri reali, è simmetrica.
+- Una formula è un prodotto hermitiano quando ha i coniugati sui numeri del secondo vettore e la sua matrice dei coefficienti è hermitiana.
+- Un'applicazione è **autoaggiunta** quando passa da un lato all'altro del prodotto. In una base ortonormale: matrice simmetrica nel caso reale, hermitiana nel caso complesso.
+- Per un'applicazione autoaggiunta, se un sottospazio è **invariante** lo è anche il suo perpendicolare.
+
+> [!NOTA] Le lezioni della settimana
+> Nel canale B c'è stata una sola ora di Algebra lineare, giovedì 10/12, con la L25 (dal calendario ufficiale; lunedì 07 e mercoledì 09 le ore erano di Matematica Discreta, martedì 08 era festa). Le dispense hanno una lezione per incontro; non ho controllato in aula che il ritmo sia rimasto quello.
+
+## L25 · Prodotto hermitiano e matrici hermitiane (gio 10/12)
+
+Con i vettori complessi il prodotto scalare di sempre non misura più le lunghezze, e va corretto.
+
+**Perché serve un prodotto nuovo.** Con il conto di sempre il vettore $(2i, 1)$ avrebbe una «lunghezza al quadrato» negativa: $(2i)^2 + 1 = -3$. Coniugando il secondo fattore viene $2i \cdot (-2i) + 1 = 5$, e la lunghezza è $\sqrt 5$.
+
+**Prodotto hermitiano euclideo** su $\C^2$:
+
+$$\langle x, y \rangle = x_1 \bar y_1 + x_2 \bar y_2$$
+
+Si coniugano i numeri del **secondo** vettore e si moltiplica posto per posto. Esempio: $\langle (1, i), (i, 1) \rangle = 1 \cdot (-i) + i \cdot 1 = 0$, quindi i due vettori sono ortogonali.
+
+**Le regole** (definizione 25.1 delle dispense), confrontate con quelle del prodotto scalare:
+
+| | Prodotto scalare reale | Prodotto hermitiano |
+|---|---|---|
+| Somma nel primo posto | si spezza | si spezza |
+| Numero nel primo posto | esce | esce |
+| Scambio dei due vettori | stesso risultato | risultato **coniugato** |
+| Numero nel secondo posto | esce | esce **coniugato** |
+| Vettore con sé stesso | reale | reale |
+
+È **definito positivo** se il prodotto di ogni vettore non nullo con sé stesso è positivo. Allora norma, ortogonalità, basi ortonormali e Gram–Schmidt funzionano come nella [L21](L21_prodotti_scalari_3.html), con il prodotto nuovo.
+
+**Matrici hermitiane.** Una matrice quadrata complessa è hermitiana quando la trasposta è uguale alla coniugata: ${}^t H = \bar H$.
+
+```grafico
+titolo: La diagonale fa da specchio. I numeri sulla diagonale sono reali; gli altri due sono uno il coniugato dell'altro
+assi: no
+griglia: no
+x: 0 6
+y: -0.5 4
+poligono: 1 0.4 5 0.4 5 3.6 1 3.6 | grigio | tenue
+segmento: 1 3.6 1.6 3.12 | ambra | tratteggio
+segmento: 2.4 2.48 3.6 1.52 | ambra | tratteggio
+segmento: 4.4 0.88 5 0.4 | ambra | tratteggio
+testo: 2 2.8 | ambra | $2$
+testo: 4 1.2 | ambra | $1$
+testo: 4 2.8 | accento | $1 + i$
+testo: 2 1.2 | viola | $1 - i$
+testo: 4.3 0 | ambra | "diagonale"
+```
+
+Due controlli: la **diagonale** deve essere reale; ogni numero sotto la diagonale deve essere il **coniugato** del suo specchio. Coniugare cambia il segno davanti alla $i$, non quello della parte reale.
+
+**Dalla formula alla matrice.** Una formula con i quattro prodotti $x_1 \bar y_1$, $x_1 \bar y_2$, $x_2 \bar y_1$, $x_2 \bar y_2$ ha una matrice dei coefficienti: la riga è l'indice di $x$, la colonna quello di $\bar y$. La formula è un prodotto hermitiano esattamente quando i coniugati ci sono e la matrice è hermitiana. Non è chiesto che sia definita positiva.
+
+::: prova La matrice con righe $(4,\ 1 + 2i)$ e $(1 - 2i,\ i)$ è hermitiana? E la formula $x_1 \bar y_1 + 2 x_2 \bar y_2$ è un prodotto hermitiano?
+La matrice no: sulla diagonale c'è $i$, che non è reale. La formula sì: i coniugati ci sono, e la matrice dei coefficienti ha 1 e 2 sulla diagonale e 0 fuori, quindi è hermitiana.
+:::
+
+> [!RICORDA]
+> - Prodotto hermitiano: si coniuga il secondo vettore.
+> - Hermitiana: diagonale reale, specchi coniugati.
+> - Formula: coniugati sul secondo vettore e matrice dei coefficienti hermitiana.
+
+## L25 · Applicazioni autoaggiunte e sottospazi invarianti
+
+La seconda metà della lezione riguarda le applicazioni lineari che si possono spostare da un lato all'altro del prodotto.
+
+**Applicazioni autoaggiunte.** $T$ è autoaggiunta se $\langle T(v), w \rangle = \langle v, T(w) \rangle$ per ogni coppia di vettori. Esempio con la matrice di righe $(2, 1)$ e $(1, 1)$ e i vettori $v = (1, 2)$ e $w = (3, 1)$. Il primo conto è $\langle (4, 3), (3, 1) \rangle = 15$. Il secondo è $\langle (1, 2), (7, 4) \rangle = 15$.
+
+La proposizione 25.6: se la matrice di $T$ è scritta in una base **ortonormale**, $T$ è autoaggiunta esattamente quando la matrice è hermitiana (simmetrica, se i numeri sono reali). Per un'applicazione data con una formula nelle coordinate canoniche si scrive la matrice, una riga per ogni componente del risultato, e si guarda quella.
+
+**Sottospazi invarianti.** Un sottospazio $U$ è invariante per $T$ se $T$ manda i vettori di $U$ in $U$; le rette degli autovettori lo sono sempre. Se $T$ è autoaggiunta e $U$ è invariante, anche $U^\perp$ è invariante (proposizione 25.10). È il passo su cui si regge il teorema spettrale della L26.
+
+::: prova L'applicazione $T(x, y) = (x + 3y,\ 3x - 2y)$ di $\R^2$ è autoaggiunta rispetto al prodotto scalare euclideo?
+Sì. La matrice nella base canonica ha righe $(1, 3)$ e $(3, -2)$: è simmetrica, e la base canonica è ortonormale.
+:::
+
+> [!RICORDA]
+> - Autoaggiunta: l'applicazione passa da un lato all'altro del prodotto.
+> - In una base ortonormale: matrice simmetrica (caso reale) o hermitiana (caso complesso).
+> - Se un sottospazio è invariante, lo è anche il suo perpendicolare.
+
+## Verso l'esame
+
+- In **9 appelli su 15** dal 2024 al 2026 c'è una domanda del quiz su questa lezione, sempre di uno dei tre tipi: formula, matrice, applicazione.
+- **Formula**: prima si scarta quella senza coniugati, poi si scrivono le matrici e si cerca quella hermitiana. Un $-1$ sulla diagonale non la esclude.
+- **Matrice**: una $i$ sulla diagonale basta per dire no.
+- **Applicazione**: attenzione a «è» e «non è» nel testo. Nel caso reale basta che la matrice sia simmetrica.
+- Nei problemi lunghi questa lezione non compare da sola: serve per il teorema spettrale.
+
+## Domande di ripasso
+
+::: domanda In che cosa il prodotto hermitiano è diverso dal prodotto scalare?
+Il secondo vettore entra coniugato. Quindi scambiando i due vettori il risultato si coniuga, e un numero esce coniugato dal secondo posto.
+:::
+
+::: domanda Perché serve il coniugato?
+Perché senza, il prodotto di un vettore complesso con sé stesso può essere negativo o non reale, e non se ne può fare la radice per avere una lunghezza.
+:::
+
+::: domanda Come si riconosce una matrice hermitiana?
+Diagonale reale, e ogni numero uguale al coniugato del suo specchio rispetto alla diagonale.
+:::
+
+::: domanda Quando una formula è un prodotto hermitiano?
+Quando i numeri del secondo vettore sono coniugati e la matrice dei coefficienti è hermitiana.
+:::
+
+::: domanda Come si controlla se un'applicazione data con una formula è autoaggiunta?
+Si scrive la sua matrice nella base canonica, che è ortonormale: deve essere simmetrica se i numeri sono reali, hermitiana se sono complessi.
+:::
+
+::: domanda Che cosa dice la proposizione sui sottospazi invarianti?
+Che per un'applicazione autoaggiunta, se un sottospazio è invariante lo è anche il suo perpendicolare.
+:::
+
+## Quiz d'esame
+
+Cinque domande vere degli appelli, con la data e il numero. Nei testi originali le risposte hanno una lettera; qui le risposte vengono mescolate. Le soluzioni sono quelle ufficiali, ricontrollate con un programma.
+
+```quiz
+D: Appello del 24/01/2024, domanda 4. Scriviamo $x = (x_1, x_2)$, $y = (y_1, y_2) \in \C^2$. Quale delle seguenti è un prodotto hermitiano?
++ $2 x_1 \bar y_1 + i x_1 \bar y_2 - i x_2 \bar y_1 - x_2 \bar y_2$
+- $2i x_1 \bar y_1 + 2 x_1 \bar y_2 + 2 x_2 \bar y_1 + x_2 \bar y_2$
+- $x_1 y_1 + 2i x_1 y_2 - 2i x_2 y_1 + 2 x_2 y_2$
+- $x_1 \bar y_1 + 2 x_1 \bar y_2 - 2 x_2 \bar y_1 + 2 x_2 \bar y_2$
+- $x_1 \bar y_1 + 2i x_1 \bar y_2 + 2i x_2 \bar y_1 + x_2 \bar y_2$
+= La matrice dei coefficienti della formula giusta ha righe $(2, i)$ e $(-i, -1)$: diagonale reale e specchi coniugati. La risposta più insidiosa è la formula senza coniugati: i suoi coefficienti formerebbero una matrice hermitiana, ma senza le lineette non è un prodotto hermitiano. Quella che comincia con $2i$ ha un numero non reale sulla diagonale. Quella con $2$ e $-2$ fuori diagonale ha specchi opposti e non coniugati. Quella con due $2i$ ha specchi uguali, e il coniugato di $2i$ è $-2i$.
+
+D: Appello del 16/01/2025, domanda 9. Quale dei seguenti è un prodotto hermitiano su $\C^2$? I due vettori sono $(x_1, y_1)$ e $(x_2, y_2)$.
++ $x_1 \bar x_2 + i x_1 \bar y_2 - i y_1 \bar x_2 + 3 y_1 \bar y_2$
+- $x_1 \bar x_2 + x_1 \bar y_2 - i y_1 \bar x_2 + 3 y_1 \bar y_2$
+- $i x_1 \bar x_2 + i x_1 \bar y_2 - i y_1 \bar x_2 + 3 y_1 \bar y_2$
+- $x_1 \bar x_2 + x_1 \bar y_2 - y_1 \bar x_2 + 3 y_1 \bar y_2$
+- $i x_1 \bar x_2 + x_1 \bar y_2 + y_1 \bar x_2 + 3 y_1 \bar y_2$
+= Qui i vettori sono scritti in un altro modo: il primo è $(x_1, y_1)$, il secondo $(x_2, y_2)$. La matrice della formula giusta ha righe $(1, i)$ e $(-i, 3)$, hermitiana. La risposta più insidiosa è quella che comincia con $i x_1 \bar x_2$ e ha gli stessi numeri fuori diagonale: fuori diagonale va bene, ma sulla diagonale c'è $i$. Le formule con $1$ e $-i$, oppure $1$ e $-1$, fuori diagonale non hanno specchi coniugati. Quella con $1$ e $1$ fuori diagonale li ha, ma ha $i$ sulla diagonale.
+
+D: Appello del 02/09/2025, domanda 7. Scriviamo $x = (x_1, x_2)$, $y = (y_1, y_2) \in \C^2$. Quale delle seguenti è un prodotto hermitiano?
++ $3 x_1 \bar y_1 + i x_1 \bar y_2 - i x_2 \bar y_1 - x_2 \bar y_2$
+- $x_1 \bar y_1 + 3i x_1 \bar y_2 + 3i x_2 \bar y_1 + x_2 \bar y_2$
+- $x_1 y_1 + 2i x_1 y_2 - 2i x_2 y_1 + 3 x_2 y_2$
+- $2i x_1 \bar y_1 + 3 x_1 \bar y_2 + 3 x_2 \bar y_1 + x_2 \bar y_2$
+- $x_1 \bar y_1 + 2 x_1 \bar y_2 - 2 x_2 \bar y_1 + 3 x_2 \bar y_2$
+= La matrice della formula giusta ha righe $(3, i)$ e $(-i, -1)$, hermitiana. Il $-1$ sulla diagonale non conta: la domanda non chiede che il prodotto sia definito positivo, ed è questa la tentazione più insidiosa. La formula senza coniugati si scarta per prima. Quella con due $3i$ ha specchi uguali invece che coniugati. Quella che comincia con $2i$ ha la diagonale non reale. Quella con $2$ e $-2$ ha specchi opposti.
+
+D: Appello del 10/07/2024, domanda 10. Quale delle seguenti matrici è hermitiana?
++ $\begin{pmatrix} 0 & 0 \\ 0 & \sqrt 7 \end{pmatrix}$
+- $\begin{pmatrix} i & 0 \\ 0 & -2i \end{pmatrix}$
+- $\begin{pmatrix} 2 & 1 - 2i \\ 2i - 1 & -2 \end{pmatrix}$
+- $\begin{pmatrix} \sqrt 2 & -2i \\ 2i & 3 + i \end{pmatrix}$
+- $\begin{pmatrix} 1 & 0 & i \\ 0 & -1 & i \\ i & i & 0 \end{pmatrix}$
+= La matrice con $0$ e $\sqrt 7$ è reale e simmetrica, quindi hermitiana. La risposta più insidiosa è la matrice con $1 - 2i$ e $2i - 1$: il coniugato di $1 - 2i$ è $1 + 2i$, mentre $2i - 1$ ha cambiato anche il segno della parte reale. La matrice con $i$ e $-2i$ e quella con $3 + i$ hanno numeri non reali sulla diagonale. La matrice con tre righe è simmetrica, ma con $i$ a specchio di $i$: servirebbe $-i$.
+
+D: Appello dell'08/02/2024, domanda 9. Quale delle seguenti applicazioni lineari $T : \C^2 \to \C^2$ NON è autoaggiunta rispetto al prodotto hermitiano euclideo?
++ $T(x, y) = (2i\,x - (1 + i)\,y,\ -(1 - i)\,x + 2y)$
+- $T(x, y) = (2x - y,\ -x + 2\sqrt 2\, y)$
+- $T(x, y) = (x - (i + 2)\,y,\ (i - 2)\,x + y)$
+- $T(x, y) = (x + 2y,\ 2x)$
+- $T(x, y) = (x - 2i\,y,\ 2i\,x + y)$
+= Si scrive la matrice di ogni applicazione, una riga per componente, e si cerca quella non hermitiana. Quella con $2i\,x$ nella prima componente ha $2i$ sulla diagonale: non è hermitiana. La risposta più insidiosa è l'applicazione con $-(i + 2)$ e $(i - 2)$: sembrano scollegati, ma il coniugato di $-2 - i$ è proprio $-2 + i$, e la matrice è hermitiana. Le due applicazioni con soli numeri reali hanno matrice simmetrica. Quella con $-2i$ e $2i$ ha specchi coniugati e diagonale reale.
+```
+
+## Fonti
+
+- Gli appunti della lezione [L25](L25_teorema_spettrale_1.html), scritti sulle dispense 2026 di Reto Buzano e Marco Radeschi (lezione 25, pp. 129–133).
+- Appelli di Algebra lineare e Geometria con le soluzioni ufficiali: 24/01/2024 (domanda 4), 08/02/2024 (domanda 9), 10/07/2024 (domanda 10), 16/01/2025 (domanda 9), 02/09/2025 (domanda 7). Nei testi estratti dai PDF le lineette dei coniugati non si vedono: le ho rimesse seguendo le soluzioni ufficiali, che dicono quale risposta ne è priva e danno le matrici delle altre. Tutte le matrici sono state ricontrollate con un programma.
+- La data della lezione viene dal calendario ufficiale del canale B.
+
+
+---
+
+<!-- FILE: contesto_ai/MDAG/riassunti/settimana_11_MD.md -->
+> File: `contesto_ai/MDAG/riassunti/settimana_11_MD.md`
+
+```yaml
+corso: MDAG
+modulo: MD
+lezione: S11
+tipo: riassunto
+titolo: "Settimana 11 (MD): classi resto, congruenze lineari, gruppi ciclici"
+data: 2026-12-11
+docenti: Andrea Mori, Ignazio Longhi e Lea Terracini
+sopratitolo: Riassunto settimanale · Matematica Discreta · Canali A, B e C · 07/12 – 11/12/2026
+descrizione: >-
+  Riassunto della settimana 11 di Matematica Discreta: funzioni ben definite tra classi resto, la funzione di Eulero
+  di un prodotto e RSA, congruenze lineari e criteri di divisibilità, gruppi ciclici, con otto domande dei quiz e
+  dei problemi d'esame.
+lede: >-
+  Tre lezioni che chiudono l'aritmetica modulare e i gruppi: quando una formula sulle classi resto ha senso, come si
+  risolve un'equazione di primo grado con le classi, e come si riconosce un gruppo fatto dalle potenze di un solo
+  elemento. Sono tutte domande fisse degli appelli.
+materiale: libro
+scheda:
+  Lezioni: "[D24](D24_omomorfismi_classi_resto_rsa.html) lun 07/12 · [D25](D25_congruenze_lineari_criteri_divisibilita.html) mer 09/12 · [D26](D26_gruppi_ciclici.html) ven 11/12"
+  Libro: A. Mori, Lezioni di Matematica Discreta, cap. 6, pp. 124–127, e cap. 7, pp. 134–150
+  Tempo di ripasso: 45 minuti
+fonte: >-
+  Gli appunti delle lezioni D24, D25 e D26 di Matematica Discreta, scritti sul libro di A. Mori; appello del
+  03/02/2026 (quiz e problema 2), appello dell'08/09/2025
+appunti_html: appunti/MDAG/riassunto_settimana_11_MD.html
+genera_html: true
+```
+
+## In breve
+
+- Una formula sulle classi resto è **ben definita** quando non dipende dal rappresentante scelto: si controlla aggiungendo al rappresentante il modulo di partenza.
+- Tra due gruppi di classi resto con la somma, «moltiplica per un numero fisso» è un omomorfismo ben definito solo se il modulo di partenza, per quel numero, è un multiplo del modulo di arrivo.
+- Quando due moduli non hanno divisori comuni, una classe modulo il loro prodotto equivale a una coppia di classi. Ne viene che la funzione di Eulero di quel prodotto è il prodotto delle due funzioni di Eulero, e su questo si regge **RSA**.
+- Una **congruenza lineare** ha soluzioni esattamente quando il massimo comun divisore tra coefficiente e modulo divide il termine noto. Si risolve dividendo tutto per quel divisore, modulo compreso.
+- Le soluzioni, contate con il modulo di partenza, sono tante quante quel massimo comun divisore.
+- Un gruppo è **ciclico** quando le potenze di un solo elemento sono tutto il gruppo. Non commutativo: mai ciclico. Ordine primo: sempre ciclico.
+
+> [!NOTA] Le lezioni della settimana
+> Nel canale B: lunedì 07/12 la D24, mercoledì 09/12 la D25, venerdì 11/12 la D26, dal calendario ufficiale; martedì 08/12 era festa. Gli argomenti della D24 vengono dal diario dell'anno scorso, quelli della D25 e della D26 li ho scelti io dal libro, perché quel diario finisce alla lezione 24: quello che è stato fatto davvero in aula non lo so.
+
+## D24 · Funzioni tra classi resto e RSA (lun 07/12)
+
+Una classe resto ha tanti rappresentanti, e una formula che usa il rappresentante deve dare lo stesso risultato per tutti.
+
+**Buona definizione.** La regola «manda la classe di $n$ modulo 8 nella classe di $n$ modulo 5» non è una funzione: 3 e 11 sono la stessa classe modulo 8, ma classi diverse modulo 5. Funziona solo quando il modulo nuovo **divide** quello vecchio (proposizione 7.8): da modulo 12 a modulo 4 sì, da modulo 8 a modulo 5 no.
+
+**Omomorfismi tra classi resto.** Una funzione da $\mathbb{Z}_N$ a $\mathbb{Z}_M$ del tipo $\bar x \mapsto \overline{ax}$ è ben definita, ed è un omomorfismo, esattamente quando $N \cdot a$ è un multiplo di $M$. Con un termine in più, come $ax + b$, non è un omomorfismo: non manda la classe di 0 in quella di 0.
+
+**Verso un gruppo qualsiasi.** La funzione che manda la classe di $k$ modulo $N$ nella potenza $g^{ak}$ è ben definita esattamente quando il periodo di $g$ divide $a \cdot N$.
+
+**Due moduli senza divisori comuni.** Una classe modulo 15 è la stessa cosa di una coppia: la sua classe modulo 3 e la sua classe modulo 5 (proposizione 7.16). Le classi invertibili corrispondono alle coppie di invertibili, quindi
+
+$$\varphi(15) = \varphi(3) \cdot \varphi(5) = 2 \cdot 4 = 8$$
+
+La regola vale solo senza divisori comuni: $\varphi(4)$ è 2, non $\varphi(2) \cdot \varphi(2) = 1$.
+
+**RSA.** Si scelgono due primi, per esempio 3 e 11, e si pubblica il prodotto 33 con un esponente, 3. L'esponente segreto è l'inverso di 3 modulo $\varphi(33) = 20$, cioè 7. Il messaggio 2 si cifra con $2^3 = 8$ e si decifra con $8^7$, che modulo 33 ridà 2: funziona per il teorema di Eulero.
+
+::: prova La formula $f(\bar x) = \overline{4x}$ definisce un omomorfismo da $\mathbb{Z}_6$ a $\mathbb{Z}_8$? E $f(\bar x) = \overline{3x}$?
+Con 4: $6 \cdot 4 = 24$ è un multiplo di 8, quindi sì. Con 3: $6 \cdot 3 = 18$ non lo è, quindi no. Infatti le classi di 0 e di 6 modulo 6 coincidono, ma 0 e 18 modulo 8 no.
+:::
+
+> [!RICORDA]
+> - Ben definita: stesso risultato per tutti i rappresentanti.
+> - Da $\mathbb{Z}_N$ a $\mathbb{Z}_M$, $\bar x \mapsto \overline{ax}$: serve $N \cdot a$ multiplo di $M$.
+> - $\varphi$ di un prodotto è il prodotto delle $\varphi$ solo senza divisori comuni.
+
+## D25 · Congruenze lineari (mer 09/12)
+
+Una congruenza lineare è un'equazione di primo grado con le classi resto: si cercano gli interi $X$ che la rendono vera.
+
+**Coefficiente invertibile.** In $5X \equiv 4 \bmod 22$ il 5 non ha divisori comuni con 22: si moltiplica per il suo inverso, che è 9, e si ottiene $X \equiv 36 \equiv 14$. Una sola classe.
+
+**Caso generale** (teorema 7.22). Sia $d$ il massimo comun divisore tra coefficiente e modulo.
+
+| | Che cosa succede |
+|---|---|
+| $d$ non divide il termine noto | nessuna soluzione |
+| $d$ divide il termine noto | si divide tutto per $d$, modulo compreso, e si risolve come prima |
+
+**Esempio.** $9X \equiv 12 \bmod 51$.
+
+1. Il massimo comun divisore di 9 e 51 è 3, e 3 divide 12: ci sono soluzioni.
+2. Divido per 3: $3X \equiv 4 \bmod 17$.
+3. L'inverso di 3 modulo 17 è 6, perché $18 = 17 + 1$. Quindi $X \equiv 24 \equiv 7 \bmod 17$.
+4. Modulo 51 le soluzioni sono tre, a distanza 17: 7, 24, 41.
+
+**Quante soluzioni.** Una sola classe con il modulo ridotto; $d$ classi con il modulo di partenza.
+
+**Criteri di divisibilità** (proposizione 7.26). Vengono dal resto delle potenze di 10. Modulo 9 e modulo 3 ogni potenza di 10 dà resto 1: conta la **somma delle cifre**. Modulo 11 le potenze di 10 danno 1 e $-1$ alternati: conta la **somma a segni alterni**. Per 2, 5 e 10 basta l'ultima cifra.
+
+::: prova La congruenza $12X \equiv 22 \bmod 28$ ha soluzioni? E $12X \equiv 20 \bmod 28$?
+Il massimo comun divisore di 12 e 28 è 4. Non divide 22: la prima non ha soluzioni. Divide 20: la seconda ne ha, e modulo 28 sono quattro.
+:::
+
+> [!RICORDA]
+> - Soluzioni esattamente quando il massimo comun divisore tra coefficiente e modulo divide il termine noto.
+> - Si divide tutto, anche il modulo, e poi si usa l'inverso.
+> - Le soluzioni modulo il numero di partenza sono tante quante quel divisore.
+
+## D26 · Gruppi ciclici (ven 11/12)
+
+In certi gruppi un elemento solo, ripetuto, produce tutti gli altri: sono i gruppi ciclici, e quell'elemento è un generatore.
+
+```grafico
+titolo: Il gruppo delle classi resto modulo 6 come un orologio con sei tacche. Aggiungere la classe di 1 vuol dire fare un passo in senso orario: in sei passi si toccano tutte le tacche. Con passi di 2 se ne toccano solo tre
+x: -3.4 3.4
+y: -3 3
+assi: no
+griglia: no
+cerchio: 0 0 2 | grigio
+punto: 0 2 | verde
+punto: 1.73 1 | blu
+punto: 1.73 -1 | verde
+punto: 0 -2 | blu
+punto: -1.73 -1 | verde
+punto: -1.73 1 | blu
+testo: 0 2.5 | verde | "0"
+testo: 2.2 1.25 | blu | "1"
+testo: 2.2 -1.25 | verde | "2"
+testo: 0 -2.5 | blu | "3"
+testo: -2.2 -1.25 | verde | "4"
+testo: -2.2 1.25 | blu | "5"
+```
+
+**Come si decide se un gruppo è ciclico**, nell'ordine:
+
+1. **non è commutativo?** Non è ciclico: le potenze di uno stesso elemento commutano sempre. Per questo $S_3$ non lo è;
+2. **ha un numero primo di elementi?** È ciclico, e ogni elemento diverso dal neutro lo genera (da Lagrange);
+3. **è un prodotto $\mathbb{Z}_a \times \mathbb{Z}_b$?** È ciclico esattamente quando $a$ e $b$ non hanno divisori comuni (nota 7.19);
+4. **è infinito?** Se ha un elemento diverso dal neutro con periodo finito, non è ciclico;
+5. **è finito?** Si cerca un elemento che abbia per periodo l'ordine del gruppo.
+
+**Commutativo non basta.** Le classi invertibili modulo 8 sono quattro e commutano, ma i quadrati di 3, 5 e 7 danno tutti resto 1: nessun elemento ha periodo 4.
+
+**Due soli modelli.** Un gruppo ciclico infinito è una copia di $\mathbb{Z}$; uno con $N$ elementi è una copia di $\mathbb{Z}_N$ (proposizione 7.7). Due gruppi ciclici con lo stesso numero di elementi sono lo stesso gruppo con i nomi cambiati.
+
+::: prova Sono ciclici $\mathbb{Z}_4 \times \mathbb{Z}_9$, $\mathbb{Z}_4 \times \mathbb{Z}_6$ e un gruppo con 13 elementi?
+Il primo sì: 4 e 9 non hanno divisori comuni. Il secondo no: hanno in comune il 2. Il terzo sì, perché 13 è primo.
+:::
+
+> [!RICORDA]
+> - Ciclico: le potenze di un solo elemento sono tutto il gruppo.
+> - Non commutativo: non ciclico. Ordine primo: ciclico.
+> - Prodotto di due gruppi di classi resto: ciclico se i moduli non hanno divisori comuni.
+
+## Verso l'esame
+
+- **Quiz**: «quale congruenza non ammette soluzioni» e «quale formula definisce un omomorfismo» sono due domande del quiz del 03/02/2026; la prima ricorre in molti appelli. Tutte e due si decidono con un massimo comun divisore o un multiplo, senza risolvere niente.
+- **Problemi**: il primo punto del problema 2 è spesso «determinare tutte le soluzioni» di una congruenza lineare. Vanno scritte **tutte** le classi, con il modulo di partenza.
+- «Dire se è ciclico e, in caso affermativo, determinarne un generatore» vale 4 punti nell'appello dell'08/09/2025. Ogni risposta va motivata.
+- Alla prova di Matematica Discreta sono ammessi libro e appunti: conviene avere sottomano lo schema dei cinque controlli.
+
+## Domande di ripasso
+
+::: domanda Che cosa vuol dire che una funzione sulle classi resto è ben definita?
+Che dà lo stesso risultato per tutti i rappresentanti della stessa classe.
+:::
+
+::: domanda Quando la formula «moltiplica per $a$» è un omomorfismo da $\mathbb{Z}_N$ a $\mathbb{Z}_M$?
+Quando $N \cdot a$ è un multiplo di $M$.
+:::
+
+::: domanda Quando una congruenza lineare ha soluzioni?
+Quando il massimo comun divisore tra il coefficiente e il modulo divide il termine noto.
+:::
+
+::: domanda Come si risolve, e quante soluzioni ha?
+Si divide tutto per quel massimo comun divisore, modulo compreso, e si moltiplica per l'inverso del coefficiente. Con il modulo di partenza le soluzioni sono tante quante il divisore.
+:::
+
+::: domanda Perché un gruppo non commutativo non è ciclico?
+Perché in un gruppo ciclico tutti gli elementi sono potenze dello stesso elemento, e quelle commutano.
+:::
+
+::: domanda Quando un prodotto di due gruppi di classi resto è ciclico?
+Quando i due moduli non hanno divisori comuni. Lo genera la coppia delle due classi di 1.
+:::
+
+## Quiz d'esame
+
+Le prime sei domande sono vere: quiz e problemi dell'appello del 03/02/2026, in versioni diverse da quelle usate nelle lezioni. Le ultime due sono costruite sui problemi indicati, che nell'appello chiedono una risposta scritta. Le risposte sono ricontrollate con un programma.
+
+```quiz
+D: Quiz del 03/02/2026, domanda 10, versione 2. Quale delle seguenti formule è una buona definizione per un omomorfismo $f : \mathbb{Z}_{18} \to \mathbb{Z}_{42}$?
++ $f(x) = 7x$
+- $f(x) = 2x$
+- $f(x) = 3x$
+- $f(x) = 7x + 7$
+- $f(x) = 3x + 3$
+= Serve che 18 per il coefficiente sia un multiplo di 42: $18 \cdot 7 = 126 = 42 \cdot 3$. Con 2 viene 36 e con 3 viene 54, che non lo sono. La più insidiosa è $7x + 7$: ha il coefficiente giusto, ma manda la classe di 0 in quella di 7, e un omomorfismo manda il neutro nel neutro.
+
+D: Quiz del 03/02/2026, domanda 10, versione 4. Quale delle seguenti formule è una buona definizione per un omomorfismo $f : \mathbb{Z}_{24} \to \mathbb{Z}_{66}$?
++ $f(x) = 11x$
+- $f(x) = 6x$
+- $f(x) = 3x + 3$
+- $f(x) = 11x + 1$
+- $f(x) = 6x + 3$
+= $24 \cdot 11 = 264 = 66 \cdot 4$. La più insidiosa è $6x$: 6 divide sia 24 sia 66, ma $24 \cdot 6 = 144$ non è un multiplo di 66, perché $66 \cdot 2 = 132$ e $66 \cdot 3 = 198$. Le tre formule con un termine in più non mandano la classe di 0 in sé stessa.
+
+D: Quiz del 03/02/2026, domanda 9, versione 2. Quale delle seguenti congruenze NON ammette soluzioni?
++ $10X \equiv 21 \bmod 34$
+- $30X \equiv 21 \bmod 33$
+- $18X \equiv 24 \bmod 66$
+- $13X \equiv 7 \bmod 50$
+- $18X \equiv 45 \bmod 63$
+= Il massimo comun divisore di 10 e 34 è 2, e 2 non divide 21. La più insidiosa è $18X \equiv 45 \bmod 63$: il divisore comune è 9, grande, ma divide 45. Per 30 e 33 è 3, che divide 21. Per 18 e 66 è 6, che divide 24. 13 e 50 non hanno divisori comuni, quindi la soluzione c'è sempre.
+
+D: Quiz del 03/02/2026, domanda 9, versione 4. Quale delle seguenti congruenze NON ammette soluzioni?
++ $12X \equiv 22 \bmod 28$
+- $14X \equiv 26 \bmod 54$
+- $15X \equiv 18 \bmod 48$
+- $20X \equiv 10 \bmod 35$
+- $32X \equiv 27 \bmod 55$
+= Il massimo comun divisore di 12 e 28 è 4, e 4 non divide 22. La più insidiosa è $14X \equiv 26 \bmod 54$: tutti numeri pari come nella risposta giusta, ma lì il divisore comune è 2, che divide 26. Per 15 e 48 è 3, che divide 18. Per 20 e 35 è 5, che divide 10. 32 e 55 non hanno divisori comuni.
+
+D: Appello del 03/02/2026, problema 2 a), versione C. In $\mathbb{Z}_{39}$, quali sono tutte le soluzioni della congruenza $12X \equiv 9 \bmod 39$?
++ Le classi di 4, 17 e 30
+- Solo la classe di 4
+- Le classi di 4, 13 e 26
+- Le classi di 10, 23 e 36
+- Nessuna
+= Il massimo comun divisore di 12 e 39 è 3, che divide 9. Dividendo: $4X \equiv 3 \bmod 13$; l'inverso di 4 modulo 13 è 10, quindi $X \equiv 30 \equiv 4 \bmod 13$. Modulo 39 le soluzioni sono tre, a distanza 13: 4, 17, 30, come nella soluzione ufficiale. La più insidiosa è «solo la classe di 4»: è la soluzione con il modulo ridotto, ma il testo chiede le classi di $\mathbb{Z}_{39}$. Le classi di 10, 23 e 36 vengono fermandosi all'inverso senza moltiplicare per 3.
+
+D: Appello del 03/02/2026, problema 2 a), versione D. Quante soluzioni ha in $\mathbb{Z}_{65}$ la congruenza $25X \equiv 15 \bmod 65$?
++ 5
+- 1
+- 13
+- 0
+- 25
+= Il massimo comun divisore di 25 e 65 è 5, che divide 15: le soluzioni modulo 65 sono 5. La soluzione ufficiale le elenca: 11, 24, 37, 50, 63. La più insidiosa è 13, che è il modulo ridotto e la distanza tra una soluzione e la successiva, non il loro numero. Una sola è la soluzione modulo 13.
+
+D: Dal problema 2 b) dell'appello del 03/02/2026, versione C: «verificare che il gruppo moltiplicativo $\mathbb{Z}_7^\times$ è ciclico e generato da $[3]_7$». Il gruppo ha 6 elementi. Quali potenze di 3 basta controllare che non diano resto 1?
++ Quelle con esponente 2 e 3
+- Tutte, dall'esponente 1 al 5
+- Solo quella con esponente 3
+- Quelle con esponente 2 e 4
+- Solo quella con esponente 6
+= Il periodo divide 6: può essere 1, 2, 3 o 6. Esclusi 2 e 3, resta 6. Infatti $3^2 = 9$ dà resto 2 e $3^3 = 27$ dà resto 6. Controllarle tutte funziona ma non serve. Solo l'esponente 3 non esclude il periodo 2. L'esponente 4 non divide 6. La sesta potenza dà 1 per ogni elemento del gruppo.
+
+D: Sul modello del problema 1 c) dell'appello dell'08/09/2025. Quale di questi gruppi è ciclico?
++ $\mathbb{Z}_5 \times \mathbb{Z}_6$
+- $\mathbb{Z} \times \mathbb{Z}_5$
+- $\mathbb{Z}_5 \times \mathbb{Z}_{10}$
+- $\mathbb{Z}_8^\times$
+- $S_3$
+= 5 e 6 non hanno divisori comuni, e la coppia delle due classi di 1 ha periodo 30. La più insidiosa è $\mathbb{Z} \times \mathbb{Z}_5$: sembra generato dalla coppia di 1 e della classe di 1, ma è infinito e ha un elemento di periodo 5 diverso dal neutro. In $\mathbb{Z}_5 \times \mathbb{Z}_{10}$ i moduli hanno in comune il 5. In $\mathbb{Z}_8^\times$ tutti i quadrati danno 1. $S_3$ non è commutativo.
+```
+
+## Fonti
+
+- Gli appunti delle lezioni [D24](D24_omomorfismi_classi_resto_rsa.html), [D25](D25_congruenze_lineari_criteri_divisibilita.html) e [D26](D26_gruppi_ciclici.html), scritti sul libro di A. Mori, *Lezioni di Matematica Discreta*, cap. 6 (pp. 124–127) e cap. 7 (pp. 134–150).
+- Appello di Matematica Discreta del 03/02/2026: quiz, domande 9 (versioni 2 e 4) e 10 (versioni 2 e 4); problema 2, punto a), versioni C e D, con le soluzioni ufficiali; punto b), versione C. Appello dell'08/09/2025, problema 1, punto c).
+- Le date delle lezioni vengono dal calendario ufficiale del canale B. Gli argomenti della D25 e della D26 li ho scelti io dal libro.
 
 
 ---

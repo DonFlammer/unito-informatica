@@ -592,7 +592,7 @@ int e2(size_t aLen, const int a[], int val) {
 }
 ```
 
-Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `{4, -7, 2, 9, -3}` e `val = 4` dà 3, cioè $4 + 2 - 3$; con l'array vuoto dà 0.
+Viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `{4, -7, 2, 9, -3}` e `val = 4` dà 3, cioè $4 + 2 - 3$; con l'array vuoto dà 0.
 
 ```grafico
 titolo: La ricorsione dicotomica di `e2R` su un array di 4 elementi: ogni intervallo con più di un elemento si divide in due metà, e si ricorre su tutte e due. Le chiamate formano un albero; il lavoro vero si fa nelle foglie, gli intervalli di un elemento
@@ -865,4 +865,4 @@ Lower bound | Nome inglese del punto di discontinuità: il primo elemento non mi
 
 - Slide «Ricerca binaria. Algoritmi su sequenze ordinate, proprietà degli intervalli, ricerca dicotomica iterativa e ricorsiva» (11A_ricerca_binaria), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 36 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti. La ricerca binaria è stata confrontata con quella lineare su 20 000 array ordinati a caso; i giri del ciclo sono contati con un contatore su tutte le chiavi possibili. `upperBoundR`, `radiceIntera` e le soluzioni degli esercizi sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo dicotomico del pre-esame 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo dicotomico del pre-esame 2023/24.

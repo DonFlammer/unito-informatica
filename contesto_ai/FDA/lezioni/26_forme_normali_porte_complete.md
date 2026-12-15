@@ -313,7 +313,7 @@ $\overline{x} = x \uparrow x$ e $\overline{y} = y \uparrow y$. Un OR di due AND 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
 
 **Che cosa serve di questa lezione**
 

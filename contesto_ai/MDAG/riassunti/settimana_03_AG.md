@@ -239,4 +239,4 @@ D: Appello del 24/01/2024, domanda 1. In $\R_3[x]$ siano $a(x) = x - 1$, $b(x) =
 
 - Le lezioni complete: [L05 · Spazi vettoriali I](L05_spazi_vettoriali_1.html), [L06 · Spazi vettoriali II](L06_spazi_vettoriali_2.html), con le domande vere degli appelli, i quiz e gli esercizi.
 - Dispense 2026 del corso (R. Buzano, M. Radeschi), lezioni 5 e 6, pp. 20–30; B. Martelli, *Geometria e algebra lineare*, §1.5, §2.1 e §2.2.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).

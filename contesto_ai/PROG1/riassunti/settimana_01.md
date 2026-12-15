@@ -226,4 +226,4 @@ D: Sul modello delle domande sulla memoria. Con 1024 byte di memoria, gli indiri
 ## Fonti
 
 - Le lezioni complete: [01A · Un primo algoritmo](01A_primo_algoritmo.html), [01B · Architettura del calcolatore](01B_architettura.html), [02A · Dal linguaggio macchina al C](02A_da_assembly_a_c.html), con esercizi, quiz e i riferimenti alle slide.
-- Laboratori e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Laboratori e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).

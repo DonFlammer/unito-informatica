@@ -40,7 +40,7 @@ genera_html: true
 - All'esame, comune ai tre canali, tornano le tabelle delle operazioni e la lettura dei circuiti: vanno sapute a memoria.
 
 > [!CANALI]
-> Libro di testo ed esame sono gli stessi nei canali A, B e C; cambiano docenti e ordine delle lezioni. Nel canale B Stefano Berardi segue il libro, in inglese, senza slide sue. La sua prima lezione, lunedì 28/09, è stata un'introduzione al corso: questi appunti partono dalla seconda, giovedì 01/10, che ha fatto la sezione 1.1 del libro (bit, porte, flip-flop, esadecimale), la memoria centrale e le memorie di massa. Per questo qui è la lezione 01. I riassunti delle lezioni stanno sul Moodle del canale B, che chiede il login. Nel canale A (Felice Cardone) i lucidi «Cenni sulla codifica dei dati» partono proprio dai bit e da quante cose si possono etichettare con $n$ bit, e altri lucidi raccontano la struttura della memoria. Il canale C (Luca Paolini) è partito con i lucidi «Azzeramento» e «Rappresentazione». Attenzione: il programma del canale B salta alcune sezioni del libro che l'esame comune può chiedere (dettagli nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md)).
+> Libro di testo ed esame sono gli stessi nei canali A, B e C; cambiano docenti e ordine delle lezioni. Nel canale B Stefano Berardi segue il libro, in inglese, senza slide sue. La sua prima lezione, lunedì 28/09, è stata un'introduzione al corso: questi appunti partono dalla seconda, giovedì 01/10, che ha fatto la sezione 1.1 del libro (bit, porte, flip-flop, esadecimale), la memoria centrale e le memorie di massa. Per questo qui è la lezione 01. I riassunti delle lezioni stanno sul Moodle del canale B, che chiede il login. Nel canale A (Felice Cardone) i lucidi «Cenni sulla codifica dei dati» partono proprio dai bit e da quante cose si possono etichettare con $n$ bit, e altri lucidi raccontano la struttura della memoria. Il canale C (Luca Paolini) è partito con i lucidi «Azzeramento» e «Rappresentazione». Attenzione: il programma del canale B salta alcune sezioni del libro che l'esame comune può chiedere (dettagli nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md)).
 
 ## Due simboli per dire tutto: i bit (libro, §1.1)
 
@@ -582,7 +582,7 @@ L'esame di **Fondamenti dell'Informatica** è uno scritto sulla piattaforma Mood
 | ven 29/01/2027 | 09/01 – 22/01/2027 | 9:00 |
 | gio 18/02/2027 | 29/01 – 11/02/2027 | 9:00 |
 
-Tutti i dettagli sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+Tutti i dettagli sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -982,7 +982,7 @@ SSD | Disco a stato solido: una memoria flash grande, al posto del disco rigido 
 ## Fonti
 
 - R. Johnsonbaugh, J. G. Brookshear, D. Brylow, *Fondamenti dell'Informatica*, Pearson 2026 (ISBN 9788891939456), il libro di testo del corso: parte 1, che è il capitolo 1 di J. G. Brookshear, D. Brylow, *Computer Science: an overview*. Sezione 1.1 «Bits and Their Storage»: operazioni booleane, porte e flip-flop (figure 1.3 e 1.5), notazione esadecimale. Sezione 1.2 «Main Memory»: celle, estremo alto e basso, indirizzi, RAM e DRAM, kilobyte. Sezione 1.3 «Mass Storage»: dischi magnetici, CD, DVD e Blu-ray, memorie flash e SSD. Risposte alle domande delle tre sezioni nell'appendice del libro, pubblicate sul Moodle del canale A.
-- Riassunti delle lezioni del canale B (Moodle del canale B): lezione 1 del 28/09/2026, introduttiva; lezione 2 del 01/10/2026, «Bits and Their Storage», flip-flop, notazione esadecimale, memoria centrale e memorie di massa. Programma del canale B 2026/27 e regole d'esame comuni ai tre canali (pagina d'esame su Moodle Esami): [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Riassunti delle lezioni del canale B (Moodle del canale B): lezione 1 del 28/09/2026, introduttiva; lezione 2 del 01/10/2026, «Bits and Their Storage», flip-flop, notazione esadecimale, memoria centrale e memorie di massa. Programma del canale B 2026/27 e regole d'esame comuni ai tre canali (pagina d'esame su Moodle Esami): [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 - Lucidi del canale A 2026/27, «Cenni sulla codifica dei dati» e «Struttura della memoria ed esecuzione dei programmi» (F. Cardone, Moodle del canale A, aperto agli ospiti): bit come etichette, $2^n$ sequenze, numero minimo di bit; celle e indirizzi.
 - Prefissi binari kibi, mebi e gibi: norma IEC 60027-2 (dicembre 1998).
 - Le spiegazioni a parole, gli esempi (come il disco a 7200 giri al minuto), i riquadri «Ripasso» e «Prova tu», gli strumenti interattivi, i quiz e gli esercizi senza il numero del libro sono di questi appunti.

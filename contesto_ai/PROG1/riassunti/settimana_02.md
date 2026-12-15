@@ -242,4 +242,4 @@ D: Sul modello della lettura con `scanf`. Con `int a = 0, b = -1;` e l'input `12
 ## Fonti
 
 - Le lezioni complete: [Lab01 · La riga di comando, gcc e i primi programmi](Lab01_introduzione.html), [02B · Memoria e variabili, assegnamento ed espressioni](02B_assegnamento_memory_model.html), [02C · Indirizzi, scanf e puntatori](02C_referenziamento_scanf_puntatori.html), con esercizi, quiz e i riferimenti alle slide.
-- Laboratori e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Laboratori e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).

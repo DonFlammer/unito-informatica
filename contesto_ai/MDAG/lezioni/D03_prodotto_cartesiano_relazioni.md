@@ -684,7 +684,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 | mar 19/01/2027 | 30/12/2026 – 12/01/2027 | 14:00 |
 | mer 03/02/2027 | 14/01 – 27/01/2027 | 14:00 |
 
-Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -1031,6 +1031,6 @@ Insieme quoziente | L'insieme delle classi di un'equivalenza, $X/\!\sim$. Modulo
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 1 «Insiemi», pp. 13–14 (definizione 1.23, proposizione 1.24 con la dimostrazione, prodotto di $n$ insiemi, piano cartesiano), esercizi 1.13 e 1.17 (pp. 15); appendice A «Gli insiemi numerici», pp. 153–155 (definizione A.1 ed esempi, le quattro proprietà, nota 1 sulla divisibilità negli interi, definizione A.2, la relazione $M_N$, classi di equivalenza, teorema A.3 con la dimostrazione). Le definizioni e gli enunciati nei riquadri sono citati dal libro. Le tabelle con i pallini riprendono quelle di p. 18.
 - Diario delle lezioni di Matematica Discreta del canale B 2025/26 (Mori): lezione 2 (prodotto cartesiano) e lezione 3 (relazioni, relazioni di equivalenza e partizioni). Gli argomenti della lezione del 05/10/2026 non erano ancora pubblicati sul Moodle del canale B quando ho scritto questi appunti.
 - Quiz degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti): appelli del 14/01/2025 (domanda 2), 07/07/2025 (domanda 1), 13/01/2026, 03/02/2026, 08/06/2026 e 01/07/2026 (domanda 2), prima versione di ogni quiz.
-- Programma del corso: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
+- Programma del corso: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): sezioni 2.6 e 2.7 su prodotto cartesiano e relazioni, un riepilogo già pronto, non ufficiale.
 - Le spiegazioni a parole, gli esempi della battaglia navale e dei mesi di nascita, i riquadri «Prova tu», i quiz senza data e gli esercizi senza il numero del libro sono di questi appunti.

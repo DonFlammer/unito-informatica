@@ -40,7 +40,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** È la lezione di martedì 20/10, dalle 11 alle 13. Riprende le espressioni booleane della [03C](03C_booleani.html) e la visibilità nei blocchi della [03D](03D_decisioni.html); il ciclo della moltiplicazione nella [01A](01A_primo_algoritmo.html) era già un `while` scritto a parole.
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), i cicli vengono subito dopo `if-else` anche nei canali A e C. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), i cicli vengono subito dopo `if-else` anche nei canali A e C. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Due avvisi sulle slide.** Nella slide 38 la condizione del `do-while` è sbagliata: `!(1 <= x || x <= 10)` è sempre falsa, e il programma accetta anche 50. La versione giusta, con `&&`, è nella sezione sul `do-while`. Nella slide 8, se il primo numero letto è già negativo, la media divide per zero e stampa `-nan(ind)` (su Linux `-nan`).
 >
@@ -731,7 +731,7 @@ for (size_t i = 0; i < rows && ok; i++) {
 }
 ```
 
-È la stessa idea del programma che controlla un quantificatore nella [lezione 09 di Fondamenti](../FDA/09_quantificatori.html): «per ogni» si ferma al primo controesempio, «esiste» al primo testimone. La soluzione completa è nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+È la stessa idea del programma che controlla un quantificatore nella [lezione 09 di Fondamenti](../FDA/09_quantificatori.html): «per ogni» si ferma al primo controesempio, «esiste» al primo testimone. La soluzione completa è nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 
 Negli esercizi sullo **stato della memoria** compaiono cicli con variabili dichiarate nel blocco: la loro casella si crea a ogni giro e si cancella alla `}`.
 
@@ -1026,5 +1026,5 @@ continue | Salta al giro successivo; vietato all'esame.
 
 - Slide «Cicli e ripetizioni. Iterazioni strutturate per eseguire azioni più volte» (04A_iterazioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: `while` e terna fondamentale (slide 2–5), conto alla rovescia e accumulatori (6–7), valore di terminazione (8), visibilità nei blocchi (9–22), PIN (23), ciclo infinito (24), `for`, equivalenza e intervalli (25–29), cicli annidati (30), errori comuni (31), `for` o `while` (32), sentinelle (33–36), `break` e `continue` (37), `do-while` (38).
 - Laboratorio 04 «Iterazioni», Programmazione I, A.A. 2025/26: le domande su come cambia la variabile di controllo dei `for`.
-- Esercizio `e1` del pre-esame 2023/24 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio `e1` del pre-esame 2023/24 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; gli errori e le stampe citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.

@@ -32,10 +32,10 @@
     <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
     <nav aria-label="Sito">
       <a href="../../index.html#corsi">Corsi</a>
-      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
-      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
-      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
-      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/giftednko/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://giftednko.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/giftednko/unito-informatica">GitHub</a>
       <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
       <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
       <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
@@ -113,7 +113,7 @@
 </section>
 
 <div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> Amparore ha usato queste slide in due lezioni: mercoledì 21/10, dalle 9 alle 11, fino alla scansione (slide 9), e martedì 27/10, dalle 11 alle 13, con un ripasso veloce delle slide 3–9 e poi tutto il resto, dagli esempi con i cicli alle stringhe. La seconda parte l&#39;ho ricontrollata sul video del 27/10: le slide sono le stesse del PDF. Usa i cicli della <a href="04A_iterazioni.html">04A</a> e i puntatori della <a href="02C_referenziamento_scanf_puntatori.html">02C</a>; i codici dei caratteri si sono già visti nella <a href="../FDA/02_testo_colori_suoni_binario.html">lezione 02 di Fondamenti</a>.</p>
-<p><strong>Canali A e C.</strong> Secondo l&#39;elenco delle lezioni 2025/26 nella <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>, array e stringhe vengono dopo i cicli anche negli altri canali. Le slide 2026/27 dei canali A e C non le ho viste. L&#39;esame è unico.</p>
+<p><strong>Canali A e C.</strong> Secondo l&#39;elenco delle lezioni 2025/26 nella <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>, array e stringhe vengono dopo i cicli anche negli altri canali. Le slide 2026/27 dei canali A e C non le ho viste. L&#39;esame è unico.</p>
 <p><strong>Un avviso sulle slide.</strong> Nelle slide 24–25, sulla storia di Unicode, alcuni numeri vanno corretti: li sistemo nella sezione su Unicode. Non servono per l&#39;esame.</p>
 <p>Tutti i programmi li ho compilati e provati con gcc 16.1, con <code>-Wall -Werror</code>.</p>
 </div>
@@ -588,7 +588,7 @@ scanf(<span class="str">&quot;%s&quot;</span>, &amp;parola);   <span class="cm">
 <li><strong>controlla ogni indice</strong>: <code>&lt;</code> e non <code>&lt;=</code>, <code>v[i-1]</code> solo se <code>i &gt; 0</code>;</li>
 <li><strong>le stringhe finiscono con <code>'\0'</code></strong>: negli esercizi sulle stringhe la scansione si ferma al terminatore, e una stringa modificata va richiusa con <code>'\0'</code>.</li>
 </ol>
-<p>Negli esercizi sullo <strong>stato della memoria</strong> un array locale occupa tante caselle consecutive sullo stack, una per elemento, e gli elementi non inizializzati valgono «?». Nell&#39;esercizio B4 della <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta</a> la trappola è proprio questa: alcune celle non vengono mai scritte, e il loro valore resta indeterminato.</p>
+<p>Negli esercizi sullo <strong>stato della memoria</strong> un array locale occupa tante caselle consecutive sullo stack, una per elemento, e gli elementi non inizializzati valgono «?». Nell&#39;esercizio B4 della <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta</a> la trappola è proprio questa: alcune celle non vengono mai scritte, e il loro valore resta indeterminato.</p>
 <div class="box idea metodo"><p class="box-label"><span>Metodo · Scrivere un ciclo su un array senza sbagliare gli indici</span></p><ol>
 <li>Scrivi l&#39;intervallo degli indici che ti servono: tutto l&#39;array è <code>[0, n)</code>, dal secondo elemento è <code>[1, n)</code>.</li>
 <li>Traduci l&#39;intervallo nel <code>for</code>: <code>[a, b)</code> diventa <code>for (size_t i = a; i &lt; b; i++)</code>.</li>
@@ -805,12 +805,12 @@ scanf(<span class="str">&quot;%s&quot;</span>, &amp;parola);   <span class="cm">
 <li>Slide «Array e stringhe. Rappresentazione dei dati sequenziali, array statici, VLA e stringhe» (05A_array_stringhe), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: array e <code>size_t</code> (slide 2–3), array statici e memoria (4–6), esempi e scansione (7–12), array e puntatori (13–14), VLA (15–16), errori comuni (17–18), caratteri e ASCII (19–21), da ASCII a Unicode (22–26), terminatore (27), scansione delle stringhe (28–29), lettura con <code>scanf</code> (30–32), errori sulle stringhe (33–35).</li>
 <li>P. Deitel, H. Deitel, <em>C How to Program</em>, citato nella slide 3 per l&#39;uso di <code>size_t</code> (p. 247).</li>
 <li>The Unicode Consortium, <em>The Unicode Standard</em>, versione 15.1 (2023), per i numeri di caratteri e alfabeti; F. Yergeau, RFC 3629, «UTF-8, a transformation format of ISO 10646» (2003), per la lunghezza massima di 4 byte.</li>
-<li>Esercizio B4 e regole d&#39;esame dalla <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a> e dalla <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>.</li>
+<li>Esercizio B4 e regole d&#39;esame dalla <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a> e dalla <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>.</li>
 <li>Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con <code>-Wall -Werror</code> (alcuni anche con <code>-O2</code> e <code>-Wextra</code>, dove lo dico), ed eseguiti, tranne quelli che si bloccano; gli errori e le stampe citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.</li>
 </ul>
 
-      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
-      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/giftednko/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di giftednko (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/giftednko/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
     </footer>
   </main>
 </div>
@@ -819,27 +819,27 @@ scanf(<span class="str">&quot;%s&quot;</span>, &amp;parola);   <span class="cm">
   <div class="piede-in">
     <div>
       <h2>Appunti di Informatica</h2>
-      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/giftednko/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
       <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
     </div>
     <div>
       <h2>Il sito</h2>
       <ul>
         <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
-        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
-        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
-        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+        <li><a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/giftednko/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://giftednko.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
       </ul>
     </div>
     <div>
       <h2>Progetto</h2>
       <ul>
-        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://github.com/giftednko/unito-informatica">Sorgente su GitHub</a></li>
         <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
         <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
       </ul>
     </div>
-    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+    <div class="piede-fondo"><span>Appunti di giftednko · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
   </div>
 </footer>
 <script src="../../assets/js/appunti.js" defer></script>

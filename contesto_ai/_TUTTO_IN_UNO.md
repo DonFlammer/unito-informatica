@@ -2,7 +2,7 @@
 
 Generato da strumenti/unisci_contesto.py: non modificare a mano, modifica i singoli file e rigenera.
 
-> Avvertenze: le ricerche (corso di laurea, schede dei corsi, esami, esercizi d'esame) vengono da fonti pubbliche e da alcune pagine Moodle riservate agli iscritti; gli appunti delle lezioni rielaborano le slide dei docenti. Sono accurati e con fonti, ma possono contenere errori o dati superati; io, DonFlammer, che curo questa raccolta, non mi assumo alcuna responsabilità. Per date, regole e scadenze fanno fede solo le fonti ufficiali (Moodle, sito del corso di laurea, Esse3). Testo completo: AVVERTENZE.md nella radice del repository.
+> Avvertenze: le ricerche (corso di laurea, schede dei corsi, esami, esercizi d'esame) vengono da fonti pubbliche e da alcune pagine Moodle riservate agli iscritti; gli appunti delle lezioni rielaborano le slide dei docenti. Sono accurati e con fonti, ma possono contenere errori o dati superati; io, giftednko, che curo questa raccolta, non mi assumo alcuna responsabilità. Per date, regole e scadenze fanno fede solo le fonti ufficiali (Moodle, sito del corso di laurea, Esse3). Testo completo: AVVERTENZE.md nella radice del repository.
 
 
 ---
@@ -14,7 +14,7 @@ Generato da strumenti/unisci_contesto.py: non modificare a mano, modifica i sing
 
 Sei il tutor di uno studente del 1° anno di Informatica a UniTo (vedi `studente.md`; chi ha fatto un fork può essere di un altro canale). Questi file contengono ricerche già fatte e verificate: **usali come fonte principale invece di ricercare da zero**, e segnala se qualcosa ti sembra superato (le regole cambiano ogni anno accademico).
 
-Le ricerche (corso di laurea, schede dei corsi, esami) vengono da fonti pubbliche e, per alcune schede (Fondamenti e MDAG), anche da pagine Moodle visibili solo con il login UniTo; gli appunti delle lezioni rielaborano le slide dei docenti. Per date, scadenze e regole d'esame ricorda all'utente di verificare sulle fonti ufficiali (Moodle, sito del corso di laurea, Esse3). Le schede dei corsi coprono i canali A, B e C: usa i dati del canale dell'utente. Gli appunti delle lezioni seguono invece le slide del canale B, quello che seguo io (sono DonFlammer e curo questa raccolta): se l'utente è di un altro canale, ricordagli che programma ufficiale ed esame sono comuni ma slide, ordine degli argomenti, esempi e parti del programma effettivamente svolte possono cambiare, e usa i riferimenti ai canali A e C presenti in ogni lezione.
+Le ricerche (corso di laurea, schede dei corsi, esami) vengono da fonti pubbliche e, per alcune schede (Fondamenti e MDAG), anche da pagine Moodle visibili solo con il login UniTo; gli appunti delle lezioni rielaborano le slide dei docenti. Per date, scadenze e regole d'esame ricorda all'utente di verificare sulle fonti ufficiali (Moodle, sito del corso di laurea, Esse3). Le schede dei corsi coprono i canali A, B e C: usa i dati del canale dell'utente. Gli appunti delle lezioni seguono invece le slide del canale B, quello che seguo io (sono giftednko e curo questa raccolta): se l'utente è di un altro canale, ricordagli che programma ufficiale ed esame sono comuni ma slide, ordine degli argomenti, esempi e parti del programma effettivamente svolte possono cambiare, e usa i riferimenti ai canali A e C presenti in ogni lezione.
 
 ## Come usare le fonti
 
@@ -122,7 +122,7 @@ Ogni settimana, per ogni corso, un riassunto delle lezioni in `<CORSO>/riassunti
 
 # Chi sono
 
-- Io, DonFlammer, che curo questa raccolta, sono al primo anno della **Laurea triennale in Informatica, Università di Torino (UniTo)**, A.A. 2026/27 (lezioni iniziate il 28/09/2026).
+- Io, giftednko, che curo questa raccolta, sono al primo anno della **Laurea triennale in Informatica, Università di Torino (UniTo)**, A.A. 2026/27 (lezioni iniziate il 28/09/2026).
 - **Canale B** (cognomi E–O). Programmazione I: teoria con il prof. Elvio Amparore; laboratorio **turno T2** (matricola pari): lunedì 14–17 al Laboratorio Turing con Elisa Marengo, dal 05/10/2026. Il docente ha detto che in laboratorio si può usare il proprio portatile.
 - Insegnamenti del 1° semestre: Programmazione I, Fondamenti dell'Informatica, Matematica Discreta Algebra e Geometria. Del 2° semestre: Analisi, Architettura, Programmazione II, Ricerca Operativa, Inglese I. Dettagli in `unito_informatica.md`.
 - Lingua: **italiano**. Messaggi brevi e informali.
@@ -132,7 +132,7 @@ Ogni settimana, per ogni corso, un riassunto delle lezioni in `<CORSO>/riassunti
 
 - Invio le **slide lezione per lezione** e voglio **appunti dettagliati "fatti apposta per studiare"**, orientati all'esame.
 - Gli appunti devono seguire l'ordine delle slide, spiegare il *perché* dei passaggi, segnalare le trappole, collegare ogni argomento a come viene chiesto all'esame, e includere esercizi con soluzione e domande di ripasso.
-- Tutto resta **in locale** e nel repository GitHub `DonFlammer/unito-informatica`, pubblico e in sola lettura per gli altri: nessuna altra pagina pubblicata online.
+- Tutto resta **in locale** e nel repository GitHub `giftednko/unito-informatica`, pubblico e in sola lettura per gli altri: nessuna altra pagina pubblicata online.
 - Voglio file `.md` riutilizzabili da qualsiasi AI, per non dover rifare le ricerche da zero (questa cartella).
 
 ## Stato attuale
@@ -153,7 +153,7 @@ Aggiornato al 28/09/2026. Fonti primarie: sito del corso di laurea (laurea.infor
 
 - **Laurea triennale in Informatica**, classe **L-31**, codice CdS 0801L31. Dipartimento di Informatica, via Pessinetto 12 / corso Svizzera 185, Torino.
 - 3 anni, **180 CFU**: 156 di insegnamenti, 9 di stage, 3 di prova finale, 12 liberi. 1 CFU = 25 ore di lavoro (di norma 8 h di lezione + 17 di studio, oppure 10 h di laboratorio + 15 di studio).
-- Accesso libero con **TOLC-S** (CISIA): superato con almeno 5/20 in Matematica di base; sotto soglia scatta l'**OFA di matematica**, da assolvere entro il 1° anno (corso su www.ofa.unito.it + esame in presenza). Guida dedicata, con regole, date, appunti dei moduli e simulazioni: https://donflammer.github.io/unito-ofa-matematica/ (repository DonFlammer/unito-ofa-matematica, contesto per le AI nella cartella `ai/`).
+- Accesso libero con **TOLC-S** (CISIA): superato con almeno 5/20 in Matematica di base; sotto soglia scatta l'**OFA di matematica**, da assolvere entro il 1° anno (corso su www.ofa.unito.it + esame in presenza). Guida dedicata, con regole, date, appunti dei moduli e simulazioni: https://giftednko.github.io/unito-ofa-matematica/ (repository giftednko/unito-ofa-matematica, contesto per le AI nella cartella `ai/`).
 - Didattica in presenza; frequenza **non obbligatoria** ma fortemente raccomandata.
 - A tempo pieno si registrano al massimo 80 CFU all'anno (tempo parziale: 36).
 
@@ -446,7 +446,7 @@ Esempi svolti: `esercizi_esame.md`.
 ## Ambiente e strumenti
 
 - Compilare come all'esame: `gcc -Wall -Werror file.c -o file.exe` (Windows) o `-o file` (Linux/macOS).
-- Sul mio PC (sono DonFlammer e curo questa raccolta): gcc 16.1 (MinGW-w64) disponibile in Git Bash.
+- Sul mio PC (sono giftednko e curo questa raccolta): gcc 16.1 (MinGW-w64) disponibile in Git Bash.
 - Laboratorio Turing: Windows (TDM-GCC) o Linux; i file si perdono al logout.
 - Canale B 2026/27: in laboratorio si può usare il proprio portatile (indicazione del docente, riferita da me il 28/09/2026). Conviene comunque allenarsi anche con un editor semplice e `gcc` da terminale, perché all'esame si usano i PC del laboratorio senza IDE.
 - Editor: VS Code o Notepad++; documentazione: cppreference.com.
@@ -1651,7 +1651,7 @@ Deterministico | Stesso programma e stesso stato iniziale danno sempre lo stesso
 
 - **Slide della lezione**: «Storia e principi del calcolo automatico. Storia e architettura dei calcolatori dalle macchine cablate alla macchina di Von Neumann» (01B_architettura), Programmazione I – Teoria, canale B, A.A. 2026/27, 19 pagine; il numero di slide è accanto a ogni titolo.
 - **Canali A e C**: deck «Architettura del computer» del canale A e lezione 01 «Introduzione» del canale C sulle pagine Moodle 2026/27 ([canale A](https://informatica.i-learn.unito.it/course/view.php?id=3701), [canale C](https://informatica.i-learn.unito.it/course/view.php?id=3767)), consultate il 30/09/2026.
-- **Laboratori e orari**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- **Laboratori e orari**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Le parti **«Oltre le slide»** (Ada Lovelace, Turing-completezza, binario, RAM e disco, SP e SR, ciclo della CPU) e gli esercizi sono aggiunte di questi appunti.
 
 
@@ -2443,7 +2443,7 @@ Errore logico | Il programma gira ma non fa ciò che dovrebbe.
 - **Slide della lezione**: «Dal linguaggio macchina al C. Dai bit e registri alla programmazione strutturata di alto livello e portabile» (02A_da_assembly_a_c), Programmazione I – Teoria, canale B, A.A. 2026/27, 50 pagine; il numero di slide è accanto a ogni titolo.
 - **Canali A e C**: deck «Dal linguaggio assembly al C» del canale A e lezione 01 «Introduzione» del canale C sulle pagine Moodle 2026/27 ([canale A](https://informatica.i-learn.unito.it/course/view.php?id=3701), [canale C](https://informatica.i-learn.unito.it/course/view.php?id=3767)), consultate il 30/09/2026.
 - **Messaggi del compilatore e assembly**: ottenuti con gcc 16.1 (MinGW-w64) compilando gli esempi con `-Wall -Werror`; l'assembly con `gcc -S -O0 -masm=intel`.
-- **Esame e laboratori**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- **Esame e laboratori**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Le parti **«Oltre le slide»** (assembly prodotto da gcc, commenti su più righe, caratteri degli identificatori) e gli esercizi sono aggiunte di questi appunti.
 
 
@@ -3495,7 +3495,7 @@ Assegnamento composto | `x += y` e simili: aggiorna una variabile con un'operazi
 - **Canali A e C e canale B 2025/26**: deck «Assegnazione, memory model, scambio» (canale A 2025/26), lezione 02 «Introduzione al C» (canale C 2026/27), «Memoria e Variabili, operatore di assegnamento» (canale B 2025/26), dalle pagine Moodle aperte agli ospiti.
 - **Formati di printf**: [manuale della libreria GNU C, Formatted Output](https://www.gnu.org/software/libc/manual/html_node/Formatted-Output.html) (citato nella slide 38).
 - **Prove**: tutti i programmi e i risultati (dimensioni con sizeof, overflow, troncamento, valore non inizializzato, messaggi d'errore) ottenuti con gcc 16.1 (MinGW-w64, Windows 11 a 64 bit) e `-Wall -Werror -std=c11`.
-- **Esame**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (regole d'esame, esercizi sullo stato della memoria).
+- **Esame**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (regole d'esame, esercizi sullo stato della memoria).
 - I riquadri **«Oltre le slide»** (divisione con i negativi, `-Wconversion`), il riquadro su `long` in Windows, i «Prova tu» e gli esercizi sono aggiunte di questi appunti.
 
 
@@ -4499,9 +4499,9 @@ lvalue | Qualcosa che ha un posto in memoria e può stare a sinistra di `=`; `&`
 ## Fonti
 
 - **Slide della lezione**: «Referenziamento, Input e Puntatori in C. Dall'indirizzo di memoria ai puntatori» (02C_referenziamento_scanf_puntatori), Programmazione I – Teoria, canale B, A.A. 2026/27, 56 pagine; il numero di slide è accanto a ogni titolo.
-- **Canali A e C**: elenco delle lezioni dalle pagine Moodle 2025/26 aperte agli ospiti (deck 02C del canale A, lezione 03 «Dai numeri ai puntatori» del canale C), riassunto nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- **Canali A e C**: elenco delle lezioni dalle pagine Moodle 2025/26 aperte agli ospiti (deck 02C del canale A, lezione 03 «Dai numeri ai puntatori» del canale C), riassunto nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - **Prove**: tutti i programmi, gli output e i messaggi d'errore sono ottenuti con gcc 16.1 (MinGW-w64, Windows 11 a 64 bit) e `-Wall -Werror -std=c11`; gli indirizzi stampati cambiano a ogni esecuzione. Il programma con `*p` su `NULL` è stato solo compilato, non eseguito.
-- **Esame**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (stato della memoria, risultato restituito attraverso un puntatore, nomi `pA`, `pSrc`, `pDst`).
+- **Esame**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (stato della memoria, risultato restituito attraverso un puntatore, nomi `pA`, `pSrc`, `pDst`).
 - I riquadri **«Oltre le slide»** (`%p` e `void *`, il controllo con `if` sul valore di `scanf`), la nota sull'errore di gcc 16.1 per i tipi di puntatore, i «Prova tu» e gli esercizi sono aggiunte di questi appunti.
 
 
@@ -5684,7 +5684,7 @@ genera_html: true
 >
 > **Fondamenti dell'Informatica.** Le stesse tre operazioni, con le tavole di verità, sono nella [lezione 06 di Fondamenti](../FDA/06_proposizioni_connettivi_tavole.html), e le leggi di De Morgan nella [lezione 07](../FDA/07_condizionali_equivalenza_logica.html). Le porte logiche AND, OR e NOT della [lezione 01](../FDA/01_bit_porte_esadecimale.html) fanno la stessa cosa con i fili.
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck «booleani» seguito da uno su `if-else`; nel canale C (Mazzei) sono le lezioni 04 «Booleani» e 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck «booleani» seguito da uno su `if-else`; nel canale C (Mazzei) sono le lezioni 04 «Booleani» e 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Laboratorio.** Il prossimo laboratorio, il Lab03, è proprio sulle condizioni booleane.
 >
@@ -6267,7 +6267,7 @@ Leggi di De Morgan | Il contrario di un AND è l'OR dei contrari, e viceversa.
 ## Fonti
 
 - Slide «Espressioni booleane. Operatori logici per decidere nei programmi» (03C_booleans), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: perché servono (slide 2), operatori (3–4), il tipo `bool` (5–7), espressioni booleane e tavole di verità (8–12), intervalli (13–14), cortocircuito (15–18), espressioni complesse (19), operatore ternario (20).
-- Elenco delle lezioni dei canali A e C dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Elenco delle lezioni dei canali A e C dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; gli avvisi citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -6316,7 +6316,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** È la seconda parte della lezione di mercoledì 14/10, dalle 9 alle 11, dopo la [03C](03C_booleani.html) sulle espressioni booleane. Lo scambio condizionato riprende la [03A](03A_scambio_variabili.html), e il disegno della memoria è quello della [02B](02B_assegnamento_memory_model.html).
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck su `if-else` dopo quello sui booleani; nel canale C (Mazzei) è la lezione 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck su `if-else` dopo quello sui booleani; nel canale C (Mazzei) è la lezione 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Un avviso sulle slide.** Gli esempi delle slide 13–20 cominciano con `void main()`. Con gcc 16.1 e `-Wall -Werror`, come all'esame, non compilano: `error: return type of 'main' is not 'int'`. In questi appunti li scrivo con `int main(void)`. Senza opzioni compilano, e le stampe sono quelle delle slide.
 >
@@ -7031,7 +7031,7 @@ Caso limite | Un valore sul confine tra due casi, dove gli errori si vedono megl
 
 - Slide «Dal flusso sequenziale alle decisioni. Introduzione al controllo di flusso nella programmazione strutturata» (03D_decisioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: programmazione strutturata e Böhm-Jacopini (slide 2–3), `if`, `if-else`, `else if` (4–8), errori comuni e buona prassi (9–12), stampa in ordine e visibilità nei blocchi (13–20), annidamenti (21), schemi ricorrenti (22–25).
 - C. Böhm, G. Jacopini, «Flow diagrams, Turing machines and languages with only two formation rules», *Communications of the ACM*, 1966.
-- Regole d'esame e lezioni dei canali A e C dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Regole d'esame e lezioni dei canali A e C dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror` (gli esempi con `void main()` anche senza opzioni), ed eseguiti; gli avvisi citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -7082,7 +7082,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** È la lezione di martedì 20/10, dalle 11 alle 13. Riprende le espressioni booleane della [03C](03C_booleani.html) e la visibilità nei blocchi della [03D](03D_decisioni.html); il ciclo della moltiplicazione nella [01A](01A_primo_algoritmo.html) era già un `while` scritto a parole.
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), i cicli vengono subito dopo `if-else` anche nei canali A e C. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), i cicli vengono subito dopo `if-else` anche nei canali A e C. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Due avvisi sulle slide.** Nella slide 38 la condizione del `do-while` è sbagliata: `!(1 <= x || x <= 10)` è sempre falsa, e il programma accetta anche 50. La versione giusta, con `&&`, è nella sezione sul `do-while`. Nella slide 8, se il primo numero letto è già negativo, la media divide per zero e stampa `-nan(ind)` (su Linux `-nan`).
 >
@@ -7773,7 +7773,7 @@ for (size_t i = 0; i < rows && ok; i++) {
 }
 ```
 
-È la stessa idea del programma che controlla un quantificatore nella [lezione 09 di Fondamenti](../FDA/09_quantificatori.html): «per ogni» si ferma al primo controesempio, «esiste» al primo testimone. La soluzione completa è nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+È la stessa idea del programma che controlla un quantificatore nella [lezione 09 di Fondamenti](../FDA/09_quantificatori.html): «per ogni» si ferma al primo controesempio, «esiste» al primo testimone. La soluzione completa è nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 
 Negli esercizi sullo **stato della memoria** compaiono cicli con variabili dichiarate nel blocco: la loro casella si crea a ogni giro e si cancella alla `}`.
 
@@ -8068,7 +8068,7 @@ continue | Salta al giro successivo; vietato all'esame.
 
 - Slide «Cicli e ripetizioni. Iterazioni strutturate per eseguire azioni più volte» (04A_iterazioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: `while` e terna fondamentale (slide 2–5), conto alla rovescia e accumulatori (6–7), valore di terminazione (8), visibilità nei blocchi (9–22), PIN (23), ciclo infinito (24), `for`, equivalenza e intervalli (25–29), cicli annidati (30), errori comuni (31), `for` o `while` (32), sentinelle (33–36), `break` e `continue` (37), `do-while` (38).
 - Laboratorio 04 «Iterazioni», Programmazione I, A.A. 2025/26: le domande su come cambia la variabile di controllo dei `for`.
-- Esercizio `e1` del pre-esame 2023/24 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio `e1` del pre-esame 2023/24 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; gli errori e le stampe citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -8120,7 +8120,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** Amparore ha usato queste slide in due lezioni: mercoledì 21/10, dalle 9 alle 11, fino alla scansione (slide 9), e martedì 27/10, dalle 11 alle 13, con un ripasso veloce delle slide 3–9 e poi tutto il resto, dagli esempi con i cicli alle stringhe. La seconda parte l'ho ricontrollata sul video del 27/10: le slide sono le stesse del PDF. Usa i cicli della [04A](04A_iterazioni.html) e i puntatori della [02C](02C_referenziamento_scanf_puntatori.html); i codici dei caratteri si sono già visti nella [lezione 02 di Fondamenti](../FDA/02_testo_colori_suoni_binario.html).
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), array e stringhe vengono dopo i cicli anche negli altri canali. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), array e stringhe vengono dopo i cicli anche negli altri canali. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Un avviso sulle slide.** Nelle slide 24–25, sulla storia di Unicode, alcuni numeri vanno corretti: li sistemo nella sezione su Unicode. Non servono per l'esame.
 >
@@ -8934,7 +8934,7 @@ Gli array sono in quasi tutti gli esercizi d'esame di Programmazione I. Le cose 
 4. **controlla ogni indice**: `<` e non `<=`, `v[i-1]` solo se `i > 0`;
 5. **le stringhe finiscono con `'\0'`**: negli esercizi sulle stringhe la scansione si ferma al terminatore, e una stringa modificata va richiusa con `'\0'`.
 
-Negli esercizi sullo **stato della memoria** un array locale occupa tante caselle consecutive sullo stack, una per elemento, e gli elementi non inizializzati valgono «?». Nell'esercizio B4 della [raccolta](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) la trappola è proprio questa: alcune celle non vengono mai scritte, e il loro valore resta indeterminato.
+Negli esercizi sullo **stato della memoria** un array locale occupa tante caselle consecutive sullo stack, una per elemento, e gli elementi non inizializzati valgono «?». Nell'esercizio B4 della [raccolta](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) la trappola è proprio questa: alcune celle non vengono mai scritte, e il loro valore resta indeterminato.
 
 > [!METODO] Scrivere un ciclo su un array senza sbagliare gli indici
 > 1. Scrivi l'intervallo degli indici che ti servono: tutto l'array è `[0, n)`, dal secondo elemento è `[1, n)`.
@@ -9242,7 +9242,7 @@ Buffer overflow | Scrittura oltre la fine di un array, per esempio con %s senza 
 - Slide «Array e stringhe. Rappresentazione dei dati sequenziali, array statici, VLA e stringhe» (05A_array_stringhe), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: array e `size_t` (slide 2–3), array statici e memoria (4–6), esempi e scansione (7–12), array e puntatori (13–14), VLA (15–16), errori comuni (17–18), caratteri e ASCII (19–21), da ASCII a Unicode (22–26), terminatore (27), scansione delle stringhe (28–29), lettura con `scanf` (30–32), errori sulle stringhe (33–35).
 - P. Deitel, H. Deitel, *C How to Program*, citato nella slide 3 per l'uso di `size_t` (p. 247).
 - The Unicode Consortium, *The Unicode Standard*, versione 15.1 (2023), per i numeri di caratteri e alfabeti; F. Yergeau, RFC 3629, «UTF-8, a transformation format of ISO 10646» (2003), per la lunghezza massima di 4 byte.
-- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror` (alcuni anche con `-O2` e `-Wextra`, dove lo dico), ed eseguiti, tranne quelli che si bloccano; gli errori e le stampe citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -9293,7 +9293,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** Le slide sono arrivate il 01/11. Le metto alla lezione di mercoledì 28/10, dalle 9 alle 11: è la prima dopo la fine della [05A](05A_array_stringhe.html), il 27/10, e le funzioni nel programma del corso stanno proprio in questa settimana. Se Amparore le ha finite nella lezione dopo, aggiorno la data. Usa le variabili e la memoria della [02B](02B_assegnamento_memory_model.html), i puntatori della [02C](02C_referenziamento_scanf_puntatori.html) e l'operatore `? :` della [03C](03C_booleani.html).
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A le funzioni arrivano dopo array e matrici, nel canale C subito dopo i cicli. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A le funzioni arrivano dopo array e matrici, nel canale C subito dopo i cicli. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Due avvisi sulle slide.** Il programma del cerchio (slide 24–26) con un input che non è un numero, per esempio `abc`, stampa l'errore all'infinito: la correzione è nella sezione sull'esempio. E `M_PI` non fa parte dello standard del C: con le opzioni predefinite di gcc c'è, con `-std=c17` no.
 >
@@ -9553,7 +9553,7 @@ Il **valore di ritorno è uno solo**. Se una funzione deve dare più risultati, 
 **Come si legge.** Se un `if` ha la `return` solo in un ramo, quando si passa dall'altro ramo la funzione arriva alla fine senza valore. gcc lo segnala con `control reaches end of non-void function`, che con `-Werror` è un errore.
 
 > [!ESAME] Una sola return
-> All'esame, nelle funzioni **iterative**, la `return` deve essere **una sola** (regola d'esame, nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)). Il risultato si tiene in una variabile, che il ciclo aggiorna, e si restituisce alla fine, come `p` in `potenza`.
+> All'esame, nelle funzioni **iterative**, la `return` deve essere **una sola** (regola d'esame, nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)). Il risultato si tiene in una variabile, che il ciclo aggiorna, e si restituisce alla fine, come `p` in `potenza`.
 
 ::: prova Che cosa non va in `int segno(int x) { if (x > 0) { return 1; } if (x < 0) { return -1; } }`?
 Con `x == 0` non si incontra nessuna `return`: gcc dà `control reaches end of non-void function`. Con una sola `return`: `int s = 0; if (x > 0) { s = 1; } else if (x < 0) { s = -1; } return s;`.
@@ -9832,7 +9832,7 @@ All'esame di Programmazione I gli esercizi di programmazione sono tutti **funzio
 1. **rispettare l'intestazione** al carattere: nome, tipo di ritorno, tipi e ordine dei parametri. Se cambia, i test non compilano;
 2. **una sola `return`** nelle funzioni iterative, con il risultato tenuto in una variabile;
 3. **non stampare** dentro una funzione che deve restituire un valore, se la consegna non lo chiede: i test controllano il valore restituito, e le stampe in più fanno fallire il confronto;
-4. **i risultati in più passano per puntatore**, come `incrPtr`: nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) l'esercizio iterativo ha a volte un «risultato extra via puntatore».
+4. **i risultati in più passano per puntatore**, come `incrPtr`: nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) l'esercizio iterativo ha a volte un «risultato extra via puntatore».
 
 Negli esercizi sullo **stato della memoria** ogni chiamata di funzione ha le sue variabili, separate da quelle di `main`: i parametri sono copie. Nell'elenco del corso la lezione successiva è proprio sulla chiamata di funzione: lì si vede come stanno in memoria.
 
@@ -10068,7 +10068,7 @@ Divide et impera | Dividere un problema in sottoproblemi, una funzione per ognun
 
 - Slide «Funzioni. Strumenti per organizzare e riutilizzare il codice, definizione e realizzazione delle funzioni» (06A_funzioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: perché le funzioni (slide 2–3), funzione matematica e funzione C (4–6, 9–10), prototipo, definizione e chiamata (7–8), le quattro forme (11), funzioni in memoria (12), più parametri e return (13–14), passaggio dei parametri (15–17), errori comuni e nomi (18–20), divide et impera e l'esempio del cerchio (21–26), vantaggi e buone regole (27–28).
 - G. M. Weinberg, *The Psychology of Computer Programming*, 1971, citato nella slide 2.
-- Regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+- Regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror` (alcuni anche con `-std=c17` o `-Wpedantic`, dove lo dico), ed eseguiti; quelli che non finiscono, con un tempo massimo. Gli errori e le stampe citati sono quelli veri. La correzione di `leggiRaggio`, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -10661,7 +10661,7 @@ Gli usi delle slide:
 
 ## Verso l'esame
 
-All'esame di Programmazione I c'è un esercizio sullo **stato della memoria**: si dà un programma, di solito con funzioni e array, e si chiede che cosa c'è nello stack in un certo istante, quanti frame ci sono, che valore ha una variabile, in che riga riprende una funzione. Nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) lo stack si disegna a righe: per ogni frame i parametri, le variabili locali, la riga di rientro e il valore restituito. Di questa lezione servono:
+All'esame di Programmazione I c'è un esercizio sullo **stato della memoria**: si dà un programma, di solito con funzioni e array, e si chiede che cosa c'è nello stack in un certo istante, quanti frame ci sono, che valore ha una variabile, in che riga riprende una funzione. Nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) lo stack si disegna a righe: per ogni frame i parametri, le variabili locali, la riga di rientro e il valore restituito. Di questa lezione servono:
 
 1. **un frame per ogni chiamata**, con le copie dei parametri;
 2. **la riga di rientro**: il chiamante riprende dall'istruzione dopo la chiamata, a metà della riga se la chiamata è dentro un'espressione;
@@ -10922,7 +10922,7 @@ Asserzione | Condizione che deve essere sempre vera; assert ferma il programma s
 
 - Slide «Chiamata a funzione e ritorno. Chiamata di funzione nel modello di Von Neumann esteso» (06B_chiamata_funzioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: storia dello stack (slide 2–3), modello, stack frame, SP e FP (4–7), l'esempio `sumSquares` e `sommaProdotto` (8–12), chiamata e prologo (13–21), ritorno ed epilogo (22–29), record di attivazione e stack frame (30–34), passaggio per valore e scambio (35–43), puntatori e scambio riuscito (44–52), array, `const` e stringhe (53–59), asserzioni (60–66).
 - A. V. Aho, R. Sethi, J. D. Ullman, *Compilers*, 1986, e la System V ABI per x86, citati nella slide 33; P. Deitel, H. Deitel, *C: How to Program*, p. 192, citato nella stessa slide.
-- Esercizi sullo stato della memoria: [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizi sullo stato della memoria: [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; per l'asserzione che fallisce ho usato un programma di prova a parte. Gli errori e le stampe citati sono quelli veri. Quiz, esercizi e figure sono di questi appunti.
 
 
@@ -11636,7 +11636,7 @@ int e1(size_t rows, size_t cols, const int mat[rows][cols], const size_t rags[ro
 }
 ```
 
-La soluzione viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), dove è provata: con `rows == 0` dà 0, perché «per ogni» è vero sul vuoto e la somma vuota è 0. Le matrici si fanno più avanti nel corso; lo schema delle sentinelle è già tutto qui.
+La soluzione viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), dove è provata: con `rows == 0` dà 0, perché «per ogni» è vero sul vuoto e la somma vuota è 0. Le matrici si fanno più avanti nel corso; lo schema delle sentinelle è già tutto qui.
 
 > [!METODO] Da «per ogni» ed «esiste» al ciclo
 > 1. Scrivi la proprietà con le parole «per ogni» ed «esiste», e l'intervallo degli indici.
@@ -11868,7 +11868,7 @@ Sul posto | Detto di un algoritmo che modifica l'array stesso, senza copiarlo.
 ## Fonti
 
 - Slide «Algoritmi su array. Ricerca, filtro e ordinamento» (07A_algoritmi_su_array), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: ricerca lineare (slide 3–9), quantificazione esistenziale come test d'ipotesi (10–18), specifica, strategia e invarianti (19–22), verifica di proprietà e quantificazione universale (23–28), casi limite e dominio vuoto (29–36), esercizi `tuttiPositivi` ed `esistePari` con i test (37–39), selezione e modello dimensione-capacità (40–50), esercizio `selectInRange` (51–54), test di ordinamento (55–64), bubble sort, esecuzione nello stack e test d'ipotesi (65–83), esercizio su `new_last` (84).
-- Esercizio `e1` del pre-esame 2023/24: [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md); regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio `e1` del pre-esame 2023/24: [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md); regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; il ciclo della slide 7 con un tempo massimo. Gli errori e le stampe citati sono quelli veri. Quiz, esercizi e figure sono di questi appunti.
 
 
@@ -12543,7 +12543,7 @@ All'esame si scrive al PC con CodeRunner, e le funzioni vengono compilate con `-
 
 ### Una domanda sul modello, letta insieme
 
-Nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) questa tipologia c'è per il canale C del 2025/26: una funzione che restituisce un array allocato e la lunghezza in un parametro di uscita. Un testo d'esame vero non ce l'ho; questo è nello stesso stile.
+Nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) questa tipologia c'è per il canale C del 2025/26: una funzione che restituisce un array allocato e la lunghezza in un parametro di uscita. Un testo d'esame vero non ce l'ho; questo è nello stesso stile.
 
 «Scrivere una funzione `e3` che riceve un array di interi (`aLen`, `a`) e restituisce un nuovo array, allocato nello heap, con gli elementi strettamente positivi di `a`, nell'ordine in cui compaiono. La lunghezza del nuovo array va scritta in `*out_len`. Se non ci sono elementi positivi, `e3` restituisce `NULL` e scrive 0.»
 
@@ -12831,7 +12831,7 @@ Responsabilità (ownership) | Il dovere di liberare un blocco; passa a chi ricev
 
 - Slide «Memoria Dinamica. Gestione non automatica della memoria, lo heap e le funzioni malloc/free» (08A_memoria_dinamica), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 50 pagine. Sul Moodle del corso sono nella settimana del 16 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), tipologia «heap».
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), tipologia «heap».
 
 
 ---
@@ -13862,7 +13862,7 @@ Test d'ipotesi | Schema con una variabile sentinella: si parte da un'ipotesi e s
 
 - Slide «Matrici. Array multidimensionali, algoritmi per gestire dati su più dimensioni» (09A_matrici), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 23 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. I corpi di `trasponiMatrice`, `prodottoScalareMatrice` e `prodottoMatrici` e le soluzioni dei due esercizi della slide 58 sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio iterativo del pre-esame 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio iterativo del pre-esame 2023/24.
 
 
 ---
@@ -14827,7 +14827,7 @@ Parametro di contesto | Parametro che passa uguale da una chiamata all'altra e s
 
 - Slide «Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto» (10A_ricorsione), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. Il numero di chiamate di `fib` l'ho contato con un contatore. Le soluzioni degli esercizi delle slide 39 e 40, `esisteDivisoreR` e l'esercizio sul modello sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): forma dell'esercizio ricorsivo, con involucro e funzione ricorsiva.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): forma dell'esercizio ricorsivo, con involucro e funzione ricorsiva.
 
 
 ---
@@ -15546,7 +15546,7 @@ void e2(size_t aLen, const int a[], size_t *p_bLen, int b[], int val) {
 }
 ```
 
-Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `a = {5, 1, 9, 3, 7}`, `val = 3` e capacità 5 scrive `{2, 6, 4}` e lascia 3 in `*p_bLen`; con capacità 2 scrive `{2, 6}` e lascia 2; con l'array vuoto lascia 0. Il caso base qui è il ramo che manca: quando `i == aLen` la funzione non fa niente.
+Viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `a = {5, 1, 9, 3, 7}`, `val = 3` e capacità 5 scrive `{2, 6, 4}` e lascia 3 in `*p_bLen`; con capacità 2 scrive `{2, 6}` e lascia 2; con l'array vuoto lascia 0. Il caso base qui è il ramo che manca: quando `i == aLen` la funzione non fa niente.
 
 > [!METODO] Una funzione ricorsiva su un array
 > 1. Leggi nel testo il tipo di ricorsione: indice crescente, decrescente, oppure intervallo `[left, right)`.
@@ -15804,7 +15804,7 @@ Palindroma | Sequenza che si legge uguale nei due versi.
 
 - Slide «Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array» (10B_ricorsione_array), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 55 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti. `visitaR`, `sommaDecR` e le soluzioni degli esercizi sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo del pre-esame 2023/24 e nomi dei tipi di ricorsione.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo del pre-esame 2023/24 e nomi dei tipi di ricorsione.
 
 
 ---
@@ -16406,7 +16406,7 @@ int e2(size_t aLen, const int a[], int val) {
 }
 ```
 
-Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `{4, -7, 2, 9, -3}` e `val = 4` dà 3, cioè $4 + 2 - 3$; con l'array vuoto dà 0.
+Viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `{4, -7, 2, 9, -3}` e `val = 4` dà 3, cioè $4 + 2 - 3$; con l'array vuoto dà 0.
 
 ```grafico
 titolo: La ricorsione dicotomica di `e2R` su un array di 4 elementi: ogni intervallo con più di un elemento si divide in due metà, e si ricorre su tutte e due. Le chiamate formano un albero; il lavoro vero si fa nelle foglie, gli intervalli di un elemento
@@ -16679,7 +16679,7 @@ Lower bound | Nome inglese del punto di discontinuità: il primo elemento non mi
 
 - Slide «Ricerca binaria. Algoritmi su sequenze ordinate, proprietà degli intervalli, ricerca dicotomica iterativa e ricorsiva» (11A_ricerca_binaria), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 36 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti. La ricerca binaria è stata confrontata con quella lineare su 20 000 array ordinati a caso; i giri del ciclo sono contati con un contatore su tutte le chiavi possibili. `upperBoundR`, `radiceIntera` e le soluzioni degli esercizi sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo dicotomico del pre-esame 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo dicotomico del pre-esame 2023/24.
 
 
 ---
@@ -17302,7 +17302,7 @@ Nello scritto al PC c'è una parte sulla **correttezza**. Le slide chiudono con 
 4. **il verso dell'implicazione** con la sentinella: `!found → …` per la ricerca, `ordinato → …` per l'ordinamento;
 5. **la postcondizione** come invariante più uscita dal ciclo, con i casi limite.
 
-Negli appelli degli anni scorsi c'era anche un secondo tipo di domanda, il ragionamento **all'indietro** dalla postcondizione alla precondizione (un esempio è nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), sezione A). In queste slide non c'è.
+Negli appelli degli anni scorsi c'era anche un secondo tipo di domanda, il ragionamento **all'indietro** dalla postcondizione alla precondizione (un esempio è nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), sezione A). In queste slide non c'è.
 
 ### Una domanda delle slide, letta insieme
 
@@ -17648,7 +17648,7 @@ Tripla di Hoare | La scrittura {P} C {Q}: se P vale prima di C e C termina, dopo
 
 - Slide «Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni» (12A_correttezza), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 63 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre. Le domande del quiz dalla prima alla sesta e l'ultima sono gli esercizi delle pagine 51–61, con le soluzioni di pagina 63.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`, anche con `-DNDEBUG`) ed eseguiti. Le funzioni con le asserzioni sono state provate su 20 000 array a caso, anche vuoti e con il puntatore `NULL`, e confrontate con un calcolo indipendente. Le funzioni di supporto (`tuttiNonNegativi`, `sommaPrefisso`, `nessunoUguale`, `coppieInOrdine`, `tuttiMinoriUguali`, `quantiPari`), `massimoSbagliato`, `massimoArray`, `ordinatoNonDecr1` e le soluzioni degli esercizi sono mie.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): la domanda sul ragionamento all'indietro del Moodle 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): la domanda sul ragionamento all'indietro del Moodle 2023/24.
 
 
 ---
@@ -17695,7 +17695,7 @@ genera_html: true
 - All'esame si scrive codice C al PC, in un editor semplice, e un sistema di test automatici (CodeRunner) lo compila con `-Wall -Werror` e confronta le stampe con quelle attese.
 
 > [!CANALI]
-> **Canale B.** Il laboratorio comincia questa settimana, al laboratorio Turing, dalle 14 alle 17. Il turno **B2** (matricola pari) è lunedì 05/10 con **Elisa Marengo**; il turno **B1** (matricola dispari) è martedì 06/10 con **Valerio Basile**. Poi un laboratorio a settimana: il turno B2 il lunedì, il turno B1 il martedì (date precise nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)).
+> **Canale B.** Il laboratorio comincia questa settimana, al laboratorio Turing, dalle 14 alle 17. Il turno **B2** (matricola pari) è lunedì 05/10 con **Elisa Marengo**; il turno **B1** (matricola dispari) è martedì 06/10 con **Valerio Basile**. Poi un laboratorio a settimana: il turno B2 il lunedì, il turno B1 il martedì (date precise nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)).
 >
 > **Canale A.** Turno A1 (matricola dispari) giovedì 14–17 con Iacopo Colonnelli, dall'08/10; turno A2 (matricola pari) mercoledì 14–17 con Alessia Antelmi, dal 07/10. Sempre al laboratorio Turing.
 >
@@ -19208,9 +19208,9 @@ CodeRunner | Il sistema di Moodle che compila il codice con -Wall -Werror, lo es
 ## Fonti
 
 - **Slide del laboratorio**: «Introduzione», Lezione nº 1, Programmazione I – Laboratorio, canale B, A.A. 2026/27, 50 pagine; il numero di slide è accanto a ogni titolo.
-- **Organizzazione**: slide 3 di questo laboratorio, slide 3 dell'introduzione di teoria del canale B, pagina Moodle del canale B (consultata il 05/10/2026); per i canali A e C le introduzioni 2026/27 e la [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- **Organizzazione**: slide 3 di questo laboratorio, slide 3 dell'introduzione di teoria del canale B, pagina Moodle del canale B (consultata il 05/10/2026); per i canali A e C le introduzioni 2026/27 e la [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - **CodeRunner**: slide 7–10 del laboratorio Lab03 «Condizioni booleane» del 2025/26.
-- **Regole d'esame**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), dal riepilogo d'esame 2025/26 del canale C e dal Lab01 2025/26 del canale B.
+- **Regole d'esame**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), dal riepilogo d'esame 2025/26 del canale C e dal Lab01 2025/26 del canale B.
 - **Sessioni del terminale**: ottenute il 05/10/2026 con Ubuntu (shell bash; i messaggi d'errore di `mkdir` sono quelli di GNU coreutils) e con il Prompt dei comandi di Windows 11 in inglese, in una cartella di prova. Le risposte sono vere; ho cambiato solo il nome della cartella dell'utente in `jon_snow`, come nelle slide, e tolto righe che dipendono dal mio computer.
 - **Programmi C**: tutti compilati con gcc 16.1 (MinGW-w64) e `-Wall -Werror`, ed eseguiti; i programmi che leggono dalla tastiera sono stati provati con i dati passati con la pipe. Messaggi d'errore e `objdump -d` sono quelli veri di gcc 16.1 e binutils 2.47.
 - Le spiegazioni a parole, le sessioni del terminale, i riquadri «Prova tu», i quiz, gli esercizi senza numero di slide e le parti «Oltre le slide» sono di questi appunti.
@@ -20687,7 +20687,7 @@ Discriminante | δ = b² − 4ac: decide quante radici reali ha un'equazione di 
 
 - Slide «Condizioni booleane» (Lezione nº 3 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: espressioni booleane (slide 2–3), booleani.c e De Morgan (slide 4), esercizi_booleani.c (slide 5), saluti (slide 6), CodeRunner (slide 7–10), errori (slide 11–15), Lab03-Es2 Emersione del Massimo (slide 16), selezione operazioni (slide 17), equazioni di secondo grado (slide 18–20), Lab03-Es3 Sasso-carta-forbici-lucertola-Spock (slide 21–22).
 - I testi degli esercizi su CodeRunner (Lab03-Es1, Es2, Es3) e il codice di partenza (`booleani.c`, `esercizi_booleani.c`) sono sul Moodle del laboratorio: non li ho visti, le soluzioni qui sono mie.
-- Lezioni [03C](03C_booleani.html) e [03D](03D_decisioni.html) di Amparore; regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Lezioni [03C](03C_booleani.html) e [03D](03D_decisioni.html) di Amparore; regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi li ho compilati con gcc 16.1 su Windows 11 a 64 bit ed eseguiti; gli avvisi e le stampe citati sono quelli veri, compreso il caso di `abs` con un `double`. Le soluzioni, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -21308,7 +21308,7 @@ printf("%d tentativi\n", tentativi);
 
 L'ho fatto girare su tutti i segreti da 0 a 99: non servono mai più di **7 tentativi**. Un solo numero si trova al primo, 2 al secondo, 4 al terzo, poi 8, 16, 32, e i 37 che restano al settimo. Il motivo: dopo $k$ risposte l'intervallo è diviso per 2 circa $k$ volte, e $2^7 = 128$ è la prima potenza di 2 che supera 100. Il ciclo adatto è il `while`: il numero di tentativi dipende dalle risposte.
 
-La stessa idea, dimezzare l'intervallo, torna all'esame nella **ricorsione dicotomica**, con un intervallo $[l, r)$ diviso nel punto medio (esercizio D2 del pre-esame 2023/24 nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md)).
+La stessa idea, dimezzare l'intervallo, torna all'esame nella **ricorsione dicotomica**, con un intervallo $[l, r)$ diviso nel punto medio (esercizio D2 del pre-esame 2023/24 nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md)).
 
 ::: prova Con la ricerca per dimezzamento tra 0 e 99, quali sono i tentativi per il segreto 10?
 50 (minore, $[0, 50)$), 25 (minore, $[0, 25)$), 12 (minore, $[0, 12)$), 6 (maggiore, $[7, 12)$), 9 (maggiore, $[10, 12)$), 11 (minore, $[10, 11)$), 10: sette tentativi.
@@ -21578,7 +21578,7 @@ Redirezione dell'input | Con programma < file il programma legge dal file invece
 
 - Slide «Iterazioni» (Lezione nº 4 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: for e while (slide 2–5), sommatoria (slide 6–7), iterazioni_n.c (slide 8), sequenze (slide 9–11), media_seq.c (slide 12–13), Lab04-Es1 Divisori Interi (slide 14), Floyd (slide 15), quadrato (slide 16), quantificazione universale ed esistenziale (slide 17–19), Lab04-Es2 Condizioni su sequenza (slide 20), Fibonacci (slide 21), indovina il numero (slide 22–25).
 - I testi degli esercizi su CodeRunner e il codice di partenza (`input_media_seq`, `fai_indovinare_numero.c`) sono sul Moodle del laboratorio: non li ho visti, le soluzioni qui sono mie.
-- Lezioni [04A](04A_iterazioni.html) e [05A](05A_array_stringhe.html) di Amparore; esercizi `e1` e D2 del pre-esame 2023/24 dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+- Lezioni [04A](04A_iterazioni.html) e [05A](05A_array_stringhe.html) di Amparore; esercizi `e1` e D2 del pre-esame 2023/24 dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 - Tutti i programmi li ho compilati con gcc 16.1 su Windows 11 a 64 bit, con `-Wall -Werror`, ed eseguiti; le stampe e gli errori citati sono quelli veri, compreso il messaggio di PowerShell sul `<`. La ricerca per dimezzamento l'ho provata su tutti i segreti da 0 a 99. Le soluzioni, i quiz e gli esercizi sono di questi appunti.
 
 
@@ -26860,7 +26860,7 @@ void e2(char *s) {
 }
 ```
 
-Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: `"banana"` diventa `"bna"`, `"abc"` resta `"abc"`, `"aaaa"` diventa `"a"`, la stringa vuota resta vuota.
+Viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: `"banana"` diventa `"bna"`, `"abc"` resta `"abc"`, `"aaaa"` diventa `"a"`, la stringa vuota resta vuota.
 
 La ricerca parte da `r + 1`, non da `r`: partendo da `r` ogni carattere troverebbe sé stesso, e la stringa diventerebbe vuota. E la scrittura non rovina la lettura, perché `w` non supera mai `r`: quello che viene sovrascritto è già stato letto.
 
@@ -27117,7 +27117,7 @@ Identità di Bézout | L'uguaglianza a·x + b·y = MCD(a, b), che ha sempre solu
 - Slide «Ricorsione (parte 1)» (Lezione nº 9 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: 24 pagine; slide aggiuntive «Algoritmo di Euclide esteso»: 11 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre, con gli esercizi CodeRunner Lab09-Es1 Delezione basi, Lab09-Es2 Sottoinsieme ricorsivo, Lab09-Es3 Slalom sciistico.
 - File `aritmeticaR.c`, `base_stringheR.c`, `stringheR.c`, `base_arrayR.c`, `arrayR.c` e testi di «Delezione basi», «Sottoinsieme ricorsivo» e «Slalom sciistico» del laboratorio 2025/26, dalla raccolta degli studenti e dai file di uno studente.
 - Tutte le soluzioni sono mie. Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; dove il file 2025/26 ha un `main` di collaudo, le funzioni lo superano. Lo slalom è stato confrontato con la ricerca esaustiva su circa 185 000 casi.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo sulle stringhe del pre-esame 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo sulle stringhe del pre-esame 2023/24.
 
 
 ---
@@ -27353,7 +27353,7 @@ D: Sul modello delle domande sulla memoria. Con 1024 byte di memoria, gli indiri
 ## Fonti
 
 - Le lezioni complete: [01A · Un primo algoritmo](01A_primo_algoritmo.html), [01B · Architettura del calcolatore](01B_architettura.html), [02A · Dal linguaggio macchina al C](02A_da_assembly_a_c.html), con esercizi, quiz e i riferimenti alle slide.
-- Laboratori e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Laboratori e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 
 
 ---
@@ -27605,7 +27605,7 @@ D: Sul modello della lettura con `scanf`. Con `int a = 0, b = -1;` e l'input `12
 ## Fonti
 
 - Le lezioni complete: [Lab01 · La riga di comando, gcc e i primi programmi](Lab01_introduzione.html), [02B · Memoria e variabili, assegnamento ed espressioni](02B_assegnamento_memory_model.html), [02C · Indirizzi, scanf e puntatori](02C_referenziamento_scanf_puntatori.html), con esercizi, quiz e i riferimenti alle slide.
-- Laboratori e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Laboratori e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 
 
 ---
@@ -27924,7 +27924,7 @@ D: Sul modello del Laboratorio 02. Che cosa stampa `printf("%d", (int)(8.136 * 1
 
 - Le lezioni complete: [Lab02 · Operatori e tipi](Lab02_operatori_tipi.html), [03A · Scambiare due variabili](03A_scambio_variabili.html), [03B · Numeri reali, float e double, conversioni di tipo](03B_floats.html), [03C · Espressioni booleane, il tipo bool e gli operatori logici](03C_booleani.html), [03D · Dal flusso sequenziale alle decisioni, if ed else](03D_decisioni.html), con i programmi provati, i quiz e gli esercizi.
 - Slide del canale B: Lab02 «Operatori e Tipi» con la tabella dei tipi; 03A_scambio_variabili, 03B_floats, 03C_booleans, 03D_decisioni (E. G. Amparore).
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 
 
 ---
@@ -28183,7 +28183,7 @@ D: Sul modello dello stato della memoria. Dopo `int x = 1, y = 0; do { y += x; x
 
 - Le lezioni complete: [04A · Cicli e ripetizioni, while, for e do-while](04A_iterazioni.html), [05A · Array e stringhe](05A_array_stringhe.html), con i programmi provati, i quiz e gli esercizi.
 - Slide del canale B: 04A_iterazioni e 05A_array_stringhe (E. G. Amparore).
-- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 
 
 ---
@@ -28503,7 +28503,7 @@ D: Sul modello degli errori della 05A. In una funzione con i parametri `const ch
 
 - Le lezioni complete: [05A · Array e stringhe](05A_array_stringhe.html), [06A · Funzioni](06A_funzioni.html), [Lab04 · Iterazioni](Lab04_iterazioni.html), con i programmi provati, i quiz e gli esercizi.
 - Slide del canale B: 05A_array_stringhe e 06A_funzioni (E. G. Amparore) e Lab04 - Iterazioni; video della lezione del 27/10.
-- Regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+- Regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 
 
 ---
@@ -30273,7 +30273,7 @@ genera_html: true
 - All'esame, comune ai tre canali, tornano le tabelle delle operazioni e la lettura dei circuiti: vanno sapute a memoria.
 
 > [!CANALI]
-> Libro di testo ed esame sono gli stessi nei canali A, B e C; cambiano docenti e ordine delle lezioni. Nel canale B Stefano Berardi segue il libro, in inglese, senza slide sue. La sua prima lezione, lunedì 28/09, è stata un'introduzione al corso: questi appunti partono dalla seconda, giovedì 01/10, che ha fatto la sezione 1.1 del libro (bit, porte, flip-flop, esadecimale), la memoria centrale e le memorie di massa. Per questo qui è la lezione 01. I riassunti delle lezioni stanno sul Moodle del canale B, che chiede il login. Nel canale A (Felice Cardone) i lucidi «Cenni sulla codifica dei dati» partono proprio dai bit e da quante cose si possono etichettare con $n$ bit, e altri lucidi raccontano la struttura della memoria. Il canale C (Luca Paolini) è partito con i lucidi «Azzeramento» e «Rappresentazione». Attenzione: il programma del canale B salta alcune sezioni del libro che l'esame comune può chiedere (dettagli nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md)).
+> Libro di testo ed esame sono gli stessi nei canali A, B e C; cambiano docenti e ordine delle lezioni. Nel canale B Stefano Berardi segue il libro, in inglese, senza slide sue. La sua prima lezione, lunedì 28/09, è stata un'introduzione al corso: questi appunti partono dalla seconda, giovedì 01/10, che ha fatto la sezione 1.1 del libro (bit, porte, flip-flop, esadecimale), la memoria centrale e le memorie di massa. Per questo qui è la lezione 01. I riassunti delle lezioni stanno sul Moodle del canale B, che chiede il login. Nel canale A (Felice Cardone) i lucidi «Cenni sulla codifica dei dati» partono proprio dai bit e da quante cose si possono etichettare con $n$ bit, e altri lucidi raccontano la struttura della memoria. Il canale C (Luca Paolini) è partito con i lucidi «Azzeramento» e «Rappresentazione». Attenzione: il programma del canale B salta alcune sezioni del libro che l'esame comune può chiedere (dettagli nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md)).
 
 ## Due simboli per dire tutto: i bit (libro, §1.1)
 
@@ -30815,7 +30815,7 @@ L'esame di **Fondamenti dell'Informatica** è uno scritto sulla piattaforma Mood
 | ven 29/01/2027 | 09/01 – 22/01/2027 | 9:00 |
 | gio 18/02/2027 | 29/01 – 11/02/2027 | 9:00 |
 
-Tutti i dettagli sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+Tutti i dettagli sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -31215,7 +31215,7 @@ SSD | Disco a stato solido: una memoria flash grande, al posto del disco rigido 
 ## Fonti
 
 - R. Johnsonbaugh, J. G. Brookshear, D. Brylow, *Fondamenti dell'Informatica*, Pearson 2026 (ISBN 9788891939456), il libro di testo del corso: parte 1, che è il capitolo 1 di J. G. Brookshear, D. Brylow, *Computer Science: an overview*. Sezione 1.1 «Bits and Their Storage»: operazioni booleane, porte e flip-flop (figure 1.3 e 1.5), notazione esadecimale. Sezione 1.2 «Main Memory»: celle, estremo alto e basso, indirizzi, RAM e DRAM, kilobyte. Sezione 1.3 «Mass Storage»: dischi magnetici, CD, DVD e Blu-ray, memorie flash e SSD. Risposte alle domande delle tre sezioni nell'appendice del libro, pubblicate sul Moodle del canale A.
-- Riassunti delle lezioni del canale B (Moodle del canale B): lezione 1 del 28/09/2026, introduttiva; lezione 2 del 01/10/2026, «Bits and Their Storage», flip-flop, notazione esadecimale, memoria centrale e memorie di massa. Programma del canale B 2026/27 e regole d'esame comuni ai tre canali (pagina d'esame su Moodle Esami): [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Riassunti delle lezioni del canale B (Moodle del canale B): lezione 1 del 28/09/2026, introduttiva; lezione 2 del 01/10/2026, «Bits and Their Storage», flip-flop, notazione esadecimale, memoria centrale e memorie di massa. Programma del canale B 2026/27 e regole d'esame comuni ai tre canali (pagina d'esame su Moodle Esami): [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 - Lucidi del canale A 2026/27, «Cenni sulla codifica dei dati» e «Struttura della memoria ed esecuzione dei programmi» (F. Cardone, Moodle del canale A, aperto agli ospiti): bit come etichette, $2^n$ sequenze, numero minimo di bit; celle e indirizzi.
 - Prefissi binari kibi, mebi e gibi: norma IEC 60027-2 (dicembre 1998).
 - Le spiegazioni a parole, gli esempi (come il disco a 7200 giri al minuto), i riquadri «Ripasso» e «Prova tu», gli strumenti interattivi, i quiz e gli esercizi senza il numero del libro sono di questi appunti.
@@ -31872,7 +31872,7 @@ frazioni: 3
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -32887,7 +32887,7 @@ I numeri positivi in forma normalizzata sono pochi: 8 esponenti per 8 mantisse c
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti, al computer, con Safe Exam Browser.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti, al computer, con Safe Exam Browser.
 
 **Che cosa serve di questa lezione**
 
@@ -34109,7 +34109,7 @@ Ora si capisce anche il bit di parità. Prendi due gruppi di 9 bit giusti, tutti
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti, con Safe Exam Browser.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti, con Safe Exam Browser.
 
 **Che cosa serve di questa lezione**
 
@@ -35579,7 +35579,7 @@ L'esame comincia con 9 quiz in 45 minuti: circa 5 minuti a domanda. Molti quiz h
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa è uscito nelle simulazioni del 2023/24, per la parte 1**
 
@@ -36422,7 +36422,7 @@ Le ultime due colonne sono uguali: «non è vero che ho tutti e due» è lo stes
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -37093,7 +37093,7 @@ Non è una tautologia: è falsa nella riga $p$ = F, $q$ = V. Lì $p \to q$ è ve
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -37791,7 +37791,7 @@ $p \to q,\ \neg q \models \neg p$.
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -38479,7 +38479,7 @@ $$\neg\,\forall x\,(A(x) \to B(x)) \;\equiv\; \exists x\,\neg(A(x) \to B(x)) \;\
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -38953,7 +38953,7 @@ Nella seconda ora il quiz è sui quantificatori. Anche qui le domande sono mie, 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -39417,7 +39417,7 @@ Le frasi con due quantificatori sono quelle di tutti i giorni: «ogni studente h
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -39929,7 +39929,7 @@ All'esame i quiz di logica sono di solito a menù o a più voci vero/falso, e og
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti.
 
 **Le domande di logica delle simulazioni 2023/24**
 
@@ -40393,7 +40393,7 @@ Sia $x \in X$. Allora «$x \in X$ oppure $x \in Y$» è vera, perché la prima p
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti. Chi arriva a 24 nei quiz può fare la **domanda aperta** facoltativa, da −1 a 6 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti. Chi arriva a 24 nei quiz può fare la **domanda aperta** facoltativa, da −1 a 6 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -40869,7 +40869,7 @@ Per casi. Se qualcuno beve, scelgo proprio uno che beve: $B(x)$ è vera, quindi 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti. Chi arriva a 24 nei quiz può fare la **domanda aperta** facoltativa, da −1 a 6 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti. Chi arriva a 24 nei quiz può fare la **domanda aperta** facoltativa, da −1 a 6 punti.
 
 **Che cosa serve di questa lezione**
 
@@ -41332,7 +41332,7 @@ Vera per gli interi: per $n \le 0$ il quadrato è almeno 0, quindi almeno $n$; p
 
 ## Verso l'esame
 
-Le regole dell'esame sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; la domanda aperta è facoltativa. Nelle simulazioni 2023/24 le domande di logica chiedono di valutare formule e argomentazioni: le abilità di questa lezione. Di questa lezione servono:
+Le regole dell'esame sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; la domanda aperta è facoltativa. Nelle simulazioni 2023/24 le domande di logica chiedono di valutare formule e argomentazioni: le abilità di questa lezione. Di questa lezione servono:
 
 1. **riconoscere le regole e le fallacie** in un ragionamento scritto a parole;
 2. **trovare in fretta un controesempio**, partendo dalla conclusione falsa;
@@ -41859,7 +41859,7 @@ La negazione è sbagliata. Il contrario di «tutti l'hanno passato» è «**alme
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -42339,7 +42339,7 @@ La prima per casi, sul segno di $x$. La seconda per contrapposizione: la contron
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -42868,7 +42868,7 @@ Per ogni affermazione si controllano la riga 0 della tabella e una riga qualsias
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -43440,7 +43440,7 @@ La forma ha $3 \cdot 16 = 48$ quadretti: 16 tromini. In generale sono $4^n$ per 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -43969,7 +43969,7 @@ Sì. Prima del ciclo è un'uguaglianza. Nel ramo pari `x^y` non cambia valore; n
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -44542,7 +44542,7 @@ No. È vera prima del ciclo, ma con il vettore dell'esempio dopo un giro `c` val
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -45243,7 +45243,7 @@ Le sbarre sono le stesse della cardinalità di un insieme, e il senso è lo stes
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -46097,7 +46097,7 @@ Non è riflessiva: nessun cappio. Non è simmetrica: $(1,2)$ c'è e $(2,1)$ no. 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -46823,7 +46823,7 @@ $\{a\} + \{b\} = \{a, b\}$, che è l'elemento 1. $\{a\} \cdot \{b\} = \varnothin
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -47543,7 +47543,7 @@ Anche le ipotesi entrano in una deduzione, come nell'unicità del complemento. U
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; chi arriva a 24 punti può fare una domanda aperta facoltativa.
 
 **Che cosa serve di questa lezione**
 
@@ -48114,7 +48114,7 @@ $\overline{x} = x \uparrow x$ e $\overline{y} = y \uparrow y$. Un OR di due AND 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
 
 **Che cosa serve di questa lezione**
 
@@ -48678,7 +48678,7 @@ AND bit a bit: 1000. OR bit a bit: 1110. In ogni posizione si guardano solo i du
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
 
 Nelle simulazioni del 2023/24 che ho, sommatori e ALU non compaiono: quelle simulazioni sono di un anno in cui questa parte, a quanto ne so, non si faceva così. Quest'anno il docente le ha dedicato due lezioni, quindi una domanda è possibile. Quello che conviene saper fare:
 
@@ -49142,7 +49142,7 @@ Sottrazione: `Ainvert` 0, `Bnegate` 1, `Operation` 10. Confronto: `Ainvert` 0, `
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
 
 Nelle simulazioni del 2023/24 che ho l'ALU non c'è. Ci sono però, in tutte e due, il **complemento a 2** e, nella lezione 03, l'**overflow**: questa lezione mostra come il circuito fa quei conti. Quello che conviene saper fare:
 
@@ -52968,7 +52968,7 @@ Tre conseguenze pratiche.
 
 Come vengono contate le voci sbagliate dentro un quiz, cioè se tolgono punti o no, non lo so: è scritto nelle istruzioni della prova, e vale la pena leggerlo prima di decidere se tirare a indovinare.
 
-Tutte le regole, con arrotondamenti, lode, rifiuto del voto e date degli appelli, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+Tutte le regole, con arrotondamenti, lode, rifiuto del voto e date degli appelli, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 ::: prova Hai risposto bene a tutte le voci di sette quiz e a nessuna voce degli altri due. Quanti punti hai? Passi? Puoi fare la domanda aperta?
 21 punti: passi, perché servono 18. Per la domanda aperta ne servono 24, quindi no.
@@ -53606,7 +53606,7 @@ D: Simulazioni d'esame 1 (domanda 2) e 2 (domanda 1), 2023/24, prima parte. Come
 ## Fonti
 
 - Le lezioni complete: [01 · Bit, porte logiche, esadecimale e memorie](01_bit_porte_esadecimale.html) e [02 · Testo, colori e suoni in bit; i numeri in base 2](02_testo_colori_suoni_binario.html), con strumenti interattivi, quiz ed esercizi.
-- Regole d'esame e programma dei tre canali: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Regole d'esame e programma dei tre canali: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 
 ---
@@ -53839,7 +53839,7 @@ D: Simulazione d'esame 2, 2023/24, domanda 8. Quale riga dà i valori giusti di 
 ## Fonti
 
 - Le lezioni complete: [03 · Numeri negativi e numeri in virgola mobile](03_interi_con_segno_virgola_mobile.html), [04 · Comprimere i dati ed errori di comunicazione](04_compressione_errori_comunicazione.html), [05 · Esercizi sulla parte 1](05_esercizi_circuiti_rappresentazioni.html), con gli strumenti interattivi, i quiz e i riferimenti al libro.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 
 ---
@@ -54120,7 +54120,7 @@ D: Sul modello degli esercizi del §1.4. Da $p \vee q$, $q \to r$ e $\neg r$ che
 - Le lezioni complete: [06 · Proposizioni, connettivi e tavole di verità](06_proposizioni_connettivi_tavole.html), [07 · «Se… allora», «se e solo se» ed equivalenza logica](07_condizionali_equivalenza_logica.html), [08 · Argomentazioni e regole di inferenza](08_argomentazioni_regole_inferenza.html), con gli strumenti per le tavole, i quiz e gli esercizi.
 - Libro di testo del corso, parte 2 (R. Johnsonbaugh, cap. 1), §1.2–1.4.
 - Simulazioni d'esame del 2023/24 della pagina d'esame comune: simulazione 1, domande 3 e 6; simulazione 2, domanda 2.
-- Esame e diario del canale B: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Esame e diario del canale B: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 
 ---
@@ -54436,7 +54436,7 @@ D: Sul modello della simulazione 2. Sul dominio delle persone, con $A(x, y)$ = �
 ## Fonti
 
 - Le lezioni complete: [09 · Quantificatori](09_quantificatori.html), [10 · Quantificatori, «e» e «o», e le regole di inferenza](10_quantificatori_e_connettivi.html), [11 · Quantificatori annidati](11_quantificatori_annidati.html), con i programmi, i quiz e gli esercizi.
-- Libro di testo, parte 2 (Johnsonbaugh, cap. 1), §1.5–1.6, sull'edizione originale e sulle soluzioni degli esercizi pubblicate sul Moodle del canale A; diario del canale B nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Libro di testo, parte 2 (Johnsonbaugh, cap. 1), §1.5–1.6, sull'edizione originale e sulle soluzioni degli esercizi pubblicate sul Moodle del canale A; diario del canale B nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 - Simulazione d'esame 2 del 2023/24, quiz 6, dalla «Guida degli studenti» del gruppo TSI.
 
 
@@ -57348,7 +57348,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 | mar 19/01/2027 | 30/12/2026 – 12/01/2027 | 14:00 |
 | mer 03/02/2027 | 14/01 – 27/01/2027 | 14:00 |
 
-Le iscrizioni chiudono circa una settimana prima e non si riaprono. Il voto di MDAG è la media delle due prove, Matematica Discreta e Algebra lineare. Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Le iscrizioni chiudono circa una settimana prima e non si riaprono. Il voto di MDAG è la media delle due prove, Matematica Discreta e Algebra lineare. Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -57671,7 +57671,7 @@ Ipotesi induttiva | La frase «la proprietà vale per $n$», che nel passo indut
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 1 «Insiemi», pp. 1–8 (definizioni 1.1 e 1.5–1.8, note 1.2–1.4, 1.11 e 1.12, proposizione 1.9, teorema 1.10 e i due esempi che lo seguono) ed esercizi 1.1, 1.3 e 1.19 (pp. 14–16). Le definizioni e gli enunciati nei riquadri sono citati dal libro.
 - Diario delle lezioni del canale B 2025/26, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti): argomenti della lezione 1. Sulla stessa pagina gli appunti a mano della prima lezione del canale A e le regole d'esame 2025/26.
 - Quiz e problemi degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla stessa pagina: 18/01/2023 (domanda 1), 09/06/2023 (problema 1), 05/02/2024, 14/01/2025, 04/02/2025, 06/06/2025 (domanda 2 e problema 1), 07/07/2025, 13/01/2026 (domanda 1), 03/02/2026, 08/06/2026, 01/07/2026 e 10/09/2026 (domanda 1).
-- Calendario degli appelli 2026/27 e regole d'esame: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Calendario degli appelli 2026/27 e regole d'esame: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (febbraio 2026, licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): usati come controllo. Le sue soluzioni degli esercizi 1.1 e 1.3 coincidono con quelle di questi appunti.
 - Le spiegazioni a parole, gli esempi con i numeri, i riquadri «Ripasso» e «Prova tu», i quiz senza data e gli esercizi senza il numero del libro sono di questi appunti.
 
@@ -58411,7 +58411,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 | mar 19/01/2027 | 30/12/2026 – 12/01/2027 | 14:00 |
 | mer 03/02/2027 | 14/01 – 27/01/2027 | 14:00 |
 
-Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -58760,7 +58760,7 @@ Rappresentante | Un elemento qualunque di una parte; la parte si scrive $[x]$, �
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 1 «Insiemi», pp. 5–13 (assiomi di Peano, teorema 1.10 ed esempi di p. 7, definizioni 1.13, 1.14, 1.16, 1.17, 1.19, 1.21 e 1.22, proposizione 1.15, teorema 1.18, nota 1.20) ed esercizi 1.4–1.7, 1.9, 1.11, 1.12, 1.14–1.16 (pp. 14–15). Le definizioni e gli enunciati nei riquadri sono citati dal libro. I due refusi degli esempi di ricoprimento (p. 11 e p. 12) sono segnalati nel riquadro sui ricoprimenti.
 - Argomenti della lezione del 02/10/2026 sul Moodle del canale B: complementare di un sottoinsieme, leggi di De Morgan, i naturali e gli assiomi di Peano, il principio di induzione come metodo dimostrativo, l'insieme delle parti e la sua cardinalità, ricoprimenti e partizioni.
 - Quiz e problemi degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti) e nella raccolta dei quiz 2021–2025: prova del 10/07/2023 (domanda 2); appelli del 14/01/2025, 04/02/2025 (domande 1 e 2), 06/06/2025 (domanda 1), 07/07/2025 (domanda 2), 08/09/2025 (problema 2), 03/02/2026, 08/06/2026 e 01/07/2026 (domanda 1).
-- Calendario degli appelli 2026/27 e regole d'esame: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Calendario degli appelli 2026/27 e regole d'esame: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): un riepilogo già pronto, non ufficiale.
 - Le spiegazioni a parole, gli esempi con le tessere, i riquadri «Ripasso» e «Prova tu», i quiz senza data e gli esercizi senza il numero del libro sono di questi appunti.
 
@@ -59456,7 +59456,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 | mar 19/01/2027 | 30/12/2026 – 12/01/2027 | 14:00 |
 | mer 03/02/2027 | 14/01 – 27/01/2027 | 14:00 |
 
-Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -59803,7 +59803,7 @@ Insieme quoziente | L'insieme delle classi di un'equivalenza, $X/\!\sim$. Modulo
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 1 «Insiemi», pp. 13–14 (definizione 1.23, proposizione 1.24 con la dimostrazione, prodotto di $n$ insiemi, piano cartesiano), esercizi 1.13 e 1.17 (pp. 15); appendice A «Gli insiemi numerici», pp. 153–155 (definizione A.1 ed esempi, le quattro proprietà, nota 1 sulla divisibilità negli interi, definizione A.2, la relazione $M_N$, classi di equivalenza, teorema A.3 con la dimostrazione). Le definizioni e gli enunciati nei riquadri sono citati dal libro. Le tabelle con i pallini riprendono quelle di p. 18.
 - Diario delle lezioni di Matematica Discreta del canale B 2025/26 (Mori): lezione 2 (prodotto cartesiano) e lezione 3 (relazioni, relazioni di equivalenza e partizioni). Gli argomenti della lezione del 05/10/2026 non erano ancora pubblicati sul Moodle del canale B quando ho scritto questi appunti.
 - Quiz degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti): appelli del 14/01/2025 (domanda 2), 07/07/2025 (domanda 1), 13/01/2026, 03/02/2026, 08/06/2026 e 01/07/2026 (domanda 2), prima versione di ogni quiz.
-- Programma del corso: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
+- Programma del corso: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): sezioni 2.6 e 2.7 su prodotto cartesiano e relazioni, un riepilogo già pronto, non ufficiale.
 - Le spiegazioni a parole, gli esempi della battaglia navale e dei mesi di nascita, i riquadri «Prova tu», i quiz senza data e gli esercizi senza il numero del libro sono di questi appunti.
 
@@ -60184,7 +60184,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 - **Sufficienza:** almeno 18 punti in tutto. **Durata:** 2 ore.
 - **Materiale ammesso:** libro di testo e appunti del corso, e una calcolatrice non programmabile.
 
-Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -60521,7 +60521,7 @@ Funzione biettiva | Una funzione iniettiva e suriettiva, detta anche biezione (D
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 2 «Funzioni», pp. 17–23 (definizione 2.1 e le osservazioni con i grafici $\Gamma_1$, $\Gamma_2$, $\Gamma_3$, gli esempi notevoli, definizione 2.2, nota 2.3 sulla buona definizione, definizioni 2.4, 2.5, 2.7, 2.9, 2.12, note 2.6, 2.8, 2.10, proposizione 2.11 con la dimostrazione); esercizi 2.1, 2.2, 2.3, 2.7 e 2.8 (pp. 34–35). Le definizioni e gli enunciati nei riquadri sono citati dal libro.
 - Diario delle lezioni di Matematica Discreta del canale B 2025/26 (Mori): lezione 4 (funzioni, immagine e controimmagine, iniettive, suriettive e biettive) e lezione 5 (composizione e funzioni invertibili). Gli argomenti della lezione del 09/10/2026 non erano ancora pubblicati sul Moodle del canale B quando ho scritto questi appunti.
 - Quiz e problemi degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti): domanda 3 dell'appello del 14/01/2025 (quattro versioni, testo riportato e risposte controllate con un programma), domanda 3 degli appelli dal 04/02/2025 al 10/09/2026 (composizione), problema 1 dell'appello del 06/06/2025.
-- Programma del corso: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
+- Programma del corso: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): un riepilogo già pronto, non ufficiale.
 - Le spiegazioni a parole, l'esempio della mensa, i riquadri «Prova tu», i quiz senza data, gli esercizi di riscaldamento e l'esercizio sulle funzioni tra insiemi finiti sono di questi appunti.
 
@@ -61002,7 +61002,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 - **Sufficienza:** almeno 18 punti in tutto. **Durata:** 2 ore.
 - **Materiale ammesso:** libro di testo e appunti del corso, e una calcolatrice non programmabile.
 
-Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -61361,7 +61361,7 @@ Cancellazione | Una funzione biettiva si può togliere da tutte e due le parti d
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 2 «Funzioni», pp. 23–29 (definizioni 2.13, 2.19, 2.21, proposizioni 2.14, 2.16, 2.17, 2.24, 2.25, corollario 2.18, teorema 2.20 con le dimostrazioni, note 2.15, 2.22, 2.23 e gli esempi delle pp. 24–27); esercizi 2.10, 2.11, 2.12, 2.14 e 2.15 (p. 36). Le definizioni e gli enunciati nei riquadri sono citati dal libro. Due refusi del libro sono segnalati nel testo: $\operatorname{id}_B$ al posto di $\operatorname{id}_{A \times B}$ a p. 27 e di $\operatorname{id}_A$ a p. 29.
 - Diario delle lezioni di Matematica Discreta del canale B 2025/26 (Mori): lezione 5 (composizione di funzioni e sue proprietà, composizione e iniettività o suriettività, funzioni invertibili). Gli argomenti della lezione del 12/10/2026 non erano ancora pubblicati sul Moodle del canale B quando ho scritto questi appunti.
 - Quiz degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti): domanda 3 degli appelli del 04/02/2025, 06/06/2025, 07/07/2025, 13/01/2026, 03/02/2026, 08/06/2026 e 10/09/2026 (tutte le versioni, risposte ricontrollate con un programma), e la domanda sulla funzione inversa di un quiz degli anni 2021–2025.
-- Programma del corso: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
+- Programma del corso: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md), voce «Relazioni e funzioni».
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): un riepilogo già pronto, non ufficiale.
 - Le spiegazioni a parole, la mensa con la cassa e le tessere, gli uffici dei pacchi, le calze e le scarpe, i riquadri «Prova tu», i quiz senza data, gli esercizi di riscaldamento e gli esercizi sulle versioni d'esame sono di questi appunti.
 
@@ -61715,7 +61715,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 - **Sufficienza:** almeno 18 punti in tutto. **Durata:** 2 ore.
 - **Materiale ammesso:** libro di testo e appunti del corso, e una calcolatrice non programmabile.
 
-Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -62242,7 +62242,7 @@ $D_{5,2} = 5 \cdot 4 = 20$. Le combinazioni sono la metà, 10: ogni coppia di li
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 16/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 16/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -62800,7 +62800,7 @@ Un esempio per ogni casella, sempre con 4 oggetti e scelte di 2:
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 19/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)). Il testo dei problemi dice: «Non è necessario calcolare gli esponenziali, i fattoriali e i coefficienti binomiali».
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 19/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)). Il testo dei problemi dice: «Non è necessario calcolare gli esponenziali, i fattoriali e i coefficienti binomiali».
 
 **Che cosa serve di questa lezione**
 
@@ -63287,7 +63287,7 @@ Tutti sono $2^6 = 64$. Si tolgono quelli con 0 o 1 elemento, $\binom{6}{0} + \bi
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 23/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 23/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -63823,7 +63823,7 @@ $(\sigma \circ \pi)(2) = \sigma(1) = 3$ e $(\pi \circ \sigma)(2) = \pi(2) = 1$. 
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 26/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 26/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -64324,7 +64324,7 @@ Seguo l'1: $(2\ 4)$ lo lascia, $(1\ 2\ 3)$ lo manda nel 2. Seguo il 2: $(2\ 4)$ 
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 28/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 28/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -64893,7 +64893,7 @@ Il ciclo di lunghezza 5 resta di lunghezza 5, perché $\mathrm{mcd}(5, 3) = 1$; 
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 30/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Al 30/10/2026 le regole del 2026/27 non sono ancora uscite; quelle del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -65441,7 +65441,7 @@ $\frac{5!}{2} = 60$.
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -66001,7 +66001,7 @@ $100 = 33 \cdot 3 + 1$, $33 = 11 \cdot 3 + 0$, $11 = 3 \cdot 3 + 2$, $3 = 1 \cdo
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -66517,7 +66517,7 @@ $\mathrm{MCD}(84, 30) = 6$. Il 6 non divide 15: nessuna soluzione. Divide 18: da
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -67002,7 +67002,7 @@ $180 = 2^2 \cdot 3^2 \cdot 5$ e $84 = 2^2 \cdot 3 \cdot 7$. Primi comuni: 2 con 
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -67619,7 +67619,7 @@ Le potenze di 7 modulo 10 sono 7, 9, 3, 1, e poi si ripetono ogni 4. $2026 = 4 \
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -68231,7 +68231,7 @@ $\varphi(49) = 7 \cdot 6 = 42$. $\varphi(32) = \varphi(2^5) = 16 \cdot 1 = 16$. 
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -68888,7 +68888,7 @@ $(\overline{3 + 2}, \overline{2 \cdot 4}) = (\overline{5}, \overline{8}) = (\ove
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -69445,7 +69445,7 @@ I multipli comuni di 6 e di 10 sono i multipli di 30: $6\mathbb{Z} \cap 10\mathb
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -69946,7 +69946,7 @@ No: 10 non divide 35. L'intersezione ha un ordine che divide sia 5 sia 7, quindi
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -70449,7 +70449,7 @@ La prima sì: $3(h + k) = 3h + 3k$. La seconda no: $\phi(1 + 1) = 4$, mentre $\p
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -70947,7 +70947,7 @@ $\alpha$ ha periodo $\mathrm{mcm}(3, 2) = 6$. Il nucleo è $6\mathbb{Z}$. L'imma
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -71515,7 +71515,7 @@ $n = 35$, $\varphi(n) = 4 \cdot 6 = 24$. Serve $5d \equiv 1 \bmod 24$: $5 \cdot 
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -71980,7 +71980,7 @@ La somma delle cifre è 45, e $4 + 5 = 9$: sì. La somma a segni alterni dalle u
 
 ## Verso l'esame
 
-La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
+La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la stessa per i canali A, B e C. Le regole del 2025/26: 10 domande a risposta multipla da 1 punto, con sbarramento a 6, e 2 problemi; 2 ore; libro, appunti e calcolatrice non programmabile ammessi. Gli appelli 2026/27 sono il 19/01/2027 e il 03/02/2027 alle 14:00 ([scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md)).
 
 **Che cosa serve di questa lezione**
 
@@ -73859,7 +73859,7 @@ La prova di **Algebra lineare e Geometria**, la parte 2 di MDAG, è scritta ed �
 | ven 22/01/2027 | 02/01 – 15/01/2027 | 14:00, aule A, B, C, D, F |
 | ven 05/02/2027 | 16/01 – 29/01/2027 | 14:00, aule A, B, C, D, F |
 
-Il voto finale di MDAG è la media delle due prove, Matematica Discreta e Algebra lineare, che si possono sostenere anche in appelli diversi. Ripresentarsi a una prova già superata **annulla** il voto precedente, anche se va peggio. Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Il voto finale di MDAG è la media delle due prove, Matematica Discreta e Algebra lineare, che si possono sostenere anche in appelli diversi. Ripresentarsi a una prova già superata **annulla** il voto precedente, anche se va peggio. Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -107782,7 +107782,7 @@ D: Appello del 07/02/2025, domanda 2. Qual è la risposta corretta alla domanda 
 
 - La lezione completa: [L01 · Numeri reali](L01_numeri_reali.html), con quiz degli appelli ed esercizi svolti. Tutte le 26 lezioni di Algebra lineare e Geometria sono già nel sito.
 - R. Buzano, M. Radeschi, dispense 2026 del corso, pp. 2–5.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 
 ---
@@ -108051,7 +108051,7 @@ D: Appello del 06/06/2025, domanda 2. L'affermazione «per ogni $x \in \N$ e per
 
 - Le lezioni complete: [D01 · Insiemi e induzione](D01_insiemi_induzione.html) e [D02 · Complementare, De Morgan, induzione e partizioni](D02_complementare_induzione_partizioni.html), con quiz degli appelli ed esercizi svolti.
 - A. Mori, *Lezioni di Matematica Discreta*, cap. 1 «Insiemi», pp. 1–13.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 
 ---
@@ -108325,7 +108325,7 @@ D: Appello del 03/07/2026, domanda 7. Quale dei seguenti è una radice del polin
 
 - Le lezioni complete: [L02 · Numeri complessi I](L02_numeri_complessi_1.html), [L03 · Numeri complessi II](L03_numeri_complessi_2.html), [L04 · Polinomi](L04_polinomi.html), con le domande vere degli appelli, gli strumenti interattivi e gli esercizi.
 - Dispense 2026 del corso, R. Buzano e M. Radeschi, pp. 6–19.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 
 ---
@@ -108593,7 +108593,7 @@ D: Quiz 2021–2025. Sia $h \colon \Z \to \Z$ la funzione $h(n) = 2n$ se $n$ è 
 
 - Le lezioni complete: [D03 · Prodotto cartesiano e relazioni di equivalenza](D03_prodotto_cartesiano_relazioni.html), [D04 · Funzioni, immagini e controimmagini](D04_funzioni_immagini_controimmagini.html), con le domande vere degli appelli, i quiz e gli esercizi.
 - A. Mori, *Lezioni di Matematica Discreta*: cap. 1, pp. 13–15; appendice A, pp. 153–155; cap. 2, pp. 17–23.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 
 ---
@@ -108842,7 +108842,7 @@ D: Appello del 24/01/2024, domanda 1. In $\R_3[x]$ siano $a(x) = x - 1$, $b(x) =
 
 - Le lezioni complete: [L05 · Spazi vettoriali I](L05_spazi_vettoriali_1.html), [L06 · Spazi vettoriali II](L06_spazi_vettoriali_2.html), con le domande vere degli appelli, i quiz e gli esercizi.
 - Dispense 2026 del corso (R. Buzano, M. Radeschi), lezioni 5 e 6, pp. 20–30; B. Martelli, *Geometria e algebra lineare*, §1.5, §2.1 e §2.2.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 
 ---
@@ -109180,7 +109180,7 @@ D: Quiz 2021–2025, domanda 4. Quanti sono gli anagrammi della parola SCACCO?
 
 - Le lezioni complete: [D05 · Composizione di funzioni e funzioni inverse](D05_composizione_funzioni_inverse.html), [D06 · Insiemi finiti, principio dei piccioni e inclusione-esclusione](D06_insiemi_finiti_inclusione_esclusione.html), [D07 · Parole, ordinamenti, anagrammi e disposizioni](D07_parole_anagrammi_disposizioni.html), con le domande vere degli appelli, i quiz e gli esercizi.
 - A. Mori, *Lezioni di Matematica Discreta*: cap. 2, pp. 23–29; cap. 3, pp. 39–55.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 
 ---

@@ -44,7 +44,7 @@ const A_SCOMPARSA = new Set(['DIM', 'APPROFONDIMENTO']);
 const L = {
   it: {
     contesto: 'contesto_ai', lezioni: 'lezioni', riassunti: 'riassunti', appunti: 'appunti', lang: 'it', altraLang: 'en',
-    altroSito: 'https://donflammer.github.io/unito-computer-science/notes/', genera: 'strumenti/genera_materie.py',
+    altroSito: 'https://giftednko.github.io/unito-computer-science/notes/', genera: 'strumenti/genera_materie.py',
     marcatori: ['TESTATA:INIZIO', 'TESTATA:FINE', 'PIEDE:INIZIO', 'PIEDE:FINE', 'VICINE:INIZIO', 'VICINE:FINE'],
     corsi: { PROG1: 'Programmazione I', FDA: "Fondamenti dell'Informatica", MDAG: 'Matematica Discreta, Algebra e Geometria',
       ANMAT: 'Analisi Matematica', ARCH: 'Architettura degli Elaboratori', PROG2: 'Programmazione II', RO: 'Ricerca Operativa', INGLESE: 'Lingua Inglese I' },
@@ -66,14 +66,14 @@ const L = {
       suN: n => `0 su ${n}`, fonti: 'Fonti e note', quizNota: 'Una sola risposta giusta, come nel quiz della prova scritta.',
       multipla: 'Una o più risposte giuste', risposta: 'La tua risposta', numerica: 'Risposta numerica', carica: 'Caricamento dello strumento interattivo…',
       avvertenze: (rielab, url) => `<strong>Avvertenze.</strong> Appunti non ufficiali, ${rielab}; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="${url}" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.`,
-      licenza: (m, repo) => `Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="${repo}" target="_blank" rel="noopener">GitHub</a>. Le citazioni ${m === 'slide' ? 'dalle slide' : m === 'libro' ? 'dal libro' : 'dalle dispense e dal libro'} restano dei rispettivi autori.`,
+      licenza: (m, repo) => `Appunti di giftednko (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="${repo}" target="_blank" rel="noopener">GitHub</a>. Le citazioni ${m === 'slide' ? 'dalle slide' : m === 'libro' ? 'dal libro' : 'dalle dispense e dal libro'} restano dei rispettivi autori.`,
     },
-    repo: 'https://github.com/DonFlammer/unito-informatica', avvertenzeUrl: 'https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md',
+    repo: 'https://github.com/giftednko/unito-informatica', avvertenzeUrl: 'https://github.com/giftednko/unito-informatica/blob/main/AVVERTENZE.md',
     chiavi: {},
   },
   en: {
     contesto: 'ai_context', lezioni: 'lessons', riassunti: 'summaries', appunti: 'notes', lang: 'en', altraLang: 'it',
-    altroSito: 'https://donflammer.github.io/unito-informatica/appunti/', genera: 'tools/generate_courses.py',
+    altroSito: 'https://giftednko.github.io/unito-informatica/appunti/', genera: 'tools/generate_courses.py',
     marcatori: ['BAR:START', 'BAR:END', 'FOOTER:START', 'FOOTER:END', 'NEIGHBOURS:START', 'NEIGHBOURS:END'],
     corsi: { PROG1: 'Programming I', FDA: 'Foundations of Computer Science', MDAG: 'Discrete Mathematics, Algebra and Geometry',
       ANMAT: 'Mathematical Analysis', ARCH: 'Computer Architecture', PROG2: 'Programming II', RO: 'Operational Research', ENGLISH: 'English I' },
@@ -95,9 +95,9 @@ const L = {
       suN: n => `0 of ${n}`, fonti: 'Sources and notes', quizNota: 'Only one correct answer, as in the quiz of the written exam.',
       multipla: 'One or more correct answers', risposta: 'Your answer', numerica: 'Numeric answer', carica: 'Loading the interactive tool…',
       avvertenze: (rielab, url) => `<strong>Disclaimer.</strong> Unofficial notes, ${rielab}; the information on the course and the exams comes from research on public sources. They may contain errors. <strong>I take no responsibility whatsoever.</strong> Anyone may read and use them, at their own risk. They are updated lesson by lesson, nothing more. This is not official material: only the lecturers' material, Moodle and the degree programme website are authoritative. <a href="${url}" target="_blank" rel="noopener">Full text of the disclaimer</a>.`,
-      licenza: (m, repo) => `Notes by DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · source on <a href="${repo}" target="_blank" rel="noopener">GitHub</a>. Quotes from ${m === 'slide' ? 'the slides' : m === 'libro' ? 'the book' : 'the handouts and the book'} remain the property of their respective authors.`,
+      licenza: (m, repo) => `Notes by giftednko (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · source on <a href="${repo}" target="_blank" rel="noopener">GitHub</a>. Quotes from ${m === 'slide' ? 'the slides' : m === 'libro' ? 'the book' : 'the handouts and the book'} remain the property of their respective authors.`,
     },
-    repo: 'https://github.com/DonFlammer/unito-computer-science', avvertenzeUrl: 'https://github.com/DonFlammer/unito-computer-science/blob/main/DISCLAIMER.md',
+    repo: 'https://github.com/giftednko/unito-computer-science', avvertenzeUrl: 'https://github.com/giftednko/unito-computer-science/blob/main/DISCLAIMER.md',
     // chiavi inglesi dell'intestazione → nomi interni
     chiavi: { course: 'corso', module: 'modulo', lesson: 'lezione', title: 'titolo', date: 'data', eyebrow: 'sopratitolo', description: 'descrizione',
       facts: 'scheda', material: 'materiale', italian_file: 'file_altro', html_notes: 'appunti_html', generate_html: 'genera_html', lecturers: 'docenti',

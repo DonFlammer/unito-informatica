@@ -249,4 +249,4 @@ D: Sul modello dello stato della memoria. Dopo `int x = 1, y = 0; do { y += x; x
 
 - Le lezioni complete: [04A · Cicli e ripetizioni, while, for e do-while](04A_iterazioni.html), [05A · Array e stringhe](05A_array_stringhe.html), con i programmi provati, i quiz e gli esercizi.
 - Slide del canale B: 04A_iterazioni e 05A_array_stringhe (E. G. Amparore).
-- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).

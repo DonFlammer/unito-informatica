@@ -703,7 +703,7 @@ int e1(size_t rows, size_t cols, const int mat[rows][cols], const size_t rags[ro
 }
 ```
 
-La soluzione viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), dove è provata: con `rows == 0` dà 0, perché «per ogni» è vero sul vuoto e la somma vuota è 0. Le matrici si fanno più avanti nel corso; lo schema delle sentinelle è già tutto qui.
+La soluzione viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), dove è provata: con `rows == 0` dà 0, perché «per ogni» è vero sul vuoto e la somma vuota è 0. Le matrici si fanno più avanti nel corso; lo schema delle sentinelle è già tutto qui.
 
 > [!METODO] Da «per ogni» ed «esiste» al ciclo
 > 1. Scrivi la proprietà con le parole «per ogni» ed «esiste», e l'intervallo degli indici.
@@ -935,5 +935,5 @@ Sul posto | Detto di un algoritmo che modifica l'array stesso, senza copiarlo.
 ## Fonti
 
 - Slide «Algoritmi su array. Ricerca, filtro e ordinamento» (07A_algoritmi_su_array), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: ricerca lineare (slide 3–9), quantificazione esistenziale come test d'ipotesi (10–18), specifica, strategia e invarianti (19–22), verifica di proprietà e quantificazione universale (23–28), casi limite e dominio vuoto (29–36), esercizi `tuttiPositivi` ed `esistePari` con i test (37–39), selezione e modello dimensione-capacità (40–50), esercizio `selectInRange` (51–54), test di ordinamento (55–64), bubble sort, esecuzione nello stack e test d'ipotesi (65–83), esercizio su `new_last` (84).
-- Esercizio `e1` del pre-esame 2023/24: [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md); regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio `e1` del pre-esame 2023/24: [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md); regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; il ciclo della slide 7 con un tempo massimo. Gli errori e le stampe citati sono quelli veri. Quiz, esercizi e figure sono di questi appunti.

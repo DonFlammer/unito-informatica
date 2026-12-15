@@ -1,6 +1,6 @@
 // «Il mio avanzamento»: un profilo locale (nome utente + codice segreto) per tenere traccia dei progressi
 // negli appunti e nella guida all'OFA. Non c'è nessun server: tutto resta nella memoria di questo
-// browser, che i quattro siti condividono perché stanno allo stesso indirizzo (donflammer.github.io). Per cambiare dispositivo
+// browser, che i quattro siti condividono perché stanno allo stesso indirizzo (giftednko.github.io). Per cambiare dispositivo
 // si usa il codice di trasferimento. Lo stesso file serve tutti e quattro i siti (lingua da <html lang>).
 (async () => {
   'use strict';
@@ -305,10 +305,10 @@
 
   /* ---------- riepilogo dei progressi ---------- */
   const OFA = EN
-    ? { base: 'https://donflammer.github.io/unito-ofa-maths/', nome: 'Maths OFA', dir: 'modules/', test: 'entry-test.html', sim: 'mock-tests.html', piano: 'plan.html',
+    ? { base: 'https://giftednko.github.io/unito-ofa-maths/', nome: 'Maths OFA', dir: 'modules/', test: 'entry-test.html', sim: 'mock-tests.html', piano: 'plan.html',
       moduli: ['01-language-sets-numbers', '02-polynomials', '03-equations-inequalities', '04-rational-radical-absolute-value', '05-analytic-geometry', '06-functions', '07-exponentials-logarithms', '08-trigonometry'],
       titoli: ['Language, sets, logic and numbers', 'Polynomials and factorisation', 'First- and second-degree equations and inequalities', 'Rational, radical and absolute value', 'Analytic geometry', 'Functions', 'Exponentials and logarithms', 'Trigonometry'] }
-    : { base: 'https://donflammer.github.io/unito-ofa-matematica/', nome: 'OFA di matematica', dir: 'moduli/', test: 'test-ingresso.html', sim: 'simulazioni.html', piano: 'piano.html',
+    : { base: 'https://giftednko.github.io/unito-ofa-matematica/', nome: 'OFA di matematica', dir: 'moduli/', test: 'test-ingresso.html', sim: 'simulazioni.html', piano: 'piano.html',
       moduli: ['01-linguaggio-numeri', '02-polinomi', '03-equazioni-disequazioni', '04-fratte-irrazionali-modulo', '05-geometria-analitica', '06-funzioni', '07-esponenziali-logaritmi', '08-trigonometria'],
       titoli: ['Linguaggio, insiemi, logica e numeri', 'Polinomi e scomposizione', 'Equazioni e disequazioni di 1° e 2° grado', 'Fratte, irrazionali e valore assoluto', 'Geometria analitica', 'Funzioni', 'Esponenziali e logaritmi', 'Trigonometria'] };
   const barra = (f, tot) => `<span class="studio-barra" aria-hidden="true"><i style="--p:${tot ? (f / tot).toFixed(3) : 0}"></i></span>`;

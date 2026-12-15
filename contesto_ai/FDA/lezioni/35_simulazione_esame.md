@@ -61,7 +61,7 @@ Tre conseguenze pratiche.
 
 Come vengono contate le voci sbagliate dentro un quiz, cioè se tolgono punti o no, non lo so: è scritto nelle istruzioni della prova, e vale la pena leggerlo prima di decidere se tirare a indovinare.
 
-Tutte le regole, con arrotondamenti, lode, rifiuto del voto e date degli appelli, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+Tutte le regole, con arrotondamenti, lode, rifiuto del voto e date degli appelli, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 
 ::: prova Hai risposto bene a tutte le voci di sette quiz e a nessuna voce degli altri due. Quanti punti hai? Passi? Puoi fare la domanda aperta?
 21 punti: passi, perché servono 18. Per la domanda aperta ne servono 24, quindi no.

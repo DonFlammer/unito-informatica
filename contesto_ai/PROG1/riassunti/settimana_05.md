@@ -310,4 +310,4 @@ D: Sul modello degli errori della 05A. In una funzione con i parametri `const ch
 
 - Le lezioni complete: [05A · Array e stringhe](05A_array_stringhe.html), [06A · Funzioni](06A_funzioni.html), [Lab04 · Iterazioni](Lab04_iterazioni.html), con i programmi provati, i quiz e gli esercizi.
 - Slide del canale B: 05A_array_stringhe e 06A_funzioni (E. G. Amparore) e Lab04 - Iterazioni; video della lezione del 27/10.
-- Regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+- Regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).

@@ -610,7 +610,7 @@ printf("%d tentativi\n", tentativi);
 
 L'ho fatto girare su tutti i segreti da 0 a 99: non servono mai più di **7 tentativi**. Un solo numero si trova al primo, 2 al secondo, 4 al terzo, poi 8, 16, 32, e i 37 che restano al settimo. Il motivo: dopo $k$ risposte l'intervallo è diviso per 2 circa $k$ volte, e $2^7 = 128$ è la prima potenza di 2 che supera 100. Il ciclo adatto è il `while`: il numero di tentativi dipende dalle risposte.
 
-La stessa idea, dimezzare l'intervallo, torna all'esame nella **ricorsione dicotomica**, con un intervallo $[l, r)$ diviso nel punto medio (esercizio D2 del pre-esame 2023/24 nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md)).
+La stessa idea, dimezzare l'intervallo, torna all'esame nella **ricorsione dicotomica**, con un intervallo $[l, r)$ diviso nel punto medio (esercizio D2 del pre-esame 2023/24 nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md)).
 
 ::: prova Con la ricerca per dimezzamento tra 0 e 99, quali sono i tentativi per il segreto 10?
 50 (minore, $[0, 50)$), 25 (minore, $[0, 25)$), 12 (minore, $[0, 12)$), 6 (maggiore, $[7, 12)$), 9 (maggiore, $[10, 12)$), 11 (minore, $[10, 11)$), 10: sette tentativi.
@@ -880,5 +880,5 @@ Redirezione dell'input | Con programma < file il programma legge dal file invece
 
 - Slide «Iterazioni» (Lezione nº 4 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: for e while (slide 2–5), sommatoria (slide 6–7), iterazioni_n.c (slide 8), sequenze (slide 9–11), media_seq.c (slide 12–13), Lab04-Es1 Divisori Interi (slide 14), Floyd (slide 15), quadrato (slide 16), quantificazione universale ed esistenziale (slide 17–19), Lab04-Es2 Condizioni su sequenza (slide 20), Fibonacci (slide 21), indovina il numero (slide 22–25).
 - I testi degli esercizi su CodeRunner e il codice di partenza (`input_media_seq`, `fai_indovinare_numero.c`) sono sul Moodle del laboratorio: non li ho visti, le soluzioni qui sono mie.
-- Lezioni [04A](04A_iterazioni.html) e [05A](05A_array_stringhe.html) di Amparore; esercizi `e1` e D2 del pre-esame 2023/24 dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+- Lezioni [04A](04A_iterazioni.html) e [05A](05A_array_stringhe.html) di Amparore; esercizi `e1` e D2 del pre-esame 2023/24 dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 - Tutti i programmi li ho compilati con gcc 16.1 su Windows 11 a 64 bit, con `-Wall -Werror`, ed eseguiti; le stampe e gli errori citati sono quelli veri, compreso il messaggio di PowerShell sul `<`. La ricerca per dimezzamento l'ho provata su tutti i segreti da 0 a 99. Le soluzioni, i quiz e gli esercizi sono di questi appunti.

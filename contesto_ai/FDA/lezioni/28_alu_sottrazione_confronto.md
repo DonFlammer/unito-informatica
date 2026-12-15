@@ -260,7 +260,7 @@ Sottrazione: `Ainvert` 0, `Bnegate` 1, `Operation` 10. Confronto: `Ainvert` 0, `
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
 
 Nelle simulazioni del 2023/24 che ho l'ALU non c'è. Ci sono però, in tutte e due, il **complemento a 2** e, nella lezione 03, l'**overflow**: questa lezione mostra come il circuito fa quei conti. Quello che conviene saper fare:
 

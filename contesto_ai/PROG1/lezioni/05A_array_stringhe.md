@@ -41,7 +41,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** Amparore ha usato queste slide in due lezioni: mercoledì 21/10, dalle 9 alle 11, fino alla scansione (slide 9), e martedì 27/10, dalle 11 alle 13, con un ripasso veloce delle slide 3–9 e poi tutto il resto, dagli esempi con i cicli alle stringhe. La seconda parte l'ho ricontrollata sul video del 27/10: le slide sono le stesse del PDF. Usa i cicli della [04A](04A_iterazioni.html) e i puntatori della [02C](02C_referenziamento_scanf_puntatori.html); i codici dei caratteri si sono già visti nella [lezione 02 di Fondamenti](../FDA/02_testo_colori_suoni_binario.html).
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), array e stringhe vengono dopo i cicli anche negli altri canali. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), array e stringhe vengono dopo i cicli anche negli altri canali. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Un avviso sulle slide.** Nelle slide 24–25, sulla storia di Unicode, alcuni numeri vanno corretti: li sistemo nella sezione su Unicode. Non servono per l'esame.
 >
@@ -855,7 +855,7 @@ Gli array sono in quasi tutti gli esercizi d'esame di Programmazione I. Le cose 
 4. **controlla ogni indice**: `<` e non `<=`, `v[i-1]` solo se `i > 0`;
 5. **le stringhe finiscono con `'\0'`**: negli esercizi sulle stringhe la scansione si ferma al terminatore, e una stringa modificata va richiusa con `'\0'`.
 
-Negli esercizi sullo **stato della memoria** un array locale occupa tante caselle consecutive sullo stack, una per elemento, e gli elementi non inizializzati valgono «?». Nell'esercizio B4 della [raccolta](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) la trappola è proprio questa: alcune celle non vengono mai scritte, e il loro valore resta indeterminato.
+Negli esercizi sullo **stato della memoria** un array locale occupa tante caselle consecutive sullo stack, una per elemento, e gli elementi non inizializzati valgono «?». Nell'esercizio B4 della [raccolta](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) la trappola è proprio questa: alcune celle non vengono mai scritte, e il loro valore resta indeterminato.
 
 > [!METODO] Scrivere un ciclo su un array senza sbagliare gli indici
 > 1. Scrivi l'intervallo degli indici che ti servono: tutto l'array è `[0, n)`, dal secondo elemento è `[1, n)`.
@@ -1163,5 +1163,5 @@ Buffer overflow | Scrittura oltre la fine di un array, per esempio con %s senza 
 - Slide «Array e stringhe. Rappresentazione dei dati sequenziali, array statici, VLA e stringhe» (05A_array_stringhe), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: array e `size_t` (slide 2–3), array statici e memoria (4–6), esempi e scansione (7–12), array e puntatori (13–14), VLA (15–16), errori comuni (17–18), caratteri e ASCII (19–21), da ASCII a Unicode (22–26), terminatore (27), scansione delle stringhe (28–29), lettura con `scanf` (30–32), errori sulle stringhe (33–35).
 - P. Deitel, H. Deitel, *C How to Program*, citato nella slide 3 per l'uso di `size_t` (p. 247).
 - The Unicode Consortium, *The Unicode Standard*, versione 15.1 (2023), per i numeri di caratteri e alfabeti; F. Yergeau, RFC 3629, «UTF-8, a transformation format of ISO 10646» (2003), per la lunghezza massima di 4 byte.
-- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizio B4 e regole d'esame dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror` (alcuni anche con `-O2` e `-Wextra`, dove lo dico), ed eseguiti, tranne quelli che si bloccano; gli errori e le stampe citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.

@@ -271,4 +271,4 @@ D: Sul modello degli esercizi del §1.4. Da $p \vee q$, $q \to r$ e $\neg r$ che
 - Le lezioni complete: [06 · Proposizioni, connettivi e tavole di verità](06_proposizioni_connettivi_tavole.html), [07 · «Se… allora», «se e solo se» ed equivalenza logica](07_condizionali_equivalenza_logica.html), [08 · Argomentazioni e regole di inferenza](08_argomentazioni_regole_inferenza.html), con gli strumenti per le tavole, i quiz e gli esercizi.
 - Libro di testo del corso, parte 2 (R. Johnsonbaugh, cap. 1), §1.2–1.4.
 - Simulazioni d'esame del 2023/24 della pagina d'esame comune: simulazione 1, domande 3 e 6; simulazione 2, domanda 2.
-- Esame e diario del canale B: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Esame e diario del canale B: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).

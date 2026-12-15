@@ -15,7 +15,7 @@ function storage() {
 async function sandbox(local = storage(), session = storage(), clock = { now: Date.now() }) {
   const window = {}; window.self = window; window.top = window;
   const context = vm.createContext({ window, document: { documentElement: { lang: 'it', style: { setProperty() {} } } },
-    location: { href: 'https://donflammer.github.io/unito-informatica/index.html', origin: 'https://donflammer.github.io', protocol: 'https:' },
+    location: { href: 'https://giftednko.github.io/unito-informatica/index.html', origin: 'https://giftednko.github.io', protocol: 'https:' },
     localStorage: local, sessionStorage: session, crypto: webcrypto, TextEncoder, TextDecoder, URL,
     Date: class extends Date { static now() { return clock.now; } },
     btoa: s => Buffer.from(s, 'binary').toString('base64'), atob: s => Buffer.from(s, 'base64').toString('binary') });
@@ -26,7 +26,7 @@ async function sandbox(local = storage(), session = storage(), clock = { now: Da
   return { api: context.api, local, session, memory: window.StudioStorage, clock };
 }
 const code = 'Correct Example 567!';
-const lesson = { 'Demo-checklist': { totale: 3, it: { titolo: 'PRIVATE_PROGRESS_MARKER', url: 'https://donflammer.github.io/unito-informatica/appunti/PROG1/index.html' } } };
+const lesson = { 'Demo-checklist': { totale: 3, it: { titolo: 'PRIVATE_PROGRESS_MARKER', url: 'https://giftednko.github.io/unito-informatica/appunti/PROG1/index.html' } } };
 function legacy() {
   const nome = 'LegacyUser', sale = '0123456789abcdef0123456789abcdef';
   const impronta = pbkdf2Sync('abcd5678', `${sale}:${nome.toLowerCase()}`, 300000, 32, 'sha256').toString('hex');

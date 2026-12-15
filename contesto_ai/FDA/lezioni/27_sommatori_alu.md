@@ -355,7 +355,7 @@ AND bit a bit: 1000. OR bit a bit: 1110. In ogni posizione si guardano solo i du
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
+Le regole dell'esame, uguali per i tre canali, sono nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer.
 
 Nelle simulazioni del 2023/24 che ho, sommatori e ALU non compaiono: quelle simulazioni sono di un anno in cui questa parte, a quanto ne so, non si faceva così. Quest'anno il docente le ha dedicato due lezioni, quindi una domanda è possibile. Quello che conviene saper fare:
 

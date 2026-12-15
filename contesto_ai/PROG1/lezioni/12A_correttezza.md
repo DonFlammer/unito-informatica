@@ -613,7 +613,7 @@ Nello scritto al PC c'è una parte sulla **correttezza**. Le slide chiudono con 
 4. **il verso dell'implicazione** con la sentinella: `!found → …` per la ricerca, `ordinato → …` per l'ordinamento;
 5. **la postcondizione** come invariante più uscita dal ciclo, con i casi limite.
 
-Negli appelli degli anni scorsi c'era anche un secondo tipo di domanda, il ragionamento **all'indietro** dalla postcondizione alla precondizione (un esempio è nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), sezione A). In queste slide non c'è.
+Negli appelli degli anni scorsi c'era anche un secondo tipo di domanda, il ragionamento **all'indietro** dalla postcondizione alla precondizione (un esempio è nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), sezione A). In queste slide non c'è.
 
 ### Una domanda delle slide, letta insieme
 
@@ -959,4 +959,4 @@ Tripla di Hoare | La scrittura {P} C {Q}: se P vale prima di C e C termina, dopo
 
 - Slide «Correttezza. Il programma come traduzione di un ragionamento, il ruolo delle asserzioni» (12A_correttezza), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 63 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre. Le domande del quiz dalla prima alla sesta e l'ultima sono gli esercizi delle pagine 51–61, con le soluzioni di pagina 63.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`, anche con `-DNDEBUG`) ed eseguiti. Le funzioni con le asserzioni sono state provate su 20 000 array a caso, anche vuoti e con il puntatore `NULL`, e confrontate con un calcolo indipendente. Le funzioni di supporto (`tuttiNonNegativi`, `sommaPrefisso`, `nessunoUguale`, `coppieInOrdine`, `tuttiMinoriUguali`, `quantiPari`), `massimoSbagliato`, `massimoArray`, `ordinatoNonDecr1` e le soluzioni degli esercizi sono mie.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): la domanda sul ragionamento all'indietro del Moodle 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): la domanda sul ragionamento all'indietro del Moodle 2023/24.

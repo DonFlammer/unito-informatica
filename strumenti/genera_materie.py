@@ -23,10 +23,10 @@ from pathlib import Path
 RADICE = Path(__file__).resolve().parent.parent
 APPUNTI = RADICE / "appunti"
 INDEX = RADICE / "index.html"
-GH = "https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/"
+GH = "https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/"
 # versione inglese: non c'è più dal 05/10/2026.
 # Le pagine non hanno più link «English»; le costanti restano solo perché le funzioni le ricevono come argomento.
-SITO_EN = "https://donflammer.github.io/unito-computer-science/"
+SITO_EN = "https://giftednko.github.io/unito-computer-science/"
 SIGLA_EN = {"INGLESE": "ENGLISH"}
 INIZIO = "<!-- MATERIE:INIZIO"
 FINE = "<!-- MATERIE:FINE -->"
@@ -118,8 +118,8 @@ ICONA = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
          "rx='8' fill='%23080d19'/%3E%3Crect x='1' y='1' width='30' height='30' rx='7' fill='none' stroke='%233fe0cc' "
          "stroke-opacity='.55'/%3E%3Ctext x='16' y='22.5' font-family='Consolas,monospace' font-size='18' font-weight='700' "
          "text-anchor='middle' fill='%233fe0cc'%3E%C2%A7%3C/text%3E%3C/svg%3E")
-REPO = "https://github.com/DonFlammer/unito-informatica"
-OFA = "https://donflammer.github.io/unito-ofa-matematica/"
+REPO = "https://github.com/giftednko/unito-informatica"
+OFA = "https://giftednko.github.io/unito-ofa-matematica/"
 # Moodle 2026/27 (I-Learn Informatica): pagine dei corsi e catalogo del primo anno, verificati il 30/09/2026
 MOODLE = "https://informatica.i-learn.unito.it/course/view.php?id="
 MOODLE_PRIMO_ANNO = "https://informatica.i-learn.unito.it/course/index.php?categoryid=485"
@@ -200,7 +200,7 @@ def piede(radice):
         <li><a href="{LICENZA}">Licenza CC BY-NC-SA 4.0</a></li>
       </ul>
     </div>
-    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+    <div class="piede-fondo"><span>Appunti di giftednko · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
   </div>
 </footer>
 <script src="{radice}assets/js/appunti.js" defer></script>

@@ -37,7 +37,7 @@ genera_html: true
 - All'esame si scrive codice C al PC, in un editor semplice, e un sistema di test automatici (CodeRunner) lo compila con `-Wall -Werror` e confronta le stampe con quelle attese.
 
 > [!CANALI]
-> **Canale B.** Il laboratorio comincia questa settimana, al laboratorio Turing, dalle 14 alle 17. Il turno **B2** (matricola pari) è lunedì 05/10 con **Elisa Marengo**; il turno **B1** (matricola dispari) è martedì 06/10 con **Valerio Basile**. Poi un laboratorio a settimana: il turno B2 il lunedì, il turno B1 il martedì (date precise nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)).
+> **Canale B.** Il laboratorio comincia questa settimana, al laboratorio Turing, dalle 14 alle 17. Il turno **B2** (matricola pari) è lunedì 05/10 con **Elisa Marengo**; il turno **B1** (matricola dispari) è martedì 06/10 con **Valerio Basile**. Poi un laboratorio a settimana: il turno B2 il lunedì, il turno B1 il martedì (date precise nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)).
 >
 > **Canale A.** Turno A1 (matricola dispari) giovedì 14–17 con Iacopo Colonnelli, dall'08/10; turno A2 (matricola pari) mercoledì 14–17 con Alessia Antelmi, dal 07/10. Sempre al laboratorio Turing.
 >
@@ -1550,9 +1550,9 @@ CodeRunner | Il sistema di Moodle che compila il codice con -Wall -Werror, lo es
 ## Fonti
 
 - **Slide del laboratorio**: «Introduzione», Lezione nº 1, Programmazione I – Laboratorio, canale B, A.A. 2026/27, 50 pagine; il numero di slide è accanto a ogni titolo.
-- **Organizzazione**: slide 3 di questo laboratorio, slide 3 dell'introduzione di teoria del canale B, pagina Moodle del canale B (consultata il 05/10/2026); per i canali A e C le introduzioni 2026/27 e la [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- **Organizzazione**: slide 3 di questo laboratorio, slide 3 dell'introduzione di teoria del canale B, pagina Moodle del canale B (consultata il 05/10/2026); per i canali A e C le introduzioni 2026/27 e la [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - **CodeRunner**: slide 7–10 del laboratorio Lab03 «Condizioni booleane» del 2025/26.
-- **Regole d'esame**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), dal riepilogo d'esame 2025/26 del canale C e dal Lab01 2025/26 del canale B.
+- **Regole d'esame**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), dal riepilogo d'esame 2025/26 del canale C e dal Lab01 2025/26 del canale B.
 - **Sessioni del terminale**: ottenute il 05/10/2026 con Ubuntu (shell bash; i messaggi d'errore di `mkdir` sono quelli di GNU coreutils) e con il Prompt dei comandi di Windows 11 in inglese, in una cartella di prova. Le risposte sono vere; ho cambiato solo il nome della cartella dell'utente in `jon_snow`, come nelle slide, e tolto righe che dipendono dal mio computer.
 - **Programmi C**: tutti compilati con gcc 16.1 (MinGW-w64) e `-Wall -Werror`, ed eseguiti; i programmi che leggono dalla tastiera sono stati provati con i dati passati con la pipe. Messaggi d'errore e `objdump -d` sono quelli veri di gcc 16.1 e binutils 2.47.
 - Le spiegazioni a parole, le sessioni del terminale, i riquadri «Prova tu», i quiz, gli esercizi senza numero di slide e le parti «Oltre le slide» sono di questi appunti.

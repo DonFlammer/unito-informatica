@@ -728,7 +728,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 | mar 19/01/2027 | 30/12/2026 – 12/01/2027 | 14:00 |
 | mer 03/02/2027 | 14/01 – 27/01/2027 | 14:00 |
 
-Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 
@@ -1077,6 +1077,6 @@ Rappresentante | Un elemento qualunque di una parte; la parte si scrive $[x]$, �
 - A. Mori, *Lezioni di Matematica Discreta*, 2ª edizione, testo del canale B: capitolo 1 «Insiemi», pp. 5–13 (assiomi di Peano, teorema 1.10 ed esempi di p. 7, definizioni 1.13, 1.14, 1.16, 1.17, 1.19, 1.21 e 1.22, proposizione 1.15, teorema 1.18, nota 1.20) ed esercizi 1.4–1.7, 1.9, 1.11, 1.12, 1.14–1.16 (pp. 14–15). Le definizioni e gli enunciati nei riquadri sono citati dal libro. I due refusi degli esempi di ricoprimento (p. 11 e p. 12) sono segnalati nel riquadro sui ricoprimenti.
 - Argomenti della lezione del 02/10/2026 sul Moodle del canale B: complementare di un sottoinsieme, leggi di De Morgan, i naturali e gli assiomi di Peano, il principio di induzione come metodo dimostrativo, l'insieme delle parti e la sua cardinalità, ricoprimenti e partizioni.
 - Quiz e problemi degli appelli di Matematica Discreta, con le soluzioni ufficiali, sulla pagina Moodle MDAG1 2025/26 ([id 3501](https://informatica.i-learn.unito.it/course/view.php?id=3501), aperta agli ospiti) e nella raccolta dei quiz 2021–2025: prova del 10/07/2023 (domanda 2); appelli del 14/01/2025, 04/02/2025 (domande 1 e 2), 06/06/2025 (domanda 1), 07/07/2025 (domanda 2), 08/09/2025 (problema 2), 03/02/2026, 08/06/2026 e 01/07/2026 (domanda 1).
-- Calendario degli appelli 2026/27 e regole d'esame: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Calendario degli appelli 2026/27 e regole d'esame: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 - V. Bocchino, *Rigurgiti di Unicorno*, appunti di Matematica Discreta scritti da uno studente sul libro di Mori (licenza CC BY-NC-SA 4.0, [GitHub](https://github.com/bocchinovalentino/rigurgiti_di_unicorno)): un riepilogo già pronto, non ufficiale.
 - Le spiegazioni a parole, gli esempi con le tessere, i riquadri «Ripasso» e «Prova tu», i quiz senza data e gli esercizi senza il numero del libro sono di questi appunti.

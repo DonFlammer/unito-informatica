@@ -1041,5 +1041,5 @@ Assegnamento composto | `x += y` e simili: aggiorna una variabile con un'operazi
 - **Canali A e C e canale B 2025/26**: deck «Assegnazione, memory model, scambio» (canale A 2025/26), lezione 02 «Introduzione al C» (canale C 2026/27), «Memoria e Variabili, operatore di assegnamento» (canale B 2025/26), dalle pagine Moodle aperte agli ospiti.
 - **Formati di printf**: [manuale della libreria GNU C, Formatted Output](https://www.gnu.org/software/libc/manual/html_node/Formatted-Output.html) (citato nella slide 38).
 - **Prove**: tutti i programmi e i risultati (dimensioni con sizeof, overflow, troncamento, valore non inizializzato, messaggi d'errore) ottenuti con gcc 16.1 (MinGW-w64, Windows 11 a 64 bit) e `-Wall -Werror -std=c11`.
-- **Esame**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (regole d'esame, esercizi sullo stato della memoria).
+- **Esame**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (regole d'esame, esercizi sullo stato della memoria).
 - I riquadri **«Oltre le slide»** (divisione con i negativi, `-Wconversion`), il riquadro su `long` in Windows, i «Prova tu» e gli esercizi sono aggiunte di questi appunti.

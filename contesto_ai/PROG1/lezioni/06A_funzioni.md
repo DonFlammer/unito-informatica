@@ -40,7 +40,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** Le slide sono arrivate il 01/11. Le metto alla lezione di mercoledì 28/10, dalle 9 alle 11: è la prima dopo la fine della [05A](05A_array_stringhe.html), il 27/10, e le funzioni nel programma del corso stanno proprio in questa settimana. Se Amparore le ha finite nella lezione dopo, aggiorno la data. Usa le variabili e la memoria della [02B](02B_assegnamento_memory_model.html), i puntatori della [02C](02C_referenziamento_scanf_puntatori.html) e l'operatore `? :` della [03C](03C_booleani.html).
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A le funzioni arrivano dopo array e matrici, nel canale C subito dopo i cicli. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A le funzioni arrivano dopo array e matrici, nel canale C subito dopo i cicli. Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Due avvisi sulle slide.** Il programma del cerchio (slide 24–26) con un input che non è un numero, per esempio `abc`, stampa l'errore all'infinito: la correzione è nella sezione sull'esempio. E `M_PI` non fa parte dello standard del C: con le opzioni predefinite di gcc c'è, con `-std=c17` no.
 >
@@ -300,7 +300,7 @@ Il **valore di ritorno è uno solo**. Se una funzione deve dare più risultati, 
 **Come si legge.** Se un `if` ha la `return` solo in un ramo, quando si passa dall'altro ramo la funzione arriva alla fine senza valore. gcc lo segnala con `control reaches end of non-void function`, che con `-Werror` è un errore.
 
 > [!ESAME] Una sola return
-> All'esame, nelle funzioni **iterative**, la `return` deve essere **una sola** (regola d'esame, nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)). Il risultato si tiene in una variabile, che il ciclo aggiorna, e si restituisce alla fine, come `p` in `potenza`.
+> All'esame, nelle funzioni **iterative**, la `return` deve essere **una sola** (regola d'esame, nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md)). Il risultato si tiene in una variabile, che il ciclo aggiorna, e si restituisce alla fine, come `p` in `potenza`.
 
 ::: prova Che cosa non va in `int segno(int x) { if (x > 0) { return 1; } if (x < 0) { return -1; } }`?
 Con `x == 0` non si incontra nessuna `return`: gcc dà `control reaches end of non-void function`. Con una sola `return`: `int s = 0; if (x > 0) { s = 1; } else if (x < 0) { s = -1; } return s;`.
@@ -579,7 +579,7 @@ All'esame di Programmazione I gli esercizi di programmazione sono tutti **funzio
 1. **rispettare l'intestazione** al carattere: nome, tipo di ritorno, tipi e ordine dei parametri. Se cambia, i test non compilano;
 2. **una sola `return`** nelle funzioni iterative, con il risultato tenuto in una variabile;
 3. **non stampare** dentro una funzione che deve restituire un valore, se la consegna non lo chiede: i test controllano il valore restituito, e le stampe in più fanno fallire il confronto;
-4. **i risultati in più passano per puntatore**, come `incrPtr`: nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) l'esercizio iterativo ha a volte un «risultato extra via puntatore».
+4. **i risultati in più passano per puntatore**, come `incrPtr`: nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) l'esercizio iterativo ha a volte un «risultato extra via puntatore».
 
 Negli esercizi sullo **stato della memoria** ogni chiamata di funzione ha le sue variabili, separate da quelle di `main`: i parametri sono copie. Nell'elenco del corso la lezione successiva è proprio sulla chiamata di funzione: lì si vede come stanno in memoria.
 
@@ -815,5 +815,5 @@ Divide et impera | Dividere un problema in sottoproblemi, una funzione per ognun
 
 - Slide «Funzioni. Strumenti per organizzare e riutilizzare il codice, definizione e realizzazione delle funzioni» (06A_funzioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: perché le funzioni (slide 2–3), funzione matematica e funzione C (4–6, 9–10), prototipo, definizione e chiamata (7–8), le quattro forme (11), funzioni in memoria (12), più parametri e return (13–14), passaggio dei parametri (15–17), errori comuni e nomi (18–20), divide et impera e l'esempio del cerchio (21–26), vantaggi e buone regole (27–28).
 - G. M. Weinberg, *The Psychology of Computer Programming*, 1971, citato nella slide 2.
-- Regole d'esame dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
+- Regole d'esame dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) e dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror` (alcuni anche con `-std=c17` o `-Wpedantic`, dove lo dico), ed eseguiti; quelli che non finiscono, con un tempo massimo. Gli errori e le stampe citati sono quelli veri. La correzione di `leggiRaggio`, i quiz e gli esercizi sono di questi appunti.

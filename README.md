@@ -1,6 +1,6 @@
 # UniTo · Informatica — appunti e contesto per le AI
 
-**Sito con gli appunti: https://donflammer.github.io/unito-informatica/**
+**Sito con gli appunti: https://giftednko.github.io/unito-informatica/**
 
 > **⚠️ Leggi le [AVVERTENZE](AVVERTENZE.md).** Le **ricerche** (schede dei corsi, esami, regole, docenti, orari) vengono da fonti pubbliche e da alcune pagine Moodle riservate agli iscritti, consultate da me. Gli **appunti delle lezioni** rielaborano le slide dei docenti, lezione per lezione. Tutto è fatto con cura e con le fonti indicate, ma **può contenere errori**. **Non mi assumo alcuna responsabilità, per niente.** Chiunque può leggere e usare il repository, **a proprio rischio**. Lo aggiorno **lezione per lezione, niente di più**: nessun supporto e nessuna garanzia. Per date, regole e scadenze fanno fede solo le fonti ufficiali (Moodle, sito del corso di laurea, Esse3).
 
@@ -16,14 +16,14 @@ Gli appunti sono organizzati **per materia**: ogni materia ha la sua pagina sul 
 
 | Materia | Sem. | Pagina della materia (lezioni) | Scheda (docenti per canale, orari, esame, materiale) |
 |---|---|---|---|
-| Programmazione I (in C) | 1° | [appunti/PROG1](https://donflammer.github.io/unito-informatica/appunti/PROG1/) | [PROG1/corso.md](contesto_ai/PROG1/corso.md) · [esercizi d'esame tipo](contesto_ai/PROG1/esercizi_esame.md) · [indice lezioni](contesto_ai/PROG1/indice_lezioni.md) |
-| Fondamenti dell'Informatica | 1° | [appunti/FDA](https://donflammer.github.io/unito-informatica/appunti/FDA/) | [FDA/corso.md](contesto_ai/FDA/corso.md) |
-| Matematica Discreta, Algebra e Geometria | 1° | [appunti/MDAG](https://donflammer.github.io/unito-informatica/appunti/MDAG/) | [MDAG/corso.md](contesto_ai/MDAG/corso.md) |
-| Analisi Matematica | 2° | [appunti/ANMAT](https://donflammer.github.io/unito-informatica/appunti/ANMAT/) | [ANMAT/corso.md](contesto_ai/ANMAT/corso.md) |
-| Architettura degli Elaboratori | 2° | [appunti/ARCH](https://donflammer.github.io/unito-informatica/appunti/ARCH/) | [ARCH/corso.md](contesto_ai/ARCH/corso.md) |
-| Programmazione II (in C) | 2° | [appunti/PROG2](https://donflammer.github.io/unito-informatica/appunti/PROG2/) | [PROG2/corso.md](contesto_ai/PROG2/corso.md) |
-| Ricerca Operativa | 2° | [appunti/RO](https://donflammer.github.io/unito-informatica/appunti/RO/) | [RO/corso.md](contesto_ai/RO/corso.md) |
-| Lingua Inglese I | 2° | [appunti/INGLESE](https://donflammer.github.io/unito-informatica/appunti/INGLESE/) | [INGLESE/corso.md](contesto_ai/INGLESE/corso.md) |
+| Programmazione I (in C) | 1° | [appunti/PROG1](https://giftednko.github.io/unito-informatica/appunti/PROG1/) | [PROG1/corso.md](contesto_ai/PROG1/corso.md) · [esercizi d'esame tipo](contesto_ai/PROG1/esercizi_esame.md) · [indice lezioni](contesto_ai/PROG1/indice_lezioni.md) |
+| Fondamenti dell'Informatica | 1° | [appunti/FDA](https://giftednko.github.io/unito-informatica/appunti/FDA/) | [FDA/corso.md](contesto_ai/FDA/corso.md) |
+| Matematica Discreta, Algebra e Geometria | 1° | [appunti/MDAG](https://giftednko.github.io/unito-informatica/appunti/MDAG/) | [MDAG/corso.md](contesto_ai/MDAG/corso.md) |
+| Analisi Matematica | 2° | [appunti/ANMAT](https://giftednko.github.io/unito-informatica/appunti/ANMAT/) | [ANMAT/corso.md](contesto_ai/ANMAT/corso.md) |
+| Architettura degli Elaboratori | 2° | [appunti/ARCH](https://giftednko.github.io/unito-informatica/appunti/ARCH/) | [ARCH/corso.md](contesto_ai/ARCH/corso.md) |
+| Programmazione II (in C) | 2° | [appunti/PROG2](https://giftednko.github.io/unito-informatica/appunti/PROG2/) | [PROG2/corso.md](contesto_ai/PROG2/corso.md) |
+| Ricerca Operativa | 2° | [appunti/RO](https://giftednko.github.io/unito-informatica/appunti/RO/) | [RO/corso.md](contesto_ai/RO/corso.md) |
+| Lingua Inglese I | 2° | [appunti/INGLESE](https://giftednko.github.io/unito-informatica/appunti/INGLESE/) | [INGLESE/corso.md](contesto_ai/INGLESE/corso.md) |
 
 Informazioni generali (canali e turni, docenti per canale, orari, calendario 2026/27, appelli, regole d'esame, Moodle, gruppi Telegram): [contesto_ai/unito_informatica.md](contesto_ai/unito_informatica.md).
 
@@ -44,7 +44,7 @@ Segnalazioni di errori: Telegram **[@rapsodico](https://t.me/rapsodico)** oppure
 
 ## Licenza
 
-Contenuti rilasciati con licenza [Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it), testo completo in [LICENSE](LICENSE): puoi copiarli, modificarli e ridistribuirli **citando la fonte** (DonFlammer, github.com/DonFlammer/unito-informatica), **non per scopi commerciali** e **con la stessa licenza**. Le citazioni dalle slide e dal materiale dei docenti restano dei rispettivi autori e sono riportate a scopo di studio.
+Contenuti rilasciati con licenza [Creative Commons Attribuzione – Non commerciale – Condividi allo stesso modo 4.0 (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it), testo completo in [LICENSE](LICENSE): puoi copiarli, modificarli e ridistribuirli **citando la fonte** (giftednko, github.com/giftednko/unito-informatica), **non per scopi commerciali** e **con la stessa licenza**. Le citazioni dalle slide e dal materiale dei docenti restano dei rispettivi autori e sono riportate a scopo di studio.
 
 ## Ripristinare la guida degli studenti su un altro PC
 
@@ -63,7 +63,7 @@ Per aggiungere il materiale di un altro corso: `MSYS_NO_PATHCONV=1 git sparse-ch
 
 Chi al TOLC-S ha preso meno di 5/20 in Matematica di base ha l'**OFA di matematica** da recuperare entro il primo anno: finché non lo supera non può registrare gli esami del secondo. Per quello c'è una guida a parte, fatta apposta: regole e date verificate, appunti degli otto moduli del corso ufficiale, test d'ingresso, simulazioni della prova a tempo e un piano di studio calcolato sulla data del turno.
 
-- Sito: https://donflammer.github.io/unito-ofa-matematica/
-- Repository, con il contesto per le AI: [DonFlammer/unito-ofa-matematica](https://github.com/DonFlammer/unito-ofa-matematica)
+- Sito: https://giftednko.github.io/unito-ofa-matematica/
+- Repository, con il contesto per le AI: [giftednko/unito-ofa-matematica](https://github.com/giftednko/unito-ofa-matematica)
 
 Profili locali, copie cifrate e limiti: [sicurezza](SECURITY.md).

@@ -306,5 +306,5 @@ D: Sul modello della simulazione 2. Sul dominio delle persone, con $A(x, y)$ = �
 ## Fonti
 
 - Le lezioni complete: [09 · Quantificatori](09_quantificatori.html), [10 · Quantificatori, «e» e «o», e le regole di inferenza](10_quantificatori_e_connettivi.html), [11 · Quantificatori annidati](11_quantificatori_annidati.html), con i programmi, i quiz e gli esercizi.
-- Libro di testo, parte 2 (Johnsonbaugh, cap. 1), §1.5–1.6, sull'edizione originale e sulle soluzioni degli esercizi pubblicate sul Moodle del canale A; diario del canale B nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
+- Libro di testo, parte 2 (Johnsonbaugh, cap. 1), §1.5–1.6, sull'edizione originale e sulle soluzioni degli esercizi pubblicate sul Moodle del canale A; diario del canale B nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md).
 - Simulazione d'esame 2 del 2023/24, quiz 6, dalla «Guida degli studenti» del gruppo TSI.

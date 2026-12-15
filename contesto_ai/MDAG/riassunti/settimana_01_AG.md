@@ -159,4 +159,4 @@ D: Appello del 07/02/2025, domanda 2. Qual è la risposta corretta alla domanda 
 
 - La lezione completa: [L01 · Numeri reali](L01_numeri_reali.html), con quiz degli appelli ed esercizi svolti. Tutte le 26 lezioni di Algebra lineare e Geometria sono già nel sito.
 - R. Buzano, M. Radeschi, dispense 2026 del corso, pp. 2–5.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).

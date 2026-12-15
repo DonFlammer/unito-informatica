@@ -264,4 +264,4 @@ D: Appello del 03/07/2026, domanda 7. Quale dei seguenti è una radice del polin
 
 - Le lezioni complete: [L02 · Numeri complessi I](L02_numeri_complessi_1.html), [L03 · Numeri complessi II](L03_numeri_complessi_2.html), [L04 · Polinomi](L04_polinomi.html), con le domande vere degli appelli, gli strumenti interattivi e gli esercizi.
 - Dispense 2026 del corso, R. Buzano e M. Radeschi, pp. 6–19.
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).

@@ -583,7 +583,7 @@ La prova di **Algebra lineare e Geometria**, la parte 2 di MDAG, è scritta ed �
 | ven 22/01/2027 | 02/01 – 15/01/2027 | 14:00, aule A, B, C, D, F |
 | ven 05/02/2027 | 16/01 – 29/01/2027 | 14:00, aule A, B, C, D, F |
 
-Il voto finale di MDAG è la media delle due prove, Matematica Discreta e Algebra lineare, che si possono sostenere anche in appelli diversi. Ripresentarsi a una prova già superata **annulla** il voto precedente, anche se va peggio. Dettagli e fonti nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Il voto finale di MDAG è la media delle due prove, Matematica Discreta e Algebra lineare, che si possono sostenere anche in appelli diversi. Ripresentarsi a una prova già superata **annulla** il voto precedente, anche se va peggio. Dettagli e fonti nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 

@@ -342,7 +342,7 @@ La prova di **Matematica Discreta**, la parte 1 di MDAG, è scritta ed è la ste
 - **Sufficienza:** almeno 18 punti in tutto. **Durata:** 2 ore.
 - **Materiale ammesso:** libro di testo e appunti del corso, e una calcolatrice non programmabile.
 
-Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
+Gli appelli 2026/27 sono martedì 19/01/2027 e mercoledì 03/02/2027 alle 14:00. Dettagli nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/MDAG/corso.md).
 
 **Che cosa serve di questa lezione**
 

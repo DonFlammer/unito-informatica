@@ -709,7 +709,7 @@ void e2(size_t aLen, const int a[], size_t *p_bLen, int b[], int val) {
 }
 ```
 
-Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `a = {5, 1, 9, 3, 7}`, `val = 3` e capacità 5 scrive `{2, 6, 4}` e lascia 3 in `*p_bLen`; con capacità 2 scrive `{2, 6}` e lascia 2; con l'array vuoto lascia 0. Il caso base qui è il ramo che manca: quando `i == aLen` la funzione non fa niente.
+Viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: con `a = {5, 1, 9, 3, 7}`, `val = 3` e capacità 5 scrive `{2, 6, 4}` e lascia 3 in `*p_bLen`; con capacità 2 scrive `{2, 6}` e lascia 2; con l'array vuoto lascia 0. Il caso base qui è il ramo che manca: quando `i == aLen` la funzione non fa niente.
 
 > [!METODO] Una funzione ricorsiva su un array
 > 1. Leggi nel testo il tipo di ricorsione: indice crescente, decrescente, oppure intervallo `[left, right)`.
@@ -967,4 +967,4 @@ Palindroma | Sequenza che si legge uguale nei due versi.
 
 - Slide «Ricorsione su array. Array come struttura dati ricorsiva, algoritmi ricorsivi su array» (10B_ricorsione_array), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 55 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti. `visitaR`, `sommaDecR` e le soluzioni degli esercizi sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo del pre-esame 2023/24 e nomi dei tipi di ricorsione.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo del pre-esame 2023/24 e nomi dei tipi di ricorsione.

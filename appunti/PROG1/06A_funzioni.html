@@ -32,10 +32,10 @@
     <button type="button" class="menu-btn" aria-label="Menu" aria-expanded="false"><span></span></button>
     <nav aria-label="Sito">
       <a href="../../index.html#corsi">Corsi</a>
-      <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
-      <a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Per le AI</a>
-      <a href="https://donflammer.github.io/unito-ofa-matematica/">OFA</a>
-      <a href="https://github.com/DonFlammer/unito-informatica">GitHub</a>
+      <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni</a>
+      <a href="https://github.com/giftednko/unito-informatica/tree/main/contesto_ai">Per le AI</a>
+      <a href="https://giftednko.github.io/unito-ofa-matematica/">OFA</a>
+      <a href="https://github.com/giftednko/unito-informatica">GitHub</a>
       <button type="button" class="theme solo-icona" id="theme-toggle" aria-label="Tema: scuro" title="Tema: scuro"><span class="testo-btn">Tema: scuro</span></button>
       <button type="button" class="theme oled-btn" id="oled-toggle" aria-pressed="true" title="Nero OLED: sfondo nero e colore principale bianco">OLED</button>
       <button type="button" class="theme solo-icona anim-btn" id="anim-toggle" aria-pressed="true" aria-label="Animazioni: attive" title="Animazioni: attive"><span class="testo-btn">Animazioni: attive</span></button>
@@ -108,7 +108,7 @@
 </section>
 
 <div class="box extra" id="altri-canali"><p class="box-label"><span>Canali A, B e C</span></p><p><strong>Canale B.</strong> Le slide sono arrivate il 01/11. Le metto alla lezione di mercoledì 28/10, dalle 9 alle 11: è la prima dopo la fine della <a href="05A_array_stringhe.html">05A</a>, il 27/10, e le funzioni nel programma del corso stanno proprio in questa settimana. Se Amparore le ha finite nella lezione dopo, aggiorno la data. Usa le variabili e la memoria della <a href="02B_assegnamento_memory_model.html">02B</a>, i puntatori della <a href="02C_referenziamento_scanf_puntatori.html">02C</a> e l&#39;operatore <code>? :</code> della <a href="03C_booleani.html">03C</a>.</p>
-<p><strong>Canali A e C.</strong> Secondo l&#39;elenco delle lezioni 2025/26 nella <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>, nel canale A le funzioni arrivano dopo array e matrici, nel canale C subito dopo i cicli. Le slide 2026/27 dei canali A e C non le ho viste. L&#39;esame è unico.</p>
+<p><strong>Canali A e C.</strong> Secondo l&#39;elenco delle lezioni 2025/26 nella <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>, nel canale A le funzioni arrivano dopo array e matrici, nel canale C subito dopo i cicli. Le slide 2026/27 dei canali A e C non le ho viste. L&#39;esame è unico.</p>
 <p><strong>Due avvisi sulle slide.</strong> Il programma del cerchio (slide 24–26) con un input che non è un numero, per esempio <code>abc</code>, stampa l&#39;errore all&#39;infinito: la correzione è nella sezione sull&#39;esempio. E <code>M_PI</code> non fa parte dello standard del C: con le opzioni predefinite di gcc c&#39;è, con <code>-std=c17</code> no.</p>
 <p>Tutti i programmi li ho compilati con gcc 16.1, con <code>-Wall -Werror</code>, ed eseguiti.</p>
 </div>
@@ -286,7 +286,7 @@
 </ol>
 </div>
 <p><strong>Come si legge.</strong> Se un <code>if</code> ha la <code>return</code> solo in un ramo, quando si passa dall&#39;altro ramo la funzione arriva alla fine senza valore. gcc lo segnala con <code>control reaches end of non-void function</code>, che con <code>-Werror</code> è un errore.</p>
-<div class="box exam"><p class="box-label"><span>Conta all'esame · Una sola return</span></p><p>All&#39;esame, nelle funzioni <strong>iterative</strong>, la <code>return</code> deve essere <strong>una sola</strong> (regola d&#39;esame, nella <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>). Il risultato si tiene in una variabile, che il ciclo aggiorna, e si restituisce alla fine, come <code>p</code> in <code>potenza</code>.</p>
+<div class="box exam"><p class="box-label"><span>Conta all'esame · Una sola return</span></p><p>All&#39;esame, nelle funzioni <strong>iterative</strong>, la <code>return</code> deve essere <strong>una sola</strong> (regola d&#39;esame, nella <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a>). Il risultato si tiene in una variabile, che il ciclo aggiorna, e si restituisce alla fine, come <code>p</code> in <code>potenza</code>.</p>
 </div>
 <div class="prova"><p class="box-label">Prova tu</p><div class="qa-list qa-prova"><details class="qa"><summary><span>Che cosa non va in <code>int segno(int x) { if (x &gt; 0) { return 1; } if (x &lt; 0) { return -1; } }</code>?</span></summary><div class="ans"><p>Con <code>x == 0</code> non si incontra nessuna <code>return</code>: gcc dà <code>control reaches end of non-void function</code>. Con una sola <code>return</code>: <code>int s = 0; if (x &gt; 0) { s = 1; } else if (x &lt; 0) { s = -1; } return s;</code>.</p>
 </div></details></div></div>
@@ -481,7 +481,7 @@
 <li><strong>rispettare l&#39;intestazione</strong> al carattere: nome, tipo di ritorno, tipi e ordine dei parametri. Se cambia, i test non compilano;</li>
 <li><strong>una sola <code>return</code></strong> nelle funzioni iterative, con il risultato tenuto in una variabile;</li>
 <li><strong>non stampare</strong> dentro una funzione che deve restituire un valore, se la consegna non lo chiede: i test controllano il valore restituito, e le stampe in più fanno fallire il confronto;</li>
-<li><strong>i risultati in più passano per puntatore</strong>, come <code>incrPtr</code>: nella <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a> l&#39;esercizio iterativo ha a volte un «risultato extra via puntatore».</li>
+<li><strong>i risultati in più passano per puntatore</strong>, come <code>incrPtr</code>: nella <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a> l&#39;esercizio iterativo ha a volte un «risultato extra via puntatore».</li>
 </ol>
 <p>Negli esercizi sullo <strong>stato della memoria</strong> ogni chiamata di funzione ha le sue variabili, separate da quelle di <code>main</code>: i parametri sono copie. Nell&#39;elenco del corso la lezione successiva è proprio sulla chiamata di funzione: lì si vede come stanno in memoria.</p>
 <div class="box idea metodo"><p class="box-label"><span>Metodo · Scrivere una funzione da una consegna</span></p><ol>
@@ -638,12 +638,12 @@
 <ul>
 <li>Slide «Funzioni. Strumenti per organizzare e riutilizzare il codice, definizione e realizzazione delle funzioni» (06A_funzioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: perché le funzioni (slide 2–3), funzione matematica e funzione C (4–6, 9–10), prototipo, definizione e chiamata (7–8), le quattro forme (11), funzioni in memoria (12), più parametri e return (13–14), passaggio dei parametri (15–17), errori comuni e nomi (18–20), divide et impera e l&#39;esempio del cerchio (21–26), vantaggi e buone regole (27–28).</li>
 <li>G. M. Weinberg, <em>The Psychology of Computer Programming</em>, 1971, citato nella slide 2.</li>
-<li>Regole d&#39;esame dalla <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a> e dalla <a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a>.</li>
+<li>Regole d&#39;esame dalla <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md" target="_blank" rel="noopener">scheda del corso</a> e dalla <a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md" target="_blank" rel="noopener">raccolta di esercizi d&#39;esame</a>.</li>
 <li>Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con <code>-Wall -Werror</code> (alcuni anche con <code>-std=c17</code> o <code>-Wpedantic</code>, dove lo dico), ed eseguiti; quelli che non finiscono, con un tempo massimo. Gli errori e le stampe citati sono quelli veri. La correzione di <code>leggiRaggio</code>, i quiz e gli esercizi sono di questi appunti.</li>
 </ul>
 
-      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
-      <p>Appunti di DonFlammer (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/DonFlammer/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
+      <p class="box trap avvertenza"><strong>Avvertenze.</strong> Appunti non ufficiali, rielaborati dalle slide della lezione; le informazioni su corso ed esami vengono da ricerche su fonti pubbliche. Possono contenere errori. <strong>Non mi assumo alcuna responsabilità, per niente.</strong> Chiunque può leggerli e usarli, a proprio rischio. Vengono aggiornati lezione per lezione, niente di più. Non è materiale ufficiale: fanno fede solo il materiale dei docenti, Moodle e il sito del corso di laurea. <a href="https://github.com/giftednko/unito-informatica/blob/main/AVVERTENZE.md" target="_blank" rel="noopener">Testo completo delle avvertenze</a>.</p>
+      <p>Appunti di giftednko (Telegram <a href="https://t.me/rapsodico" target="_blank" rel="noopener">@rapsodico</a>), licenza <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a> · sorgente su <a href="https://github.com/giftednko/unito-informatica" target="_blank" rel="noopener">GitHub</a>. Le citazioni dalle slide restano dei rispettivi autori.</p>
     </footer>
   </main>
 </div>
@@ -652,27 +652,27 @@
   <div class="piede-in">
     <div>
       <h2>Appunti di Informatica</h2>
-      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/DonFlammer/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
+      <p>Appunti del primo anno di Informatica all'Università di Torino, A.A. 2026/27, per i canali A, B e C. Possono contenere errori; non mi assumo alcuna responsabilità: leggi le <a href="https://github.com/giftednko/unito-informatica/blob/main/AVVERTENZE.md">avvertenze</a>.</p>
       <p>Le citazioni dalle slide restano dei rispettivi autori. Per date, regole e scadenze fanno fede solo Moodle, il sito del corso di laurea ed Esse3.</p>
     </div>
     <div>
       <h2>Il sito</h2>
       <ul>
         <li><a href="../../index.html#corsi">Corsi del primo anno</a></li>
-        <li><a href="https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
-        <li><a href="https://github.com/DonFlammer/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
-        <li><a href="https://donflammer.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
+        <li><a href="https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/unito_informatica.md">Informazioni generali</a></li>
+        <li><a href="https://github.com/giftednko/unito-informatica/tree/main/contesto_ai">Contesto per le AI</a></li>
+        <li><a href="https://giftednko.github.io/unito-ofa-matematica/">Guida all'OFA di matematica</a></li>
       </ul>
     </div>
     <div>
       <h2>Progetto</h2>
       <ul>
-        <li><a href="https://github.com/DonFlammer/unito-informatica">Sorgente su GitHub</a></li>
+        <li><a href="https://github.com/giftednko/unito-informatica">Sorgente su GitHub</a></li>
         <li><a href="https://t.me/rapsodico">Telegram @rapsodico</a></li>
         <li><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">Licenza CC BY-NC-SA 4.0</a></li>
       </ul>
     </div>
-    <div class="piede-fondo"><span>Appunti di DonFlammer · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
+    <div class="piede-fondo"><span>Appunti di giftednko · CC BY-NC-SA 4.0 · non è un sito dell'Università di Torino</span><button type="button" class="interruttore" id="interruttore-moto" aria-pressed="false"><span class="pista" aria-hidden="true"></span>Animazioni</button></div>
   </div>
 </footer>
 <script src="../../assets/js/appunti.js" defer></script>

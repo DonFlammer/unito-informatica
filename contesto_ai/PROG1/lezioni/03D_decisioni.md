@@ -38,7 +38,7 @@ genera_html: true
 > [!CANALI]
 > **Canale B.** È la seconda parte della lezione di mercoledì 14/10, dalle 9 alle 11, dopo la [03C](03C_booleani.html) sulle espressioni booleane. Lo scambio condizionato riprende la [03A](03A_scambio_variabili.html), e il disegno della memoria è quello della [02B](02B_assegnamento_memory_model.html).
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck su `if-else` dopo quello sui booleani; nel canale C (Mazzei) è la lezione 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck su `if-else` dopo quello sui booleani; nel canale C (Mazzei) è la lezione 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Un avviso sulle slide.** Gli esempi delle slide 13–20 cominciano con `void main()`. Con gcc 16.1 e `-Wall -Werror`, come all'esame, non compilano: `error: return type of 'main' is not 'int'`. In questi appunti li scrivo con `int main(void)`. Senza opzioni compilano, e le stampe sono quelle delle slide.
 >
@@ -753,5 +753,5 @@ Caso limite | Un valore sul confine tra due casi, dove gli errori si vedono megl
 
 - Slide «Dal flusso sequenziale alle decisioni. Introduzione al controllo di flusso nella programmazione strutturata» (03D_decisioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: programmazione strutturata e Böhm-Jacopini (slide 2–3), `if`, `if-else`, `else if` (4–8), errori comuni e buona prassi (9–12), stampa in ordine e visibilità nei blocchi (13–20), annidamenti (21), schemi ricorrenti (22–25).
 - C. Böhm, G. Jacopini, «Flow diagrams, Turing machines and languages with only two formation rules», *Communications of the ACM*, 1966.
-- Regole d'esame e lezioni dei canali A e C dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Regole d'esame e lezioni dei canali A e C dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror` (gli esempi con `void main()` anche senza opzioni), ed eseguiti; gli avvisi citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.

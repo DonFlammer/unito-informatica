@@ -955,4 +955,4 @@ Parametro di contesto | Parametro che passa uguale da una chiamata all'altra e s
 
 - Slide «Ricorsione. Risolvere problemi riducendo, affrontando un passo alla volta e delegando il resto» (10A_ricorsione), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 30 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. Il numero di chiamate di `fib` l'ho contato con un contatore. Le soluzioni degli esercizi delle slide 39 e 40, `esisteDivisoreR` e l'esercizio sul modello sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): forma dell'esercizio ricorsivo, con involucro e funzione ricorsiva.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): forma dell'esercizio ricorsivo, con involucro e funzione ricorsiva.

@@ -270,7 +270,7 @@ Vera per gli interi: per $n \le 0$ il quadrato è almeno 0, quindi almeno $n$; p
 
 ## Verso l'esame
 
-Le regole dell'esame sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; la domanda aperta è facoltativa. Nelle simulazioni 2023/24 le domande di logica chiedono di valutare formule e argomentazioni: le abilità di questa lezione. Di questa lezione servono:
+Le regole dell'esame sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser; la domanda aperta è facoltativa. Nelle simulazioni 2023/24 le domande di logica chiedono di valutare formule e argomentazioni: le abilità di questa lezione. Di questa lezione servono:
 
 1. **riconoscere le regole e le fallacie** in un ragionamento scritto a parole;
 2. **trovare in fretta un controesempio**, partendo dalla conclusione falsa;

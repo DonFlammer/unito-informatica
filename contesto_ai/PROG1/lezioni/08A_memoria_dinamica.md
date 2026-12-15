@@ -664,7 +664,7 @@ All'esame si scrive al PC con CodeRunner, e le funzioni vengono compilate con `-
 
 ### Una domanda sul modello, letta insieme
 
-Nella [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) questa tipologia c'è per il canale C del 2025/26: una funzione che restituisce un array allocato e la lunghezza in un parametro di uscita. Un testo d'esame vero non ce l'ho; questo è nello stesso stile.
+Nella [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) questa tipologia c'è per il canale C del 2025/26: una funzione che restituisce un array allocato e la lunghezza in un parametro di uscita. Un testo d'esame vero non ce l'ho; questo è nello stesso stile.
 
 «Scrivere una funzione `e3` che riceve un array di interi (`aLen`, `a`) e restituisce un nuovo array, allocato nello heap, con gli elementi strettamente positivi di `a`, nell'ordine in cui compaiono. La lunghezza del nuovo array va scritta in `*out_len`. Se non ci sono elementi positivi, `e3` restituisce `NULL` e scrive 0.»
 
@@ -952,4 +952,4 @@ Responsabilità (ownership) | Il dovere di liberare un blocco; passa a chi ricev
 
 - Slide «Memoria Dinamica. Gestione non automatica della memoria, lo heap e le funzioni malloc/free» (08A_memoria_dinamica), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 50 pagine. Sul Moodle del corso sono nella settimana del 16 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), tipologia «heap».
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md), tipologia «heap».

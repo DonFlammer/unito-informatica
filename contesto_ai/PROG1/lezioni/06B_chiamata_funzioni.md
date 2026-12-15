@@ -582,7 +582,7 @@ Gli usi delle slide:
 
 ## Verso l'esame
 
-All'esame di Programmazione I c'è un esercizio sullo **stato della memoria**: si dà un programma, di solito con funzioni e array, e si chiede che cosa c'è nello stack in un certo istante, quanti frame ci sono, che valore ha una variabile, in che riga riprende una funzione. Nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) lo stack si disegna a righe: per ogni frame i parametri, le variabili locali, la riga di rientro e il valore restituito. Di questa lezione servono:
+All'esame di Programmazione I c'è un esercizio sullo **stato della memoria**: si dà un programma, di solito con funzioni e array, e si chiede che cosa c'è nello stack in un certo istante, quanti frame ci sono, che valore ha una variabile, in che riga riprende una funzione. Nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) lo stack si disegna a righe: per ogni frame i parametri, le variabili locali, la riga di rientro e il valore restituito. Di questa lezione servono:
 
 1. **un frame per ogni chiamata**, con le copie dei parametri;
 2. **la riga di rientro**: il chiamante riprende dall'istruzione dopo la chiamata, a metà della riga se la chiamata è dentro un'espressione;
@@ -843,5 +843,5 @@ Asserzione | Condizione che deve essere sempre vera; assert ferma il programma s
 
 - Slide «Chiamata a funzione e ritorno. Chiamata di funzione nel modello di Von Neumann esteso» (06B_chiamata_funzioni), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: storia dello stack (slide 2–3), modello, stack frame, SP e FP (4–7), l'esempio `sumSquares` e `sommaProdotto` (8–12), chiamata e prologo (13–21), ritorno ed epilogo (22–29), record di attivazione e stack frame (30–34), passaggio per valore e scambio (35–43), puntatori e scambio riuscito (44–52), array, `const` e stringhe (53–59), asserzioni (60–66).
 - A. V. Aho, R. Sethi, J. D. Ullman, *Compilers*, 1986, e la System V ABI per x86, citati nella slide 33; P. Deitel, H. Deitel, *C: How to Program*, p. 192, citato nella stessa slide.
-- Esercizi sullo stato della memoria: [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Esercizi sullo stato della memoria: [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md) e [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; per l'asserzione che fallisce ho usato un programma di prova a parte. Gli errori e le stampe citati sono quelli veri. Quiz, esercizi e figure sono di questi appunti.

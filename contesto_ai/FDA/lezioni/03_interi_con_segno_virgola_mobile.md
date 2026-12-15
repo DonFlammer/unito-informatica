@@ -639,7 +639,7 @@ I numeri positivi in forma normalizzata sono pochi: 8 esponenti per 8 mantisse c
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti, al computer, con Safe Exam Browser.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti, al computer, con Safe Exam Browser.
 
 **Che cosa serve di questa lezione**
 

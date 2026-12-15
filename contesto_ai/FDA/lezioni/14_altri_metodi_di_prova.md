@@ -280,7 +280,7 @@ Per casi. Se qualcuno beve, scelgo proprio uno che beve: $B(x)$ è vera, quindi 
 
 ## Verso l'esame
 
-Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti. Chi arriva a 24 nei quiz può fare la **domanda aperta** facoltativa, da −1 a 6 punti.
+Le regole dell'esame, uguali per i tre canali, sono nella [lezione 01](01_bit_porte_esadecimale.html) e nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/FDA/corso.md): 9 quiz in 45 minuti al computer, con Safe Exam Browser, da 3 punti l'uno; servono almeno 18 punti. Chi arriva a 24 nei quiz può fare la **domanda aperta** facoltativa, da −1 a 6 punti.
 
 **Che cosa serve di questa lezione**
 

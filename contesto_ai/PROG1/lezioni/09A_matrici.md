@@ -1021,4 +1021,4 @@ Test d'ipotesi | Schema con una variabile sentinella: si parte da un'ipotesi e s
 
 - Slide «Matrici. Array multidimensionali, algoritmi per gestire dati su più dimensioni» (09A_matrici), Programmazione I – Teoria, canale B, prof. Elvio Amparore, A.A. 2026/27: 58 pagine. Sul Moodle del corso sono nella settimana del 23 novembre.
 - Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; i messaggi di errore riportati sono quelli veri del compilatore. I corpi di `trasponiMatrice`, `prodottoScalareMatrice` e `prodottoMatrici` e le soluzioni dei due esercizi della slide 58 sono miei.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio iterativo del pre-esame 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio iterativo del pre-esame 2023/24.

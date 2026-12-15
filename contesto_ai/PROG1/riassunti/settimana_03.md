@@ -309,4 +309,4 @@ D: Sul modello del Laboratorio 02. Che cosa stampa `printf("%d", (int)(8.136 * 1
 
 - Le lezioni complete: [Lab02 · Operatori e tipi](Lab02_operatori_tipi.html), [03A · Scambiare due variabili](03A_scambio_variabili.html), [03B · Numeri reali, float e double, conversioni di tipo](03B_floats.html), [03C · Espressioni booleane, il tipo bool e gli operatori logici](03C_booleani.html), [03D · Dal flusso sequenziale alle decisioni, if ed else](03D_decisioni.html), con i programmi provati, i quiz e gli esercizi.
 - Slide del canale B: Lab02 «Operatori e Tipi» con la tabella dei tipi; 03A_scambio_variabili, 03B_floats, 03C_booleans, 03D_decisioni (E. G. Amparore).
-- Regole d'esame e appelli: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Regole d'esame e appelli: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).

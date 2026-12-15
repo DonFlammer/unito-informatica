@@ -42,7 +42,7 @@ genera_html: true
 >
 > **Fondamenti dell'Informatica.** Le stesse tre operazioni, con le tavole di verità, sono nella [lezione 06 di Fondamenti](../FDA/06_proposizioni_connettivi_tavole.html), e le leggi di De Morgan nella [lezione 07](../FDA/07_condizionali_equivalenza_logica.html). Le porte logiche AND, OR e NOT della [lezione 01](../FDA/01_bit_porte_esadecimale.html) fanno la stessa cosa con i fili.
 >
-> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck «booleani» seguito da uno su `if-else`; nel canale C (Mazzei) sono le lezioni 04 «Booleani» e 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
+> **Canali A e C.** Secondo l'elenco delle lezioni 2025/26 nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md), nel canale A (Fiandrotti) c'è un deck «booleani» seguito da uno su `if-else`; nel canale C (Mazzei) sono le lezioni 04 «Booleani» e 05 «IF». Le slide 2026/27 dei canali A e C non le ho viste. L'esame è unico.
 >
 > **Laboratorio.** Il prossimo laboratorio, il Lab03, è proprio sulle condizioni booleane.
 >
@@ -625,5 +625,5 @@ Leggi di De Morgan | Il contrario di un AND è l'OR dei contrari, e viceversa.
 ## Fonti
 
 - Slide «Espressioni booleane. Operatori logici per decidere nei programmi» (03C_booleans), Programmazione I – Teoria, canale B, A.A. 2026/27, E. G. Amparore: perché servono (slide 2), operatori (3–4), il tipo `bool` (5–7), espressioni booleane e tavole di verità (8–12), intervalli (13–14), cortocircuito (15–18), espressioni complesse (19), operatore ternario (20).
-- Elenco delle lezioni dei canali A e C dalla [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- Elenco delle lezioni dei canali A e C dalla [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - Tutti i programmi delle slide e delle soluzioni li ho compilati con gcc 16.1 su Windows 11, con `-Wall -Werror`, ed eseguiti; gli avvisi citati sono quelli veri. Le soluzioni, i quiz e gli esercizi sono di questi appunti.

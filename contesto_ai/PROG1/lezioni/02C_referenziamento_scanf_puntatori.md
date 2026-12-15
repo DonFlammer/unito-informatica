@@ -993,7 +993,7 @@ lvalue | Qualcosa che ha un posto in memoria e può stare a sinistra di `=`; `&`
 ## Fonti
 
 - **Slide della lezione**: «Referenziamento, Input e Puntatori in C. Dall'indirizzo di memoria ai puntatori» (02C_referenziamento_scanf_puntatori), Programmazione I – Teoria, canale B, A.A. 2026/27, 56 pagine; il numero di slide è accanto a ogni titolo.
-- **Canali A e C**: elenco delle lezioni dalle pagine Moodle 2025/26 aperte agli ospiti (deck 02C del canale A, lezione 03 «Dai numeri ai puntatori» del canale C), riassunto nella [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
+- **Canali A e C**: elenco delle lezioni dalle pagine Moodle 2025/26 aperte agli ospiti (deck 02C del canale A, lezione 03 «Dai numeri ai puntatori» del canale C), riassunto nella [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md).
 - **Prove**: tutti i programmi, gli output e i messaggi d'errore sono ottenuti con gcc 16.1 (MinGW-w64, Windows 11 a 64 bit) e `-Wall -Werror -std=c11`; gli indirizzi stampati cambiano a ogni esecuzione. Il programma con `*p` su `NULL` è stato solo compilato, non eseguito.
-- **Esame**: [scheda del corso](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (stato della memoria, risultato restituito attraverso un puntatore, nomi `pA`, `pSrc`, `pDst`).
+- **Esame**: [scheda del corso](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/corso.md) (stato della memoria, risultato restituito attraverso un puntatore, nomi `pA`, `pSrc`, `pDst`).
 - I riquadri **«Oltre le slide»** (`%p` e `void *`, il controllo con `if` sul valore di `scanf`), la nota sull'errore di gcc 16.1 per i tipi di puntatore, i «Prova tu» e gli esercizi sono aggiunte di questi appunti.

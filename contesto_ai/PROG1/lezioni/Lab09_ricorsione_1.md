@@ -867,7 +867,7 @@ void e2(char *s) {
 }
 ```
 
-Viene dalla [raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: `"banana"` diventa `"bna"`, `"abc"` resta `"abc"`, `"aaaa"` diventa `"a"`, la stringa vuota resta vuota.
+Viene dalla [raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md). L'ho riprovata: `"banana"` diventa `"bna"`, `"abc"` resta `"abc"`, `"aaaa"` diventa `"a"`, la stringa vuota resta vuota.
 
 La ricerca parte da `r + 1`, non da `r`: partendo da `r` ogni carattere troverebbe sé stesso, e la stringa diventerebbe vuota. E la scrittura non rovina la lettura, perché `w` non supera mai `r`: quello che viene sovrascritto è già stato letto.
 
@@ -1124,4 +1124,4 @@ Identità di Bézout | L'uguaglianza a·x + b·y = MCD(a, b), che ha sempre solu
 - Slide «Ricorsione (parte 1)» (Lezione nº 9 di laboratorio), Programmazione I – Laboratorio, canale B, A.A. 2026/27: 24 pagine; slide aggiuntive «Algoritmo di Euclide esteso»: 11 pagine. Sul Moodle del corso sono nella settimana del 7 dicembre, con gli esercizi CodeRunner Lab09-Es1 Delezione basi, Lab09-Es2 Sottoinsieme ricorsivo, Lab09-Es3 Slalom sciistico.
 - File `aritmeticaR.c`, `base_stringheR.c`, `stringheR.c`, `base_arrayR.c`, `arrayR.c` e testi di «Delezione basi», «Sottoinsieme ricorsivo» e «Slalom sciistico» del laboratorio 2025/26, dalla raccolta degli studenti e dai file di uno studente.
 - Tutte le soluzioni sono mie. Tutti i programmi sono stati compilati con gcc 16.1 (`-Wall -Werror`) ed eseguiti; dove il file 2025/26 ha un `main` di collaudo, le funzioni lo superano. Lo slalom è stato confrontato con la ricerca esaustiva su circa 185 000 casi.
-- [Raccolta di esercizi d'esame](https://github.com/DonFlammer/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo sulle stringhe del pre-esame 2023/24.
+- [Raccolta di esercizi d'esame](https://github.com/giftednko/unito-informatica/blob/main/contesto_ai/PROG1/esercizi_esame.md): esercizio ricorsivo sulle stringhe del pre-esame 2023/24.
